@@ -106,6 +106,24 @@ A [régua da 11b](../jogo/testes/etapa-11b/regua.png) orienta o rosto e a silhue
 
 A [régua corrigida](../jogo/testes/etapa-11d.1/regua.png) recupera a expressão e a franja. A coloração das sobrancelhas e das bochechas continua ligada às paletas. O perfil mantém o interior sombreado da orelha e as costas conservam a nuca aberta. Compare a margem [antes](../jogo/testes/etapa-11d.1/antes/lago-frente.png) e [depois](../jogo/testes/etapa-11d.1/lago-frente.png). A projeção varia com a posição da câmera. Não houve alteração de escala ou câmera.
 
-### 11e — Figura de referência para a fase C
+### 11e — Controle anterior aos refinamentos
 
 Manter o [Modelo D da régua](../jogo/testes/etapa-11e/regua.png) com 25 voxels de altura, cabeça de 14 × 12 × 12, franja roxa assimétrica, olhos turquesa de 3 × 3, sem barba, túnica turquesa, botas, mochila e punhos flutuantes livres. Conferir a [floresta](../jogo/testes/etapa-11e/exploracao.png) e a [margem](../jogo/testes/etapa-11e/lago-frente.png) na semente 42. O [painel de encaixes](../jogo/testes/etapa-11e/encaixes.png) usa laranja na mão direita, ciano na esquerda e verde nas costas. Essas marcas são exclusivas do teste.
+
+### 11e.1 — Silhueta facial
+
+Comparar o [controle da 11e](../jogo/testes/etapa-11e/regua.png) com a [proposta de frente, perfil e costas](../jogo/testes/etapa-11e.1/regua.png). As referências enviadas mostram as orelhas entre as costeletas e a nuca, com pele aparente abaixo delas. Recuamos as mechas junto às bochechas e encurtamos a nuca. A franja cruza uma sobrancelha e sobe na diagonal, deixando a outra visível. Uma mecha curta quebra o contorno superior. A boca é uma linha de quatro células por uma, tingida pela pele.
+
+O crânio e os olhos continuam nas posições da 11e. A largura máxima inclui as orelhas. Avaliar a distribuição do cabelo na [floresta](../jogo/testes/etapa-11e.1/exploracao-frente.png) e na [margem](../jogo/testes/etapa-11e.1/lago-frente.png) antes de decidir sobre outro ajuste.
+
+### 11e.2 — Escultura manual
+
+Usar a silhueta das referências enviadas como guia. Manter duas células por voxel de figura. Organizar o cabelo em degraus legíveis, com topo abaulado, franja em diagonal, espaço sobre a orelha e camadas concêntricas atrás. Preservar a expressão da 11e.1 e avaliar o resultado com a câmera atual.
+
+### 11e.3 — Equilíbrio da silhueta
+
+Comparar uma mudança de cada vez com a 11e.2. Hipóteses iniciais incluem estreitar o cabelo em 8 a 12% e o crânio em 4 a 6%, elevar o topo em um voxel visual e ampliar os ombros em 5 a 8%. Avaliar orelhas e punhos com menos chanfro. Registrar o efeito real da grade nas medidas. As faixas são experimentais. Avaliar distância e campo de visão somente depois de escolher a silhueta.
+
+[Estudo com oito figuras](../jogo/testes/etapa-11e.3/variantes.png), da esquerda para a direita. Acima aparecem o controle, o cabelo mais estreito, o crânio menor e o topo elevado. Abaixo aparecem as mangas mais largas, as orelhas realçadas, os punhos sem chanfro e a combinação proposta.
+
+Comparar a [11e.2](../jogo/testes/etapa-11e.2/regua.png) com a [11e.3](../jogo/testes/etapa-11e.3/regua.png). O cabelo passa de 26 para 24 células de largura e as mangas ganham uma célula externa de cada lado. A borda das orelhas avança meia unidade de figura e os punhos mantêm o polegar e o recorte de cor. O crânio de 20 células deixava pouca margem para os olhos. O topo alto levava a figura a 26 voxels. A proposta mantém o crânio de 22 células, a altura de 25 voxels e a câmera de exploração original. O autor aprovou a 11e.3 como referência visual para a fase C.

@@ -90,7 +90,7 @@ public partial class TesteAnimacao : Node3D
     {
         await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
         using var img=GetViewport().GetTexture().GetImage();
-        var dir=ProjectSettings.GlobalizePath("res://testes/etapa-11e/");
+        var dir=ProjectSettings.GlobalizePath("res://testes/etapa-11e.3/");
         System.IO.Directory.CreateDirectory(dir);
         Verificar(img.SavePng(dir+nome+".png")==Error.Ok,nome);
         GD.Print($"PASS {nome}");
@@ -153,6 +153,21 @@ public partial class TesteAnimacao : Node3D
         var cam=new Camera3D {Projection=Camera3D.ProjectionType.Orthogonal,Size=66*U,Position=new(0,0,6)};
         painel.AddChild(cam);
         cam.Current=true;
+        AjusteD[] estudos={AjusteD.Controle,AjusteD.Cabelo,AjusteD.Cranio,AjusteD.Topo,
+            AjusteD.Ombros,AjusteD.Orelhas,AjusteD.Punhos,AjusteD.Proposta};
+        var variantes=new Avatar[estudos.Length];
+        for(int i=0;i<estudos.Length;i++)
+        {
+            var a=variantes[i]=new Avatar(visual:new(){Ajustes=estudos[i]});
+            painel.AddChild(a.Raiz);
+            a.Raiz.Position=new Vector3((i%4-1.5f)*24,i<4?2:-28,0)*U;
+            float largura=Limites(a,Osso.OmbroE).End.X-Limites(a,Osso.OmbroD).Position.X;
+            if(estudos[i]==AjusteD.Proposta)
+                Verificar(largura is >16.6f and <16.7f,"Largura dos ombros");
+            GD.Print($"{estudos[i]} ombros={largura:F3} altura={Limites(a,Osso.Cabeca).End.Y}");
+        }
+        await Foto("variantes");
+        foreach(var a in variantes) a.Raiz.Free();
         var poses=new Avatar[8];
         for(int i=0;i<8;i++)
         {
@@ -263,6 +278,12 @@ public partial class TesteAnimacao : Node3D
                         }
                         Verificar(brilhos==4,"Brilho");
                     }
+                    foreach(int x in new[]{-13,12})
+                    {
+                        for(int y=-12;y< -5;y++)
+                            Verificar(Cor(x,y,32)==V.Zero,"Orelha coberta");
+                        Verificar(Cor(x,-5,32)==Cor(0,-10,30),"Orelha sem pele");
+                    }
                     pontos=[Cor(0,-10,30),Cor(-5,-11,37),Cor(-6,-10,31),Cor(0,4,43)];
                 }).Free();
                 return pontos;
@@ -365,8 +386,20 @@ public partial class TesteAnimacao : Node3D
                 cam.LookAtFromPosition(centro+Vector3.Back*4.6f,centro);
                 await Foto("perspectiva");
                 Projecao(avatar,cam,"perspectiva nivelada");
+                cam.LookAtFromPosition(centro+Vector3.Back*5.2f,centro);
+                await Foto("recuo");
+                Projecao(avatar,cam,"recuo");
+                cam.Fov=68;
+                await Foto("recuo-68");
+                Projecao(avatar,cam,"recuo com zoom");
+                cam.Fov=75;
+                cam.LookAtFromPosition(centro+Vector3.Back*4.6f,centro);
                 cam.SetOrthogonal(30*U,.05f,100);
                 Projecao(avatar,cam,"ortográfica");
+                var frontal=cam.Transform;
+                cam.LookAtFromPosition(centro+Vector3.Up*5,centro,Vector3.Forward);
+                await Foto("topo");
+                cam.Transform=frontal;
                 using var painel=Image.CreateEmpty(780,300,false,Image.Format.Rgba8);
                 for(int i=0;i<3;i++)
                 {
@@ -380,7 +413,7 @@ public partial class TesteAnimacao : Node3D
                 }
                 painel.FillRect(new Rect2I(8,25,2,250),new Color("527283"));
                 foreach(int h in new[]{0,11,22,25}) painel.FillRect(new Rect2I(8,274-h*10,10,2),new Color("eec271"));
-                Verificar(painel.SavePng("res://testes/etapa-11e/regua.png")==Error.Ok,"Régua");
+                Verificar(painel.SavePng("res://testes/etapa-11e.3/regua.png")==Error.Ok,"Régua");
                 cam.CullMask=0xfffff;
                 cam.Environment=ambiente;
                 cam.SetPerspective(75,.05f,4000);
