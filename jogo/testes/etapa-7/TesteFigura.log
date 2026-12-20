@@ -1,0 +1,15 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+PASS paleta=1 crista=False barba=False ossos=9 altura=25 faces=2430
+PASS paleta=1 crista=False barba=True ossos=9 altura=25 faces=2490
+PASS paleta=1 crista=True barba=False ossos=9 altura=25 faces=2168
+PASS paleta=1 crista=True barba=True ossos=9 altura=25 faces=2228
+PASS paleta=2 crista=False barba=False ossos=9 altura=25 faces=2430
+PASS paleta=2 crista=False barba=True ossos=9 altura=25 faces=2490
+PASS paleta=2 crista=True barba=False ossos=9 altura=25 faces=2168
+PASS paleta=2 crista=True barba=True ossos=9 altura=25 faces=2228
+PASS paleta=3 crista=False barba=False ossos=9 altura=25 faces=2430
+PASS paleta=3 crista=False barba=True ossos=9 altura=25 faces=2490
+PASS paleta=3 crista=True barba=False ossos=9 altura=25 faces=2168
+PASS paleta=3 crista=True barba=True ossos=9 altura=25 faces=2228
+PASS 12 combinações, 4 perfis, encaixes, túnica, vão e escala

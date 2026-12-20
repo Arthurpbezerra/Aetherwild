@@ -1,0 +1,107 @@
+# Cubetuzas · Direção artística do personagem
+
+Estudos da [fase B.1](etapas/B.1.md) · 19/12/2026
+
+## Intenção inicial de 11a
+
+O personagem deve parecer atento mesmo em repouso. De frente, o olhar aberto e uma boca relaxada sugerem curiosidade. De costas, uma mecha deslocada para um lado, o recorte da nuca e uma gola turquesa clara identificam a figura na floresta. De perfil, a testa, a ponta do nariz e a ponta do pé indicam para onde ela olha e anda.
+
+Do Veloren, o projeto aproveita os princípios de proporção cartunesca, volumes modulares e cor por material descritos no [roteiro](../ROTEIRO-IA.md). O desenho parte das peças originais do Cubetuzas. A combinação de cabelo ameixa, gola em degraus e fecho dourado será a assinatura da figura-base.
+
+## O que as referências mostram
+
+As imagens abaixo são registros da figura atual, anteriores ao refinamento. O ponto de comparação é a primeira paleta, com franja e sem barba.
+
+| Referência examinada | Preservar | Refinar |
+|---|---|---|
+| [Frente e perfil com régua, primeiro par superior](../jogo/testes/etapa-6b/paleta-1.png) | Cabeça grande, orelhas salientes, mangas curtas e vão entre as pernas. | A cabeça encontra os ombros quase sem transição. Abrir espaço para a gola e marcar a cintura. De perfil, projetar a ponta do pé à frente da perna. |
+| [Rosto de frente](../jogo/testes/etapa-6a/base-frente.png) e [perfil](../jogo/testes/etapa-6a/base-perfil.png) | Íris clara, brilho, nariz em relevo e orelha com interior sombreado. | Os dois cantos baixos da boca sugerem preocupação. Relaxar a linha e deixar mais espaço entre sobrancelha e franja. |
+| [Ciclo de caminhada](../jogo/testes/etapa-7/ciclo.png) | Balanço alternado dos braços e abertura visível da passada. | Nos passos mais largos, a calça afina até formar diagonais estreitas. Verificar o encaixe no quadril em 11b e revisar a deformação em 11d. |
+| [Floresta](../jogo/testes/etapa-11/retorno.png) e [margem](../jogo/testes/etapa-11/margem.png), semente 42 | O cabelo escuro se destaca nos dois cenários. O cinto separa túnica e calça. | A massa de cabelo domina a vista traseira. Abrir a nuca ao centro e deixar uma faixa clara na gola, especialmente onde o turquesa se aproxima da cor da água. |
+
+## Estudos de proporção em 11a.1
+
+A cabeça da figura atual ocupa 14 dos 25 voxels de altura (56%). O primeiro estudo de 11a propunha 13 voxels de altura e até 18 de largura com cabelo e orelhas. A revisão testa reduções mais perceptíveis na altura e na largura. Todos os modelos usam 25 voxels da sola ao topo do cabelo, cerca de 2,27 blocos, e ombros com largura de referência de 18 voxels.
+
+| Modelo | Altura da cabeça | Fração da altura total | Largura máxima da cabeça | Tronco e gola | Pernas | Pés |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 12 | 48% | 15 | 6 | 5 | 2 |
+| B | 11 | 44% | 14 | 7 | 5 | 2 |
+| C | 10 | 40% | 13 | 7 | 6 | 2 |
+
+As dimensões são em voxels. A largura inclui cabelo e orelhas. As alturas são faixas visíveis da silhueta, com encaixes permitidos entre as peças. As larguras de A e C são valores iniciais para o estudo. Em B, testar profundidade de 11 a 12 voxels e usar as vistas laterais para dimensionar a nuca dos três. B é a hipótese inicial, sujeita à comparação.
+
+Na prancha, repetir a franja, a roupa e a primeira paleta sem barba. Fixar a pose, a escala e o enquadramento em cada vista. Usar a figura atual como referência de frente, perfil, costas e na perspectiva da exploração. Conferir se os ombros emolduram a cabeça, se a gola aparece sob o cabelo, se o rosto mantém a expressão e se mãos e pés são legíveis. Usar a prancha como referência para 11a.2.
+
+### Resultado visual de 11a.1
+
+[Prancha comparativa](../jogo/testes/etapa-11a.1/comparacao.png) em ordem de frente, perfil, costas e exploração. O [estudo isolado](../jogo/testes/etapa-11a.1/estudo.gd) redimensiona as malhas em memória no Godot. As profundidades da cabeça são 17, 13, 12 e 11 voxels equivalentes, respectivamente para a figura atual, A, B e C. A escala por peça alonga alguns voxels e serve para avaliar a silhueta.
+
+Em A, o rosto ocupa mais espaço e a nuca ainda cobre parte dos ombros na exploração. Em B, a gola clara e os ombros aparecem dos dois lados, com olhos e boca bem separados. Em C, as pernas ganham presença e os ombros sobem até a linha do queixo. As mãos e os pés permanecem visíveis nas três propostas.
+
+## 11a.2 — Modelo D com mãos flutuantes
+
+A proposta combina a altura de cabeça de A com um perfil mais curto, ombros compactos e mãos independentes. O objetivo é deixar o olhar em destaque de frente e tornar a gola e os punhos visíveis na exploração. Usar as referências enviadas pelo autor para estudar a silhueta e desenhar peças originais do Cubetuzas.
+
+### Medidas iniciais da prévia
+
+| Região | Proposta em voxels | Leitura desejada |
+|---|---|---|
+| Cabeça com cabelo | 14 de largura, 12 de altura e 12 de profundidade | 48% da altura total. Base encaixada diretamente na gola, nuca curta e orelhas pequenas. |
+| Tronco | 6 de altura, 16 de largura entre as extremidades dos ombros | Túnica levemente trapezoidal, mangas curtas ou pequenas ombreiras. Cinto em relevo e fivela central. |
+| Pernas | 4 de altura | Duas pernas robustas com vão central. |
+| Botas | 3 de altura | Sola, ponta e acabamento superior distinguíveis de perfil. |
+| Mãos | 3 × 3 × 3 cada | Punhos junto à cintura, com polegar sugerido e um vão de 1 a 2 voxels até a manga em repouso. |
+
+A figura mede 25 voxels da sola ao topo, cerca de 2,27 blocos. Medir a largura dos ombros excluindo os punhos. A manga termina no ombro e o espaço até a mão fica livre. O centro de cada punho orientará a empunhadura futura. Durante o movimento, o vão pode variar conforme a trajetória da mão.
+
+### Rosto, cabelo e paleta
+
+Usar olhos verticais de 3 × 4 voxels com íris em dois tons, um brilho branco por olho e sobrancelhas independentes. Testar bochechas levemente rosadas, nariz discreto ou ausente e expressão neutra sem boca desenhada. A figura-base usa o rosto descoberto, sem barba. Construir o cabelo com base justa ao crânio, volume superior, franja assimétrica, mechas laterais e acabamento curto na nuca.
+
+| Região | Cores propostas |
+|---|---|
+| Cabelo, da sombra à luz | #48264F · #764582 · #9B66A5 |
+| Pele e íris | #FFB57D · #23C6CC |
+| Túnica e acabamento | #168F94 · #38BDB6 |
+| Cinto e fivela | #68432D · #E9B640 |
+| Calça e botas | #303950 · #75462E |
+
+### Comparação e escolha
+
+Criar uma prévia independente no Godot com volumes redesenhados em voxels cúbicos. Apresentar quatro pares da figura atual e D, à mesma escala, com pose e iluminação equivalentes. Usar a régua de 6b e a semente 42 para a exploração.
+
+- **Frente** — conferir a largura relativa da cabeça e dos ombros, o olhar, a fivela e os dois vãos entre mangas e punhos.
+- **Perfil** — avaliar profundidade do cabelo, posição da mão em relação ao cinto e apoio das botas.
+- **Costas** — conferir se a nuca deixa a gola visível e se os punhos se distinguem da túnica.
+- **Exploração** — observar a silhueta à distância normal da câmera, com as mãos vazias, na floresta e na margem.
+
+O autor escolheu o Modelo D para 11b pela silhueta compacta e pelas mãos flutuantes. As etapas 11b a 11e seguem os [critérios da ficha B.1](etapas/B.1.md). Em 11e, usar marcadores de encaixe para preparar os equipamentos. Na [fase D](etapas/D.md), os seis modelos editáveis de 18a usam as proporções do Modelo D. A interface de 18b permite combinar qualquer visual com qualquer classe de 18c.
+
+### Prévia 11a.2 revisada
+
+[Aventureiro](../jogo/testes/etapa-11a.2/aventureiro.png) e [comparação](../jogo/testes/etapa-11a.2/comparacao.png). A segunda versão usa duas unidades de desenho por voxel de figura, franja irregular, mãos inclinadas, mochila e espada de demonstração. As mangas se aproximam das mãos na câmera traseira. Escolha registrada em 11b.
+
+Abra [EstudoD.tscn](../jogo/testes/etapa-11a.2/EstudoD.tscn) e use F6. Ajuste os valores do nó raiz no Inspetor antes de executar. Setas laterais giram, E alterna a espada e M alterna a mochila. Em [ModeloD.cs](../jogo/Figuras/ModeloD.cs), Pintar recebe X, Y, Z, largura, profundidade, altura, cor e corte opcional dos cantos. Para reproduzir a comparação com o ambiente de PROJETO.md, execute em jogo.
+
+```powershell
+& $godot --resolution 900x600 --log-file "$PWD/testes/etapa-11a.2/estudo.log" --quit-after 300 res://testes/etapa-11a.2/EstudoD.tscn -- --capturar
+```
+
+### Revisão do cabelo de 11a.2
+
+[Topo e nuca](../jogo/testes/etapa-11a.2/cabelo.png). A função Mecha desenha curvas com pontas afiladas, risca lateral e diferentes comprimentos na nuca. A prévia passou a ser a cena principal durante o estudo. Desde 11b, F5 abre Terreno com D e F6 abre a prévia na cena EstudoD. [Teste de inicialização](../jogo/testes/etapa-11a.2/play.log).
+
+### Resultado de 11c
+
+[Frente, perfil e costas](../jogo/testes/etapa-11c/regua.png). Olhos de 3 × 4 voxels, reflexos brancos e sobrancelhas tingidas pelo cabelo. A franja desce entre as sobrancelhas. O contorno das orelhas acompanha a pele. A nuca sobe no centro e revela a gola turquesa acima da mochila. A crista é uma alternativa do estúdio.
+
+### Resultado de 11d
+
+No [ciclo](../jogo/testes/etapa-11d/ciclo.png), o punho avança com a perna oposta e sobe nas extremidades do arco. A calça mantém a cintura ligada às botas, ainda com diagonais estreitas na abertura máxima. Na [parada](../jogo/testes/etapa-11d/parada.png), as mãos retomam a respiração. O [painel de poses](../jogo/testes/etapa-11d/degraus-salto.png) mostra acima o instante anterior ao primeiro degrau e as três subidas. Abaixo, os punhos recuam na impulsão, avançam na subida, abrem na queda e baixam no pouso.
+
+### 11d.1 — Correção planejada
+
+A [régua da 11b](../jogo/testes/etapa-11b/regua.png) orienta o rosto e a silhueta. Recuperar os olhos de 3 × 3 voxels de figura (6 × 6 células), a posição das sobrancelhas e as pontas irregulares da franja. Esta medida substitui a de 3 × 4 para o rosto padrão a partir da correção. Manter os brilhos livres, a nuca aberta, a gola turquesa e as orelhas sombreadas da [11c](../jogo/testes/etapa-11c/regua.png). Preservar os pivôs e os arcos das [mãos da 11d](../jogo/testes/etapa-11d/ciclo.png).
+
+O alongamento percebido no F5 ainda precisa de diagnóstico. Fixar pose, fase da respiração, orientação, iluminação e resolução. Conferir escala nos nós, proporção da janela e dimensões das peças. Comparar a razão entre largura e altura da cabeça e do corpo na régua ortográfica e na câmera de exploração, registrando distância e campo de visão. Repetir antes e depois na floresta e na margem com semente 42. Só alterar a câmera se a comparação justificar. Manter o corpo nas proporções aprovadas.

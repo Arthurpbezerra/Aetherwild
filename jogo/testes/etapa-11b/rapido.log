@@ -1,0 +1,10 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+PASS diagonal, extremos do mapa e limite por quadro
+seed=42 sections=40 faces=130984 fill=210.464 mesh=249.123 upload=69.522 ms
+inicial hash=7B3B62239CF85A30E81B0FB5460CEC2B09B5BADEBD68E30304342B85C7C9E4EA sections=40 faces=130984
+PASS obsoletos=2
+desenhados=0 forçados=0
+volta=1 tempo=4139.21 frames=600 fps=144.96 media=6.899 p95=6.955 p99=7.123 pior=7.429 acima16=0 rss=231546880 pico=251703296
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=43 sections=40 residentes=16 fila=0 fill=267.33 mesh=785.03 upload=175.48 maxUpload=6.47 movimento=292.91 finalX=75.5000 hash=7B3B62239CF85A30E81B0FB5460CEC2B09B5BADEBD68E30304342B85C7C9E4EA
+PASS fluxo

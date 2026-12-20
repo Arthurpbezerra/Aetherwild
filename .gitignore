@@ -1,0 +1,9 @@
+/veloren/
+/cursor_ai_prompt_review_and_improvement.md
+*.csproj.old*
+.vs/
+.idea/
+*.user
+.env
+.env.*
+export_credentials.cfg

@@ -1,0 +1,61 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+PASS recorte, brilhos e paletas D crista=False
+PASS recorte, brilhos e paletas D crista=True
+mão (7.061443, 6.4344573, 2.5) vão=1,082
+mão (-7.061442, 6.4344573, 2.5) vão=1,082
+PASS altura=25 cabeça=(14, 12, 12) vão botas=1
+PASS respiração, apoio, encaixes, transição e repouso
+600 poses #0 4.780 ms
+600 poses #1 4.056 ms
+600 poses #2 4.157 ms
+600 poses #3 4.517 ms
+600 poses #4 3.919 ms
+600 poses #5 4.542 ms
+seed=42 sections=40 faces=130984 fill=243.557 mesh=309.238 upload=70.813 ms
+degraus=3 alternâncias=16 folga=0,407 máximo/tick=0,732
+ERROR: System.Exception: Altura e gola
+   at TesteAnimacao.Verificar(Boolean ok, String erro) in C:\Users\arthu\Documents\docs_eu\portfolio\games\cubetuzas\jogo\TesteAnimacao.cs:line 15
+   at TesteAnimacao.Anatomia(Avatar a) in C:\Users\arthu\Documents\docs_eu\portfolio\games\cubetuzas\jogo\TesteAnimacao.cs:line 29
+   at TesteAnimacao.Percurso(Avatar a, Terreno cena, Int32 fim) in C:\Users\arthu\Documents\docs_eu\portfolio\games\cubetuzas\jogo\TesteAnimacao.cs:line 140
+   at TesteAnimacao._Ready() in C:\Users\arthu\Documents\docs_eu\portfolio\games\cubetuzas\jogo\TesteAnimacao.cs:line 233
+   at: void TesteAnimacao+<_Ready>d__10.MoveNext() (res://TesteAnimacao.cs:233)
+   C# backtrace (most recent call first):
+       [0] void Godot.GD.PushError(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:366)
+       [1] void TesteAnimacao+<_Ready>d__10.MoveNext() (C:\Users\arthu\Documents\docs_eu\portfolio\games\cubetuzas\jogo\TesteAnimacao.cs:233)
+       [2] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [3] void TesteAnimacao._Ready()
+       [4] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2646)
+       [5] bool Godot.Node3D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node3D.cs:1127)
+       [6] bool TesteAnimacao.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (C:\Users\arthu\Documents\docs_eu\portfolio\games\cubetuzas\jogo\Godot.SourceGenerators\Godot.SourceGenerators.ScriptMethodsGenerator\TesteAnimacao_ScriptMethods.generated.cs:58)
+       [7] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:169)
+ERROR: 10 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+ERROR: 2 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 2 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 10 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2641)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)

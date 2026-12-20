@@ -1,0 +1,476 @@
+# Cubetuzas — roteiro de desenvolvimento com IA
+
+O alvo técnico é **Godot 4 .NET com C#**. Este documento organiza o trabalho futuro. Para retomar, consulte o [estado atual](docs/ESTADO-ATUAL.md), as [instruções](AGENTS.md), a [visão](docs/VISAO-DO-JOGO.md), a [arquitetura](docs/ARQUITETURA.md), as [decisões](docs/DECISOES.md) e o [protocolo de validação](docs/DESEMPENHO.md).
+
+## Ordem de execução
+
+Cada identificador representa uma entrega independente. Abra a ficha da fase e execute apenas a linha solicitada. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
+
+| Ficha | Sequência |
+|---|---|
+| [A · Fundação técnica](docs/etapas/A.md) | 0 → 1 → 2 → 3 → 4 → 5 |
+| [B · Identidade visual](docs/etapas/B.md) | 6a → 6b → 7 → 8 → 9 → 10 → 11 |
+| [B.1 · Refinamento do personagem](docs/etapas/B.1.md) | 11a → 11a.1 → 11a.2 → 11b → 11c → 11d → 11d.1 → 11e |
+| [C · Mundo procedural](docs/etapas/C.md) | 12a → 12b → 13a → 13b → 13c → 14 → 15 → 16a → 16b → 16c → 17 |
+| [D · Primeira experiência jogável](docs/etapas/D.md) | 18a → 18b → 18c → 19 → 20 → 21 → 22 → 23 → 24 |
+
+O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
+
+## O projeto
+
+- Trabalhe a partir da raiz. Somente na etapa 0, escolha um nome curto e crie uma pasta inédita ao lado de `veloren/`. Registre o caminho no estado atual. Mantenha a implementação nessa pasta e a documentação de planejamento na raiz e em docs/.
+- Crie nessa etapa o `PROJETO.md` dentro da pasta escolhida, com versões exatas, estrutura, constantes, comandos de compilação, execução, testes e captura. Leia-o nas entregas seguintes.
+- Salve evidências em `<pasta do jogo>/testes/etapa-<id>/`. Separe testes de dados sem janela da captura automática com renderização ativa. Aguarde o quadro renderizado, grave e abra cada PNG antes de avaliá-lo.
+- O clone é referência opcional. Consulte somente os trechos necessários para compreender conceitos. Desenvolva soluções e arte próprias. As notas sobre o Veloren são contexto técnico. As fichas e a arquitetura definem os requisitos do Cubetuzas.
+
+## Regras que não se negociam
+
+1. O chão e a árvore são a mesma grade de blocos. Cada célula é ar ou um bloco com cor. A árvore escreve blocos nessa grade. Um cilindro com uma esfera em cima não é árvore.
+2. O personagem não é bloco do mundo. É uma figura: volumes separados (cabeça, olhos, cabelo, tronco, membros), unidos e depois transformados em mesh. A tela de criação troca índices e cores. Ela não constrói caixa.
+3. Um mesh por volume visível. Faces encostadas em célula cheia são removidas. Cantos com vizinho ficam mais escuros. Faces coplanares de mesma cor e mesma oclusão podem ser fundidas (greedy mesh). `BoxMesh`, `CylinderMesh`, `SphereMesh`, `PlaneMesh` e CSG estão proibidos como corpo, árvore ou terreno.
+4. Derive os campos da semente por identificadores estáveis. Registre a ordem de processamento e versione alterações que mudem o mundo.
+5. Use aleatoriedade local determinística por semente, posição global e domínio. Para ramificações, inclua o caminho do galho. Não use RNG global nem dependa da ordem de visita.
+6. Nas fases A, B e B.1, use terreno de teste isolado. A partir de 16a, o terreno definitivo depende do mapa 2D aprovado em 15.
+7. Tamanho. O Veloren padrão pede um mapa de `2^10` células de lado (`GenOpts::default`, `x_lg: 10`, `y_lg: 10`) e cada célula vale um chunk de 32×32 blocos (`TERRAIN_CHUNK_BLOCKS_LG = 5` em `common/src/terrain/mod.rs`). Isso é um continente. Não copie o tamanho. Use as escalas da seção abaixo.
+8. Preserve a independência do projeto. Não transcreva nem traduza funções do clone. Não importe seus modelos, texturas, áudio, nomes ou textos. Calibre valores próprios e documente a origem e licença dos recursos externos.
+9. Nunca crie um nó, objeto individual ou malha por bloco. Use arrays compactos, seções descartáveis e buffers separados da cena. Teste fronteiras desde a etapa 2.
+10. Valide função, aparência, desempenho e regressões em cada entrega. Registre falhas e verificações pendentes.
+
+## Escalas **(escolha nossa)**
+
+Estes números fazem o mapa, a árvore e o personagem conversarem. Pode ajustar, mas declare os valores finais num único arquivo de constantes do jogo e no `PROJETO.md`, e use os mesmos em todo o pipeline.
+
+| Grandeza | Valor |
+| --- | --- |
+| Mapa 2D | 256×256 células |
+| Uma célula do mapa | 4×4 blocos (o mundo inteiro tem 1024×1024 blocos, mas nunca é gerado todo em 3D) |
+| Janela 3D alinhada | 128×128 blocos, ou seja, 32×32 células |
+| Altura do mundo | 160 níveis, de Z = 0 a 159 |
+| Nível do mar | Z = 48 |
+| Voxel de figura | 1/11 de bloco |
+| Personagem | cerca de 25 voxels de altura, ou seja, uns 2,2 blocos |
+| Carvalho | tronco de uns 11 blocos, árvore inteira de 15 a 22 blocos |
+
+Referência: o Veloren escala a figura humanoide por `BASE_HEIGHT * scaler / 25`, com `BASE_HEIGHT = 20/9`, em `voxygen/anim/src/character/mod.rs`. A figura é cartunesca: cabeça de 14 voxels de largura num corpo de 25 de altura. Isso é intencional. Uma cabeça de 16 **blocos** ao lado de um carvalho de 11 é falha de escala.
+
+## O que abrir no clone, e o que deixar fechado
+
+Vários arquivos têm centenas de KB (`load.rs` tem uns 216 KB, `sim/mod.rs` uns 112 KB). Não leia o arquivo inteiro. Busque a função nomeada e leia só aquele trecho. As linhas abaixo são aproximadas: se não baterem, busque pelo nome.
+
+| Tema | Arquivo | Função ou tipo |
+| --- | --- | --- |
+| Grade e mesh | `voxygen/src/mesh/greedy.rs` | fusão de faces e oclusão de canto (`get_ao`, por volta da linha 820) |
+| Grade e mesh | `voxygen/src/mesh/terrain.rs` | `generate_mesh` (mesh do terreno) |
+| Grade e mesh | `voxygen/src/mesh/segment.rs` | `generate_mesh_base_vol_figure` (mesh da figura) |
+| Cabeça | `common/src/comp/body/humanoid.rs` | `Body`, `Species`, `BodyType`, `scaler`, `BASE_HEIGHT` |
+| Cabeça | `common/src/figure/mod.rs`, `cell.rs`, `mat_cell.rs` | `DynaUnionizer`, flags de oco, enum `Material` |
+| Cabeça | `voxygen/src/scene/figure/load.rs` | `recolor_grey` (~117), `HumColorSpec` (~258), `HumHeadSubSpec` e `mesh_head` (~307 a 421), o array de 16 ossos em `HumSpec` (~483 a 603) |
+| Árvore | `world/src/layer/tree.rs` | `tree_valid_at` (~38), `apply_trees_to` (~63), `TreeConfig::oak` (~383), `dead` (~408), `pine` (~633), `ProceduralTree::generate` (~747), `add_branch` (~819), `Branch::is_branch_or_leaves_at` |
+| Árvore | `world/src/block.rs`, `world/src/all.rs` | `block_from_structure` (cor da folha, ~220), `leaf_color`, `ForestKind::leaf_block` |
+| Mapa | `world/src/config.rs` | `CONFIG` |
+| Mapa | `world/src/sim/mod.rs` | `GenCtx` (~114), criação dos ruídos em `WorldSim::generate` (~786), `SimChunk::generate` (temperatura e umidade, ~2560), `make_forest_lottery` (~2436), `get_biome` (~2793) |
+| Mapa | `world/src/lib.rs` | `World::generate` |
+| Chunk | `world/src/column.rs` | `ColumnSample` (~1274) |
+| Chunk | `world/src/lib.rs` | `generate_chunk` e a ordem das layers (~478 a 512) |
+| Chunk | `world/src/layer/mod.rs` | o que cada layer pinta |
+
+Deixe fechado, até uma etapa futura pedir:
+
+- `voxygen/src/scene/figure/mod.rs` (animação, centenas de KB)
+- `voxygen/src/scene/figure/cache.rs`
+- `assets/` inteira, em especial qualquer `.vox`
+- `network/`, `server/`, `rtsim/`, `plugin/`, `nix/`
+- `world/src/civ/` e `world/src/site/` antes da etapa de povoado
+- `world/src/sim/erosion.rs` inteiro na primeira versão do mapa. O comportamento obrigatório está descrito abaixo. O arquivo real é um modelo de erosão fluvial longo. Copiá-lo é o caminho que estoura o contexto e não melhora a primeira imagem.
+
+## Como o Veloren está partido
+
+- `common`: dados compartilhados. O corpo humanoide é um punhado de índices, não um modelo.
+- `world`: gera o mapa (`sim`), a coluna de blocos (`column`), as layers (árvore, caverna, pedra, caminho) e o chunk.
+- `voxygen`: cliente. Carrega os volumes da figura, pinta com a paleta e faz o mesh. Também faz o mesh do terreno.
+- `server`: confere o personagem criado (nome, corpo humanoide, arma inicial) e grava inventário e atributos. Não desenha o rosto.
+- `assets`: manifestos `.ron` apontam para modelos `.vox`. Isso é arte. Não entra no jogo.
+
+Há dois pipelines. Confundi-los produz o poste e o bloco sem rosto.
+
+```text
+semente
+  -> ruídos
+  -> mapa de células (SimChunk: altura, fluxo, rio, temperatura, umidade, bioma)
+  -> para cada bloco do chunk, uma coluna (ColumnSample: cor da superfície, subsolo, neve, penhasco)
+  -> layers escrevem blocos (caverna, pedra, arbusto, árvore, caminho)
+  -> mesh do terreno
+
+índices do corpo (espécie, cabelo, barba, olhos, três cores)
+  -> volumes daquela combinação (crânio, olhos, cabelo, barba, tronco, membros)
+  -> união, com regra de apagar e de pintar
+  -> mesh da figura
+```
+
+A árvore nasce no primeiro pipeline. O rosto nasce no segundo.
+
+## Grade e malha — 1 e 2
+
+### O que o código faz
+
+Antes de cabeça e de terreno, existe um volume: mapa de células inteiras `(x, y, z) -> vazio ou cor`. O mesh percorre as seis faces. Face com vizinho cheio não vira triângulo.
+
+No Veloren, `greedy.rs` funde faces coplanares **sem olhar a cor**, porque cor, luz e oclusão vão para um atlas de textura, um texel por voxel. A oclusão de canto é calculada por texel e é binária (`ao > 0.7`). A iluminação é real, não um tom fixo por face.
+
+### O que entregar
+
+O mesh da primeira versão é diferente do Veloren, de propósito **(escolha nossa)**:
+
+- cor por vértice, sem atlas;
+- oclusão por vértice: as quatro quinas de uma face escurecem conforme as células na lateral e na diagonal, em degradê de três ou quatro níveis;
+- tom fixo por face: a de cima mais clara, a de baixo mais escura, as laterais no meio;
+- greedy opcional nesta etapa. Se fizer, só funda faces com a mesma cor **e** a mesma oclusão nas quatro quinas, senão a sombra borra.
+
+A oclusão de canto não é opcional.
+
+Teste. Um volume de 12×12×12 com um buraco e uma quina. Dá para ver profundidade. Não é uma caixa do motor com uma cor chapada.
+
+## Personagem — 6a, 6b, 7, 11a a 11e e 18a a 18c
+
+A primeira figura serve para testar a escala e o movimento. Reserve as variações completas e a interface para a fase D.
+
+### O que o código faz
+
+`common/src/comp/body/humanoid.rs` guarda um `Body` com índices pequenos: `species`, `body_type`, `hair_style`, `beard`, `eyes`, `accessory`, `hair_color`, `skin`, `eye_color`. Há seis espécies e dois tipos de corpo. Cada par espécie + tipo tem a própria entrada de cabeça. O índice não deforma uma caixa. Ele escolhe outro volume. Além do volume, cada par tem um `scaler()` que muda a altura total (de 0,73 a 1,18).
+
+`HumHeadSubSpec` em `load.rs` tem, para cada par: um offset, um volume de crânio, e listas de olhos, cabelo, barba e acessório. `mesh_head` carrega esses volumes e une nesta ordem: crânio, olhos, cabelo, barba, acessório, elmo. Na união (`DynaUnionizer`, regra em `unify_with`), testado nesta ordem:
+
+- se a célula de baixo está marcada para não ser apagada, ela fica;
+- se a célula nova está marcada como oca, ela apaga a de baixo;
+- se a célula nova está cheia, ela substitui a de baixo;
+- senão, fica a de baixo.
+
+É assim que um penteado cava o crânio em vez de flutuar por cima.
+
+A cor não é um tint no mesh inteiro. `HumColorSpec` tem paletas por espécie: cabelo (uma lista, o índice escolhe), pele lisa, pele clara, pele escura, olho claro, olho escuro, branco do olho. O voxel do modelo guarda um material (`Skin`, `SkinDark`, `SkinLight`, `Hair`, `EyeLight`, `EyeDark`, `EyeWhite`), resolvido na hora de meshar (`color_segment`). `recolor_grey` é o outro caminho, usado em peças que vêm cinzas: só pinta o voxel em que `r == g == b`, multiplicando pelo cinza de referência 178. Voxel que já tem cor própria permanece.
+
+Detalhe que vale copiar a ideia: o volume dos **olhos** também passa por `recolor_grey` com a cor do cabelo. Os voxels cinzas desse volume são a sobrancelha, que assim herda a cor do cabelo sem volume extra.
+
+O corpo completo é um array de 16 ossos, nesta ordem, em `HumSpec`: cabeça, peito, cinto, costas, calça, mão esquerda, mão direita, pé esquerdo, pé direito, ombro esquerdo, ombro direito, planador, arma principal, arma secundária, lanterna, e um osso de segurar. Cada osso é um volume com offset. Armadura é outro volume unido por cima do corpo nu (`mesh_chest` une `armor.empty` com a peça). Planador, arma e lanterna ficam para depois.
+
+Não há osso de braço nem de coxa. O volume do ombro faz o papel do braço de cima, e a mão fica pendurada abaixo dele. A calça cobre quadril e pernas, e o vão entre as pernas é modelado dentro desse volume.
+
+### Formato dos volumes **(escolha nossa)**
+
+Sem `.vox`, os volumes são escritos à mão num formato de texto legível, um arquivo por volume. Cada camada Z é uma grade ASCII, de baixo para cima, com legenda:
+
+| Caractere | Significado |
+| --- | --- |
+| `.` | vazio |
+| `S` | `Skin` |
+| `L` | `SkinLight` |
+| `D` | `SkinDark` |
+| `W` | `EyeWhite` |
+| `e` | `EyeLight` |
+| `E` | `EyeDark` |
+| `h` | `Hair` |
+| `g` | cinza que recebe `recolor_grey` (sobrancelha, roupa) |
+| `o` | oco: apaga a célula de baixo na união |
+| `!` | protegido: não pode ser apagado |
+| `c` | cor fixa da peça (túnica, por exemplo), definida no cabeçalho do arquivo |
+
+O cabeçalho do arquivo diz o tamanho e o offset. Um carregador lê esse texto e gera o volume. Isso deixa o volume revisável sem renderizar.
+
+### 6a. Uma cabeça
+
+Uma espécie, um tipo de corpo, um cabelo, sem barba. Volumes separados, unidos com as regras acima. Paleta com o índice já apontando para ela.
+
+A cabeça tem de 14 a 18 voxels de largura. Menor que isso o rosto some.
+
+- crânio de pele, com material `Skin`, `SkinLight` na testa e `SkinDark` debaixo do nariz e da boca;
+- olhos num volume próprio, uma célula à frente da pele. Cada olho tem 4 de largura e 3 de altura: branco, íris (`EyeLight` / `EyeDark`) e uma célula de brilho branco. Os dois olhos não se encostam. O nariz ocupa o vão e sai duas células para a frente. Sobrancelha em cinza no mesmo volume dos olhos, pintada com a cor do cabelo;
+- boca: uma linha escura, uma célula à frente, com canto levemente abaixo do centro;
+- orelha nas laterais;
+- um cabelo que usa célula oca para cortar o crânio.
+
+Teste, com a câmera de frente e de lado, a cabeça ocupando boa parte da imagem.
+
+- Dá para apontar dois olhos, a sobrancelha, o nariz, a boca e a orelha.
+- O cabelo corta o crânio. Não flutua por cima.
+- Trocar a pele não pinta o olho nem o cabelo. Trocar o cabelo repinta a sobrancelha.
+- Um bloco liso com dois pontos desenhados por cima é falha. Pare e refaça o volume.
+
+### 11a a 11e. Refinamento do personagem
+
+O estudo de 11a.1 compara A, B e C. Em **11a.2**, redesenhe os volumes do Modelo D numa prévia 3D isolada no Godot. Compare a figura atual e D de frente, perfil, costas e na câmera de exploração. Registre a escolha visual e as medidas antes de 11b. Consulte a [direção artística](docs/DIRECAO-ARTISTICA.md).
+
+A [ficha B.1](docs/etapas/B.1.md) detalha a anatomia compacta com mãos flutuantes em 11b, o rosto minimalista e o cabelo em camadas em 11c, a animação independente das mãos em 11d, a revisão visual em 11d.1 e os pontos de encaixe para equipamentos futuros em 11e. Os critérios de 6a e 6b descrevem a figura inicial. Para o Modelo D, a separação entre mãos e mangas é intencional.
+
+### 11d.1 — Recuperar o visual da 11b
+
+Restaurar o rosto, os olhos compactos e a franja assimétrica da [régua de 11b](jogo/testes/etapa-11b/regua.png). Manter a nuca, a gola e as orelhas de 11c e a animação independente dos punhos de 11d. Investigar o alongamento percebido no F5 conforme a [direção artística](docs/DIRECAO-ARTISTICA.md). Registrar a comparação e parar antes de 11e.
+
+Preserve a exploração pelo F5 e compare o personagem na floresta e na margem do lago. A fase B.1 termina em 11e. A expansão das opções de aparência continua em 18a, com a interface de criação em 18b e a escolha independente de classe em 18c.
+
+### 18a. Variações
+
+Três espécies com nomes seus. Não use os nomes do Veloren. Cada espécie tem dois tipos de corpo. O que muda entre elas é o volume: largura do queixo, altura, orelha, comprimento do pescoço e da perna. Numa espécie a orelha passa do topo do crânio e afina. Em outra o crânio é mais largo e mais baixo. Um fator de altura por espécie, como o `scaler()`, pode existir por cima, mas esticar o mesmo bloco com uma escala não conta como espécie.
+
+- quatro cabelos que mudam o contorno visto de lado: raspado, franja que não cobre o olho, longo descendo atrás do pescoço, coque. Pelo menos um deles usa célula oca;
+- três barbas: nenhuma, curta no queixo, cheia descendo ao peito.
+
+Paletas, não um seletor solto de RGB como única opção. No mínimo quatro peles, seis cabelos e quatro olhos, guardados por espécie.
+
+Teste: uma grade de imagens com as três espécies, os dois tipos de corpo, os quatro cabelos e as três barbas, de frente e de lado.
+
+- Trocar o cabelo muda a silhueta, não só a cor.
+- Trocar a espécie muda a proporção.
+
+### Seis modelos predefinidos de aparência (18a)
+
+Cada modelo reúne opções editáveis da figura modular. Usar o Modelo D como referência de proporções e criar desenhos originais. As roupas abaixo descrevem o visual inicial. Cada modelo aceita todas as classes de 18c.
+
+| Modelo visual | Cabelo | Vestuário |
+|---|---|---|
+| Aventureiro | Roxo | Túnica turquesa, cinto e botas de couro |
+| Patrulheiro | Loiro | Túnica verde e faixa de couro |
+| Ladino | Preto | Roupa escura com detalhes de couro |
+| Mago | Branco | Manto roxo com acabamento dourado |
+| Guerreiro | Ruivo | Armadura vermelha |
+| Paladino | Castanho | Armadura azul com detalhes dourados |
+
+### Corpo (6b) e tela de criação (18b)
+
+Ossos da primeira versão: cabeça, peito, calça, duas mãos, dois pés, dois ombros. Mãos e pés são volumes pequenos de pele, não o mesmo cubo do braço. As pernas têm um vão entre si, dentro do volume da calça. O ombro desce como braço e não fica colado no tronco. A túnica usa outra cor e cobre o peito, unida por cima do corpo como a armadura faz. Altura total de uns 25 voxels (seção "Escalas").
+
+Em 18b, permitir começar por um dos seis modelos ou montar a figura manualmente. O jogador pode aceitar o visual sugerido ou editar espécie, corpo, cabelo, barba, olhos, cores de pele, cabelo e olhos e vestuário visual. Preservar o nome ao trocar de modelo. Atualizar a prévia a cada alteração.
+
+Teste, com a câmera a uns três metros, de frente e de lado.
+
+- Em 6b, distinguir cabeça, tronco, braços, mãos, pernas e pés. Em 18b, verificar a correspondência com a anatomia validada em 11e, inclusive o espaço entre mãos e mangas.
+- Trocar a espécie na tela muda a figura inteira.
+- Personagem feito de cinco caixas é falha.
+
+### 18c. Classe e equipamento inicial
+
+Apresentar a escolha de classe em um passo próprio. Embora os nomes coincidam com os modelos visuais, a seleção de classe é independente. Um jogador pode começar com o visual de Mago, escolher Patrulheiro e entrar no mundo de manto roxo com um arco.
+
+| Classe | Equipamento inicial |
+|---|---|
+| Aventureiro | Espada |
+| Patrulheiro | Arco |
+| Ladino | Duas adagas |
+| Mago | Cajado |
+| Guerreiro | Machado |
+| Paladino | Espada e escudo |
+
+Ao alternar classes, atualizar o equipamento na prévia e preservar todas as edições de aparência. Ao voltar à aparência, preservar a classe. Aplicar o conjunto escolhido uma única vez ao confirmar a criação. Conferir os encaixes de 11e, inclusive nas duas mãos do Ladino e do Paladino.
+
+A ficha da [fase D](docs/etapas/D.md) define os testes e a integração posterior com inventário e salvamento. Habilidades, ataques, animações de combate e progressão por classe dependem das decisões de gameplay registradas na [visão do jogo](docs/VISAO-DO-JOGO.md).
+
+## Árvores — 8 a 10 e 16c
+
+### O que o código faz
+
+`apply_trees_to` não instancia um modelo da engine. Para cada coluna do chunk, decide se ali passa uma árvore e escreve blocos de madeira ou folha no canvas do terreno.
+
+Há dois jeitos de obter o bloco. `TreeModel::Structure` lê um modelo pronto. Esses modelos estão em `assets` e não podem ser copiados. `TreeModel::Procedural` usa `ProceduralTree`. É esse o caminho.
+
+`ProceduralTree::generate` faz o seguinte.
+
+- O tronco começa um pouco acima da origem (`trunk_radius * 0.25 + 3` no eixo Z) para a raiz aparecer.
+- A direção inicial é quase para cima: o componente Z vale 10 e X/Y são um aleatório entre -1 e 1, depois normaliza.
+- `add_branch` cria um segmento de reta. Madeira é a distância até o segmento menor que o raio. Se `branch_child_radius_lerp` está ligado, o raio interpola do pai para o filho ao longo do segmento.
+- Folha só existe no último nível (`depth == max_depth`). O raio é um sorteio em `leaf_radius` mais `leaf_radius_scaled` ponderado pela posição do galho no pai. O teste é uma bola ao redor do segmento, com o eixo Z dividido por `leaf_vertical_scale`. Raio zero nos níveis de cima. Por isso a copa não é um cubo espetado no poste: ela nasce na ponta dos galhos.
+- Enquanto `depth < max_depth`, nascem filhos. A quantidade vem de `splits`. O ângulo em volta do pai usa o passo áureo (`TAU * 0.618`) para não empilhar galho do mesmo lado. A posição ao longo do pai vem de `split_range`; `proportionality` decide se essa posição é sorteada (0) ou distribuída por igual (1). A direção do filho interpola entre “sair para o lado” e “seguir o pai”, com peso `straightness`. Valor negativo faz o galho pender para longe do pai. Comprimento do filho = comprimento do pai × `branch_child_len`, corrigido por `branch_len_bias`: com bias positivo, galho que nasce mais embaixo no pai sai mais longo. Raio do filho = raio do pai × `branch_child_radius`.
+- Quatro raízes saem da base, com componente Z negativo, comprimento `trunk_len * 0.75` na caixa e um segmento visível mais curto.
+
+As três configs que importam, na ordem de grandeza do fonte (escala 1):
+
+| Config | Tronco | Filhos | `straightness` | `max_depth` | Folha | Forma |
+| --- | --- | --- | --- | --- | --- | --- |
+| `oak` | comprimento 11, raio 1,5 | 4 a 6 por nível; 0,75 do comprimento e do raio | 0,3, até 0,6 com árvores apertadas | 4 | raio 2 a 2,5, `leaf_vertical_scale` 1 | copa redonda feita de várias bolas nas pontas |
+| `pine` | comprimento ~32, raio 1,25 | ~34 galhos num nível só, curtos (`0.3 / scale`), raio de filho 0 | -0,25 | 1 | raio ~2 mais `leaf_radius_scaled` 1,5, `leaf_vertical_scale` 0,3, `branch_len_bias` 0,75 | cone: galhos de baixo mais longos e com mais folha, pendendo |
+| `dead` | comprimento 9, raio 2 | 2 a 3 por nível; 0,9 do comprimento, 0,7 do raio | 0,35 | 3 | raio quase 0 | só galho |
+
+O pinheiro não é um carvalho mais reto. É outra topologia: tronco alto, um nível, muitos galhos curtos. Madeira do carvalho em torno do marrom `(90, 45, 15)`, do pinheiro `(90, 35, 15)`, da morta `(55, 34, 32)`. Entregue as três como configs com nomes seus e números calibrados por você.
+
+Escala por árvore: o carvalho multiplica a escala por `0.8 + aleatório² * 0.5`, então árvores vizinhas saem de tamanhos diferentes.
+
+A espécie da floresta (`ForestKind`) escolhe a config. No Veloren a lista inclui carvalho, pinheiro, cedro, baobá, acácia, mangue e outras. `make_forest_lottery` monta, por posição, um sorteio ponderado: cada espécie tem uma afinidade com o ambiente da célula (temperatura, umidade, perto da água), multiplicada por um ruído largo por espécie, para formar manchas. A semente da posição escolhe no sorteio. A primeira versão precisa de três espécies. O tipo sai do ambiente e de um ruído, não de um sorteio único para o mapa inteiro.
+
+A posição não é uma grade de postes. O Veloren usa um gerador de pontos com célula e semente local (`structure_gen`). `tree_valid_at` recusa o ponto debaixo d'água, perto demais da água (menos de 8 blocos), perto de caminho (menos de 12) ou em cima de túnel. Depois, um hash da semente local é comparado com `tree_density`: só passa se for menor. **(escolha nossa)** Recuse também encosta muito íngreme.
+
+Cor da folha: cada `ForestKind` tem um tipo de folha com uma lista de faixas de cor (início e fim). A semente da árvore escolhe a faixa. A cor de cada bloco é a interpolação nessa faixa por `0.8 * aleatório da árvore + 0.2 * aleatório do bloco`: cada árvore tem seu tom, com leve variação por bloco. No procedural do Veloren a bola de folha é sólida. **(escolha nossa)** Abra buracos na copa com um teste de hash por célula, para a bola não ficar maciça.
+
+Maçã ou equivalente é um bloco raro pendurado no galho, não um requisito da primeira imagem.
+
+### O que entregar
+
+Uma função `arvore(semente, config) -> blocos` e a escrita desses blocos na grade do terreno, no chão, com a base enterrada o suficiente para a raiz aparecer. Uma configuração em 8, três ao concluir 9. Aplicar os testes conforme cada espécie entrar. Duas sementes lado a lado não podem sair iguais.
+
+Teste.
+
+- Dá para separar tronco, galho e copa.
+- O tronco é mais grosso na base do que na ponta.
+- No carvalho, há galhos em pelo menos três níveis, saindo para lados diferentes.
+- A copa tem buraco e não é um cubo.
+- O pinheiro tem silhueta de cone, mais alta que larga.
+- A árvore morta é galho sem copa.
+- Duas árvores da mesma config, com sementes diferentes, têm tom de folha e tamanho diferentes.
+- Um poste marrom com um bloco verde em cima é falha.
+
+## Mapa — 12a a 15 e 17
+
+### O que o código faz
+
+`World::generate` em `world/src/lib.rs` faz, nesta ordem: cria um `Index` com a semente, gera `WorldSim`, gera civilizações em cima do sim, roda `sim2::simulate` (economia dos sítios) e gera spots. Civilização e economia ficam fora desta etapa. O mapa jogável começa no `WorldSim`.
+
+`WorldSim::generate` cria um `GenCtx` de ruídos a partir de um RNG derivado da semente. O fonte comenta que a ordem de criação não deve mudar, porque muda o mundo. A lista abaixo mostra os papéis, **não** a ordem real; o `GenCtx` também cria ruídos que hoje não são usados, só para manter a ordem:
+
+- `alt_nz`: altitude do continente, muitas oitavas;
+- `chaos_nz`: quanto o relevo é agitado;
+- `hill_nz`: morro médio;
+- `temp_nz`: temperatura de base;
+- `humid_nz`: umidade de base;
+- `small_nz`: aspereza fina;
+- `rock_nz` e `tree_nz`: rocha e árvore;
+- `turb_x_nz` e `turb_y_nz`: empeno, duna, chão de floresta;
+- `structure_gen`: pontos candidatos a árvore;
+- `uplift_nz` e `rock_strength_nz`: soerguimento e dureza da rocha, usados pela erosão;
+- `river_seed`: campo aleatório dos rios.
+
+No Cubetuzas, use os domínios de semente da arquitetura e documente a ordem das dependências.
+
+
+A altitude de trabalho é esse ruído, com o caos aumentando morro. O mar está em `CONFIG.sea_level` (140 no jogo deles). Use o nível da seção "Escalas" em todo o pipeline.
+
+A erosão completa fica para depois. Para a primeira versão, identifique oceano e costa, resolva bacias e extravasores, direcione a drenagem sem ciclos e só então acumule fluxo. A ficha C detalha os testes. Lagos admitem superfície plana. Rios devem descer ou manter o nível até a saída.
+
+Uniformização. Converta altitude terrestre, fluxo, temperatura e umidade de base em postos normalizados antes de combinar. Para N > 1, divida a média dos índices empatados por N − 1. Para um único valor use 0,5. O Veloren usa também `cdf_irwin_hall` na combinação. A correlação entre campos e a ordem das regras ainda afetam a distribuição. Verifique as proporções por semente.
+
+Temperatura, em `SimChunk::generate`: combina a temperatura uniformizada, o inverso da altitude uniformizada e um ruído largo de rocha, e remapeia para perto de -1..1. Lugar alto fica frio. Os pesos no fonte são `[1, 2, 1]` para essas três entradas.
+
+Umidade: combina a umidade uniformizada, o fluxo uniformizado e uma constante, pesos `[1, 1, 0.75]`. Em seguida evapora onde a temperatura passa de `tropical_temp` (0,4): quanto mais quente, menos umidade.
+
+Depois da erosão o Veloren ainda empena a altura com duna (só no calor) e com solo (mais forte onde há árvore e umidade). Rio e lago não recebem esse empeno, para a água não correr morro acima.
+
+A tabela de `get_biome` descreve a referência. Recalibre os limites para os intervalos locais. Em particular, altitude acima de 500 é inalcançável em 160 níveis.
+
+| Condição | Bioma |
+| --- | --- |
+| rio oceano | oceano |
+| rio lago | lago |
+| `temp < snow_temp` (`-0.8`) | neve |
+| altitude > 500, caos > 0.3, densidade de árvore < 0.6 | montanha |
+| `temp > desert_temp` (`0.8`) e `humidity < desert_hum` (`0.15`) | deserto |
+| densidade de árvore > 0.65, umidade > 0.65, temp > 0.45 | selva |
+| umidade 0.05..0.55 e temp 0.3..1.6 | savana |
+| umidade 0.2..1.4 e temp -0.7..-0.3 | taiga |
+| densidade de árvore > 0.4 | floresta |
+| resto | grama |
+
+Os números são a referência de quais grandezas se separam. Pode calibrar os seus. A altitude 500 é na escala deles: converta para a sua. Não pode colapsar tudo num verde só.
+
+Densidade de árvore: zero debaixo d'água; no seco, um ruído de árvore cresce com a umidade acima de um mínimo (`MIN_TREE_HUM = 0.15` no fonte) e é limitada por temperatura muito baixa. Deserto fica sem árvore porque a umidade não chega no mínimo.
+
+`SimChunk` também guarda `basement` (fundo de rocha), `water_alt`, `downhill`, `rockiness`, `forest_kind`, `river`, `cliff_height`. O chunk 3D lê isso. Não jogue fora na hora de desenhar o mapa.
+
+### O que entregar
+
+Uma imagem de 256×256 células (seção "Escalas"). Cada célula mostra o bioma. Rios e lagos aparecem como água ligada, descendo, não como mancha de ruído azul. Neve nos altos. Deserto onde é quente e seco. Floresta onde é úmido. Costa onde a terra encontra o mar.
+
+Ao lado, os mesmos dados em três mapas crus: altura, temperatura, umidade. Serve para ver se o bioma saiu das regras ou de um `if` único.
+
+Junto, uma contagem de células por bioma, em texto.
+
+Teste.
+
+- Dá para apontar costa, morro, neve, deserto, floresta e um rio que chega no mar ou num lago.
+- Nas sementes de referência, nenhum bioma de terra passa de metade das células de terra.
+- Duas sementes geram dois mapas diferentes.
+- A mesma semente gera o mesmo mapa. Verifique por código: gere duas vezes, calcule um hash dos dados e compare. Escreva o resultado.
+- Um tapete verde, ou água em pó no meio do morro sem ligação, é falha. Não comece o chunk.
+
+## Integração — 16a a 16c
+
+### O que o código faz
+
+O `SimChunk` é grosso: uma amostra por célula do mapa. O detalhe por bloco está em `ColumnSample` (`world/src/column.rs`): altura já com empeno, cor da superfície, cor do subsolo, cor da pedra, densidade de árvore, tipo de floresta, gradiente, neve, penhasco, distância da água. A coluna interpola os valores das células vizinhas, então não há degrau na borda de uma célula. Por isso um chunk de grama não é um plano de uma cor. Encosta vira rocha. Perto da água vira areia. Alto e frio ganha neve. O subsolo é outra cor, visível na barranca.
+
+`generate_chunk` faz isto:
+
+1. Acha a base Z do chunk. Fora do mapa, devolve um chunk vazio de borda.
+2. Preenche o miolo de pedra e o resto de ar.
+3. Para cada coluna `(x, y)` do chunk, pergunta o sampler com cache Z e escreve os blocos entre o mínimo e o máximo.
+4. Abre um `Canvas` e aplica layers, nesta ordem, cada uma atrás de um interruptor em `Features`: trilhos, cavernas, cavernas menores, pedras, arbustos, árvores, scatter (detalhe solto), caminhos, spots.
+5. Sítios (povoado, masmorra) renderizam por último, por cima do terreno.
+6. O suplemento do chunk lista entidades para nascer (bicho, waypoint), separado dos blocos.
+
+A primeira versão liga só o sampler de coluna, pedra solta e árvore. Caminho, caverna e povoado entram em etapas posteriores, na mesma ordem: nunca árvore antes da coluna, nunca povoado antes do terreno.
+
+Pedra solta (`layer/rock.rs`) é um volume pequeno e irregular de rocha na superfície, com variação de tamanho. Arbusto é menor que árvore e não tem o tronco de comprimento 11. Scatter é flor, graveto, tufo. São blocos ou sprites no chão, poucos, regidos pela umidade. Sem eles o chão parece pintado.
+
+Cores. A superfície varia com um ruído curto em volta da cor do bioma. Areia, terra, grama, grama escura, rocha, rocha musgosa e neve são materiais diferentes. Encosta íngreme (`gradient` alto ou `cliff_height` > 0) usa rocha mesmo no bioma de grama. Dois ou três blocos abaixo da superfície usam a cor de subsolo. Abaixo disso, pedra, com `stone_col` variando devagar para o fundo não ser um cinza único.
+
+Água é bloco translúcido no nível `water_alt`, não um plano infinito desligado do mapa. Rio cava e abaixa esse nível ao longo do fluxo. Lago enche a bacia.
+
+### O que entregar
+
+Um pedaço jogável de 128×128 blocos (32×32 células), lido do mapa da etapa 15, com a mesma semente. **(escolha nossa)** Interpole bilinearmente os campos contínuos. Preserve categorias e canais conforme a arquitetura.
+
+Escolha a janela olhando o mapa 2D: ela precisa conter costa e um rio. Se uma janela só não mostrar os contrastes do teste, gere duas ou três janelas. Desenhe o retângulo de cada janela sobre a imagem do mapa e salve junto.
+
+O personagem de 6b e 7 em pé numa clareira, na escala da seção "Escalas", para comparar com as árvores. Árvores de 8 a 10 só onde a densidade e o bioma permitem, com sementes locais diferentes. Algumas pedras e tufos.
+
+Teste.
+
+- Andar mostra subida, descida, barranca e costa.
+- A grama não é um único RGB.
+- Deserto não tem carvalho. Neve não tem selva.
+- Árvores são indivíduos, não uma grade.
+- O rio do mapa 2D continua visível no 3D.
+- O personagem tem uns 2 blocos de altura e fica bem menor que o carvalho.
+- Plano de uma cor, ou árvore de cilindro, é falha.
+
+## Conteúdo da fase D e expansões opcionais
+
+A ficha D define as entregas 18a a 24. Os itens abaixo são referências temáticas. Cavernas e erosão avançada são expansões opcionais. Caminho e povoado cabem em 24 e a criatura em 21.
+
+- Caverna. `layer/cave.rs` cava vazio dentro da pedra, com boca na superfície onde `surface_entrances` marca. A boca aparece no mapa como marcador. Não é um buraco quadrado sem ligação.
+- Caminho. `apply_paths_to` achata e troca o bloco ao longo de uma curva já guardada no sim. O caminho liga dois pontos. Não é uma faixa reta de textura.
+- Povoado. `world/src/civ` escolhe sítios em cima do sim (cidade de tamanho médio vira bom começo de jogo; sítio que não é assentamento recebe nota zero em `World::get_map_data`). `world/src/site` desenha os lotes no canvas no fim de `generate_chunk`. Cada casa é volume de bloco, com chão, parede e telhado de materiais diferentes. Um cubo oco com um retângulo de porta já é casa. Uma caixa sem vão não é.
+- Criatura. O mesmo esquema da figura: índices em `common/src/comp/body/`, volumes por osso. Não é um bloco único com patas de cilindro.
+- Erosão no nível do `erosion.rs`, se o rio da etapa 13c ainda parecer vala. Até lá, o fluxo encosta-abaixo fica.
+
+Rede, contas e economia simulada ficam fora da demonstração. O salvamento local entra em 23.
+
+## Falhas que encerram a entrega
+
+Corrija o item afetado e repita os testes pertinentes antes de aprovar.
+
+- Terreno feito com `PlaneMesh` ou com uma caixa esticada.
+- Árvore feita de cilindro e esfera, ou de um cubo verde sobre um cubo marrom.
+- Pinheiro que é o mesmo carvalho com outra cor.
+- Personagem feito de cinco caixas, olho pintado na textura da cabeça, ou olho que não sai da superfície.
+- Uma cor de tinte aplicada no corpo inteiro, de modo que o olho muda quando a pele muda.
+- Personagem do tamanho de uma árvore, ou cabeça medida em blocos do terreno.
+- Bioma escolhido por altura só, sem umidade e sem temperatura.
+- Limiares de bioma aplicados em ruído cru, sem uniformização.
+- Rio que sobe, forma ciclo ou perde conexão com o destino.
+- RNG global do motor em qualquer parte da geração.
+- Mapa de milhares de células de lado na primeira execução.
+- Arquivo do clone `veloren/` copiado para a pasta do jogo.
+- Teste declarado como aprovado sem a imagem ter sido gerada e aberta.
+- A etapa seguinte começou sem a imagem do teste.
+
+## Relatório no fim de cada etapa
+
+- Identificador, resultado geral e arquivos alterados.
+- Ambiente, comandos, parâmetros e sementes usados.
+- Resultado por critério funcional e evidências visuais com caminhos dos PNGs abertos.
+- Medições, comparação com a referência e regressões executadas.
+- Itens não verificados, falhas e trabalho que permanece fora do escopo.
+
+Use “passou”, “falhou” ou “não verificado” por critério. Atualize o estado e pare. Não declare aprovação com evidências obrigatórias pendentes.
+
+## Exemplos para conversas futuras
+
+> Leia AGENTS.md e ROTEIRO-IA.md. Execute apenas 0 da fase A. Mostre o diagnóstico renderizado e os comandos reproduzíveis. Pare antes da grade voxel.
+
+> Leia o estado atual, o PROJETO.md e a ficha C. Execute apenas 13b se 13a estiver aprovada. Mostre o mapa de fluxo, a verificação de ciclos e as regressões.

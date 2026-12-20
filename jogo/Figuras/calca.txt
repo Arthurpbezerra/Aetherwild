@@ -1,0 +1,24 @@
+10 5 4 0 0 0
+.bbb..bbb.
+bbbb..bbbb
+bbbb..bbbb
+bbbb..bbbb
+.bbb..bbb.
+
+.ppp..ppp.
+pppp..pppp
+pppp..pppp
+pppp..pppp
+.ppp..ppp.
+
+.ppp..ppp.
+pppp..pppp
+pppp..pppp
+pppp..pppp
+.ppp..ppp.
+
+.pppppppp.
+pppppppppp
+pppppppppp
+pppppppppp
+.pppppppp.

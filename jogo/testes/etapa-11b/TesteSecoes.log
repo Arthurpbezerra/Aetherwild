@@ -1,0 +1,9 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+A → B
+PASS 10240 faces, 20480 triângulos idênticos ao volume único, incluindo AO
+PASS 10244 faces, 20488 triângulos idênticos ao volume único, incluindo AO
+B → A
+PASS 10240 faces, 20480 triângulos idênticos ao volume único, incluindo AO
+PASS 10244 faces, 20488 triângulos idênticos ao volume único, incluindo AO
+PASS invalidação local, edição redundante e AO diagonal em coordenadas negativas

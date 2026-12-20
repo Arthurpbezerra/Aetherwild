@@ -1,0 +1,20 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+PASS recorte, brilhos e paletas D crista=False
+PASS recorte, brilhos e paletas D crista=True
+mão (7.061443, 6.4344573, 2.5) vão=1,082
+mão (-7.061442, 6.4344573, 2.5) vão=1,082
+PASS altura=25 cabeça=(14, 12, 12) vão botas=1
+PASS respiração, apoio, encaixes, transição e repouso
+600 poses #0 5.491 ms
+600 poses #1 7.821 ms
+600 poses #2 6.419 ms
+600 poses #3 3.900 ms
+600 poses #4 4.158 ms
+600 poses #5 3.740 ms
+seed=42 sections=40 faces=130984 fill=257.924 mesh=314.360 upload=67.670 ms
+degraus=3 alternâncias=16 folga=0,407 máximo/tick=0,732
+vão após pouso=1,057
+vão após pouso=1,057
+PASS mãos no piso, degraus, salto, pouso e repouso
+PASS integração com exploração

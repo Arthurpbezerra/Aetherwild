@@ -1,0 +1,15 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+faces=1626 união=0.8087 malha=3.2897 envio=6.3312 ms
+faces=1626 união=0.2775 malha=1.6300 envio=1.1591 ms
+faces=1626 união=0.2457 malha=1.6536 envio=0.8193 ms
+faces=1626 união=0.2716 malha=1.6274 envio=0.6942 ms
+faces=1626 união=0.2666 malha=1.7084 envio=1.0864 ms
+faces=1626 união=0.3331 malha=1.8565 envio=1.8842 ms
+PASS base-frente
+PASS base-perfil
+PASS pele-frente
+PASS pele-perfil
+PASS cabelo-frente
+PASS cabelo-perfil

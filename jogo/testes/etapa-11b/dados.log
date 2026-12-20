@@ -1,0 +1,14 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+mão (7.061443, 6.4344573, 2.5) vão=1,082
+mão (-7.061442, 6.4344573, 2.5) vão=1,082
+PASS altura=25 cabeça=(14, 12, 12) vão botas=1
+PASS respiração, apoio, encaixes, transição e repouso
+600 poses #0 4.517 ms
+600 poses #1 4.053 ms
+600 poses #2 3.727 ms
+600 poses #3 3.700 ms
+600 poses #4 3.788 ms
+600 poses #5 3.931 ms
+seed=42 sections=40 faces=130984 fill=229.170 mesh=243.219 upload=60.887 ms
+PASS integração com exploração

@@ -1,0 +1,11 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+PASS respiração, apoio, encaixes, transição e repouso
+600 poses #0 5.663 ms
+600 poses #1 6.389 ms
+600 poses #2 6.803 ms
+600 poses #3 5.576 ms
+600 poses #4 3.681 ms
+600 poses #5 4.160 ms
+seed=42 sections=31 faces=58139 fill=23.466 mesh=268.684 upload=47.776 ms
+PASS integração com exploração

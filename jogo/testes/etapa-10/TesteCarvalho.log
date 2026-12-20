@@ -1,0 +1,15 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+carvalho #0 17.2655 ms, 293 segmentos
+carvalho #1 7.6539 ms, 293 segmentos
+carvalho #2 7.5226 ms, 293 segmentos
+carvalho #3 5.7400 ms, 293 segmentos
+carvalho #4 8.4445 ms, 293 segmentos
+carvalho #5 5.4586 ms, 293 segmentos
+seed=42 altura=21 escala=1.045 tom=0.574 segmentos=293 candidatos=30992 madeira=670 folhas=2155 níveis=1/7/28/84/168
+seed=73 altura=18 escala=0.914 tom=0.187 segmentos=293 candidatos=21595 madeira=537 folhas=1370 níveis=1/7/28/84/168
+PASS seed=42 inversa=False 4 chunks, 27074 triângulos e AO hash=EAC8CC8E49ABB0CFB4ACBA8FDAE30F6A513CA88297EF9068778E4E42E84068A3
+PASS seed=42 inversa=True 4 chunks, 27074 triângulos e AO hash=EAC8CC8E49ABB0CFB4ACBA8FDAE30F6A513CA88297EF9068778E4E42E84068A3
+PASS seed=73 inversa=False 4 chunks, 23420 triângulos e AO hash=909D7653CBE49B16935349B0B971D9FE575FDFF2B72E98A1B0B23F953BBFD469
+PASS seed=73 inversa=True 4 chunks, 23420 triângulos e AO hash=909D7653CBE49B16935349B0B971D9FE575FDFF2B72E98A1B0B23F953BBFD469
+PASS carvalho

@@ -1,0 +1,16 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+PASS respiração, apoio, encaixes, transição e repouso
+600 poses #0 3.626 ms
+600 poses #1 3.855 ms
+600 poses #2 4.464 ms
+600 poses #3 3.473 ms
+600 poses #4 3.457 ms
+600 poses #5 3.350 ms
+PASS ciclo
+PASS parada
+seed=42 sections=29 faces=50769 fill=13.015 mesh=149.998 upload=30.993 ms
+PASS exploracao
+PASS caminhada
+PASS integração com exploração

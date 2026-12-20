@@ -1,0 +1,15 @@
+4 4 3 0 0 0
+.SS.
+SSSS
+SSSS
+.SS.
+
+.LL.
+SSSS
+SSSS
+.SS.
+
+....
+.SSS
+.SSS
+....

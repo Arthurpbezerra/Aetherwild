@@ -1,0 +1,11 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+PASS vazio, oco, cheio e protegido
+PASS largura 18 e 8 cortes no crânio
+PASS 3063 voxels conectados
+PASS olho 4x3 em x=4
+PASS olho 4x3 em x=10
+PASS nariz e boca em relevo
+PASS pele isolada
+PASS cabelo, sobrancelha e preservação da íris
+PASS malha determinística
