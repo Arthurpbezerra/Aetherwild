@@ -90,7 +90,7 @@ public partial class TesteAnimacao : Node3D
     {
         await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
         using var img=GetViewport().GetTexture().GetImage();
-        var dir=ProjectSettings.GlobalizePath("res://testes/etapa-11d/");
+        var dir=ProjectSettings.GlobalizePath("res://testes/etapa-11d.1/");
         System.IO.Directory.CreateDirectory(dir);
         Verificar(img.SavePng(dir+nome+".png")==Error.Ok,nome);
         GD.Print($"PASS {nome}");
@@ -196,16 +196,18 @@ public partial class TesteAnimacao : Node3D
                     {
                         int brilhos=0;
                         for(int x=inicio;x<inicio+6;x++)
-                        for(int z=30;z<38;z++)
+                        for(int z=31;z<37;z++)
                         {
                             Verificar(Cor(x,-12,z)==V.Zero && Cor(x,-11,z)==V.Zero,"Recorte ocular");
                             var cor=Cor(x,-10,z);
                             Verificar(cor!=V.Zero,"Olho incompleto");
+                            if(z>=35 && x>=(inicio<0?-7:3) && x<(inicio<0?-5:5))
+                                Verificar(cor==V.One,"Reflexo da 11b");
                             if(cor==V.One) brilhos++;
                         }
                         Verificar(brilhos==4,"Brilho");
                     }
-                    pontos=[Cor(0,-10,30),Cor(-5,-11,39),Cor(-6,-10,31),Cor(0,4,43)];
+                    pontos=[Cor(0,-10,30),Cor(-5,-11,37),Cor(-6,-10,31),Cor(0,4,43)];
                 }).Free();
                 return pontos;
             }
@@ -216,6 +218,37 @@ public partial class TesteAnimacao : Node3D
                 a[0]==c[0] && a[1]!=c[1] && a[2]==c[2] && a[3]!=c[3],"Paletas D");
             GD.Print($"PASS recorte, brilhos e paletas D crista={crista}");
         }
+    }
+    private static void Projecao(Avatar avatar,Camera3D cam,string nome)
+    {
+        var meshes=avatar.Raiz.FindChildren("*","MeshInstance3D",true,false)
+            .Cast<MeshInstance3D>().Where(m=>m.IsVisibleInTree()).ToArray();
+        var cabeca=Limites(avatar,Osso.Cabeca);
+        Verificar(cabeca.Size.IsEqualApprox(new Vector3(14,12,12)) && cabeca.End.Y==25,"Proporções");
+        foreach(var mesh in meshes)
+        {
+            var escala=mesh.GlobalTransform.Basis.Scale;
+            Verificar(escala.IsEqualApprox(Vector3.One*U/2),"Escala global");
+        }
+        string Razao(bool rosto)
+        {
+            var min=new Vector2(float.MaxValue,float.MaxValue);
+            var max=-min;
+            foreach(var mesh in meshes)
+            {
+                if(rosto && !avatar[Osso.Cabeca].IsAncestorOf(mesh)) continue;
+                foreach(var v in mesh.Mesh.SurfaceGetArrays(0)[(int)Mesh.ArrayType.Vertex].AsVector3Array())
+                {
+                    var p=cam.UnprojectPosition(mesh.GlobalTransform*v);
+                    min=min.Min(p);
+                    max=max.Max(p);
+                }
+            }
+            var tamanho=max-min;
+            return $"{tamanho.X:F1}x{tamanho.Y:F1} ({tamanho.X/tamanho.Y:F3})";
+        }
+        var alvo=avatar.Raiz.GlobalPosition+Vector3.Up*1.25f;
+        GD.Print($"{nome} janela={cam.GetViewport().GetVisibleRect().Size} distância ao alvo={cam.GlobalPosition.DistanceTo(alvo):F2} FOV={cam.Fov} cabeça={Razao(true)} figura={Razao(false)}");
     }
     public override async void _Ready()
     {
@@ -250,9 +283,18 @@ public partial class TesteAnimacao : Node3D
             Verificar(avatar.Raiz.Visible,"Terceira pessoa inicial");
             if(render)
             {
-                await Foto("exploracao");
+                async Task Vista(string nome)
+                {
+                    await Foto(nome);
+                    var volta=avatar.Raiz.Rotation;
+                    avatar.Raiz.RotateY(Mathf.Pi);
+                    await Foto(nome+"-frente");
+                    Projecao(avatar,GetViewport().GetCamera3D()!,nome);
+                    avatar.Raiz.Rotation=volta;
+                }
+                await Vista("exploracao");
                 cena.Reiniciar(true);
-                await Foto("lago");
+                await Vista("lago");
                 cena.Reiniciar();
                 var cam=GetViewport().GetCamera3D()!;
                 var original=cam.Transform;
@@ -260,9 +302,13 @@ public partial class TesteAnimacao : Node3D
                 var rot=avatar.Raiz.Rotation;
                 cam.Environment=null;
                 cam.CullMask=2;
-                cam.SetOrthogonal(30*U,.05f,100);
+                avatar.Raiz.Rotation=Vector3.Zero;
                 var centro=avatar.Raiz.Position+Vector3.Up*12.5f*U;
-                cam.LookAtFromPosition(centro+Vector3.Back*10,centro);
+                cam.LookAtFromPosition(centro+Vector3.Back*4.6f,centro);
+                await Foto("perspectiva");
+                Projecao(avatar,cam,"perspectiva nivelada");
+                cam.SetOrthogonal(30*U,.05f,100);
+                Projecao(avatar,cam,"ortográfica");
                 using var painel=Image.CreateEmpty(780,300,false,Image.Format.Rgba8);
                 for(int i=0;i<3;i++)
                 {
@@ -276,7 +322,7 @@ public partial class TesteAnimacao : Node3D
                 }
                 painel.FillRect(new Rect2I(8,25,2,250),new Color("527283"));
                 foreach(int h in new[]{0,11,22,25}) painel.FillRect(new Rect2I(8,274-h*10,10,2),new Color("eec271"));
-                Verificar(painel.SavePng("res://testes/etapa-11d/regua.png")==Error.Ok,"Régua");
+                Verificar(painel.SavePng("res://testes/etapa-11d.1/regua.png")==Error.Ok,"Régua");
                 cam.CullMask=0xfffff;
                 cam.Environment=ambiente;
                 cam.SetPerspective(75,.05f,4000);

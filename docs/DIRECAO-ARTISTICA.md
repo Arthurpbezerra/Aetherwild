@@ -100,8 +100,8 @@ Abra [EstudoD.tscn](../jogo/testes/etapa-11a.2/EstudoD.tscn) e use F6. Ajuste os
 
 No [ciclo](../jogo/testes/etapa-11d/ciclo.png), o punho avança com a perna oposta e sobe nas extremidades do arco. A calça mantém a cintura ligada às botas, ainda com diagonais estreitas na abertura máxima. Na [parada](../jogo/testes/etapa-11d/parada.png), as mãos retomam a respiração. O [painel de poses](../jogo/testes/etapa-11d/degraus-salto.png) mostra acima o instante anterior ao primeiro degrau e as três subidas. Abaixo, os punhos recuam na impulsão, avançam na subida, abrem na queda e baixam no pouso.
 
-### 11d.1 — Correção planejada
+### 11d.1 — Referência restaurada
 
 A [régua da 11b](../jogo/testes/etapa-11b/regua.png) orienta o rosto e a silhueta. Recuperar os olhos de 3 × 3 voxels de figura (6 × 6 células), a posição das sobrancelhas e as pontas irregulares da franja. Esta medida substitui a de 3 × 4 para o rosto padrão a partir da correção. Manter os brilhos livres, a nuca aberta, a gola turquesa e as orelhas sombreadas da [11c](../jogo/testes/etapa-11c/regua.png). Preservar os pivôs e os arcos das [mãos da 11d](../jogo/testes/etapa-11d/ciclo.png).
 
-O alongamento percebido no F5 ainda precisa de diagnóstico. Fixar pose, fase da respiração, orientação, iluminação e resolução. Conferir escala nos nós, proporção da janela e dimensões das peças. Comparar a razão entre largura e altura da cabeça e do corpo na régua ortográfica e na câmera de exploração, registrando distância e campo de visão. Repetir antes e depois na floresta e na margem com semente 42. Só alterar a câmera se a comparação justificar. Manter o corpo nas proporções aprovadas.
+A [régua corrigida](../jogo/testes/etapa-11d.1/regua.png) recupera a expressão e a franja. A coloração das sobrancelhas e das bochechas continua ligada às paletas. O perfil mantém o interior sombreado da orelha e as costas conservam a nuca aberta. Compare a margem [antes](../jogo/testes/etapa-11d.1/antes/lago-frente.png) e [depois](../jogo/testes/etapa-11d.1/lago-frente.png). A projeção varia com a posição da câmera. Não houve alteração de escala ou câmera.

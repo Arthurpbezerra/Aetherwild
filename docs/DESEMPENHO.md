@@ -244,3 +244,18 @@ Ambiente de 11b, Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, semente
 Inspeção de régua, ciclo, parada, degraus, salto e caminhada. Em comparação com 11c, a pose inicial permanece na [floresta](../jogo/testes/etapa-11d/exploracao.png) e na [margem](../jogo/testes/etapa-11d/lago.png). A câmera alta ainda encobre os punhos na encosta. Cena principal, câmeras e regressões de 0 a 11 aprovadas.
 
 600 poses sem janela em 5,491 ms na primeira execução e mediana de 4,158 ms nas cinco seguintes, ante 3,598 ms em 11c. [Fluxo rápido sem renderização](../jogo/testes/etapa-11d/rapido.log) com 10 travessias, fila vazia e hash restaurado. Média 6,906 ms, p95 6,976, p99 8,422 e pior 21,301 ms, um quadro acima de 16,67 ms em 600. Pico de 257.556.480 bytes. Sem nova série longa de FPS renderizados.
+
+## 11d.1 — Proporções na exploração
+
+Godot 4.6.1 .NET Debug, mesmo ambiente de 11b, RTX 3060 Laptop, Compatibility, semente 42, 900 × 600 (3∶2). [Controle](../jogo/testes/etapa-11d.1/antes/captura.log) e [correção](../jogo/testes/etapa-11d.1/captura.log) com pose inicial frontal fixa, sem avanço da respiração. As razões largura/altura dos vértices projetados coincidiram antes e depois. Escala uniforme de 1/22 de bloco por célula. Figura de 25 voxels, cabeça de 14 × 12 × 12.
+
+| Vista | Distância ao alvo em blocos | Cabeça | Figura inteira |
+|---|---:|---:|---:|
+| Ortográfica | 4,60 | 1,167 | 0,715 |
+| Perspectiva nivelada | 4,60 | 1,224 | 0,722 |
+| Floresta | 4,60 | 1,087 | 0,704 |
+| Margem | 3,60 | 1,121 | 0,705 |
+
+Perspectivas com campo vertical de 75°. A inclinação e a distância mudam a silhueta projetada. A figura na floresta ficou cerca de 1,5% mais estreita em relação à altura que na ortográfica. Sem indício de escala deformada nas vistas testadas. Inspeção da régua de 11b, frente, perfil, costas, floresta, margem, ciclo, parada, caminhada e salto.
+
+[Cena principal](../jogo/testes/etapa-11d.1/principal.log) iniciada pelo executável sem selecionar cena. [Animação](../jogo/testes/etapa-11d.1/dados.log) com 16 alternâncias, 3 degraus, folga mínima de 0,407 e vão após pouso de 1,057 voxel. Passaram cabeça, figura, exploração, câmeras, colisões e água. Para 600 poses sem janela, primeira medição 6,361 ms e mediana de cinco 7,240 ms. Houve grande variação no teste com janela. [Fluxo rápido sem renderização](../jogo/testes/etapa-11d.1/rapido.log) com 10 travessias, hash restaurado, pico de 242.176.000 bytes, média 6,946 ms, p95 8,546, p99 12,364 e máximo 23,392 ms. Três quadros de 600 acima de 16,67 ms. Sem série longa de FPS renderizados.

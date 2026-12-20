@@ -50,21 +50,20 @@ internal sealed class ModeloD
         string pele=Pele.ToHtml(false),couro="754329",ouro="FFC451";
         // Rosto
         Pintar(-11,-10,26,22,19,16,pele,1);
-        Pintar(-10,-10,26,20,1,1,Pele.Darkened(.13f).ToHtml(false));
+        Pintar(-10,-10,26,20,1,1,Pele.Lerp(new Color("D37C56"),.4f).ToHtml(false));
 
         foreach(int lado in new[]{-1,1})
         {
             int x=lado<0?-9:3;
             int iris=lado<0?-7:3;
-            // 6 × 8 células = 3 × 4 voxels. Reflexo no mesmo lado da luz.
-            Pintar(x,-10,30,6,1,8,"FFF7EA");
-            Pintar(iris,-10,30,4,1,8,"154356");
-            Pintar(iris,-10,30,4,1,4,"1CBAC1");
-            Pintar(iris,-10,36,2,1,2,"FFFFFF");
-            string sobrancelha=Cabelo.Darkened(.51f).ToHtml(false);
-            Pintar(x,-11,39,6,2,1,sobrancelha);
-            Pintar(x+(lado<0?1:0),-11,40,5,2,1,sobrancelha);
-            Pintar(lado<0?-9:5,-10,28,4,1,1,Pele.Lerp(new Color("CD535D"),.3f).ToHtml(false));
+            // 6 × 6 células = 3 × 3 voxels. Reflexo no mesmo lado da luz.
+            Pintar(x,-10,31,6,1,6,"FFF7EA");
+            Pintar(iris,-10,31,4,1,6,"154356");
+            Pintar(iris,-10,31,4,1,3,"1CBAC1");
+            Pintar(iris,-10,35,2,1,2,"FFFFFF");
+            string sobrancelha=Cabelo.Darkened(.47f).ToHtml(false);
+            Pintar(x,-11,37,6,2,2,sobrancelha);
+            Pintar(x,-10,29,4,1,1,Pele.Lerp(new Color("CD535D"),.3f).ToHtml(false));
             int orelha=lado<0?-14:11;
             Pintar(orelha,-4,30,3,5,5,pele,1);
             Pintar(lado<0?-14:13,-3,31,1,3,3,Pele.Darkened(.23f).ToHtml(false));
@@ -80,7 +79,7 @@ internal sealed class ModeloD
                 for(int z=Math.Max(26,(int)(centro.Z-r.Z));z<Math.Min(50,centro.Z+r.Z);z++)
                 for(int y=Math.Max(-12,(int)MathF.Floor(centro.Y-r.Y));y<Math.Min(12,centro.Y+r.Y);y++)
                 for(int x=Math.Max(-14,(int)MathF.Floor(centro.X-r.X));x<Math.Min(14,centro.X+r.X);x++)
-                    if(!(y<=-10 && Math.Abs(x+.5f) is >=3 and <9 && z<=40) &&
+                    if(!(y<=-10 && Math.Abs(x+.5f) is >=3 and <9 && z<=36) &&
                        ((new V(x+.5f,y+.5f,z+.5f)-centro)/r).LengthSquared()<=1)
                         Pintar(x,y,z,1,1,1,cor);
             }
@@ -89,7 +88,7 @@ internal sealed class ModeloD
         string claro=Cabelo.Lightened(.07f).ToHtml(false);
         // Massa principal e nuca. A risca fica deslocada para a direita.
         Pintar(-12,3,31,24,7,11,sombra,2);
-        Pintar(-13,-10,41,26,20,3,medio,3);
+        Pintar(-13,-10,39,26,20,5,medio,3);
         Mecha(new(0,0,42),new(-1,0,44),new(-2,2,46),new(13.6f,11,6),roxo);
         foreach(int lado in new[]{-1,1})
         {
@@ -132,7 +131,7 @@ internal sealed class ModeloD
             Mecha(new(4,-5,46),new(11,-5,45),new(13,-8,36),new(3,4,3),roxo);
             Mecha(new(3,-7,44),new(10,-10,44),new(11,-10,36),new(3,3,3),claro);
             Mecha(new(3,-7,45),new(-4,-11,44),new(-10,-11,37),new(4,3,3),roxo);
-            Mecha(new(4,-8,44),new(0,-11,42),new(-1,-11,38),new(3,2.5f,3),claro);
+            Mecha(new(4,-8,44),new(0,-11,42),new(-2,-11,37),new(3,2.5f,3),claro);
             Mecha(new(3,-2,47),new(-2,-2,51),new(-6,-1,49),new(2,2,2),brilho);
         }
         Mecha(new(4,7,44),new(0,13,39),new(-6,11,32),new(3.6f,2.1f,4),roxo);
