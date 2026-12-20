@@ -1,0 +1,37 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+PASS recorte, brilhos e paletas D crista=False
+PASS recorte, brilhos e paletas D crista=True
+PASS 12 combinações D com três encaixes
+mão (7.061443, 6.4344573, 2.5) vão=1,082
+mão (-7.061442, 6.4344573, 2.5) vão=1,082
+PASS altura=25 cabeça=(14, 12, 12) vão botas=1
+PASS respiração, apoio, encaixes, transição e repouso
+600 poses #0 3.800 ms
+600 poses #1 4.170 ms
+600 poses #2 4.970 ms
+600 poses #3 3.894 ms
+600 poses #4 3.962 ms
+600 poses #5 3.966 ms
+seed=42 sections=40 faces=130984 fill=228.181 mesh=252.977 upload=80.749 ms
+degraus=3 alternâncias=16 folga=0,407 máximo/tick=0,732
+vão após pouso=1,057
+vão após pouso=1,057
+PASS mãos no piso, degraus, salto, pouso e repouso
+PASS ciclo
+PASS parada
+PASS degraus-salto
+PASS encaixes
+PASS exploracao
+PASS exploracao-frente
+exploracao janela=(900, 600) distância ao alvo=4,60 FOV=75 cabeça=115,6x111,1 (1,040) figura=137,5x191,3 (0,719)
+PASS lago
+PASS lago-frente
+lago janela=(900, 600) distância ao alvo=3,60 FOV=75 cabeça=154,2x145,6 (1,059) figura=175,6x245,6 (0,715)
+PASS perspectiva
+perspectiva nivelada janela=(900, 600) distância ao alvo=4,60 FOV=75 cabeça=111,5x95,0 (1,174) figura=148,3x202,3 (0,733)
+ortográfica janela=(900, 600) distância ao alvo=4,60 FOV=75 cabeça=280,0x240,0 (1,167) figura=357,4x500,0 (0,715)
+PASS topo
+PASS caminhada
+PASS integração com exploração

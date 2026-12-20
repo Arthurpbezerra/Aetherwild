@@ -267,3 +267,23 @@ Godot 4.6.1 .NET Debug, SDK 8.0.206, ambiente de 11b, Compatibility, RTX 3060 La
 Comparação com 11d.1 na mesma pose e câmera. Régua, perspectiva nivelada, caminhada e ambas as vistas da floresta idênticas em arquivo. Na margem há variação na água. Os painéis de ciclo, parada e degraus têm diferenças localizadas na segunda figura da primeira linha, entre 366 e 434 pixels na região do tronco. A causa não foi isolada. As proporções projetadas permanecem iguais conforme o [registro da captura](../jogo/testes/etapa-11e/captura.log).
 
 600 poses sem janela em 7,094 ms na primeira execução e mediana de cinco de 8,982 ms. [Fluxo rápido](../jogo/testes/etapa-11e/rapido.log) sem renderização com 10 travessias, fila vazia, hash restaurado e pico de 252.694.528 bytes. Média 7,014 ms, p95 8,304, p99 12,815, pior 59,059 ms. Três quadros acima de 16,67 ms em 600. A execução coincidiu com testes gráficos. Sem série longa de FPS renderizados.
+
+## 11e.1 — Silhueta facial
+
+Mesmo ambiente da 11e, Godot 4.6.1 .NET Debug, RTX 3060 Laptop, Compatibility, 900 × 600, semente 42. [Captura](../jogo/testes/etapa-11e.1/captura.log) e [cena principal](../jogo/testes/etapa-11e.1/principal.log). Comparação frontal com a câmera da 11e. Largura projetada da cabeça na floresta de 125,1 para 121,4 px e na margem de 167,2 para 161,9 px. A régua ortográfica confirma 14 × 12 × 12 e altura total de 25 voxels. Orelhas expostas, mecha elevada, boca curta e gola visível de costas.
+
+[Dados](../jogo/testes/etapa-11e.1/dados.log) com recorte das orelhas, brilhos, duas opções de cabelo, 12 combinações e três encaixes. Passaram cabeça, figura, exploração, salto, colisões e água. Para 600 poses sem janela, primeira medição de 7,323 ms e mediana de cinco de 5,869 ms. [Fluxo rápido sem renderização](../jogo/testes/etapa-11e.1/rapido.log) com dez travessias e hash restaurado. Média 6,898 ms, p95 7,085, p99 8,716 e máximo 11,926 ms. Pico de 243.761.152 bytes. Sem série longa de FPS renderizados.
+
+## 11e.2 — Cabelo em camadas
+
+Godot 4.6.1 .NET Debug, ambiente de 11e, Compatibility, RTX 3060 Laptop, 900 × 600, semente 42. [Cena principal](../jogo/testes/etapa-11e.2/principal.log) executada diretamente pelo Godot. Conferidos [régua](../jogo/testes/etapa-11e.2/regua.png), [topo](../jogo/testes/etapa-11e.2/topo.png), floresta, margem e painéis de movimento. Na [captura](../jogo/testes/etapa-11e.2/captura.log), a largura projetada da cabeça passou de 121,4 a 115,6 px na floresta e de 161,9 a 154,2 px na margem em relação à 11e.1. A régua mantém 14 × 12 × 12 e altura total de 25. Câmera e crânio intactos.
+
+[Dados](../jogo/testes/etapa-11e.2/dados.log) com 12 combinações, olhos, orelhas, três encaixes, salto e movimento aprovados. Passaram cabeça, figura, exploração e água. Para 600 poses sem janela, primeira medição 7,240 ms, mediana de cinco 5,425 ms. [Fluxo rápido](../jogo/testes/etapa-11e.2/rapido.log) sem renderização com dez travessias, hash restaurado, pico de 258.686.976 bytes, média 6,907 ms, p95 7,137, p99 10,333 e pior 14,059 ms. Sem série longa de FPS renderizados.
+
+## 11e.3 — Equilíbrio da silhueta
+
+Mesmo ambiente da 11e, Godot 4.6.1 .NET Debug, RTX 3060 Laptop, Compatibility, 900 × 600, semente 42. [Cena principal](../jogo/testes/etapa-11e.3/principal.log) executada pelo Godot. [Medições e imagens](../jogo/testes/etapa-11e.3/captura.log) conferidas na floresta e na margem. Largura dos ombros de 15,741 para 16,654 voxels (+5,8%). Cabeça com orelhas de 14 × 12 × 12. Na vista nivelada a 75°, recuar de 4,6 para 5,2 blocos reduziu a altura projetada de 202,3 para 178 px. Com 68°, voltou a 202,5 px. A razão largura/altura da cabeça variou de 1,198 a 1,194. Câmera original mantida.
+
+[Animação](../jogo/testes/etapa-11e.3/dados.log) com 12 combinações, 3 encaixes, 3 degraus e 16 alternâncias. Folga lateral mínima de 0,407 voxel e vão após pouso de 1,057 voxel. Apoio, salto, colisões, perspectivas, cabeça, figura, água e floresta passaram. Para 600 poses sem janela, primeira execução de 3,522 ms e mediana de cinco de 3,254 ms.
+
+Fluxo rápido sem renderização, 600 quadros por execução, dez travessias, fila vazia e hash restaurado em ambas. [Primeira](../jogo/testes/etapa-11e.3/rapido.log) com média 7,100 ms, p95 10,601, p99 17,509, pior 34,457, nove quadros acima de 16,67 ms e pico de 262.811.648 bytes. [Repetição](../jogo/testes/etapa-11e.3/repeticao.log) com média 6,905 ms, p95 7,221, p99 10,319, pior 13,252, nenhum acima do limite e pico de 246.820.864 bytes. Sem série longa de FPS renderizados.

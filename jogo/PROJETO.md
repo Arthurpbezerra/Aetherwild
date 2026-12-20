@@ -1,4 +1,4 @@
-# Cubetuzas · etapas 0 a 11e
+# Cubetuzas · etapas 0 a 11e.3
 
 Pasta `jogo/`. Ambiente validado em Windows x64 com Godot 4.6.1.stable.mono.official.14d19694e, Godot.NET.Sdk 4.6.1, .NET SDK 8.0.206 e alvo net8.0. Sessão local de desktop para diagnóstico. As hipóteses de gameplay permanecem abertas.
 
@@ -334,10 +334,22 @@ O F5 mantém Terreno.tscn. Pressione 5 para visitar a margem e ande em direção
 
 [ModeloD](Figuras/ModeloD.cs) monta cabeça, roupa, pernas, mangas, mãos e mochila. [PaletaD](Figuras/PaletaD.cs) fornece as cores. [Passada](Figuras/Passada.cs) calcula o movimento e [Avatar](Figuras/Avatar.cs) o aplica aos nove pivôs. As variantes de teste usam três paletas, franja ou crista e presença ou ausência de barba curta. O F5 mantém a figura padrão. Consulte as [convenções dos encaixes](../docs/ARQUITETURA.md).
 
-Com o ambiente da etapa 0 em jogo, reproduza [TesteAnimacao](TesteAnimacao.cs). A captura atual grava em etapa-11e e as imagens de 7 são históricas.
+## Etapa 11e.1 — Silhueta facial
+
+Na branch refino/11e.1, F5 abre a proposta com as orelhas expostas. Use 5 e caminhe com S para ver o rosto na margem. A 11e.1 usava curvas recortadas ao redor das orelhas. O teste confere a linha de visão para as orelhas com os dois penteados. A régua da 11e permanece como controle.
+
+## Etapa 11e.2 — Cabelo em camadas
+
+F5 mantém Terreno.tscn. Para editar o cabelo, abra Figuras/ModeloD.cs e procure Cabeca. Faixa define a base horizontal, Pintar desenha os níveis da nuca e as mechas da franja, Lateral espelha as têmporas. Z indica a altura em células de meio voxel. A crista alternativa continua disponível no estúdio. A captura inclui topo.png para conferir a profundidade sem alterar a câmera jogável.
+
+## Etapa 11e.3 — Equilíbrio da silhueta
+
+F5 usa a aparência aprovada na 11e.3, identificada por AjusteD.Proposta em Figuras/ModeloD.cs. Para comparar a 11e.2 em teste, use AjusteD.Controle. TesteAnimacao gera variantes.png com os ajustes isolados, além de recuo.png e recuo-68.png com câmeras experimentais. A exploração mantém a câmera original. As duas medições rápidas usam o mesmo comando, com logs rapido.log e repeticao.log.
+
+Com o ambiente da etapa 0 em jogo, reproduza [TesteAnimacao](TesteAnimacao.cs). A captura atual grava em etapa-11e.3 e as imagens de 7 são históricas.
 
 ```powershell
-$dir="$PWD\testes\etapa-11e"
+$dir="$PWD\testes\etapa-11e.3"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 dotnet build --no-restore -p:UseSharedCompilation=false
 if($LASTEXITCODE -ne 0){exit 1}

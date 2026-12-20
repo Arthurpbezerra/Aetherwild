@@ -10,7 +10,7 @@ Cada identificador representa uma entrega independente. Abra a ficha da fase e e
 |---|---|
 | [A · Fundação técnica](docs/etapas/A.md) | 0 → 1 → 2 → 3 → 4 → 5 |
 | [B · Identidade visual](docs/etapas/B.md) | 6a → 6b → 7 → 8 → 9 → 10 → 11 |
-| [B.1 · Refinamento do personagem](docs/etapas/B.1.md) | 11a → 11a.1 → 11a.2 → 11b → 11c → 11d → 11d.1 → 11e |
+| [B.1 · Refinamento do personagem](docs/etapas/B.1.md) | 11a → 11a.1 → 11a.2 → 11b → 11c → 11d → 11d.1 → 11e → 11e.1 → 11e.2 → 11e.3 |
 | [C · Mundo procedural](docs/etapas/C.md) | 12a → 12b → 13a → 13b → 13c → 14 → 15 → 16a → 16b → 16c → 17 |
 | [D · Primeira experiência jogável](docs/etapas/D.md) | 18a → 18b → 18c → 19 → 20 → 21 → 22 → 23 → 24 |
 
@@ -130,7 +130,7 @@ A oclusão de canto não é opcional.
 
 Teste. Um volume de 12×12×12 com um buraco e uma quina. Dá para ver profundidade. Não é uma caixa do motor com uma cor chapada.
 
-## Personagem — 6a, 6b, 7, 11a a 11e e 18a a 18c
+## Personagem — 6a, 6b, 7, 11a a 11e.3 e 18a a 18c
 
 A primeira figura serve para testar a escala e o movimento. Reserve as variações completas e a interface para a fase D.
 
@@ -195,7 +195,7 @@ Teste, com a câmera de frente e de lado, a cabeça ocupando boa parte da imagem
 - Trocar a pele não pinta o olho nem o cabelo. Trocar o cabelo repinta a sobrancelha.
 - Um bloco liso com dois pontos desenhados por cima é falha. Pare e refaça o volume.
 
-### 11a a 11e. Refinamento do personagem
+### 11a a 11e.3. Refinamento do personagem
 
 O estudo de 11a.1 compara A, B e C. Em **11a.2**, redesenhe os volumes do Modelo D numa prévia 3D isolada no Godot. Compare a figura atual e D de frente, perfil, costas e na câmera de exploração. Registre a escolha visual e as medidas antes de 11b. Consulte a [direção artística](docs/DIRECAO-ARTISTICA.md).
 
@@ -205,7 +205,19 @@ A [ficha B.1](docs/etapas/B.1.md) detalha a anatomia compacta com mãos flutuant
 
 Restaurar o rosto, os olhos compactos e a franja assimétrica da [régua de 11b](jogo/testes/etapa-11b/regua.png). Manter a nuca, a gola e as orelhas de 11c e a animação independente dos punhos de 11d. Investigar o alongamento percebido no F5 conforme a [direção artística](docs/DIRECAO-ARTISTICA.md). Registrar a comparação e parar antes de 11e.
 
-Preserve a exploração pelo F5 e compare o personagem na floresta e na margem do lago. A fase B.1 termina em 11e. A expansão das opções de aparência continua em 18a, com a interface de criação em 18b e a escolha independente de classe em 18c.
+### 11e.1 — Refinamento da silhueta facial
+
+Usar a 11e como controle. Recuar as mechas laterais para revelar orelhas e bochechas, acentuar a diagonal da franja, elevar uma mecha no topo e testar uma boca curta. Preservar crânio, posição e tamanho dos olhos, corpo e câmera. Comparar as vistas da [ficha B.1](docs/etapas/B.1.md) antes de considerar mudanças adicionais.
+
+### 11e.2 — Reestruturação artística do cabelo
+
+Substituir as curvas da 11e.1 por camadas voxel desenhadas à mão. Arredondar o topo em degraus, separar as mechas da franja, recuar as laterais e esculpir a nuca em níveis. Preservar o rosto, o corpo, os movimentos e a câmera. Comparar com a 11e.1 e parar.
+
+### 11e.3 — Equilíbrio final da silhueta
+
+Avaliar a relação entre cabeça e ombros, o destaque das orelhas e os chanfros dos punhos. Testar proporções isoladamente conforme a [direção artística](docs/DIRECAO-ARTISTICA.md). Só então avaliar o enquadramento. O autor aprovou a [figura da 11e.3](jogo/testes/etapa-11e.3/regua.png) como referência para as próximas etapas.
+
+Preserve a exploração pelo F5 e compare o personagem na floresta e na margem do lago. A fase B.1 termina em 11e.3. A expansão das opções de aparência continua em 18a, com a interface de criação em 18b e a escolha independente de classe em 18c.
 
 ### 18a. Variações
 

@@ -7,9 +7,17 @@ using V=System.Numerics.Vector3;
 
 namespace Cubetuzas.Figuras;
 
+[Flags]
+internal enum AjusteD
+{
+    Controle=0, Cabelo=1, Cranio=2, Topo=4, Ombros=8, Orelhas=16, Punhos=32,
+    Proposta=Cabelo|Ombros|Orelhas|Punhos
+}
+
 // Duas células de desenho por voxel da figura. Compartilhado entre F5 e o estúdio.
 internal sealed class ModeloD
 {
+    public AjusteD Ajustes=AjusteD.Proposta;
     public PaletaD Paleta=new();
     public float AberturaMaos=15,InclinacaoMaos=17;
     public bool Crista;
@@ -18,6 +26,7 @@ internal sealed class ModeloD
 
     public Node3D Criar(bool estudo=false,Action<Grade,V[]>? conferir=null)
     {
+        bool Usar(AjusteD item)=>(Ajustes & item)!=0;
         var grade=new Grade(64,64,56);
         var cores=new List<V>{V.Zero};
         var material=new StandardMaterial3D{VertexColorUseAsAlbedo=true,ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded};
@@ -52,7 +61,8 @@ internal sealed class ModeloD
         void Cabeca()
         {
             // Rosto
-            Pintar(-11,-10,26,22,19,16,pele,1);
+            int raio=Usar(AjusteD.Cranio)?10:11;
+            Pintar(-raio,-10,26,2*raio,19,16,pele,1);
             Pintar(-10,-10,26,20,1,1,Pele.Lerp(new Color(PaletaD.SombraQueixo),.4f).ToHtml(false));
 
             foreach(int lado in new[]{-1,1})
@@ -67,83 +77,102 @@ internal sealed class ModeloD
                 string sobrancelha=Cabelo.Darkened(.47f).ToHtml(false);
                 Pintar(x,-11,37,6,2,2,sobrancelha);
                 Pintar(x,-10,29,4,1,1,Pele.Lerp(new Color(PaletaD.Rubor),.3f).ToHtml(false));
-                int orelha=lado<0?-14:11;
-                Pintar(orelha,-4,30,3,5,5,pele,1);
+                int orelha=lado<0?-14:raio;
+                Pintar(orelha,-4,30,14-raio,5,5,pele,1);
+                if(Usar(AjusteD.Orelhas))
+                    Pintar(lado<0?-14:12,-5,31,2,2,3,pele);
                 Pintar(lado<0?-14:13,-3,31,1,3,3,Pele.Darkened(.23f).ToHtml(false));
             }
-            // Mechas curvas. Cada seção da mecha afina em direção à ponta.
-            void Mecha(V raiz,V curva,V ponta,V raio,string cor)
-            {
-                for(int passo=0;passo<=32;passo++)
-                {
-                    float t=passo/32f;
-                    var centro=V.Lerp(V.Lerp(raiz,curva,t),V.Lerp(curva,ponta,t),t);
-                    var r=raio*(1-.72f*t*t);
-                    for(int z=Math.Max(26,(int)(centro.Z-r.Z));z<Math.Min(50,centro.Z+r.Z);z++)
-                    for(int y=Math.Max(-12,(int)MathF.Floor(centro.Y-r.Y));y<Math.Min(12,centro.Y+r.Y);y++)
-                    for(int x=Math.Max(-14,(int)MathF.Floor(centro.X-r.X));x<Math.Min(14,centro.X+r.X);x++)
-                        if(!(y<=-10 && Math.Abs(x+.5f) is >=3 and <9 && z<=36) &&
-                           ((new V(x+.5f,y+.5f,z+.5f)-centro)/r).LengthSquared()<=1)
-                            Pintar(x,y,z,1,1,1,cor);
-                }
-            }
+            Pintar(-2,-10,28,4,1,1,Pele.Lerp(new Color(PaletaD.SombraQueixo),.88f).ToHtml(false));
             string medio=Cabelo.Darkened(.12f).ToHtml(false);
             string claro=Cabelo.Lightened(.07f).ToHtml(false);
-            // Massa principal e nuca. A risca fica deslocada para a direita.
-            Pintar(-12,3,31,24,7,11,sombra,2);
-            Pintar(-13,-10,39,26,20,5,medio,3);
-            Mecha(new(0,0,42),new(-1,0,44),new(-2,2,46),new(13.6f,11,6),roxo);
+            int limite=Usar(AjusteD.Cabelo)?12:13;
+            // Cada faixa define o contorno horizontal, com cantos cortados à mão.
+            void Faixa(int z,int altura,int meiaLargura,int frente,int fundo,int canto,string cor)
+                => Pintar(-meiaLargura,frente,z,2*meiaLargura,fundo-frente,altura,cor,canto);
+
+            // Base rente ao crânio e coroa abaulada.
+            Faixa(41,2,limite,-10,10,3,medio);
+            Faixa(43,2,12,-9,10,4,roxo);
+            Faixa(45,1,11,-8,9,4,claro);
+            Pintar(-10,-7,46,19,15,1,roxo,4);
+            Pintar(-8,-6,47,14,12,1,claro,3);
+            Pintar(-6,-4,48,9,8,1,roxo,2);
+
+            // Nuca. Os relevos sucessivos avançam até Y=11.
+            Pintar(-10,6,30,20,4,12,sombra,1);
+            Pintar(-8,7,29,16,3,2,sombra,1);
+            Pintar(-6,8,28,12,2,2,medio);
+            Pintar(-11,5,33,22,5,10,medio,1);
+            Pintar(-10,9,34,20,2,8,roxo,1);
+            Pintar(-8,9,32,16,2,3,medio,1);
+            Pintar(-6,9,31,12,2,2,medio,1);
+            Pintar(-8,9,41,16,2,3,roxo,1);
+            Pintar(-6,9,43,12,2,2,claro,1);
+            // Mechas em diagonal, com pontas em alturas diferentes.
+            Pintar(-8,10,38,13,2,4,roxo,1);
+            Pintar(-7,10,36,13,2,3,roxo,1);
+            Pintar(-5,10,34,11,2,3,roxo,1);
+            Pintar(-3,10,33,7,2,2,medio,1);
+            Pintar(-6,10,41,9,2,2,roxo,1);
+            Pintar(-7,11,41,3,1,2,claro);
+            Pintar(-5,11,40,3,1,2,claro);
+            Pintar(-3,11,39,3,1,2,claro);
+            Pintar(0,11,38,2,1,2,claro);
+            Pintar(6,10,38,3,2,4,medio,1);
+            Pintar(7,10,36,2,2,3,medio,1);
+            Pintar(-10,9,31,3,2,4,medio,1);
+
+            // Têmporas e costeletas. O intervalo Y=-4..0 fica livre para a orelha.
             foreach(int lado in new[]{-1,1})
             {
-                int x=lado*11;
-                Mecha(new(x,3,40),new(x*1.15f,6,33),new(x,5,27),new(3,4,5),medio);
-                Mecha(new(x,-6,40),new(x*1.2f,-6,33),new(x,-9,26),new(3,3,5),sombra);
-                Mecha(new(x,-7,41),new(x*1.21f,-8,36),new(x,-9,28),new(2.7f,2.5f,4),roxo);
-                Mecha(new(x,0,42),new(x*1.25f,1,38),new(x*1.2f,3,32),new(3,5,5),roxo);
-            }
-            // Mechas sobrepostas na nuca
-            for(int i=0;i<7;i++)
-            {
-                float x=-10+3.3f*i;
-                float y=10.2f-x*x*.014f;
-                int bas=new[]{28,29,32,34,32,29,27}[i];
-                Mecha(new(x,y,40),new(x-2,y+1,34),new(x+1,y,bas),new(3.5f,2.5f,5),i%2==0?medio:sombra);
-                Mecha(new(x,y-.6f,42),new(x+3,y+2,37),new(x-2,y+1,bas+2),new(3.8f,2.4f,4),i%3==1?claro:roxo);
-            }
-            // Coroa com mechas que se abrem em leque.
-            for(int i=0;i<6;i++)
-            {
-                float x=-11+4*i;
-                Mecha(new(2,1,45),new(x,7,48),new(x+1,10-x*x*.012f,37+i%3),
-                    new(3.9f,3.2f,3.2f),i%2==0?claro:roxo);
+                void Lateral(int largura,int y,int z,int p,int h,string cor)
+                    {
+                    largura=Math.Min(largura,limite);
+                    Pintar(lado<0?-largura:9,y,z,largura-9,p,h,cor);
+                }
+                Lateral(12,1,32,7,7,sombra);
+                Lateral(12,-5,34,1,3,medio);
+                Lateral(11,4,30,5,3,medio);
+                Lateral(13,3,35,4,7,medio);
+                Lateral(12,-8,35,12,7,medio);
+                Lateral(13,-6,37,10,6,roxo);
+                Lateral(13,-4,41,6,3,claro);
+                Lateral(13,-6,40,4,2,claro);
+                Lateral(12,-8,32,3,5,sombra);
+                Lateral(11,-8,31,2,2,medio);
+                Lateral(13,-8,36,3,5,roxo);
+                Lateral(12,-10,38,3,5,medio);
             }
             if(Crista)
             {
-                // Fileira central inclinada para a nuca.
-                for(int i=0;i<5;i++)
-                {
-                    int y=-8+i*4;
-                    Mecha(new(0,y,42),new(-1,y,47),new(1,y+3,49-i%2),
-                        new(4,3,4),i%2==0?claro:roxo);
-                }
+                Faixa(41,4,4,-11,10,2,roxo);
+                Faixa(45,4,3,-10,9,2,claro);
+                Pintar(-2,-7,49,4,5,1,brilho);
+                Pintar(-2,1,49,4,4,1,brilho);
             }
             else
             {
-                Mecha(new(4,-1,46),new(-6,-3,50),new(-13,-4,39),new(4,5,3),roxo);
-                Mecha(new(4,-3,46),new(-5,-6,49),new(-12,-8,38),new(4,4,3),claro);
-                Mecha(new(4,-5,46),new(11,-5,45),new(13,-8,36),new(3,4,3),roxo);
-                Mecha(new(3,-7,44),new(10,-10,44),new(11,-10,36),new(3,3,3),claro);
-                Mecha(new(3,-7,45),new(-4,-11,44),new(-10,-11,37),new(4,3,3),roxo);
-                Mecha(new(4,-8,44),new(0,-11,42),new(-2,-11,37),new(3,2.5f,3),claro);
-                Mecha(new(3,-2,47),new(-2,-2,51),new(-6,-1,49),new(2,2,2),brilho);
+                // Franja escalonada da risca à esquerda do rosto.
+                Pintar(-11,-11,40,10,3,4,medio,1);
+                Pintar(-12,-11,39,5,3,3,roxo,1);
+                Pintar(-limite,-10,38,limite-10,3,3,claro,1);
+                Pintar(-9,-11,42,12,4,3,roxo,1);
+                Pintar(-5,-10,44,10,4,2,claro,1);
+                Pintar(-7,-12,39,5,3,3,roxo,1);
+                Pintar(-5,-12,38,3,3,2,medio);
+                Pintar(-5,-12,40,6,3,3,claro,1);
+                Pintar(-2,-12,42,6,4,2,claro,1);
+                Pintar(1,-11,43,6,4,2,roxo,1);
+                Pintar(6,-10,41,5,3,3,medio,1);
+                Pintar(9,-11,39,3,3,3,roxo,1);
+                Pintar(-4,-2,48,3,3,2,claro);
+                Pintar(-6,-2,49,3,2,1,brilho);
             }
-            Mecha(new(4,7,44),new(0,13,39),new(-6,11,32),new(3.6f,2.1f,4),roxo);
-            Mecha(new(7,7,43),new(10,12,38),new(5,11,31),new(3,2,4),medio);
-            Mecha(new(-4,7,44),new(-10,11,39),new(-9,10,34),new(3,2,4),medio);
-            if(!Crista)
+            if(Usar(AjusteD.Topo))
             {
-                Mecha(new(4,1,47),new(9,4,50),new(11,7,42),new(3,3,2),claro);
-                Mecha(new(3,1,48),new(-3,6,50),new(-8,8,44),new(3,3,2),roxo);
+                Pintar(-5,-3,49,6,5,2,roxo,1);
+                Pintar(-7,-2,51,4,2,1,brilho);
             }
             if(Barba)
             {
@@ -189,12 +218,14 @@ internal sealed class ModeloD
         {
             foreach(int lado in new[]{-1,1})
             {
-                Pintar(-3,-4,0,6,9,5,tecido,1);
-                Pintar(-3,-4,0,6,9,1,PaletaD.Manga,1);
+                int extra=Usar(AjusteD.Ombros)?1:0;
+                int inicio=lado<0?-3-extra:-3;
+                Pintar(inicio,-4,0,6+extra,9,5,tecido,1);
+                Pintar(inicio,-4,0,6+extra,9,1,PaletaD.Manga,1);
                 Pintar(-2,-3,5,4,7,1,PaletaD.Ombro,1);
                 Montar($"Manga{lado}",new(lado*13,20,0),lado*24);
                 // O centro do punho serve de pivô.
-                Pintar(-3,-3,0,6,6,6,pele,1);
+                Pintar(-3,-3,0,6,6,6,pele,Usar(AjusteD.Punhos)?0:1);
                 Pintar(-1,-3,1,2,2,2,PaletaD.Punho);
                 Pintar(lado<0?1:-3,-3,2,2,2,3,PaletaD.Polegar);
                 Montar($"Mao{lado}",new(lado*AberturaMaos,10,5),lado*InclinacaoMaos);
