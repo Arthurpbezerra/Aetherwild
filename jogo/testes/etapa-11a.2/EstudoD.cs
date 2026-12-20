@@ -46,7 +46,7 @@ public partial class EstudoD : Node
             var atual=cena.Personagem.Raiz;
             foreach(var osso in atual.GetChild(0).GetChildren())
                 osso.GetChild<MeshInstance3D>(0).Layers=2;
-            modelo=new Cubetuzas.Figuras.ModeloD{Crista=Crista,Cabelo=Cabelo,Tunica=Tunica,Mochila=Mochila,Espada=Espada,
+            modelo=new Cubetuzas.Figuras.ModeloD{Crista=Crista,Paleta=new(){Cabelo=Cabelo,Tunica=Tunica},Mochila=Mochila,Espada=Espada,
                 AberturaMaos=AberturaMaos,InclinacaoMaos=InclinacaoMaos}.Criar(true);
             AddChild(modelo);
             var cam=GetViewport().GetCamera3D()!;

@@ -1,4 +1,4 @@
-# Cubetuzas · etapas 0 a 11d.1
+# Cubetuzas · etapas 0 a 11e
 
 Pasta `jogo/`. Ambiente validado em Windows x64 com Godot 4.6.1.stable.mono.official.14d19694e, Godot.NET.Sdk 4.6.1, .NET SDK 8.0.206 e alvo net8.0. Sessão local de desktop para diagnóstico. As hipóteses de gameplay permanecem abertas.
 
@@ -330,10 +330,14 @@ No F5, caminhe com WASD, pare e pule com Espaço. Passada.cs calcula os arcos e 
 
 O F5 mantém Terreno.tscn. Pressione 5 para visitar a margem e ande em direção à câmera com S. A comparação automática gira a figura parada para a câmera e mede os vértices projetados em 900 × 600. A pasta antes guarda o controle da 11d.
 
-Com o ambiente da etapa 0 em jogo, reproduza [TesteAnimacao](TesteAnimacao.cs). A captura atual grava em etapa-11d.1 e as imagens de 7 são históricas.
+## Etapa 11e — Peças e encaixes
+
+[ModeloD](Figuras/ModeloD.cs) monta cabeça, roupa, pernas, mangas, mãos e mochila. [PaletaD](Figuras/PaletaD.cs) fornece as cores. [Passada](Figuras/Passada.cs) calcula o movimento e [Avatar](Figuras/Avatar.cs) o aplica aos nove pivôs. As variantes de teste usam três paletas, franja ou crista e presença ou ausência de barba curta. O F5 mantém a figura padrão. Consulte as [convenções dos encaixes](../docs/ARQUITETURA.md).
+
+Com o ambiente da etapa 0 em jogo, reproduza [TesteAnimacao](TesteAnimacao.cs). A captura atual grava em etapa-11e e as imagens de 7 são históricas.
 
 ```powershell
-$dir="$PWD\testes\etapa-11d.1"
+$dir="$PWD\testes\etapa-11e"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 dotnet build --no-restore -p:UseSharedCompilation=false
 if($LASTEXITCODE -ne 0){exit 1}

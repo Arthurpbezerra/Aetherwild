@@ -1,10 +1,10 @@
 # Estado atual
 
-**Fases A e B concluídas. Etapas 0 a 11 aprovadas.** [Projeto e comandos](../jogo/PROJETO.md). Godot 4.6.1 .NET e SDK .NET 8.0.206.
+**Fases A, B e B.1 concluídas. Etapas 0 a 11 aprovadas.** [Projeto e comandos](../jogo/PROJETO.md). Godot 4.6.1 .NET e SDK .NET 8.0.206.
 
 F5 abre a exploração com o Modelo D em terceira pessoa com repouso e caminhada. V alterna a perspectiva. Use 1, 2 ou 3 para inspecionar e 4 para voltar. A janela acompanha a exploração. A cabeça da [fase B](etapas/B.md) está disponível em TesteCabeca.tscn com F6. A figura completa está em TesteFigura.tscn com F6. A exploração inclui floresta sintética com três espécies, pedras, tufos e arbustos. TesteArvores.tscn compara as três formas com F6. Use 5 para ir à margem do lago artificial e R para voltar ao início. Fase C ainda não iniciada.
 
-**11d.1 validada.** O autor escolheu o Modelo D. [Anatomia](../jogo/testes/etapa-11b/regua.png). [Rosto e cabelo](../jogo/testes/etapa-11c/regua.png). [Mãos em movimento](../jogo/testes/etapa-11d/degraus-salto.png). [Rosto restaurado no F5](../jogo/testes/etapa-11d.1/lago-frente.png). Próxima etapa sob solicitação, 11e.
+**11e validada.** O autor escolheu o Modelo D. [Anatomia](../jogo/testes/etapa-11b/regua.png). [Rosto e cabelo](../jogo/testes/etapa-11c/regua.png). [Mãos em movimento](../jogo/testes/etapa-11d/degraus-salto.png). [Rosto restaurado no F5](../jogo/testes/etapa-11d.1/lago-frente.png). [Referência da fase C](../jogo/testes/etapa-11e/regua.png). Próxima etapa sob solicitação, 12a.
 
 Planejamento da [fase D](etapas/D.md) atualizado. A criação prevê seis modelos editáveis em 18a, criação manual ou por modelo em 18b e escolha independente de classe em 18c. Implementação pendente.
 
@@ -34,3 +34,4 @@ Ao encerrar uma etapa, atualizar o resumo acima e acrescentar uma linha. Incluir
 | 11c | Rosto e cabelo do Modelo D | [Dados](../jogo/testes/etapa-11c/dados.log) | Recorte, brilhos, paletas, exploração e regressões passaram | 11d sob solicitação |
 | 11d | Mãos independentes no F5 | [Dados](../jogo/testes/etapa-11d/dados.log) | Piso, degraus, salto, pouso, colisões e fluxo rápido passaram | 11d.1 sob solicitação |
 | 11d.1 | Rosto e franja da 11b | [Comparação](../jogo/testes/etapa-11d.1/captura.log) | Proporções, paletas, mãos, colisões e câmeras validadas | 11e sob solicitação |
+| 11e | Modelo D modular e três encaixes | [Marcadores](../jogo/testes/etapa-11e/encaixes.png) | 12 combinações na 6b e no Modelo D, movimento, exploração e regressões passaram | 12a sob solicitação |

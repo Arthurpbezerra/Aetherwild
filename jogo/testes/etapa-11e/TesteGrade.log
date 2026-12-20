@@ -1,0 +1,11 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+PASS vazio: 0 faces
+PASS isolado: 6 faces
+PASS tons por direção
+PASS adjacentes de cores distintas: 10 faces
+PASS 2³: 24 faces
+PASS 12³: 864 faces
+PASS quatro níveis de oclusão
+PASS oclusão localizada nos vértices da quina
+PASS amostra determinística: 1104 faces

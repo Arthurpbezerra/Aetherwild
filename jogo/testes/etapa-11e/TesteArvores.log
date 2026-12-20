@@ -1,0 +1,27 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+Carvalho #0 40.5313 ms 293 segmentos
+Carvalho #1 15.5746 ms 293 segmentos
+Carvalho #2 21.1680 ms 293 segmentos
+Carvalho #3 10.4294 ms 293 segmentos
+Carvalho #4 18.2692 ms 293 segmentos
+Carvalho #5 12.2558 ms 293 segmentos
+Carvalho seed=42 altura=21 folhas=2147 madeira=670 larguras=19/22/19 níveis=1/7/28/84/168 segmentos=293 visitas=30992
+Carvalho seed=73 altura=18 folhas=1379 madeira=537 larguras=14/20/18 níveis=1/7/28/84/168 segmentos=293 visitas=21595
+Pinheiro #0 5.4099 ms 42 segmentos
+Pinheiro #1 4.0903 ms 42 segmentos
+Pinheiro #2 3.8896 ms 42 segmentos
+Pinheiro #3 5.4062 ms 42 segmentos
+Pinheiro #4 3.8945 ms 42 segmentos
+Pinheiro #5 3.9278 ms 42 segmentos
+Pinheiro seed=42 altura=33 folhas=1337 madeira=211 larguras=22/17/9 níveis=1/36 segmentos=42 visitas=7404
+Pinheiro seed=73 altura=29 folhas=1152 madeira=178 larguras=20/17/9 níveis=1/31 segmentos=37 visitas=6655
+Morta #0 2.1258 ms 61 segmentos
+Morta #1 0.8938 ms 61 segmentos
+Morta #2 0.8863 ms 61 segmentos
+Morta #3 0.8693 ms 61 segmentos
+Morta #4 0.8861 ms 61 segmentos
+Morta #5 0.8901 ms 61 segmentos
+Morta seed=42 altura=18 folhas=0 madeira=396 larguras=0/0/0 níveis=1/3/7/17 segmentos=61 visitas=2073
+Morta seed=73 altura=16 folhas=0 madeira=297 larguras=0/0/0 níveis=1/3/6/16 segmentos=57 visitas=2008
+PASS três topologias e duas sementes

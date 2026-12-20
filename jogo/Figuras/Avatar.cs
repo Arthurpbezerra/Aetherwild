@@ -14,12 +14,23 @@ internal sealed class Avatar
 
     private readonly bool legado;
 
-    public Avatar(bool anterior=false)
+    public Marker3D EmpunhaduraD {get; private set;}=null!;
+    public Marker3D EmpunhaduraE {get; private set;}=null!;
+    public Marker3D Costas {get; private set;}=null!;
+
+    private Marker3D Encaixar(Osso osso,string nome,Vector3 origem,Basis eixos)
+    {
+        var ponto=new Marker3D{Name=nome,Transform=new Transform3D(eixos,origem)};
+        this[osso].AddChild(ponto);
+        return ponto;
+    }
+
+    public Avatar(bool anterior=false,ModeloD? visual=null)
     {
         legado=anterior;
         if(!anterior)
         {
-            MontarD();
+            MontarD(visual??new());
             Aplicar();
             return;
         }
@@ -44,11 +55,11 @@ internal sealed class Avatar
         Aplicar();
     }
 
-    private void MontarD()
+    private void MontarD(ModeloD modelo)
     {
         var escala=new Node3D { Scale=Vector3.One*(float)Escalas.VoxelFigura };
         Raiz.AddChild(escala);
-        var partes=new ModeloD().Criar();
+        var partes=modelo.Criar();
         void Vincular(Osso id,Vector3 pivo,params string[] nomes)
         {
             var osso=new Node3D{Name=id.ToString(),Position=pivo};
@@ -75,6 +86,11 @@ internal sealed class Avatar
             var centro=punho.Transform*(Vector3.Up*3);
             Vincular(lado<0?Osso.MaoD:Osso.MaoE,centro,punho.Name);
         }
+        // Eixos do punho sem a escala de meia célula. +Y acompanha o cabo.
+        Basis Eixos(Osso id)=>this[id].GetChild<Node3D>(0).Basis.Orthonormalized();
+        EmpunhaduraD=Encaixar(Osso.MaoD,"EmpunhaduraD",Vector3.Zero,Eixos(Osso.MaoD));
+        EmpunhaduraE=Encaixar(Osso.MaoE,"EmpunhaduraE",Vector3.Zero,Eixos(Osso.MaoE));
+        Costas=Encaixar(Osso.Peito,"Costas",new(0,1.5f,-7),Basis.Identity);
         partes.Free();
     }
 

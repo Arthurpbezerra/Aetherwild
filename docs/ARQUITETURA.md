@@ -37,3 +37,15 @@ Guardar a aparência editável e o identificador de classe em campos independent
 ## Limites de dependência
 
 O terreno fornece dados para renderização e colisão. A simulação nunca consulta a cena para decidir o conteúdo de uma célula. A figura usa volumes menores e pivôs próprios, compartilhando somente as rotinas de malha compatíveis. Manter o formato de entrada separado da união para permitir um editor de modelos originais no futuro.
+
+## Modelo D — encaixes de 11e
+
+O Avatar jogável expõe três Marker3D filhos dos pivôs animados. Uma unidade local vale um voxel de figura (1/11 de bloco). Use o sistema de coordenadas do boneco no Godot, com +Y para cima, +Z para a frente e +X para a esquerda do personagem. A malha tem duas células por voxel. O marcador herda a escala do pivô sem aplicar novamente o fator 1/2 da malha.
+
+| Marcador | Pai | Origem relativa ao pai | Orientação de repouso |
+|---|---|---|---|
+| EmpunhaduraD | MaoD | (0, 0, 0) | −17° em Z |
+| EmpunhaduraE | MaoE | (0, 0, 0) | +17° em Z |
+| Costas | Peito | X = 0, Y = 1,5, Z = −7 | Eixos do peito |
+
+O pivô de cada mão coincide com o centro do punho. O eixo +Y local aponta ao longo do cabo e −Z indica o lado da marca transversal no teste. A orientação deriva da inclinação de cada punho. O pivô Peito fica 8 voxels acima das solas em repouso. Costas fica 1,5 voxel acima dele e 7 para trás, na face externa da mochila. Um acessório deve crescer para −Z. Para uma peça futura, alinhar a origem ao ponto de contato e usar a transformação local do marcador. Os marcadores não desenham geometria no F5.

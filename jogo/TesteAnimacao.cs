@@ -90,7 +90,7 @@ public partial class TesteAnimacao : Node3D
     {
         await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
         using var img=GetViewport().GetTexture().GetImage();
-        var dir=ProjectSettings.GlobalizePath("res://testes/etapa-11d.1/");
+        var dir=ProjectSettings.GlobalizePath("res://testes/etapa-11e/");
         System.IO.Directory.CreateDirectory(dir);
         Verificar(img.SavePng(dir+nome+".png")==Error.Ok,nome);
         GD.Print($"PASS {nome}");
@@ -113,6 +113,7 @@ public partial class TesteAnimacao : Node3D
             var d=a[Osso.MaoD].Position;
             var e=a[Osso.MaoE].Position;
             a.Avancar(delta,corpo.NoChao,Dt);
+            Encaixes(a);
             var direita=Limites(a,Osso.MaoD);
             var esquerda=Limites(a,Osso.MaoE);
             var torso=Limites(a,Osso.Peito);
@@ -179,7 +180,62 @@ public partial class TesteAnimacao : Node3D
             poses[i].Raiz.Rotation=new Vector3(0,.68f,0);
         }
         await Foto("degraus-salto");
+        for(int i=0;i<8;i++)
+        {
+            var a=poses[i];
+            if(i>=4) a.Raiz.RotateY(Mathf.Pi);
+            Encaixes(a);
+            Marcar(a.EmpunhaduraD,Colors.Orange);
+            Marcar(a.EmpunhaduraE,Colors.Cyan);
+            Marcar(a.Costas,Colors.Lime);
+        }
+        await Foto("encaixes");
         painel.Free();
+    }
+
+    private static void Marcar(Marker3D p,Color cor)
+    {
+        var material=new StandardMaterial3D{AlbedoColor=cor,ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded};
+        p.AddChild(new MeshInstance3D{Mesh=new BoxMesh{Size=new(.5f,7,.5f)},MaterialOverride=material});
+        p.AddChild(new MeshInstance3D{Mesh=new BoxMesh{Size=new(.6f,.6f,2)},Position=new(0,3,-1),MaterialOverride=material});
+    }
+
+    private static void Encaixes(Avatar a)
+    {
+        void Conferir(Marker3D p,Osso osso,Vector3 pos,float graus)
+        {
+            var esperado=a[osso].GlobalTransform*new Transform3D(
+                new Basis(Vector3.Back,Mathf.DegToRad(graus)),pos);
+            Verificar(p.GetParent()==a[osso] && p.GlobalTransform.IsEqualApprox(esperado),p.Name);
+        }
+        Conferir(a.EmpunhaduraD,Osso.MaoD,Vector3.Zero,-17);
+        Conferir(a.EmpunhaduraE,Osso.MaoE,Vector3.Zero,17);
+        Conferir(a.Costas,Osso.Peito,new(0,1.5f,-7),0);
+    }
+
+    private void Combinacoes()
+    {
+        PaletaD[] paletas={new(),new(){Pele=new("985538"),Cabelo=new("DB952A"),Tunica=new("673CA5")},
+            new(){Pele=new("C68256"),Cabelo=new("292338"),Tunica=new("488544")}};
+        var variantes=new System.Collections.Generic.HashSet<string>();
+        foreach(var paleta in paletas)
+        for(int i=0;i<4;i++)
+        {
+            var modelo=new ModeloD{Paleta=paleta,Crista=(i&2)!=0,Barba=(i&1)!=0};
+            var a=new Avatar(visual:modelo);
+            AddChild(a.Raiz);
+            var malha=a[Osso.Cabeca].GetChild<Node3D>(0).GetChild<MeshInstance3D>(0).Mesh;
+            var dados=malha.SurfaceGetArrays(0);
+            var vertices=dados[(int)Mesh.ArrayType.Vertex].AsVector3Array();
+            var cores=dados[(int)Mesh.ArrayType.Color].AsColorArray();
+            variantes.Add($"{vertices.Length}/{cores.Sum(c=>c.R+c.G+c.B)}");
+            Verificar(Limites(a,Osso.Cabeca).End.Y==25,"Altura das variantes");
+            a.Avancar(V.UnitX*.1f,true,Dt);
+            Encaixes(a);
+            a.Raiz.Free();
+        }
+        Verificar(variantes.Count==12,"Variantes repetidas");
+        GD.Print("PASS 12 combinações D com três encaixes");
     }
 
     private static void Rosto()
@@ -212,8 +268,8 @@ public partial class TesteAnimacao : Node3D
                 return pontos;
             }
             var a=Amostra(new());
-            var b=Amostra(new(){Pele=new("985538")});
-            var c=Amostra(new(){Cabelo=new("DB952A")});
+            var b=Amostra(new(){Paleta=new(){Pele=new("985538")}});
+            var c=Amostra(new(){Paleta=new(){Cabelo=new("DB952A")}});
             Verificar(a[0]!=b[0] && a.Skip(1).SequenceEqual(b.Skip(1)) &&
                 a[0]==c[0] && a[1]!=c[1] && a[2]==c[2] && a[3]!=c[3],"Paletas D");
             GD.Print($"PASS recorte, brilhos e paletas D crista={crista}");
@@ -259,6 +315,7 @@ public partial class TesteAnimacao : Node3D
             var a=new Avatar();
             AddChild(a.Raiz);
             Rosto();
+            Combinacoes();
             Anatomia(a);
             Ciclo(a);
             a.Raiz.Free();
@@ -268,6 +325,7 @@ public partial class TesteAnimacao : Node3D
             cena.Semente=42;
             AddChild(cena);
             var prova=new Avatar();
+            AddChild(prova.Raiz);
             Percurso(prova,cena,320);
             prova.Raiz.Free();
             if(render)
@@ -322,7 +380,7 @@ public partial class TesteAnimacao : Node3D
                 }
                 painel.FillRect(new Rect2I(8,25,2,250),new Color("527283"));
                 foreach(int h in new[]{0,11,22,25}) painel.FillRect(new Rect2I(8,274-h*10,10,2),new Color("eec271"));
-                Verificar(painel.SavePng("res://testes/etapa-11d.1/regua.png")==Error.Ok,"Régua");
+                Verificar(painel.SavePng("res://testes/etapa-11e/regua.png")==Error.Ok,"Régua");
                 cam.CullMask=0xfffff;
                 cam.Environment=ambiente;
                 cam.SetPerspective(75,.05f,4000);
