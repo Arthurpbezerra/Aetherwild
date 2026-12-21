@@ -58,7 +58,7 @@ public partial class TesteAnimacao : Node3D
             bool esquerdo=m.Fase>=.5f;
             var pe=m.Pe(esquerdo);
             Verificar(pe.Y==0 && m.Pe(!esquerdo).Y>=0,"Apoio");
-            if(i>48 && i%24!=0 && (i-1)%24!=0)
+            if(i>48 && i%16!=0 && (i-1)%16!=0)
                 Verificar(Math.Abs(pe.Z-anterior.Z+.5f)<.001f,"Deslizamento no plano");
             anterior=pe;
             foreach(bool esq in new[]{true,false})
@@ -68,7 +68,7 @@ public partial class TesteAnimacao : Node3D
                 var perna=a[esq?Osso.PeE:Osso.PeD];
                 Verificar(Math.Abs(perna.Position.Y-2-m.Pe(esq).Y)<.001f,"Tornozelo");
             }
-            Verificar(Math.Abs(a[Osso.Cabeca].Position.Y-a[Osso.Peito].Position.Y-5)<.001f,"Pescoço");
+            Verificar(a[Osso.Cabeca].Position.DistanceTo(a[Osso.Peito].Transform*(Vector3.Up*5))<.001f,"Pescoço");
         }
         for(int i=0;i<12;i++)
         {
@@ -107,7 +107,7 @@ public partial class TesteAnimacao : Node3D
         for(int i=1;i<=fim;i++)
         {
             var origem=corpo.Posicao;
-            corpo.Avancar(i<=190?D.UnitX:D.Zero,i==211,Dt);
+            corpo.Avancar(i<=190?D.UnitX:D.Zero,i==211,Dt,6);
             var delta=corpo.Posicao-origem;
             if(corpo.NoChao && delta.Z>.8f) degraus++;
             var d=a[Osso.MaoD].Position;
@@ -342,7 +342,7 @@ public partial class TesteAnimacao : Node3D
             a.Raiz.Free();
 
             var cena=GD.Load<PackedScene>("res://Terreno.tscn").Instantiate<Terreno>();
-            cena.Automatico=true;
+            cena.Historico=true; cena.Automatico=true;
             cena.Semente=42;
             AddChild(cena);
             var prova=new Avatar();

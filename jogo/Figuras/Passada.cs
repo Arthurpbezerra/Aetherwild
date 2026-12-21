@@ -6,7 +6,9 @@ namespace Cubetuzas.Figuras;
 // Deslocamento em voxels de figura. Y é a elevação e Z aponta para a frente do modelo.
 public sealed class Passada
 {
-    public const float Ciclo=24;
+    public const float Ciclo=16, CicloCorrida=22;
+    public float Corrida { get; private set; }
+    public float Comprimento=>Ciclo+(CicloCorrida-Ciclo)*Corrida;
     public float Fase { get; private set; }
     public float Peso { get; private set; }
     public float Tempo { get; private set; }
@@ -34,19 +36,20 @@ public sealed class Passada
         float passo=lado*MathF.Cos(Fase*MathF.Tau)*Peso;
         float respirar=MathF.Sin(Tempo*MathF.Tau/3)*(1-Peso);
         float arco=passo*passo;
-        var delta=gesto+new Vector3(.24f*arco,.43f*arco+.08f*respirar,
-            2.55f*passo+.12f*respirar);
+        var delta=gesto+new Vector3(.24f*arco,(.38f+.44f*Corrida)*arco+.08f*respirar,
+            (1.9f+1.35f*Corrida)*passo+.12f*respirar);
         delta.X*=lado;
         return delta;
     }
 
-    public void Avancar(float distancia,bool noChao,float dt,float dz=0)
+    public void Avancar(float distancia,bool noChao,float dt,float dz=0,float corrida=0)
     {
         Salto(dz,noChao,dt);
         Tempo=(Tempo+dt)%3;
         bool andando=noChao && distancia>.00001f;
         Peso=Math.Clamp(Peso+(andando ? 1 : -1)*dt/.18f,0,1);
-        if(andando) Fase=(Fase+distancia/(float)Escalas.VoxelFigura/Ciclo)%1;
+        Corrida=Math.Clamp(Corrida+Math.Clamp((andando?corrida:0)-Corrida,-6*dt,6*dt),0,1);
+        if(andando) Fase=(Fase+distancia/(float)Escalas.VoxelFigura/Comprimento)%1;
         if(Peso==0) Fase=0;
     }
 
@@ -54,10 +57,11 @@ public sealed class Passada
     {
         float t=(Fase+(esquerdo ? .5f:0))%1;
         // O pé apoiado compensa exatamente o avanço da raiz em piso plano.
-        if(t<.5f) return new Vector3(0,0,Ciclo*(.25f-t)*Peso);
-        float u=t*2-1;
+        float apoio=.5f-.14f*Corrida;
+        if(t<apoio) return new Vector3(0,0,Comprimento*(apoio*.5f-t)*Peso);
+        float u=(t-apoio)/(1-apoio);
         float curva=u*u*(3-2*u);
         float arco=MathF.Sin(MathF.PI*u);
-        return new Vector3(0,1.55f*arco*arco,Ciclo*(-.25f-.5f*u+curva))*Peso;
+        return new Vector3(0,(1.45f+.9f*Corrida)*arco*arco,Comprimento*(apoio*.5f-t+curva))*Peso;
     }
 }

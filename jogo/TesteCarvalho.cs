@@ -178,7 +178,7 @@ public partial class TesteCarvalho : Node3D
             foreach(var modelo in modelos) modelo.Free();
             camera.Free();
             var cena=GD.Load<PackedScene>("res://Terreno.tscn").Instantiate<Terreno>();
-            cena.Automatico=true;
+            cena.Historico=true; cena.Automatico=true;
             cena.Semente=42;
             AddChild(cena);
             await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);

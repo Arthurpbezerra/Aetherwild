@@ -1,0 +1,54 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+primeira=47.138 ms
+litoral primeira=2.943 ms
+lagos primeira=47.439 ms
+drenagem primeira=9.380 ms
+rios primeira=3.939 ms
+clima primeira=62.419 ms
+mapa frio=244.549 ms
+v=1 seed=21 células=65536 min=0.000 média=62.311 max=120.940
+mediana5=33.655 ms pico=158318592 bytes
+SHA256=7D7E9F5707BB3EE8B4362A9907AA7578FEC79FD0C615ADD78F2DD1C43EC6E1CC
+PASS dimensões, intervalos, repetição, ordem inversa e semente distinta
+PASS ilha, bacia interna, costa, nível 48, diagonal e canal
+litoral mediana5=1.302 ms
+interior=45140 costa=1159 oceano=18464 depressão=773
+PASS litoral SHA256=2EDED3080337654E9C95B6BA95EB1E10D21CF5C9A5028F746FA95120E0F79FDA
+PASS planalto, bacia fechada e empate estável
+PASS bacias encadeadas, soleira rebaixada e saída comum
+lagos=733 células=6702 maior=703 mediana5=68.127 ms pico=158347264
+PASS lagos SHA256=0439D5E51F185D263C2AD1B9CA33858F66FDB2358B5E5FBA6A4F1D36C292C615
+PASS caminhos=81 ciclos=0 máximo=4 contribuição=81 oceano=0 borda=81
+PASS caminhos=81 ciclos=0 máximo=4 contribuição=81 oceano=0 borda=81
+PASS caminhos=81 ciclos=0 máximo=8 contribuição=80 oceano=32 borda=48
+PASS caminhos=81 ciclos=0 máximo=4 contribuição=80 oceano=0 borda=80
+PASS caminhos=81 ciclos=0 máximo=0 contribuição=0 oceano=0 borda=0
+PASS planalto, bacia, encadeamento, nível do mar e oceano integral
+PASS caminhos=65536 ciclos=0 máximo=304 contribuição=47072 oceano=42246 borda=4826
+drenagem mediana5=7.617 ms pico=158347264 bytes
+PASS drenagem SHA256=734EF0BB1D3C00200AD0639E43843EA7AEC02A0412B619001EE47B186C1D1D09
+PASS confluência sintética, soma e foz no mar
+PASS canais=2552 nascentes=153 confluências=46 saídasDeLago=301 fozMar=66 fozLago=325 borda=12
+PASS nascente=(76,142) destino=(48,133) Oceano trechos=37
+rios mediana5=3.309 ms pico=158347264 bytes
+PASS rios SHA256=06281B8DA4BCC1B658BDCBD43DEDA09BCEEB0A883B9B08147625CEB53055B259
+PASS clima empates constante altitude evaporação=7185 T=-0.696..0.931 U=0.142..0.855
+clima mediana5=80.936 ms pico=163987456 bytes
+PASS clima SHA256=2A36DDDA0570E29ADB2C38FA5DBEA53616D9357EB294A7BAE7C02C2014C45AB2
+altas=18421 nevePrioritaria=4492 caosBaixo=2559 densas=1161 montanha=10209
+terra=37818 (57.71 %) água=27718 (42.29 %)
+Oceano 18464 (28.17 %)
+Lago 6702 (10.23 %)
+Rio 2552 (3.89 %)
+Neve 4492 (11.88 %)
+Montanha 10209 (27.00 %)
+Deserto 1786 (4.72 %)
+Selva 1402 (3.71 %)
+Savana 5898 (15.60 %)
+Taiga 1969 (5.21 %)
+Floresta 8689 (22.98 %)
+Grama 3373 (8.92 %)
+PASS 11 casos sintéticos, água e vegetação. Rede=10208 blocos nominais
+mapa completo mediana5=190.157 ms pico=198598656 bytes
+PASS biomas SHA256=FF48931752CD894C9385DF10483BC88DFA82BEC5A7492B0A7FAF22D45150D3FF

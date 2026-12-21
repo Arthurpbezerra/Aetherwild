@@ -49,3 +49,94 @@ O Avatar jogável expõe três Marker3D filhos dos pivôs animados. Uma unidade 
 | Costas | Peito | X = 0, Y = 1,5, Z = −7 | Eixos do peito |
 
 O pivô de cada mão coincide com o centro do punho. O eixo +Y local aponta ao longo do cabo e −Z indica o lado da marca transversal no teste. A orientação deriva da inclinação de cada punho. O pivô Peito fica 8 voxels acima das solas em repouso. Costas fica 1,5 voxel acima dele e 7 para trás, na face externa da mochila. Um acessório deve crescer para −Z. Para uma peça futura, alinhar a origem ao ponto de contato e usar a transformação local do marcador. Os marcadores não desenham geometria no F5.
+
+## Continentes v1 — 12a
+
+Continentes recebe uma semente inteira e expõe uma grade de 256² células por índice (x,y) e por ReadOnlySpan, com X variando mais rápido. São quatro float por célula, totalizando 1 MiB de dados. O gerador usa apenas C# e o ruído de valor de Relevo, sem consultar as colunas provisórias.
+
+1. Girar os eixos de amostragem com (4x+3y, 4y−3x) e multiplicar as escalas por cinco. Combinar cinco oitavas nos domínios 301–305 e aplicar a queda radial para obter Base em blocos. Esse campo intermediário admite valores negativos.
+2. Compor Caos em [0,1] nos domínios 306–307 e Morros em [−1,1] nos domínios 308–310.
+3. Somar à base a contribuição dos morros e do detalhe fino do domínio 311, modulados pelo caos. Limitar Altitude a [0,159] antes de converter para float. O nível 48 serve de referência.
+4. Para comparar execuções, calcular SHA-256 das células em ordem linear, cada uma com Base, Caos, Morros e Altitude em IEEE 754 de 32 bits, little-endian. Registrar versão e semente junto ao hash.
+
+## Litoral — 12b
+
+Litoral lê a altitude contínua de Continentes e guarda uma zona por célula em um byte, na mesma ordem linear. A busca parte de todas as células da borda com altitude estritamente menor que Escalas.Mar. Propaga o oceano apenas pelos quatro lados entre células abaixo do nível. As demais células abaixo do nível são depressões internas. Entre as células com altura maior ou igual a 48, as que compartilham lado com o oceano são costa e as demais são interior. Cada célula oceânica entra uma vez na fila. A grade 256² ocupa 64 KiB e a fila temporária 256 KiB. O hash do litoral usa os bytes Interior 0, Costa 1, Oceano 2 e Depressão 3, com X variando mais rápido.
+
+## Lagos — 13a
+
+Lagos recebe a grade continental e o litoral correspondente. A fila de prioridade começa pelo oceano no nível 48 e pelas células secas do perímetro na cota do terreno. Processa primeiro a menor altura disponível, com desempate pelo índice linear. Ao encontrar terreno ainda não visitado abaixo da soleira, inunda por quatro lados a componente estritamente inferior a essa cota. Reinsere a soleira para permitir outras bacias com a mesma saída. Ordem local de visita X−, X+, Y−, Y+.
+
+O terreno original permanece intacto. Ids usa −1 fora dos lagos e índices de Bacias nas células inundadas. Cada Bacia registra nível constante, área em células, índice da margem interna e índice da soleira adjacente. Superficie retorna nulo fora dos lagos, inclusive no oceano, definido pelo litoral. O hash usa primeiro os IDs Int32 e depois os registros na ordem de descoberta, com nível float e os três inteiros Int32 em little-endian.
+
+## Drenagem — 13b
+
+Drenagem mantém três vetores Int32 em ordem linear, sucessor, distância plana e fluxo. A altura efetiva é a superfície de cada lago, 48 no oceano e a altitude original no restante. Oceano e perímetro seco terminam com sucessor −1. Nas descidas, escolher o menor nível entre os quatro vizinhos, com desempate X−, X+, Y−, Y+. As saídas e as células com descida imediata têm distância zero.
+
+Uma busca inversa em largura parte simultaneamente dessas células em ordem linear. Em níveis iguais, a primeira visita define a distância mínima e aponta para o vizinho já visitado. Um lago só pode enviar contribuição para fora pelo par margem interna e soleira da 13a. Cada passo reduz a altura efetiva ou, em empate, a distância. O algoritmo de Kahn soma uma unidade por célula não oceânica após receber todas as entradas. Uma grade incompleta ou cíclica gera erro. O hash intercala sucessor, distância e fluxo por célula, Int32 little-endian.
+
+## 13c — Rede de rios
+
+Rios indexa os trechos por célula terrestre fora de lagos com fluxo suficiente. Trajeto segue o sucessor da drenagem até lago, oceano ou saída seca (-1). Afluentes compartilham o trecho após a confluência. Um extravasor ativo é distinguido de uma nascente.
+
+Para k = log2(fluxo / limiar), a largura em blocos é min(12, 1,5 + 1,25k) e a profundidade é min(5, 1 + 0,5k). O nível mantém a altitude original. O fundo é o nível menos a profundidade e substitui a altitude na cópia do terreno. Como o fluxo não diminui e o nível não sobe, o fundo também não sobe. O hash percorre canais em ordem de índice com BinaryWriter gravando De, Para, Largura, Fundo, Nivel, Afluentes e SaidaDeLago.
+
+## 14 — Clima
+
+[Clima](../jogo/WorldGen/Clima.cs) usa a altitude original e o fluxo acumulado. As células de oceano ficam zeradas e devem ser identificadas pelo litoral. Nas demais, os ruídos de temperatura (312–313) e umidade (314–315) misturam duas escalas com pesos 75% e 25%. A rocha usa o domínio 316. Cada campo de base, altitude e fluxo recebe postos independentes em [0,1]. O posto é a média dos índices empatados na ordenação crescente a partir de zero, dividida por N − 1. Valor único ou campo constante recebe 0,5.
+
+- T = (postoT + 2 × (1 − postoAltitude) + rocha) / 2 − 1, em [−1,1].
+- U inicial = (postoU + postoFluxo + 0,75 × 0,5) / 2,75, em [3/22, 19/22].
+- U final = U inicial × (1 − 0,5 × max(0, T − 0,4) / 0,6), limitada teoricamente a [3/44, 19/22]. O painel usa [0,1] para comparar antes e depois.
+
+O teste serializa em ordem crescente de índice fora do oceano com BinaryWriter. Cada registro contém índice Int32 e dez Single na ordem BaseT, BaseU, Rocha, PostoT, PostoU, PostoAltitude, PostoFluxo, Antes, Umidade e Temperatura.
+
+## 15 — Biomas e afinidades
+
+[Biomas](../jogo/WorldGen/Biomas.cs) mantém um Ambiente por célula. A água vem exclusivamente das máscaras de oceano, lago e canal, com densidade e pesos nulos. Em terra, a densidade multiplica umidade crescente entre 0,31 e 0,69, tolerância ao frio entre −0,65 e −0,20 e um fator espacial de 0,55 a 1. Os domínios 317 a 320 variam mata, carvalho, pinheiro e árvore morta. Os pesos relativos dependem de temperatura, umidade e densidade.
+
+A primeira regra aplicável vence. Neve exige T < −0,42 e altitude ≥ 65. Montanha exige altitude ≥ 77, caos > 0,32 e densidade < 0,6. Deserto exige T > 0,36 e U < 0,31. Selva exige T > 0,23, U > 0,58 e densidade > 0,48. Savana exige T > 0,24 e U < 0,51. Taiga exige T < −0,22 e U > 0,32. Floresta exige densidade > 0,31. O restante é grama.
+
+O hash percorre a grade com X variando primeiro. BinaryWriter grava o byte do bioma seguido por quatro Single na ordem densidade, carvalho, pinheiro e morta. Os campos anteriores mantêm hashes próprios.
+
+## 16a — Colunas do continente
+
+Terreno instancia uma fonte imutável por semente e a entrega ao Fluxo na carga inicial e nas tarefas de streaming. Cada bloco consulta os centros das células em coordenadas globais, com posição (bloco + 0,5) / 4 − 0,5 e amostras limitadas aos extremos da grade. Altitude, caos, temperatura e umidade são bilineares. O topo sólido é o piso da altitude original. A vizinhança usa a mesma função, inclusive nos cantos da margem de um voxel. Fora do mapa há ar.
+
+As regras da 15 reavaliam a superfície por bloco. A máscara costeira e o fundo marinho usam areia. Inclinações acima de 0,83 têm prioridade e expõem pedra ou rocha musgosa. Variações locais nos domínios 321 e 322 modulam rocha profunda e superfície. Materiais 78 a 95 seguem o líquido reservado 77. Três blocos de subsolo separam superfície e rocha. As grades instaladas alimentam tanto a malha quanto a colisão do Corpo.
+
+As posições de início e costa são células terrestres próximas de (99,184) e (113,154), com restrição de costa na segunda. O F6 indica as janelas de 128² blocos. O F5 move a janela de 4×4 chunks conforme o jogador caminha. As máscaras de canais e lagos permanecem no mapa global.
+
+## 16b — Volumes de água
+
+[Aguas](../jogo/WorldGen/Aguas.cs) prepara duas grades globais de bytes, nível e limite superior do leito, totalizando 2 MiB para 1024² colunas. Nível zero indica ausência de líquido. Oceano e lagos usam as máscaras e cotas da fase C. Cada célula cobre 4×4 colunas. O nível inteiro é o índice do último voxel líquido. O leito mantém a altitude interpolada quando ela já está abaixo do fundo calculado.
+
+Os trechos ligam os centros discretos (4x+1, 4y+1). A linha avança um eixo por passo. A largura, o nível e o fundo variam entre amostras. A distância ao eixo resolve sobreposições, preservando bacias e oceano. Saídas de lago ativas ligam a margem interna à soleira. Nos desníveis o leito superior desce até permitir uma face compartilhada entre colunas molhadas. A grade global também atende às consultas de margem. A malha utiliza o material 77 e o shader da etapa 11. A colisão continua no sólido.
+
+## 16b.1 — Locomoção
+
+Terreno lê Shift físico e aproxima a velocidade de 4 ou 8 blocos/s a 24 blocos/s². Corpo normaliza a direção antes de aplicar a velocidade e retém o vetor horizontal de saída durante o salto. O deslocamento efetivo após colisão alimenta a fase da animação. O ciclo varia de 16 a 22 voxels e a fração de apoio de cada pé passa de 50% a 36%. Durante o apoio em ritmo constante a bota compensa o avanço da raiz. A corrida inclui uma fase de suspensão. O balanço de mãos aumenta e o peito inclina de 2° a 10° com a cabeça presa ao eixo do tronco. O shader distribui a flexão na calça do Modelo D. Sem alteração na geometria base, na caixa de colisão ou no gerador.
+
+## 16b.2 — Órbita de terceira pessoa
+
+[Orbita](../jogo/Exploracao/Orbita.cs) mantém altura filtrada, zoom desejado e distância efetiva. A altura dos pés passa por dois filtros exponenciais em série com taxa de 22 por segundo e atraso máximo de 1,02 bloco. Reposicionar reinicializa os filtros. O pivô fica 1,25 bloco acima dessa altura. Na primeira pessoa a altura dos olhos é limitada pelo topo do corpo na descida.
+
+O mouse define diretamente a orientação em Terreno. A direção da câmera é convertida para a grade com Z vertical. O segmento até a distância máxima é testado contra caixas dos voxels sólidos expandidas em 0,16 bloco, incluindo quinas. A menor distância de entrada limita a posição imediatamente. O retorno e o zoom usam taxa exponencial de 10 por segundo. Água não conta como sólido. Abaixo de 1,15 bloco o avatar é ocultado sem mudar de modo.
+
+## 16b.3 — Imersão e natação
+
+Corpo consulta a coluna de voxels sob o centro dos pés em coordenadas globais. Imersao é a distância entre os pés e a face superior do líquido contínuo. Nadando exige pelo menos dois voxels de profundidade e imersão de 0,35 bloco. NoChao indica contato sólido, inclusive em mergulho. A entrada em natação cancela o impulso terrestre e reduz a velocidade vertical de impacto.
+
+O controle vertical tende à imersão de 1,10 bloco em repouso. A velocidade de subida espontânea é limitada a 2,5 blocos/s e a assistida a 5. Ctrl prioriza o mergulho a 3,5 blocos/s. Os subpassos continuam consultando a caixa de colisão do personagem. A saída lateral perto da superfície verifica espaço acima do corpo e no destino. A câmera, as malhas e o gerador permanecem os da etapa anterior.
+
+## 16b.4 — Pose de natação e câmera
+
+Nado recebe o deslocamento horizontal efetivo, a velocidade vertical e o estado Nadando. A pose combina flutuação, inclinação, rotação lateral e contrarrotação da cabeça com os movimentos da figura. A mistura dura 0,25 s. A fase das pernas tem o dobro da frequência da fase das mãos. A transformação é aplicada no nó visual em torno de um pivô a 12 voxels dos pés, mantendo os encaixes e a colisão de Corpo.
+
+A imersão do jogador ajusta a distância da câmera durante o mergulho sem substituir o zoom escolhido. O voxel na posição da lente controla a mistura entre os ambientes em cerca de 0,17 s. A troca de perspectiva e os reposicionamentos sincronizam a imagem imediatamente. O filtro não recebe entrada e fica abaixo da interface.
+
+## 16c — Vegetação continental
+
+Terreno fornece a mesma instância de TerrenoContinental a Fluxo e Floresta. Os candidatos usam células globais de 12×12 com deslocamento de 2 a 9 nos domínios 201 e 202. Os domínios 323 e 324 controlam aceitação por densidade e sorteio por afinidades climáticas. A raiz requer solo vegetal seco, variação de até dois blocos a dois de distância e ausência de água nos quatro pontos cardinais a três blocos. Não há árvores em deserto, neve ou montanha. Taiga exclui carvalho e selva exclui pinheiro.
+
+O recorte inclui raízes externas em até 24 blocos, ordenadas por coordenadas. A malha usa a borda do vizinho. Apenas o ar recebe decoração. Os domínios 210 a 212 controlam os detalhes, com pedras também em solo árido e extensões apoiadas no mesmo nível. As chegadas de início, costa e rio reservam raios de 8 para raízes e 2 para centros de detalhes. Liquido.Bloqueia separa a colisão da solidez de renderização dos materiais 71 a 73. O ensaio histórico mantém as regras anteriores de distribuição.

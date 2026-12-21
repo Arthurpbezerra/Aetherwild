@@ -51,6 +51,8 @@ public sealed class Malha
 public static class Liquido
 {
     public const byte Id=77;
+    // Tufos e arbustos baixos não bloqueiam a caminhada ou a câmera.
+    public static bool Bloqueia(byte id)=>Solido(id) && id is not (71 or 72 or 73);
     public static bool Solido(byte id)=>id!=0 && id!=Id;
 }
 

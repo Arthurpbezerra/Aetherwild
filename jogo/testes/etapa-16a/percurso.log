@@ -1,0 +1,16 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+seed=42 sections=36 faces=40717 fill=34.215 mesh=251.007 upload=35.651 ms
+inicial hash=C919374C4645647E04CE9567FD6B772F683E07A8916C4F17D4B884E6BD4573B7 sections=36 faces=40717
+PASS obsoletos=2
+desenhados=14461 forçados=0
+volta=1 tempo=60002.75 frames=14461 fps=241.01 media=4.149 p95=4.225 p99=4.341 pior=9.867 acima16=0 rss=303525888 pico=309444608
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=46 sections=36 residentes=16 fila=0 fill=98.69 mesh=874.69 upload=63.12 maxUpload=2.49 movimento=419.36 finalX=397.5000 hash=C919374C4645647E04CE9567FD6B772F683E07A8916C4F17D4B884E6BD4573B7
+desenhados=14462 forçados=0
+volta=2 tempo=60001.02 frames=14462 fps=241.03 media=4.149 p95=4.220 p99=4.344 pior=6.184 acima16=0 rss=307355648 pico=313470976
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=46 sections=36 residentes=16 fila=0 fill=98.98 mesh=892.30 upload=65.60 maxUpload=3.18 movimento=408.91 finalX=397.5000 hash=C919374C4645647E04CE9567FD6B772F683E07A8916C4F17D4B884E6BD4573B7
+desenhados=14421 forçados=0
+volta=3 tempo=60002.23 frames=14421 fps=240.34 media=4.161 p95=4.250 p99=4.520 pior=28.691 acima16=4 rss=307425280 pico=313470976
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=46 sections=36 residentes=16 fila=0 fill=122.38 mesh=929.34 upload=66.61 maxUpload=6.84 movimento=404.44 finalX=397.5000 hash=C919374C4645647E04CE9567FD6B772F683E07A8916C4F17D4B884E6BD4573B7
+PASS fluxo

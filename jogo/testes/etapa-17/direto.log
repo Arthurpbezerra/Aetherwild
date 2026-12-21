@@ -1,0 +1,65 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+PASS caminhos=65536 ciclos=0 máximo=295 contribuição=41140 oceano=40212 borda=928
+PASS 0,196.039,966.477
+PASS caminhos=65536 ciclos=0 máximo=197 contribuição=32362 oceano=29472 borda=2890
+PASS 1,268.937,708.829
+PASS caminhos=65536 ciclos=0 máximo=130 contribuição=32009 oceano=30948 borda=1061
+PASS 2,154.692,450.186
+PASS caminhos=65536 ciclos=0 máximo=209 contribuição=27972 oceano=27052 borda=920
+PASS 3,154.359,685.492
+PASS caminhos=65536 ciclos=0 máximo=155 contribuição=35427 oceano=33483 borda=1944
+PASS 4,143.361,650.279
+PASS caminhos=65536 ciclos=0 máximo=257 contribuição=32582 oceano=30924 borda=1658
+PASS 5,182.799,359.467
+PASS caminhos=65536 ciclos=0 máximo=83 contribuição=24697 oceano=23960 borda=737
+PASS 6,146.231,444.286
+PASS caminhos=65536 ciclos=0 máximo=171 contribuição=38784 oceano=37910 borda=874
+PASS 7,194.657,490.910
+PASS caminhos=65536 ciclos=0 máximo=148 contribuição=35735 oceano=33376 borda=2359
+PASS 8,192.316,391.960
+PASS caminhos=65536 ciclos=0 máximo=228 contribuição=27099 oceano=25908 borda=1191
+PASS 9,137.035,469.532
+PASS caminhos=65536 ciclos=0 máximo=189 contribuição=35601 oceano=30566 borda=5035
+PASS 10,179.688,483.639
+PASS caminhos=65536 ciclos=0 máximo=202 contribuição=38266 oceano=37384 borda=882
+PASS 11,135.783,408.929
+PASS caminhos=65536 ciclos=0 máximo=247 contribuição=43983 oceano=41548 borda=2435
+PASS 12,149.435,588.331
+PASS caminhos=65536 ciclos=0 máximo=226 contribuição=35566 oceano=34785 borda=781
+PASS 13,123.731,696.421
+PASS caminhos=65536 ciclos=0 máximo=99 contribuição=23282 oceano=21806 borda=1476
+PASS 14,160.934,532.704
+PASS caminhos=65536 ciclos=0 máximo=212 contribuição=46724 oceano=41134 borda=5590
+PASS 15,158.601,1012.477
+PASS caminhos=65536 ciclos=0 máximo=148 contribuição=28947 oceano=28772 borda=175
+PASS 16,124.666,633.958
+PASS caminhos=65536 ciclos=0 máximo=224 contribuição=38754 oceano=38209 borda=545
+PASS 17,156.881,543.630
+PASS caminhos=65536 ciclos=0 máximo=231 contribuição=45443 oceano=43658 borda=1785
+PASS 18,156.288,561.371
+PASS caminhos=65536 ciclos=0 máximo=278 contribuição=38067 oceano=37140 borda=927
+PASS 19,165.512,565.740
+PASS caminhos=65536 ciclos=0 máximo=142 contribuição=33942 oceano=29773 borda=4169
+PASS 20,168.019,615.885
+PASS caminhos=65536 ciclos=0 máximo=304 contribuição=47072 oceano=42246 borda=4826
+PASS 21,147.711,686.809
+PASS caminhos=65536 ciclos=0 máximo=263 contribuição=44997 oceano=42534 borda=2463
+PASS 22,163.527,744.240
+PASS caminhos=65536 ciclos=0 máximo=138 contribuição=32514 oceano=31197 borda=1317
+Revisar composição da semente 23
+PASS 23,136.232,591.315
+PASS caminhos=65536 ciclos=0 máximo=134 contribuição=27239 oceano=26855 borda=384
+PASS 24,158.814,397.571
+PASS caminhos=65536 ciclos=0 máximo=197 contribuição=48817 oceano=40627 borda=8190
+PASS 25,183.921,832.113
+PASS caminhos=65536 ciclos=0 máximo=226 contribuição=42105 oceano=40081 borda=2024
+PASS 26,338.119,643.504
+PASS caminhos=65536 ciclos=0 máximo=161 contribuição=32122 oceano=31147 borda=975
+PASS 27,204.805,504.688
+PASS caminhos=65536 ciclos=0 máximo=167 contribuição=35950 oceano=34647 borda=1303
+PASS 28,158.925,959.760
+PASS caminhos=65536 ciclos=0 máximo=163 contribuição=36630 oceano=35195 borda=1435
+PASS 29,201.892,525.158
+pico=232333312
+PASS lote direto 30/30

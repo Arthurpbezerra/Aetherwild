@@ -287,3 +287,249 @@ Mesmo ambiente da 11e, Godot 4.6.1 .NET Debug, RTX 3060 Laptop, Compatibility, 9
 [Animação](../jogo/testes/etapa-11e.3/dados.log) com 12 combinações, 3 encaixes, 3 degraus e 16 alternâncias. Folga lateral mínima de 0,407 voxel e vão após pouso de 1,057 voxel. Apoio, salto, colisões, perspectivas, cabeça, figura, água e floresta passaram. Para 600 poses sem janela, primeira execução de 3,522 ms e mediana de cinco de 3,254 ms.
 
 Fluxo rápido sem renderização, 600 quadros por execução, dez travessias, fila vazia e hash restaurado em ambas. [Primeira](../jogo/testes/etapa-11e.3/rapido.log) com média 7,100 ms, p95 10,601, p99 17,509, pior 34,457, nove quadros acima de 16,67 ms e pico de 262.811.648 bytes. [Repetição](../jogo/testes/etapa-11e.3/repeticao.log) com média 6,905 ms, p95 7,221, p99 10,319, pior 13,252, nenhum acima do limite e pico de 246.820.864 bytes. Sem série longa de FPS renderizados.
+
+## 12a — Continentes v1
+
+Windows x64, i7-12700H, 23,7 GiB, Godot 4.6.1 .NET Debug, SDK 8.0.206. [Prancha conferida](../jogo/testes/etapa-12a/altitude-42.png) em Compatibility, RTX 3060 Laptop, 1080 × 768, VSync desativado. Escala de altitude 0–159 e barra de 256 blocos. [Comandos](../jogo/PROJETO.md).
+
+| Semente | Mínimo | Média | Máximo |
+|---|---:|---:|---:|
+| 0 | 0 | 52,524 | 107,504 |
+| 1 | 0 | 46,894 | 108,441 |
+| 2 | 0 | 48,395 | 96,953 |
+| 42 | 0 | 49,958 | 94,068 |
+
+Passaram as 65.536 células por semente, os intervalos, cinco repetições, a travessia inversa e a diferenciação entre sementes. A semente 42 produziu o mesmo SHA-256 em [dados](../jogo/testes/etapa-12a/dados.log), [captura](../jogo/testes/etapa-12a/captura.log) e [novo processo](../jogo/testes/etapa-12a/seed-42.log). Sem janela, primeira geração em 29,026 ms, mediana de cinco em 27,680 ms, pico do processo de 137.551.872 bytes. O tempo cobre apenas os campos da 12a. Diagnostico, TesteTerreno e TesteExploracao passaram. Sem classificação de oceano ou costa.
+
+## 12b — Oceano e costa
+
+Ambiente da 12a, Godot 4.6.1 .NET Debug, RTX 3060 Laptop, Compatibility, 1080 × 768. [Litoral](../jogo/testes/etapa-12b/litoral-42.png) e [altitude](../jogo/testes/etapa-12b/altitude-42.png) inspecionados. A captura exercitou o tratamento de Espaço e o retorno ao litoral. [Cena principal](../jogo/testes/etapa-12b/principal.log) executada pelo Godot. Passaram escalas, terreno e exploração.
+
+| Semente | Interior | Costa | Oceano | Depressão |
+|---|---:|---:|---:|---:|
+| 0 | 39609 | 1265 | 24396 | 266 |
+| 1 | 31325 | 1007 | 33174 | 30 |
+| 2 | 30319 | 1359 | 33527 | 331 |
+| 42 | 34942 | 1410 | 28596 | 588 |
+
+A ilha sintética de 7 × 7 manteve o centro isolado mesmo com contato diagonal e o conectou após a abertura de um canal abaixo de 48. As 49 células do caso inicial coincidiram com o esperado. Na [semente 42](../jogo/testes/etapa-12b/seed-42.log), classificação em 1,315 ms na primeira execução sem janela e mediana de 1,380 ms em cinco repetições. A [captura](../jogo/testes/etapa-12b/captura.log) repetiu o hash do litoral e preservou o hash de altitude da 12a.
+
+## 13a — Lagos e extravasores
+
+Godot 4.6.1 .NET Debug no ambiente da 12a, RTX 3060 Laptop, Compatibility, 1080 × 768. [Captura](../jogo/testes/etapa-13a/captura.log) com alternância de vistas e marcadores. Inspecionados lagos com e sem saídas, litoral e altitude. [Cena principal](../jogo/testes/etapa-13a/principal.log) iniciada pelo executável. Passaram diagnóstico, terreno, exploração e água.
+
+| Semente | Lagos | Células inundadas | Maior área em células |
+|---|---:|---:|---:|
+| 0 | 612 | 6582 | 1453 |
+| 1 | 558 | 4614 | 666 |
+| 2 | 466 | 3320 | 378 |
+| 42 | 539 | 4962 | 894 |
+
+[Testes](../jogo/testes/etapa-13a/dados.log) em grades de 9 × 9. Planalto seco, bacia fechada com nível 80 e empate estável, duas bacias encadeadas nos níveis 55 e 68, soleira rebaixada e duas bacias com saída comum. Conferidos profundidade positiva, área, nível constante, margem e saída adjacente em todos os mapas. IDs e registros iguais em cinco repetições. Na semente 42, hashes idênticos entre processos e hashes anteriores preservados. Sem janela, resolução dos lagos em 39,455 ms na primeira execução e 35,682 ms de mediana em cinco repetições. Pico do processo de 138.428.416 bytes.
+
+## 13b — Drenagem e fluxo acumulado
+
+Godot 4.6.1 .NET Debug, ambiente da 12a, RTX 3060 Laptop, Compatibility, 1080 × 768. [Fluxo](../jogo/testes/etapa-13b/fluxo-42.png) e [direções](../jogo/testes/etapa-13b/direcoes-42.png) inspecionados junto às vistas de lagos, litoral e altitude. A [cena principal](../jogo/testes/etapa-13b/principal.log) abriu pelo executável. Passaram diagnóstico, terreno, exploração, água e regressões de 12a a 13a.
+
+| Semente | Contribuição | Oceano | Borda seca | Caminho máximo em passos |
+|---|---:|---:|---:|---:|
+| 0 | 41140 | 40212 | 928 | 295 |
+| 1 | 32362 | 29472 | 2890 | 197 |
+| 2 | 32009 | 30948 | 1061 | 130 |
+| 42 | 36940 | 34728 | 2212 | 178 |
+
+[Testes](../jogo/testes/etapa-13b/dados.log) em planalto, bacia fechada, bacias encadeadas, superfície na cota do mar e oceano integral. Nas quatro sementes, o percurso direto a partir de cada uma das 65.536 células terminou no oceano ou na borda sem ciclos nem subidas. A contagem direta coincidiu com a acumulação topológica em cada célula. Todos os extravasores foram respeitados e a soma nas saídas coincidiu com a entrada.
+
+Na semente 42, os três vetores repetiram-se em cinco execuções e o hash coincidiu com o da [captura](../jogo/testes/etapa-13b/captura.log) e de [outro processo](../jogo/testes/etapa-13b/seed-42.log). Drenagem sem janela em 7,891 ms na primeira geração e 5,985 ms na mediana de cinco. Pico do processo de 140.963.840 bytes. Vetores persistentes de drenagem ocupam 768 KiB.
+
+## 13c — Rios
+
+Godot 4.6.1 .NET, Debug, 256 × 256. Na [semente 42](../jogo/testes/etapa-13c/seed-42.log), a extração levou 3,320 ms na primeira execução e 2,693 ms na mediana de cinco. Pico do processo inteiro de 142.716.928 bytes. SHA-256 dos canais igual na captura e em modo headless, 24B7585E2AB397BEB8B3B2DECFD1374F0DFECE7B37EA5C1D032A0087ACB06665.
+
+| Semente | Células de canal | Nascentes | Confluências | Percurso destacado |
+|---|---:|---:|---:|---|
+| 0 | 1933 | 116 | 28 | 24 trechos até o oceano |
+| 1 | 1601 | 97 | 21 | 22 até o oceano |
+| 2 | 1584 | 98 | 23 | 35 até o lago |
+| 42 | 1629 | 104 | 25 | 27 até o lago |
+
+Continuidade, profundidade positiva, nível e fundo não crescentes passaram nas quatro sementes. A confluência sintética confirmou a soma do fluxo e o trecho comum até o mar. No [mapa](../jogo/testes/etapa-13c/rios-42.png), a rota de (164, 91) até (185, 87) mede 108 blocos. Nove trechos saem pelo limite seco do mapa 42. Sete capturas conferidas. Cena principal iniciada pelo executável e regressões Diagnostico, TesteTerreno, TesteExploracao e TesteAgua aprovadas.
+
+## 14 — Clima
+
+Godot 4.6.1 .NET, Debug, 256². Geração isolada do clima sem janela, mediana de cinco repetições por semente. Intervalos observados fora do oceano.
+
+| Semente | Temperatura | Umidade final | Células com evaporação | Mediana (ms) |
+|---|---|---|---:|---:|
+| 0 | −0,646 a 0,750 | 0,159 a 0,856 | 3080 | 76,141 |
+| 1 | −0,800 a 0,790 | 0,149 a 0,852 | 4786 | 60,716 |
+| 2 | −0,674 a 0,904 | 0,138 a 0,850 | 5485 | 58,392 |
+| 42 | −0,736 a 0,951 | 0,123 a 0,850 | 6545 | 69,192 |
+
+Na [semente 42](../jogo/testes/etapa-14/seed-42.log), primeira geração em 71,041 ms e pico do processo de 158.162.944 bytes. SHA-256 do clima igual em dados.log, seed-42.log e [captura.log](../jogo/testes/etapa-14/captura.log), 61F68802530C4B1596BCD4C2511962C1FD4771662F0541CF0228267A9E51B1CD. Hashes anteriores iguais aos da 13c nessa semente.
+
+Passaram empates, amostra única, 65.536 valores constantes com posto 0,5 em todas as posições, resfriamento por altitude e evaporação somente acima de 0,4. As 17 capturas foram conferidas, incluindo a alternância por C e Espaço. Cena principal iniciada pelo executável. Diagnostico, TesteTerreno, TesteExploracao e TesteAgua passaram.
+
+## 15 — Biomas
+
+Mesmo equipamento da etapa 0, Godot 4.6.1 .NET Debug. Tempos em ms sem janela para o mapa inteiro de 256². A primeira medida inclui os resumos iniciais da cena. A mediana cobre cinco gerações completas sem desenho, validação ou hash. Pico residente do processo durante os testes. Painéis em OpenGL Compatibility, 1080×768.
+
+| Painel | Histograma e hashes | Terra | Maior bioma em terra | Frio | Mediana | Pico MiB |
+|---|---|---:|---:|---:|---:|---:|
+| [0](../jogo/testes/etapa-15/vista-painel-0.png) | [0](../jogo/testes/etapa-15/seed-0.log) | 49,78% | Floresta 32,90% | 242,837 | 164,486 | 192,1 |
+| [1](../jogo/testes/etapa-15/vista-painel-1.png) | [1](../jogo/testes/etapa-15/seed-1.log) | 39,90% | Floresta 22,30% | 253,782 | 175,212 | 182,0 |
+| [2](../jogo/testes/etapa-15/vista-painel-2.png) | [2](../jogo/testes/etapa-15/seed-2.log) | 41,36% | Floresta 29,54% | 280,193 | 164,733 | 174,4 |
+| [42](../jogo/testes/etapa-15/vista-painel-42.png) | [42](../jogo/testes/etapa-15/seed-42.log) | 46,31% | Floresta 25,70% | 267,353 | 174,853 | 191,5 |
+
+As referências 0, 1 e 2 e a semente adicional 42 exibiram todas as classes. Os 11 casos sintéticos passaram. Os hashes diferem entre sementes e se repetem nas cinco gerações e na execução gráfica de cada uma. Drenagem sem ciclos, canais contínuos e sem árvores em água ou deserto. Os registros incluem áreas de lagos, relevo e comprimentos da rede e do percurso destacado.
+
+Conferidos quatro painéis e dezesseis mapas de 256². Na semente 42, neve no alto ao norte, deserto no sudoeste, floresta a leste e percurso de 108 blocos até um lago. A cena principal abriu pelo executável. Diagnostico, TesteTerreno, TesteExploracao e TesteAgua passaram.
+
+## 16a — Exploração continental
+
+Mesmo hardware da etapa 0. Godot 4.6.1 .NET Debug, OpenGL Compatibility, 1152×768, VSync desligado, semente 42. [Percurso da fase A](../jogo/testes/etapa-16a/percurso.log) deslocado para o continente, 168 blocos a leste e retorno. Três voltas de 3.600 passos a 60 Hz. Cada uma cruzou 10 fronteiras e instalou 48 chunks, com até 46 seções, 4 pedidos pendentes e 2 tarefas ativas. Todas retornaram a 16 chunks, 36 seções, 40.717 faces, fila vazia e hash C919374C4645647E04CE9567FD6B772F683E07A8916C4F17D4B884E6BD4573B7.
+
+| Volta | FPS | Média ms | p95 ms | p99 ms | Pior ms | Acima de 16,67 ms | RSS final MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 241,01 | 4,149 | 4,225 | 4,341 | 9,867 | 0 | 289,5 |
+| 2 | 241,03 | 4,149 | 4,220 | 4,344 | 6,184 | 0 | 293,1 |
+| 3 | 240,34 | 4,161 | 4,250 | 4,520 | 28,691 | 4 | 293,2 |
+
+Pico residente de 299 MiB. A média atende à meta. Quatro quadros excederam o orçamento na terceira volta. O registro agregado não isola a causa. A primeira janela do percurso levou 34,215 ms para preencher, 251,007 ms para malhas e 35,651 ms para envio, sem incluir geração global.
+
+[Validação da cena principal](../jogo/testes/etapa-16a/principal.log) e [mapa](../jogo/testes/etapa-16a/mapa.png). A começou no chunk (10,21), com topo de 33 a 74 e 800 colunas costeiras. B começou em (12,17), com topo de 29 a 69 e 944 colunas costeiras. Ambas incluem canais no mapa 2D. Cada janela apresentou 12 tons, 16.384 colunas verificadas, 1.572 posições de margem comparadas com os vizinhos e hash idêntico em ordem inversa. O personagem estava apoiado no topo nas duas posições. Sem malha líquida nesta etapa.
+
+A navegação por M, setas e retorno ao jogo passou. A cena independente rodou manualmente por 420 quadros com encerramento externo do teste. A captura separada passou pelo ciclo de nove vistas. Conferidas as imagens de exploração, janelas e mapas. As sementes 0, 1, 2 e 42 conservaram os hashes de biomas da 15. Diagnostico, TesteTerreno, TesteExploracao, TesteAgua e o percurso continental acelerado passaram.
+
+## 16b — Água continental
+
+Godot 4.6.1 .NET Debug, mesmo equipamento da etapa 0. A [validação da cena principal](../jogo/testes/etapa-16b/principal.log) conferiu o preenchimento até a superfície, a geometria da água, a colisão no sólido e a igualdade dos blocos ao gerar as janelas em ordem inversa. A teve 7.969 colunas molhadas e B teve 8.470. Foram comparadas 1.572 posições de margem por janela. O [mapa](../jogo/testes/etapa-16b/mapa.png) permaneceu manual com M. A cena independente abriu e a captura percorreu nove vistas. Foram inspecionadas 14 imagens, incluindo a [vista superior do rio](../jogo/testes/etapa-16b/rio-superior.png).
+
+| Semente | Trechos | Travessias entre chunks | Desníveis no eixo | Largura inicial | Passos por faces | Chunks na rota | Destino |
+|---|---:|---:|---:|---:|---:|---:|---|
+| [0](../jogo/testes/etapa-16b/seed-0.log) | 1933 | 245 | 1621 | 1,75 | 96 | 5 | Oceano |
+| [1](../jogo/testes/etapa-16b/seed-1.log) | 1601 | 205 | 1597 | 1,50 | 88 | 4 | Oceano |
+| [2](../jogo/testes/etapa-16b/seed-2.log) | 1584 | 200 | 1480 | 1,61 | 140 | 5 | Lago |
+| [42](../jogo/testes/etapa-16b/seed-42.log) | 1629 | 195 | 1348 | 1,57 | 108 | 5 | Lago |
+
+Os testes cobriram quatro diagonais sintéticas, todos os eixos de canal, saídas ativas e colunas de oceano e lago. Em cada semente foi seguida uma rota estreita nos voxels gerados. Na 42 a rota vai de (657,365) a (741,349). Diagnostico, TesteTerreno, TesteExploracao e TesteAgua passaram.
+
+[Percurso](../jogo/testes/etapa-16b/percurso.log) em OpenGL Compatibility 1152×768, VSync desligado, 42. Três voltas de 60 s, cada uma com 10 cruzamentos, 48 chunks instalados e retorno a 36 seções, 50.066 faces, fila vazia e hash 7BB01EB0A425F1FC5051ED56C3B2F384E92D8996C197BE29213B6696311D287D. Pico residente de 296,2 MiB. Primeira janela com 34,748 ms de preenchimento, 262,697 ms de malha e 51,797 ms de envio.
+
+| Volta | FPS | Média ms | p95 ms | p99 ms | Pior ms | Acima de 16,67 ms | Desenhos forçados |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 230,84 | 4,332 | 5,907 | 8,029 | 40,264 | 2 | 841 |
+| 2 | 144,96 | 6,899 | 8,480 | 9,171 | 14,590 | 0 | 8698 |
+| 3 | 158,51 | 6,309 | 8,338 | 9,173 | 358,296 | 3 | 7226 |
+
+A média ficou dentro da meta. O pico de 358,296 ms merece acompanhamento. O maior envio da terceira volta foi 8,64 ms. O registro agregado não identifica a causa da pausa. A quantidade de desenhos forçados pelo teste difere da 16a, impedindo atribuir toda a diferença de FPS à água.
+
+## 16b.1 — Caminhada e corrida
+
+Godot 4.6.1 .NET Debug, OpenGL Compatibility, equipamento da etapa 0, semente 42. [Cena principal](../jogo/testes/etapa-16b.1/principal.log) a 1152×768 com eventos simulados de S e Shift. Em três intervalos de um segundo, o personagem percorreu 3,999, 7,698 e 4,299 blocos, terminando cada trecho a 4, 8 e 4 blocos/s. A variação de velocidade foi limitada a 0,4 bloco/s por passo de 1/60 s. O repouso foi recuperado ao soltar as teclas.
+
+Amostragem a 1200 Hz mediu abertura longitudinal máxima entre os pivôs das botas de 8,000 voxels andando e 9,536 correndo. O apoio em velocidade estável compensou o deslocamento no plano. Apenas a corrida teve suspensão. Foram conferidas quatro imagens, incluindo [caminhada](../jogo/testes/etapa-16b.1/caminhada.png) e [corrida](../jogo/testes/etapa-16b.1/corrida.png). Passaram os testes de diagonal, impulso, pouso, degrau e bloqueio nas duas velocidades. TesteAnimacao, TesteExploracao e TesteAgua passaram.
+
+[Percurso](../jogo/testes/etapa-16b.1/percurso.log) com VSync desligado. Em cada sentido, 10 s de caminhada e corrida até completar 168 blocos. Cada volta de 60 s cruzou dez fronteiras, instalou 48 chunks e terminou com fila vazia e o mesmo hash da 16b. Pico residente de 357,4 MiB.
+
+| Volta | FPS | Média ms | p95 ms | p99 ms | Pior ms | Acima de 16,67 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 224,38 | 4,457 | 5,859 | 7,647 | 28,575 | 3 |
+| 2 | 225,10 | 4,442 | 5,761 | 7,466 | 61,514 | 10 |
+| 3 | 222,90 | 4,486 | 5,939 | 8,300 | 31,118 | 15 |
+
+A média atingiu a meta nas três voltas. Ocorreram 28 quadros acima do orçamento entre 40.345 quadros. Não houve desenhos forçados. As condições e velocidades mudaram desde a 16b, portanto a diferença de FPS não mede isoladamente o custo da animação.
+
+## 16b.2 — Câmera de exploração
+
+Godot 4.6.1 .NET Debug, OpenGL Compatibility, equipamento da etapa 0, semente 42. [Cena principal](../jogo/testes/etapa-16b.2/principal.log) com entradas simuladas. A rotação de 360°, a visão baixa e superior, o zoom de 2,4 a 9 blocos, o retorno de V e M e o salto passaram. Quatro imagens conferidas. A cena do F6 abriu separadamente. TesteAnimacao, TesteExploracao, TesteAgua e TesteContinentes passaram.
+
+Em degraus sintéticos de ±1 bloco a 60 Hz, o deslocamento vertical máximo do alvo foi 0,1358 bloco por atualização em ambos os sentidos. No trecho de caminhada e corrida da cena, quatro subidas tiveram o mesmo máximo. A altura visual acompanhou o salto em 2,20 blocos. Parede e quina limitaram a distância a 2,34 blocos sem colisão com a água. Ao liberar, a distância passou a 2,687 no primeiro passo e recuperou o zoom original.
+
+Em 3.600 consultas isoladas de colisão, mediana de 0,0077 ms, p99 de 0,0127 ms e máximo de 0,1055 ms na última execução. A medição isola a órbita em torno do ponto inicial e exclui geração, envio de malhas e desenho.
+
+[Percurso de três voltas](../jogo/testes/etapa-16b.2/percurso.log) a 1152×768, VSync desligado. Cada volta de 60 s alternou caminhada e corrida, cruzou dez fronteiras e terminou com 16 chunks, fila vazia e o mesmo hash da 16b.1. Pico de memória residente de 310,1 MiB.
+
+| Volta | FPS | Média ms | p95 ms | p99 ms | Pior ms | Acima de 16,67 ms | Desenhos forçados |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 218,30 | 4,581 | 6,980 | 11,273 | 26,823 | 15 | 0 |
+| 2 | 150,84 | 6,629 | 10,265 | 15,286 | 352,995 | 57 | 5740 |
+| 3 | 144,82 | 6,905 | 8,187 | 9,555 | 24,655 | 4 | 8690 |
+
+A média passou nas três voltas. A pausa de 352,995 ms continua sem causa isolada. O maior envio da segunda volta foi 20,23 ms. O uso de desenhos forçados pelo teste nas duas últimas voltas limita a comparação com a 16b.1. A suavização vertical não elimina pausas de processamento.
+
+## 16b.3 — Física aquática
+
+Godot 4.6.1 .NET Debug, OpenGL Compatibility, equipamento da etapa 0, semente 42. [Teste na cena do F5](../jogo/testes/etapa-16b.3/principal.log) com entradas simuladas. Queda de oito blocos sobre o canal em (513,229), quatro blocos de profundidade. A menor distância dos pés até o fundo foi 2,901 blocos e a imersão estabilizou em 1,099 bloco. O personagem [flutuou](../jogo/testes/etapa-16b.3/superficie.png), [mergulhou](../jogo/testes/etapa-16b.3/mergulho.png) com Ctrl, voltou sem salto, subiu mais rápido com Espaço e alcançou a [margem](../jogo/testes/etapa-16b.3/margem.png) a oito blocos. A figura ainda usa a postura anterior.
+
+Na piscina sintética, velocidades de 2,6 no raso, 3 em natação normal e 5 blocos/s em natação rápida. Passaram a colisão com o fundo, o retorno à superfície, a saída com um degrau, o bloqueio sob teto e o barranco alto. Passaram também TesteAnimacao, TesteExploracao, TesteAgua, TesteContinentes e o percurso rápido.
+
+[Percurso de exploração](../jogo/testes/etapa-16b.3/percurso.log), 1152×768, VSync desligado. Três voltas de 60 s, dez fronteiras por volta, fila vazia e mesmo hash no retorno. Pico residente de 298,6 MiB e nenhum desenho forçado. O percurso mede exploração geral, não natação contínua. A série começou antes dos ajustes finais de contato com o leito e de transição para o raso. O teste do F5 e o percurso acelerado foram executados na versão final.
+
+| Volta | FPS | Média ms | p95 ms | p99 ms | Pior ms | Acima de 16,67 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 211,73 | 4,723 | 8,097 | 10,217 | 30,766 | 12 |
+| 2 | 201,43 | 4,965 | 8,631 | 10,692 | 26,051 | 18 |
+| 3 | 223,60 | 4,472 | 6,507 | 9,216 | 17,518 | 5 |
+
+## 16b.4 — Animação e visão aquática
+
+Godot 4.6.1 .NET Debug, OpenGL Compatibility, equipamento da etapa 0, semente 42. [Cena principal](../jogo/testes/etapa-16b.4/principal.log) com entradas simuladas. Em 180 passos a 60 Hz, após o aquecimento inicial foram observadas 7 alternâncias das mãos e 14 das pernas. A transformação em terra voltou à original. No rio (513,229), a imersão em repouso foi de 1,099 bloco. Passaram mergulho, troca de perspectiva, câmera fora da água com jogador submerso, reentrada, recuperação do ambiente e saída na margem. Conferidas sete imagens, incluindo [perfil](../jogo/testes/etapa-16b.4/perfil.png), [mergulho](../jogo/testes/etapa-16b.4/mergulho.png) e [primeira pessoa](../jogo/testes/etapa-16b.4/submersa.png). TesteAnimacao, TesteExploracao, TesteAgua e TesteContinentes passaram.
+
+[Percurso geral](../jogo/testes/etapa-16b.4/percurso.log) a 1152×768, VSync desligado. Cada volta de 60 s cruzou dez fronteiras, instalou 48 chunks e retornou com a fila vazia e o mesmo hash da 16b.3. Pico residente de 290,9 MiB. Sem desenhos forçados. Estas medidas abrangem a exploração geral, sem isolar o custo da câmera submersa.
+
+| Volta | FPS | Média ms | p95 ms | p99 ms | Pior ms | Acima de 16,67 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 240,68 | 4,155 | 4,253 | 4,375 | 17,874 | 1 |
+| 2 | 240,60 | 4,156 | 4,242 | 4,383 | 22,815 | 3 |
+| 3 | 240,75 | 4,154 | 4,233 | 4,362 | 16,596 | 0 |
+
+## 16c — Integração visual
+
+Godot 4.6.1 .NET Debug, equipamento da etapa 0, RTX 3060 Laptop, OpenGL Compatibility, 1152×768, semente 42. [Cena principal](../jogo/testes/etapa-16c/principal.log) e [painel independente](../jogo/testes/etapa-16c/vista-painel-42.png) executados pelo Godot. As duas janelas de 128² coincidiram com a regeneração inversa, inclusive nas emendas. Conferidos os panoramas A e B, costa, barranca, rio, vegetação e escala. Das 952 raízes verificadas no continente, cinco ficam em A. O recorte apresentou 29 topos de pedra, 186 tufos, 10 topos de arbusto e oito tons de terreno vegetal. Figura de 2,27 blocos junto a carvalho de 18. A física percorreu 171 pontos de apoio no mundo instalado, do bosque à margem e ao mirante, com alturas de 61, 60 e 74. As fotos dos pontos foram feitas com reposicionamento. Câmera, locomoção, animação, água, floresta, exploração e mapa passaram nas regressões.
+
+[Carga](../jogo/testes/etapa-16c/inicio.log) da instanciação até a cena pronta, incluindo mapa e colisão, sem a abertura do motor. Primeira de 752,89 ms e mediana das cinco seguintes de 574,05 ms. 42 seções, 63.395 faces e 126.790 triângulos.
+
+| Componente em ms | Primeira | Mediana quente |
+|---|---:|---:|
+| Mapa | 247,444 | 201,959 |
+| Preenchimento | 29,352 | 26,424 |
+| Vegetação e detalhes | 53,974 | 23,241 |
+| Malha | 271,704 | 244,937 |
+| Envio | 40,851 | 29,487 |
+
+[Percurso](../jogo/testes/etapa-16c/percurso.log) sem VSync. Três voltas de 60 s com desvio de cinco blocos após 153 a leste para contornar um tronco. Cada volta cruzou dez fronteiras, instalou 48 chunks e voltou ao hash inicial com fila vazia. Máximos de 59 seções, 16 chunks residentes, quatro pedidos, dois trabalhadores e 356,5 MiB. Movimento incluindo colisão consumiu 502, 1319 e 651 ms acumulados.
+
+| Volta | FPS | Média ms | p95 ms | p99 ms | Pior ms | Acima de 16,67 ms | Desenhos forçados |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 174,67 | 5,725 | 7,965 | 9,118 | 38,966 | 3 | 5661 |
+| 2 | 149,68 | 6,681 | 12,670 | 18,172 | 405,566 | 128 | 2254 |
+| 3 | 141,66 | 7,059 | 9,101 | 13,440 | 71,729 | 30 | 7158 |
+
+A média atende à meta, com pior regularidade que na 16b.4. A segunda volta teve pico de envio de 49,27 ms, insuficiente para explicar sozinho o quadro de 405,566 ms. Causa não isolada. O desvio e os desenhos forçados limitam a comparação direta com a etapa anterior.
+
+## 17 — Lote da fase C e investigação dos quadros lentos
+
+Windows x64, i7-12700H, 23,7 GiB, RTX 3060 Laptop, Godot 4.6.1 .NET Debug, SDK 8.0.206. [Comandos e definições](../jogo/PROJETO.md#etapa-17--lote-e-diagnóstico-de-quadros). Compilação passou sem erros ou avisos. Alterações nos testes TesteContinentes, TesteContinentes.Lote, TesteContinentes.Biomas e TesteFluxo, registros em jogo/testes/etapa-17 e documentação. Sem alteração do gerador, do personagem ou dos controles.
+
+### Sementes e determinismo
+
+- **Passou** em dois processos Godot sem janela, 0 a 29 sem substituições. [Direto](../jogo/testes/etapa-17/direto.csv) e [inverso](../jogo/testes/etapa-17/inverso.csv) idênticos byte a byte, SHA-256 AE0C2EFEDE25E35FDFF3DC26430C83839A6EA6C815196EF43C45E764F5A9A898. Trinta mapas distintos. Os hashes das janelas iniciais coincidiram com os 16 chunks gerados em ordem inversa. Apoio inicial confirmado.
+- **Passou** na drenagem. Em cada execução, 1.966.080 origens verificadas até a saída, zero ciclos, conservação de fluxo e continuidade dos canais. Maior percurso fluvial de nascente até saída com 41 células na semente 22. [Registros diretos](../jogo/testes/etapa-17/direto.log) e [inversos](../jogo/testes/etapa-17/inverso.log).
+- **Passou** na diversidade das referências 0, 1 e 2 e na inspeção do [painel das 30 sementes](../jogo/testes/etapa-17/painel.png). Maior proporção terrestre de um bioma de 32,901% para floresta na 0. A única ausência foi Montanha na [23](../jogo/testes/etapa-17/seed-23.log). A altura máxima chegou a 98,647 blocos, mas todas as 1.987 células terrestres com altura ≥77 receberam Neve pela prioridade do frio. Exceção de composição fora das referências, sem falha de drenagem.
+- Água entre 40,87% na 25 e 69,71% na 14. A diferença acompanha sobretudo a área oceânica, de 16.719 a 42.254 células. Na 14, só 145 células terrestres alcançam 77 blocos. A 21 alcança 120,94 blocos e tem 153 nascentes, com 18.421 células terrestres nessa faixa alta. O [maior lago](../jogo/testes/etapa-17/seed-26.log) na 26 tem 4.454 células, com margem, nível e extravasor válidos. Regressões completas do mapa passaram com --teste --seed=N para 14, 21, 23, 25, 26 e 42.
+- **Passou** nos tempos. [Primeira bateria](../jogo/testes/etapa-17/tempos-direto.csv) e [segunda bateria](../jogo/testes/etapa-17/tempos-inverso.csv) mediram 123,731 a 338,119 ms por mapa e 359,467 a 1.012,477 ms por janela em CPU após preparar a fonte. Pico residente de 221,6 MiB no lote.
+
+### Exploração na semente 42
+
+**Passou** nas metas de carga, memória e média de quadro. OpenGL Compatibility, 1152×768. [Carga gráfica](../jogo/testes/etapa-17/inicio.log) até colisão pronta, 746,21 ms na primeira e 585,85 ms na mediana de cinco aquecidas. Respectivamente, em ms, mapa 248,412 / 201,464, preenchimento 29,601 / 27,177, vegetação 54,097 / 22,842, malha 260,758 / 249,515 e envio 40,385 / 29,207. Mesmas 42 seções, 63.395 faces e 126.790 triângulos da 16c.
+
+[Percurso instrumentado](../jogo/testes/etapa-17/percurso.log) de 60 s por volta, sem VSync, mesma câmera e desvio da 16c. Cada volta cruzou dez fronteiras e instalou 48 chunks. Máximos de quatro pedidos, dois trabalhadores, 59 seções e 341,3 MiB. Retorno com 16 chunks, fila vazia, hash da 16c e [imagem conferida](../jogo/testes/etapa-17/retorno.png). Movimento com colisão acumulou 843, 945 e 859 ms.
+
+| Volta | FPS | Média ms | p95 ms | p99 ms | Pior ms | Acima de 16,67 ms | RSS final MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 236,06 | 4,236 | 4,682 | 6,554 | 64,877 | 7 | 328,9 |
+| 2 | 235,12 | 4,253 | 4,823 | 6,932 | 22,121 | 3 | 330,0 |
+| 3 | 238,97 | 4,185 | 4,670 | 5,276 | 12,290 | 0 | 328,6 |
+
+**Causa histórica não verificada.** O quadro de 405,566 ms da 16c não reapareceu. Em 42.611 quadros houve dez acima do orçamento, três com instalação de chunk e dois desses com pausa do GC. O pior ocorreu no tick 2408 da primeira volta, com 0,330 ms na simulação, 64,546 ms aguardando ProcessFrame, sem tarefa de chunk ativa, envio ou pausa gerenciada. A terceira volta percorreu a mesma região sem exceder o orçamento. Não há evidência de travamento reproduzível nessa coordenada. A espera inclui motor, renderização e agendamento do sistema. O registro não separa esses custos. Não houve desenhos forçados nesta série, contra 15.073 na 16c. A diferença entre séries impede atribuir a melhora a uma correção. A instrumentação fica disponível para capturar recorrências.

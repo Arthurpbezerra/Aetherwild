@@ -12,6 +12,9 @@ public sealed class Corpo
     private readonly Secoes mundo;
     public Vector3 Posicao { get; private set; }
     public float Vertical { get; private set; }
+    public bool Nadando { get; private set; }
+    public float Imersao { get; private set; }
+    public const float LinhaAgua=1.1f;
     public bool NoChao { get; private set; }
 
     public Corpo(Secoes dados, Vector3 inicio)
@@ -20,6 +23,7 @@ public sealed class Corpo
         if (Ocupado(inicio)) throw new ArgumentException("Início dentro de bloco");
         Posicao = inicio;
         NoChao = Ocupado(inicio - Vector3.UnitZ*.001f);
+        MedirAgua();
     }
 
     private bool Ocupado(Vector3 p)
@@ -29,32 +33,84 @@ public sealed class Corpo
         {
             if (!mundo.Residente(x,y)) return true;
             for (int z=(int)MathF.Floor(p.Z); z < p.Z+Altura; z++)
-                if (Liquido.Solido(mundo.Ler(x,y,z))) return true;
+                if (Liquido.Bloqueia(mundo.Ler(x,y,z))) return true;
         }
         return false;
     }
 
-    private void Andar(Vector3 delta)
+    private void MedirAgua()
+    {
+        int x=(int)MathF.Floor(Posicao.X),y=(int)MathF.Floor(Posicao.Y),z=(int)MathF.Floor(Posicao.Z);
+        if(mundo.Ler(x,y,z)!=Liquido.Id)
+        {
+            Imersao=0;
+            Nadando=false;
+            return;
+        }
+        int topo=z+1;
+        while(topo<Escalas.Altura && mundo.Ler(x,y,topo)==Liquido.Id) topo++;
+        Imersao=topo-Posicao.Z;
+        bool profundo=topo-z>=2 || mundo.Ler(x,y,z-1)==Liquido.Id;
+        if(profundo && Imersao>=.35f)
+        {
+            impulso=null;
+            if(!Nadando) Vertical=Math.Clamp(Vertical,-3,3);
+            Nadando=true;
+        }
+        else Nadando=false;
+    }
+
+    private void Andar(Vector3 delta,bool subir)
     {
         var alvo=Posicao+delta;
         if (!Ocupado(alvo)) Posicao=alvo;
+        else if(Nadando && Imersao<=LinhaAgua+.15f)
+        {
+            // A margem pode estar no nível da água ou, com Espaço, um bloco acima.
+            for(int extra=Imersao>1 ? -1 : 0;extra<=(subir?1:0);extra++)
+            {
+                var elevacao=Vector3.UnitZ*(Imersao+extra);
+                if(Ocupado(Posicao+elevacao)) break;
+                if(Ocupado(alvo+elevacao)) continue;
+                Posicao=alvo+elevacao;
+                Vertical=0;
+                break;
+            }
+        }
         else if (NoChao && !Ocupado(Posicao+Vector3.UnitZ) && !Ocupado(alvo+Vector3.UnitZ))
             Posicao=alvo+Vector3.UnitZ;
     }
 
-    public void Avancar(Vector2 direcao, bool pular, float dt)
+    public const float Caminhada=4, Corrida=8;
+    private Vector2? impulso;
+
+    public void Avancar(Vector2 direcao, bool pular, float dt,float velocidade=Caminhada,
+        bool subir=false,bool mergulhar=false)
     {
         if (direcao.LengthSquared()>1) direcao=Vector2.Normalize(direcao);
-        if (pular && NoChao) { Vertical=10; NoChao=false; }
+        if(NoChao) impulso=null;
+        if (pular && NoChao && !Nadando) { impulso=direcao*velocidade*(Imersao>0 ? .65f : 1); Vertical=10; NoChao=false; }
 
         // No máximo 0,25 bloco por subpasso mesmo em queda à velocidade terminal.
         int passos=Math.Max(1,(int)MathF.Ceiling(dt*32/.25f));
         float t=dt/passos;
         for (int i=0;i<passos;i++)
         {
-            Andar(Vector3.UnitX*(direcao.X*6*t));
-            Andar(Vector3.UnitY*(direcao.Y*6*t));
-            Vertical=Math.Max(-32,Vertical-22*t);
+            float ritmo=Nadando ? 3+(velocidade-Caminhada)*.5f : velocidade*(Imersao>0 ? .65f : 1);
+            var horizontal=impulso ?? direcao*ritmo;
+            Andar(Vector3.UnitX*(horizontal.X*t),subir);
+            if(Nadando) MedirAgua();
+            Andar(Vector3.UnitY*(horizontal.Y*t),subir);
+            MedirAgua();
+            if(Nadando)
+            {
+                float alvoVertical=mergulhar ? -3.5f :
+                    Math.Clamp((Imersao-LinhaAgua)*(subir?8:5),-3,subir?5:2.5f);
+                Vertical+=(alvoVertical-Vertical)*(1-MathF.Exp(-18*t));
+                if(!mergulhar && Math.Abs(Imersao-LinhaAgua)<.001f && Math.Abs(Vertical)<.01f)
+                    Vertical=0;
+            }
+            else Vertical=Math.Max(-32,Vertical-22*t);
             var alvo=Posicao+Vector3.UnitZ*(Vertical*t);
             NoChao=false;
             if (Ocupado(alvo))
@@ -65,5 +121,6 @@ public sealed class Corpo
             }
             Posicao=alvo;
         }
+        MedirAgua();
     }
 }

@@ -1,0 +1,16 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+seed=42 sections=36 faces=50066 fill=54.010 mesh=402.576 upload=73.878 ms
+PASS seed=42 diagonais=4 canais=1629 emendas=195 quedas=1348 mar=457536 lago=79392 saídas=200
+PASS nascente=(657, 365) largura=1,57 passos=108 chunks=5 foz=(741, 349) Lago
+PASS A origem=Chunk { X = 10, Y = 21 } pés=<397,5. 737,5. 60> alturas=33..73 cores=12 molhadas=7969 facesAgua=8462 margens=1572 costa=800 canal2D=768 hash=7BB01EB0A425F1FC5051ED56C3B2F384E92D8996C197BE29213B6696311D287D
+primeira=45.300 ms
+litoral primeira=1.482 ms
+lagos primeira=78.807 ms
+drenagem primeira=11.354 ms
+rios primeira=3.482 ms
+clima primeira=118.500 ms
+mapa frio=392.268 ms
+PASS B origem=Chunk { X = 12, Y = 17 } pés=<441,5. 609,5. 49> alturas=29..69 cores=12 molhadas=8470 facesAgua=8731 margens=1572 costa=944 canal2D=432 hash=24D4872094FE1912CD26D09F4ADE7B291E434DE1EA6785746CB9CDB75A7F2545
+PASS mapa manual, ida e volta, colisão

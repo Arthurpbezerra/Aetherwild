@@ -94,7 +94,7 @@ public partial class TesteAgua : Node
             else
             {
                 var cena=GD.Load<PackedScene>("res://Terreno.tscn").Instantiate<Terreno>();
-                cena.Automatico=true;
+                cena.Historico=true; cena.Automatico=true;
                 cena.Semente=42;
                 AddChild(cena);
                 cena.Reiniciar(true);

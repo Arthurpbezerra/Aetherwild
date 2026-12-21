@@ -38,7 +38,7 @@ public partial class TesteFluxo : Node
         using var img=GetViewport().GetTexture().GetImage();
         Exigir(img.GetWidth()==1152 && img.GetHeight()==768 &&
             img.GetPixel(0,0)!=img.GetPixel(576,700),"Imagem ausente ou uniforme");
-        string dir=ProjectSettings.GlobalizePath(OS.GetCmdlineUserArgs().Contains("--agua") ? "res://testes/etapa-11/" : OS.GetCmdlineUserArgs().Contains("--floresta") ? "res://testes/etapa-10/" : "res://testes/etapa-5/");
+        string dir=ProjectSettings.GlobalizePath(cena.Continente!=null ? "res://testes/etapa-17/" : OS.GetCmdlineUserArgs().Contains("--agua") ? "res://testes/etapa-11/" : OS.GetCmdlineUserArgs().Contains("--floresta") ? "res://testes/etapa-10/" : "res://testes/etapa-5/");
         System.IO.Directory.CreateDirectory(dir);
         Exigir(img.SavePng(dir+nome+".png")==Error.Ok,"PNG");
     }
@@ -49,10 +49,13 @@ public partial class TesteFluxo : Node
         string? baseHash=null;
         for (int i=0;i<6;i++)
         {
+            var relogio=Stopwatch.StartNew();
             var terreno=prefab.Instantiate<Terreno>();
+            terreno.Historico=!OS.GetCmdlineUserArgs().Contains("--continental");
             terreno.Automatico=true;
             terreno.Semente=42;
             AddChild(terreno);
+            GD.Print($"carga={i} totalMs={relogio.Elapsed.TotalMilliseconds:F2}");
             string hash=terreno.Mundo.Hash();
             baseHash??=hash;
             Exigir(hash==baseHash && terreno.Fluxo.Residentes==16,"Carga inicial inconsistente");
@@ -102,16 +105,20 @@ public partial class TesteFluxo : Node
             }
             if (rapido) await TestarExtremos();
             cena=GD.Load<PackedScene>("res://Terreno.tscn").Instantiate<Terreno>();
+            cena.Historico=!OS.GetCmdlineUserArgs().Contains("--continental");
             cena.Automatico=true;
             cena.Semente=42;
             AddChild(cena);
             var f=cena.Fluxo;
             string hash=cena.Mundo.Hash();
             int secoes=cena.Mundo.Quantidade,faces=cena.Faces;
-            var referencia=Janela.Gerar(new Lago(new Relevo(42)));
-            foreach(var ((x,y,z),id) in new Floresta(42,true).Recorte(0,0,127,127))
-                if(referencia.Ler(x,y,z)==0) referencia.Editar(x,y,z,id);
-            Exigir(hash==referencia.Hash(),"Janela inicial divergente");
+            if(cena.Historico)
+            {
+                var referencia=Janela.Gerar(new Lago(new Relevo(42)));
+                foreach(var ((x,y,z),id) in new Floresta(42,true).Recorte(0,0,127,127))
+                    if(referencia.Ler(x,y,z)==0) referencia.Editar(x,y,z,id);
+                Exigir(hash==referencia.Hash(),"Janela inicial divergente");
+            }
             GD.Print($"inicial hash={hash} sections={secoes} faces={faces}");
             // Mudança de destino enquanto dois pedidos ainda aguardam integração.
             var ensaio=new Fluxo(42,new V[12]);
@@ -131,6 +138,10 @@ public partial class TesteFluxo : Node
             for (int r=1;r<=(rapido?1:3);r++)
             {
                 var intervalos=new List<double>(16000);
+                // Desvio pelo norte da árvore em (557,737), sem abrir corredor no mapa.
+                D[] ida=cena.Historico ? [new(168,0)] : [new(153,0),new(153,5),new(168,5)];
+                D[] retorno=cena.Historico ? [D.Zero] : [new(153,5),new(153,0),D.Zero];
+                int etapa=0;
                 int tick=0, cruzamentos=0, picoFila=0, picoSec=0, picoAtivos=0;
                 int instalados=cena.Instalados;
                 double dados=cena.DadosMs,malha=cena.MalhaMs,envio=cena.EnvioMs;
@@ -139,15 +150,26 @@ public partial class TesteFluxo : Node
                 int baseQuadros=desenhados,forcados=0;
                 var relogio=Stopwatch.StartNew();
                 double anterior=0;
+                var lentos=new List<string>();
+                double envioAnterior=cena.EnvioMs, pausa=GC.GetTotalPauseDuration().TotalMilliseconds;
+                int instalacao=cena.Instalados;
                 while (tick<3600)
                 {
+                    double antes=relogio.Elapsed.TotalMilliseconds;
                     await Frame();
+                    double depois=relogio.Elapsed.TotalMilliseconds;
                     if (!rapido && desenhados-baseQuadros<=intervalos.Count)
                     {
                         RenderingServer.ForceDraw();
                         forcados++;
                     }
                     double agora=relogio.Elapsed.TotalMilliseconds;
+                    double gc=GC.GetTotalPauseDuration().TotalMilliseconds;
+                    if(!rapido && agora-anterior>16.67)
+                        lentos.Add(FormattableString.Invariant($"lento volta={r} tick={tick} ms={agora-anterior:F3} simulacao={antes-anterior:F3} espera={depois-antes:F3} forcar={agora-depois:F3} gc={gc-pausa:F3} upload={cena.EnvioMs-envioAnterior:F3} novos={cena.Instalados-instalacao} ativos={f.Ativos}"));
+                    pausa=gc;
+                    envioAnterior=cena.EnvioMs;
+                    instalacao=cena.Instalados;
                     intervalos.Add(agora-anterior);
                     anterior=agora;
                     int alvo=rapido?tick+6:Math.Min(3600,(int)(agora*60/1000));
@@ -155,11 +177,16 @@ public partial class TesteFluxo : Node
                     while (tick<alvo)
                     {
                         float x=cena.Jogador.Posicao.X;
-                        int sinal=tick<1800 ? (x<243.45f ? 1 : 0) : (x>inicio.X+.05f ? -1 : 0);
-                        cena.Mover(D.UnitX*sinal,false,1f/60);
+                        if(tick==1800) etapa=0;
+                        var rota=tick<1800?ida:retorno;
+                        var atual=new D(x-inicio.X,cena.Jogador.Posicao.Y-inicio.Y);
+                        if(etapa<rota.Length && D.Distance(atual,rota[etapa])<.02f) etapa++;
+                        var rumo=etapa==rota.Length?D.Zero:rota[etapa]-atual;
+                        bool correr=!cena.Historico && tick%1800>=600;
+                        cena.Mover(rumo*(60f/(cena.Historico?6:8)),false,1f/60,correr,subir:cena.Jogador.Nadando);
                         var p=cena.Jogador.Posicao;
                         if ((int)x/32!=(int)p.X/32) cruzamentos++;
-                        Exigir(p.Z>=1 && (tick!=1799 || x>=243.45f),$"Movimento bloqueado {tick} {p}");
+                        Exigir(p.Z>=1 && (tick!=1799 || etapa==ida.Length),$"Movimento bloqueado {tick} {p}");
                         tick++;
                     }
                     colisao+=Stopwatch.GetElapsedTime(t).TotalMilliseconds;
@@ -168,6 +195,7 @@ public partial class TesteFluxo : Node
                     picoSec=Math.Max(picoSec,cena.Mundo.Quantidade);
                     Exigir(f.Ativos<=2 && f.Pendentes<=18 && f.Residentes<=16 && picoSec<=80,"Limite excedido");
                 }
+                foreach(var linha in lentos) GD.Print(linha);
                 GD.Print($"desenhados={desenhados-baseQuadros} forçados={forcados}");
                 Exigir(rapido || desenhados-baseQuadros>=intervalos.Count,"Renderização incompleta");
                 await Estabilizar(rapido);
