@@ -74,3 +74,7 @@ Frutas e ervas permitem testar coleta e remoção sem definir sistemas de fome o
 ## 21 — Primeiro animal
 
 Um Brumelo local na área inicial permite observar o ciclo sem alterar o gerador. A rota é plana, limitada à vizinhança e reiniciada por R. A fuga respeita o espaço disponível. Não há distribuição global, persistência, combate ou vínculo com objetivo.
+
+## 22 — Um amigo na floresta
+
+O autor aprovou a primeira missão e o Brumelo como pet. Para o protótipo, uma fruta basta. G distingue ofertar de F para colher e E para examinar. A descoberta pode ocorrer depois da coleta. O vínculo é a conclusão e não exige chegada a um povoado. A geração de cidades permanece proposta de planejamento.

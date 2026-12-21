@@ -23,8 +23,15 @@ internal static class Interacao
         return visto is {} b && b.X==a.X && b.Y==a.Y && b.Z==a.Z ? a : null;
     }
 
+    internal static bool CaminhoLivre(Secoes mundo,Vector3 a,Vector3 b)
+    {
+        var delta=b-a;
+        float d=delta.Length();
+        return d<.001f || Primeiro(mundo,a,delta/d,d,true)==null;
+    }
+
     // Percorrer as faces da grade em ordem de distância, sem saltar voxels finos.
-    private static Alvo? Primeiro(Secoes mundo,Vector3 p,Vector3 d,float limite)
+    private static Alvo? Primeiro(Secoes mundo,Vector3 p,Vector3 d,float limite,bool ignorarTufos=false)
     {
         int x=(int)MathF.Floor(p.X),y=(int)MathF.Floor(p.Y),z=(int)MathF.Floor(p.Z);
         static float Passo(float v)=>v==0?float.PositiveInfinity:1/MathF.Abs(v);
@@ -35,7 +42,7 @@ internal static class Interacao
         {
             if(!mundo.Residente(x,y)) return null;
             byte id=mundo.Ler(x,y,z);
-            if(Liquido.Solido(id)) return new(x,y,z,id,p+t*d);
+            if(ignorarTufos?Liquido.Bloqueia(id):Liquido.Solido(id)) return new(x,y,z,id,p+t*d);
             t=Math.Min(tx,Math.Min(ty,tz));
             if(tx==t) {x+=Math.Sign(d.X); tx+=dx;}
             if(ty==t) {y+=Math.Sign(d.Y); ty+=dy;}

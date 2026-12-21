@@ -16,6 +16,18 @@ Cada identificador representa uma entrega independente. Abra a ficha da fase e e
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
+## Direção proposta após a fase D
+
+| Fase | Tema para planejamento |
+|---|---|
+| E | Combate, inimigos e esquiva |
+| F | Experiência, níveis, atributos e habilidades de classe |
+| G | Armas, armaduras, raridades e recompensas |
+| H | Masmorras e chefes |
+| I | Cidades, moradores, comércio e expansão dos pets |
+
+São propostas para revisão antes de abrir cada fase. [Visão do RPG e geração de cidades](docs/VISAO-DO-JOGO.md#mundos-e-cidades).
+
 ## O projeto
 
 - Trabalhe a partir da raiz. Somente na etapa 0, escolha um nome curto e crie uma pasta inédita ao lado de `veloren/`. Registre o caminho no estado atual. Mantenha a implementação nessa pasta e a documentação de planejamento na raiz e em docs/.
@@ -309,7 +321,13 @@ Na exploração, F coleta uma fruta por arbusto ou uma erva por tufo visível ao
 
 ## Criatura — 21
 
-O [Brumelo](jogo/PROJETO.md#21--brumelo) é um quadrúpede original que passeia em solo firme, observa a aproximação do jogador e tenta se afastar. O teste cobre colisão e comportamento simples perto do início da exploração. A definição do objetivo jogável continua em aberto.
+O [Brumelo](jogo/PROJETO.md#21--brumelo) é um quadrúpede original que passeia em solo firme, observa a aproximação do jogador e tenta se afastar. O teste cobre colisão e comportamento simples perto do início da exploração. A etapa 22 amplia esse comportamento.
+
+## 22 — Um amigo na floresta
+
+Encontrar o Brumelo, descobrir seu alimento preferido, colher uma fruta em um arbusto com F e oferecê-la com G. O primeiro vínculo consome uma fruta e transforma o mesmo animal em companheiro. Mostrar instruções, conclusão e mudança visual. Permitir coleta anterior ao encontro. Verificar a jornada na cena principal sem teleporte nem criação artificial de itens. [Controles e teste](jogo/PROJETO.md#22--um-amigo-na-floresta).
+
+A etapa 23 deverá considerar o vínculo e o progresso ao planejar a persistência. Na 24, propor um primeiro povoado acessível com um NPC ligado à aventura. A missão da 22 continua jogável sem depender do povoado.
 
 ## Árvores — 8 a 10 e 16c
 

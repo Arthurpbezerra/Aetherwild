@@ -609,3 +609,7 @@ Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. [Cena princ
 ## 21 — Brumelo
 
 [Cena principal](../jogo/testes/etapa-21/brumelo.log), semente 42, Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. Passeio de 1,45 bloco antes do alerta e fuga de 1,89 bloco na janela observada. 3.600 atualizações com verificação de apoio em 20,36 ms no total, cerca de 5,66 µs por atualização, sem renderização. Inspecionadas quatro capturas. Parede, teto, água, precipício, contato lateral, retorno e reinício passaram. [Coleta e inventário](../jogo/testes/etapa-21/inventario.log), animação, exploração, água e biomas aprovados.
+
+## 22 — Missão e pet
+
+[Execução na cena principal](../jogo/testes/etapa-22/amizade.log), semente 42, Godot 4.6.1 .NET Debug, RTX 3060 Laptop, Compatibility, 1152 × 768. Partida com teclado e mouse simulados sem teleporte. Cinco capturas inspecionadas. Encontro, coleta, oferta à distância e repetição não concluíram antecipadamente nem duplicaram o consumo. O pet deslocou-se 6,85 blocos e parou a 1,85 do jogador. Foram 9,44 ms para 185 passos físicos em lote, sem renderização. Regressões de animação, exploração, água e biomas passaram.

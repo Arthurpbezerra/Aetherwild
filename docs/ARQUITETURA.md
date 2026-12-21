@@ -188,3 +188,7 @@ Cada Terreno possui um Inventario em C# puro. Equipado é a fonte única para o 
 ## 21 — Criatura terrestre
 
 Exploracao/Brumelo.cs simula estados e deslocamento em C# puro sobre Secoes. Cada subpasso de até 0,12 bloco exige apoio contínuo e dois blocos livres. Corpo verifica o contato lateral com o animal ativo. Figuras/BrumeloVisual.cs monta volumes separados e anima os pivôs sem reconstruir malhas. Terreno.Brumelo.cs coordena a instância, suspensa fora de 32 blocos ou sem região residente.
+
+## 22 — Vínculo e acompanhamento
+
+Terreno.Amizade apresenta a descoberta, oferta e conclusão. Brumelo.Alimentar verifica vínculo, distância, visibilidade e inventário. Só depois do consumo cria o vínculo no mesmo animal. O companheiro usa Corpo e deixa de bloquear o jogador. Segue em linha direta, com colisão e reagrupamento em solo seco livre próximo ao jogador se ficar travado ou muito distante. Não há busca de caminhos global. A simulação pausa com mapa ou inventário.

@@ -37,7 +37,7 @@ internal sealed class Brumelo
         for(int y=(int)MathF.Floor(p.Y-raio);y<p.Y+raio;y++)
         {
             if(!dados.Residente(x,y) || !Liquido.Bloqueia(dados.Ler(x,y,z-1)) ||
-                dados.Ler(x,y,z)!=0 || dados.Ler(x,y,z+1)!=0) return false;
+                dados.Ler(x,y,z)!=0 || dados.Ler(x,y,z+1)!=0 || Liquido.Bloqueia(dados.Ler(x,y,z+2))) return false;
         }
         return true;
     }
@@ -65,9 +65,71 @@ internal sealed class Brumelo
     internal bool Encosta(Vector3 p)=>p.Z<Posicao.Z+1.45f && p.Z+Corpo.Altura>Posicao.Z &&
         MathF.Abs(p.X-Posicao.X)<.95f && MathF.Abs(p.Y-Posicao.Y)<.95f;
 
-    internal void Avancar(Vector3 jogador,float dt)
+    private Corpo? seguidor;
+    private float travado,proximaBusca;
+    internal bool Amigo=>seguidor!=null;
+    internal bool Perto(Vector3 jogador)=>Vector3.DistanceSquared(jogador,Posicao)<=3.2f*3.2f &&
+        Interacao.CaminhoLivre(mundo,jogador+Vector3.UnitZ*1.4f,Posicao+Vector3.UnitZ*.9f);
+
+    internal bool Alimentar(Vector3 jogador,Inventario bolsa)
+    {
+        if(Amigo || !Perto(jogador) || bolsa.Quantidade(Recurso.Fruta)<1) return false;
+        var corpo=new Corpo(mundo,Posicao);
+        if(!bolsa.Consumir(Recurso.Fruta)) return false;
+        seguidor=corpo;
+        Estado=Comportamento.Repouso;
+        return true;
+    }
+
+    private void Seguir(Vector3 jogador,float dt)
+    {
+        var delta=jogador-Posicao;
+        delta.Z=0;
+        float d=delta.Length();
+        if(d>.01f) Frente=delta/d;
+        bool andar=d>1.85f;
+        var anterior=Posicao;
+        var rumo=andar?new Vector2(Frente.X,Frente.Y):Vector2.Zero;
+        seguidor!.Avancar(rumo,false,dt,Math.Clamp((d-1.7f)*3,1.6f,8));
+        Posicao=seguidor.Posicao;
+        float passo=Vector3.Distance(anterior,Posicao);
+        Percurso+=passo;
+        Estado=passo>.001f?Comportamento.Passeio:Comportamento.Repouso;
+        travado=andar && passo<dt*.1f?travado+dt:0;
+    }
+
+    internal void Reagrupar(Vector3 jogador)
+    {
+        if(!Amigo || Tempo<proximaBusca || (travado<2 && Vector3.DistanceSquared(Posicao,jogador)<144)) return;
+        for(int r=2;r<=4;r++)
+        for(int x=-r;x<=r;x++)
+        for(int y=-r;y<=r;y++)
+        {
+            if(Math.Max(Math.Abs(x),Math.Abs(y))!=r) continue;
+            var p=new Vector3(MathF.Floor(jogador.X)+x+.5f,MathF.Floor(jogador.Y)+y+.5f,MathF.Round(jogador.Z));
+            if(!Livre(mundo,p) || Liquido.Bloqueia(mundo.Ler((int)p.X,(int)p.Y,(int)p.Z+2)) ||
+                !Interacao.CaminhoLivre(mundo,jogador+Vector3.UnitZ,p+Vector3.UnitZ)) continue;
+            seguidor=new Corpo(mundo,p);
+            Posicao=p;
+            travado=0;
+            return;
+        }
+        proximaBusca=Tempo+.5f;
+    }
+
+    internal void Avancar(Vector3 jogador,float dt,bool temFruta=false)
     {
         Tempo+=dt;
+        if(Amigo) { Seguir(jogador,dt); return; }
+        if(temFruta && Perto(jogador))
+        {
+            var olhar=jogador-Posicao;
+            olhar.Z=0;
+            if(olhar.LengthSquared()>.001f) Frente=Vector3.Normalize(olhar);
+            Estado=Comportamento.Alerta;
+            espera=.55f;
+            return;
+        }
         var delta=jogador-Posicao;
         float distancia=delta.Length();
         delta.Z=0;

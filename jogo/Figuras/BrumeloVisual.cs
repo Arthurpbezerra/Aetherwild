@@ -8,7 +8,7 @@ namespace Cubetuzas.Figuras;
 internal sealed class BrumeloVisual
 {
     internal readonly Node3D Raiz=new(){Name="Brumelo",Scale=Vector3.One*.082f};
-    private readonly Node3D dorso,cabeca,cauda;
+    private readonly Node3D dorso,cabeca,cauda,lenco;
     private readonly Node3D[] patas=new Node3D[4],orelhas=new Node3D[2];
 
     internal BrumeloVisual()
@@ -41,6 +41,9 @@ internal sealed class BrumeloVisual
             (-4,-3,4,8,2,1,4),(-2,-3,5,4,3,2,4),(-1,-1,6,2,1,2,5),
             (-4,-1,4,2,3,1,5),(2,-1,4,2,3,1,5),(-4,1,4,1,1,1,8),(2,1,4,1,1,1,8),
             (-1,2,4,2,2,1,4),(-5,-2,4,1,1,1,3),(4,-2,4,1,1,1,3));
+        lenco=Parte(dorso,new(0,0,1),(-6,-2,-1,12,6,2,6),(-5,4,-1,10,1,2,7),
+            (-2,4,-3,4,1,2,7),(-1,4,-4,2,1,1,3));
+        lenco.Visible=false;
         cauda=Parte(dorso,new(0,0,-5),(-1,-1,-3,2,3,4,1),(-2,0,-6,4,4,4,2),
             (-2,3,-7,4,3,4,3),(-1,6,-7,2,2,3,4));
         for(int i=0;i<2;i++)
@@ -54,6 +57,7 @@ internal sealed class BrumeloVisual
 
     internal void Atualizar(Brumelo b,float dt)
     {
+        lenco.Visible=b.Amigo;
         Raiz.Position=MalhaGodot.World(b.Posicao);
         float alvo=Mathf.Atan2(b.Frente.X,-b.Frente.Y);
         Raiz.Rotation=new(0,dt==0?alvo:Mathf.RotateToward(Raiz.Rotation.Y,alvo,dt*7),0);

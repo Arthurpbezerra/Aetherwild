@@ -59,12 +59,14 @@ public partial class Terreno : Node3D
         PrepararVisao();
         PrepararInteracao();
         PrepararBolsa();
+        PrepararMissao();
         camada.AddChild(ajuda);
         ajuda.Position = new Vector2(16,14);
         ajuda.AddThemeConstantOverride("outline_size",5);
         ajuda.AddThemeColorOverride("font_outline_color",new Color("142236"));
         Reiniciar();
         Mostrar(-1);
+        if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0) ValidarAmizade();
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-21")>=0) ValidarBrumelo();
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-19")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-20")>=0) ValidarInteracao();
         if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-nado")>=0) ValidarNado();
@@ -167,6 +169,7 @@ public partial class Terreno : Node3D
     public override void _Process(double delta)
     {
         if (Fluxo.Pendentes>0) Fluxo.Processar(Instalar);
+        AtualizarMissao((float)delta);
         AtualizarInteracao((float)delta);
     }
 
@@ -313,6 +316,7 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.Escape) { salto=false; Capturar(false); }
             if (k.Keycode==Key.E) Examinar();
             if (k.Keycode==Key.F) Coletar();
+            if (k.Keycode==Key.G) Oferecer();
             if (k.Keycode==Key.Space) salto=true;
             if (k.Keycode==Key.R) { Reiniciar(); AtualizarAjuda(); }
             if (k.Keycode==Key.V) AlternarCamera();

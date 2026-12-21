@@ -693,7 +693,7 @@ dotnet build
 
 ## 21 — Brumelo
 
-Pressione F5 com a semente 42. Olhe para a direita do personagem, um bloco abaixo da clareira inicial. Aguarde dois segundos para observar o passeio. Aproxime-se a menos de 3,1 blocos para ver o Brumelo erguer as orelhas, olhar para você e tentar fugir. Afaste-se para vê-lo retomar a rota. V ajuda a observar de perto. R restaura a posição inicial de ambos. Mapa e inventário suspendem a simulação.
+Pressione F5 com a semente 42. Olhe para a direita do personagem, um bloco abaixo da clareira inicial. Aguarde dois segundos para observar o passeio. Aproxime-se a menos de 3,1 blocos para ver o Brumelo erguer as orelhas, olhar para você e tentar fugir. Afaste-se para vê-lo retomar a rota. V ajuda a observar de perto. Antes do vínculo, R restaura a posição inicial de ambos. Mapa e inventário suspendem a simulação.
 
 Existe um exemplar perto da partida quando há trecho seco e plano disponível. Ele evita água e desníveis. O contato com o jogador é lateral. A criatura não oferece itens ou combate.
 
@@ -705,4 +705,17 @@ New-Item -ItemType Directory -Force $dir | Out-Null
 dotnet build
 & $godot --resolution 1152x768 --log-file "$dir/brumelo.log" -- --validar-21
 & $godot --resolution 1152x768 --log-file "$dir/inventario.log" -- --validar-20 --regressao-21
+~~~
+
+## 22 — Um amigo na floresta
+
+No F5 com semente 42, caminhe até o Brumelo à direita. Quando descobrir que ele gosta de frutas, mire em um arbusto próximo com o mouse e pressione F. A câmera em primeira pessoa (V) pode facilitar a mira. Guarde a fruta para o Brumelo. Volte a até 3,2 blocos dele, sem barreira, e pressione G. Também vale colher antes de encontrá-lo. O pet recebe um lenço e acompanha você. O vínculo dura a sessão atual.
+
+Teste na pasta jogo com $godot definido acima.
+
+~~~powershell
+$dir="$PWD\testes\etapa-22"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/amizade.log" -- --validar-22
 ~~~

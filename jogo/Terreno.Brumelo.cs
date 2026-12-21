@@ -12,7 +12,7 @@ public partial class Terreno
     private void SituarBrumelo(int x,int y)
     {
         if(Automatico || Continente==null) return;
-        if(Continente.Inicio==(x,y))
+        if(Continente.Inicio==(x,y) && animal?.Amigo!=true)
         {
             animal=Brumelo.Encontrar(Mundo,Jogador.Posicao);
             if(animal!=null && figuraAnimal==null)
@@ -27,12 +27,14 @@ public partial class Terreno
     private void AvancarBrumelo(float dt)
     {
         if(animal==null || figuraAnimal==null) return;
+        if(animal.Amigo && Jogador.NoChao) animal.Reagrupar(Jogador.Posicao);
         bool ativo=V.DistanceSquared(Jogador.Posicao,animal.Posicao)<32*32 &&
-            Brumelo.Livre(Mundo,animal.Posicao);
+            (animal.Amigo || Brumelo.Livre(Mundo,animal.Posicao));
         figuraAnimal.Raiz.Visible=ativo;
-        Jogador.Animal=ativo?animal:null;
+        Jogador.Animal=ativo && !animal.Amigo?animal:null;
         if(!ativo) return;
-        if(dt>0) animal.Avancar(Jogador.Posicao,dt);
+        if(dt>0) animal.Avancar(Jogador.Posicao,dt,Bolsa.Quantidade(Recurso.Fruta)>0);
+        if(ativo && !encontrou && animal.Perto(Jogador.Posicao)) encontrou=true;
         figuraAnimal.Atualizar(animal,dt);
     }
 
