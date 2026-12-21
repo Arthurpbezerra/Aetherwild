@@ -79,7 +79,7 @@ public partial class TesteFloresta : Node
             else
             {
                 var cena=GD.Load<PackedScene>("res://Terreno.tscn").Instantiate<Terreno>();
-                cena.Automatico=true;
+                cena.Historico=true; cena.Automatico=true;
                 AddChild(cena);
                 foreach(var (vista,nome) in new[]{(0,"panorama"),(1,"topo"),(-1,"exploracao")})
                 {

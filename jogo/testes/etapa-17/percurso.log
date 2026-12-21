@@ -1,0 +1,26 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+seed=42 sections=42 faces=63395 mapa=285.218 fill=31.139 vegetacao=62.135 mesh=281.023 upload=58.110 ms
+inicial hash=5CF5F440AB71B81CB1100AB79562649EC343F0B47D5E440DE2A68FC09D59B8A7 sections=42 faces=63395
+PASS obsoletos=2
+lento volta=1 tick=2346 ms=23.185 simulacao=0.031 espera=23.153 forcar=0.001 gc=0.000 upload=0.000 novos=0 ativos=0
+lento volta=1 tick=2377 ms=32.993 simulacao=0.189 espera=32.801 forcar=0.003 gc=0.000 upload=0.000 novos=0 ativos=0
+lento volta=1 tick=2408 ms=64.877 simulacao=0.330 espera=64.546 forcar=0.002 gc=0.000 upload=0.000 novos=0 ativos=0
+lento volta=1 tick=2411 ms=52.534 simulacao=0.483 espera=52.050 forcar=0.001 gc=0.000 upload=0.000 novos=0 ativos=0
+lento volta=1 tick=2430 ms=49.645 simulacao=0.006 espera=49.637 forcar=0.002 gc=0.000 upload=0.000 novos=0 ativos=2
+lento volta=1 tick=2433 ms=19.766 simulacao=0.477 espera=19.288 forcar=0.001 gc=1.060 upload=14.596 novos=1 ativos=1
+lento volta=1 tick=2531 ms=56.928 simulacao=0.020 espera=56.906 forcar=0.001 gc=0.000 upload=0.000 novos=0 ativos=0
+desenhados=14164 forçados=0
+volta=1 tempo=60002.08 frames=14164 fps=236.06 media=4.236 p95=4.682 p99=6.554 pior=64.877 acima16=7 rss=344907776 pico=357830656
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=59 sections=42 residentes=16 fila=0 fill=370.46 mesh=1402.18 upload=214.63 maxUpload=14.60 movimento=843.07 finalX=397.5000 hash=5CF5F440AB71B81CB1100AB79562649EC343F0B47D5E440DE2A68FC09D59B8A7
+lento volta=2 tick=523 ms=22.121 simulacao=0.358 espera=21.759 forcar=0.005 gc=1.630 upload=14.993 novos=1 ativos=2
+lento volta=2 tick=2435 ms=19.649 simulacao=0.528 espera=19.120 forcar=0.002 gc=0.000 upload=14.371 novos=1 ativos=0
+lento volta=2 tick=2629 ms=19.479 simulacao=1.147 espera=18.326 forcar=0.005 gc=0.000 upload=0.000 novos=0 ativos=0
+desenhados=14108 forçados=0
+volta=2 tempo=60004.08 frames=14108 fps=235.12 media=4.253 p95=4.823 p99=6.932 pior=22.121 acima16=3 rss=346046464 pico=357830656
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=59 sections=42 residentes=16 fila=0 fill=247.29 mesh=1935.59 upload=247.20 maxUpload=14.99 movimento=944.99 finalX=397.5000 hash=5CF5F440AB71B81CB1100AB79562649EC343F0B47D5E440DE2A68FC09D59B8A7
+desenhados=14339 forçados=0
+volta=3 tempo=60004.09 frames=14339 fps=238.97 media=4.185 p95=4.670 p99=5.276 pior=12.290 acima16=0 rss=344510464 pico=357830656
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=59 sections=42 residentes=16 fila=0 fill=209.94 mesh=1590.78 upload=223.42 maxUpload=9.36 movimento=859.42 finalX=397.5000 hash=5CF5F440AB71B81CB1100AB79562649EC343F0B47D5E440DE2A68FC09D59B8A7
+PASS fluxo

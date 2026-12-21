@@ -1,0 +1,27 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+primeira=29.793 ms
+v=1 seed=1 células=65536 min=0.000 média=46.894 max=108.441
+mediana5=24.352 ms pico=137682944 bytes
+SHA256=48159D4760F27B075AFFF4D31C1F004DEC85B0D349B53903472F1571AE45BFAF
+PASS dimensões, intervalos, repetição, ordem inversa e semente distinta
+litoral primeira=1.295 ms
+PASS ilha, bacia interna, costa, nível 48, diagonal e canal
+litoral mediana5=0.819 ms
+interior=31325 costa=1007 oceano=33174 depressão=30
+PASS litoral SHA256=75D64A2FF83AE98A45F1BB1470E27BE0DE2D9EDF7DB22E223DB0CC9BF034874B
+lagos primeira=43.531 ms
+PASS planalto, bacia fechada e empate estável
+PASS bacias encadeadas, soleira rebaixada e saída comum
+lagos=558 células=4614 maior=666 mediana5=37.492 ms pico=137715712
+PASS lagos SHA256=6730756ED8CBF9BCACA9A1F515F265CF725516A17456223BEBF9E87BD2185E56
+drenagem primeira=6.590 ms
+PASS caminhos=81 ciclos=0 máximo=4 contribuição=81 oceano=0 borda=81
+PASS caminhos=81 ciclos=0 máximo=4 contribuição=81 oceano=0 borda=81
+PASS caminhos=81 ciclos=0 máximo=8 contribuição=80 oceano=32 borda=48
+PASS caminhos=81 ciclos=0 máximo=4 contribuição=80 oceano=0 borda=80
+PASS caminhos=81 ciclos=0 máximo=0 contribuição=0 oceano=0 borda=0
+PASS planalto, bacia, encadeamento, nível do mar e oceano integral
+PASS caminhos=65536 ciclos=0 máximo=197 contribuição=32362 oceano=29472 borda=2890
+drenagem mediana5=5.506 ms pico=138149888 bytes
+PASS drenagem SHA256=E48CDB5EBD801A5129873FCEEBBCDF4C4732445ACB6F6675C1E655F19F54BE67

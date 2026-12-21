@@ -1,0 +1,35 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+primeira=28.867 ms
+v=1 seed=42 células=65536 min=0.000 média=49.958 max=94.068
+mediana5=27.047 ms pico=229371904 bytes
+SHA256=AAA3D200B3140DE1B1EBAD9B17F17452AB3938733B5C8D4B0DE8ED87AF3F240D
+PASS dimensões, intervalos, repetição, ordem inversa e semente distinta
+litoral primeira=1.497 ms
+PASS ilha, bacia interna, costa, nível 48, diagonal e canal
+litoral mediana5=0.836 ms
+interior=34942 costa=1410 oceano=28596 depressão=588
+PASS litoral SHA256=F3B76BDDF1164DC0F1D23752D94E2E64A3ABA8718715EB948D0EB9373EBAD20C
+lagos primeira=43.284 ms
+PASS planalto, bacia fechada e empate estável
+PASS bacias encadeadas, soleira rebaixada e saída comum
+lagos=539 células=4962 maior=894 mediana5=38.291 ms pico=229371904
+PASS lagos SHA256=9C0DEDBFBB3BE7DF77B511BF108BE08C1936A14B0C5F9937FF0A3B8B53CE0AF3
+drenagem primeira=7.648 ms
+PASS caminhos=81 ciclos=0 máximo=4 contribuição=81 oceano=0 borda=81
+PASS caminhos=81 ciclos=0 máximo=4 contribuição=81 oceano=0 borda=81
+PASS caminhos=81 ciclos=0 máximo=8 contribuição=80 oceano=32 borda=48
+PASS caminhos=81 ciclos=0 máximo=4 contribuição=80 oceano=0 borda=80
+PASS caminhos=81 ciclos=0 máximo=0 contribuição=0 oceano=0 borda=0
+PASS planalto, bacia, encadeamento, nível do mar e oceano integral
+PASS caminhos=65536 ciclos=0 máximo=178 contribuição=36940 oceano=34728 borda=2212
+drenagem mediana5=6.120 ms pico=233467904 bytes
+PASS drenagem SHA256=3114FF6523C69DDE908DF883934CF0C6C4769DA2BCFFE9A19B7A91E82936BEF9
+rios primeira=2.693 ms
+PASS confluência sintética, soma e foz no mar
+PASS canais=1629 nascentes=104 confluências=25 saídasDeLago=200 fozMar=73 fozLago=193 borda=9
+PASS nascente=(164,91) destino=(185,87) Lago trechos=27
+rios mediana5=1.991 ms pico=233549824 bytes
+PASS rios SHA256=24B7585E2AB397BEB8B3B2DECFD1374F0DFECE7B37EA5C1D032A0087ACB06665
+PASS captura e alternância

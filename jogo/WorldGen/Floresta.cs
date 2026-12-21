@@ -8,14 +8,43 @@ namespace Cubetuzas.WorldGen;
 
 internal readonly record struct Raiz(int X,int Y,int Z,ConfigArvore Tipo);
 
-// Ambiente de ensaio v1. As faixas livres preservam os percursos de colisão e streaming.
-internal sealed class Floresta(int seed,bool lago=false)
+// Apenas o ensaio histórico usa faixas livres. No continente vale o ambiente do mapa.
+internal sealed class Floresta(int seed,bool lago=false,TerrenoContinental? continente=null)
 {
     const int M=Escalas.Mapa*Escalas.BlocosPorCelula, Alcance=24;
     internal static readonly Vector3[] Cores=[
         new(.46f,.47f,.54f),new(.62f,.61f,.64f),new(.70f,.80f,.31f),
         new(.33f,.55f,.14f),new(.52f,.68f,.18f)];
-    internal IFonteColunas Fonte { get; } = lago ? new Lago(new Relevo(seed)) : new Relevo(seed);
+    internal IFonteColunas Fonte { get; } = continente!=null ? continente : lago ? new Lago(new Relevo(seed)) : new Relevo(seed);
+    private readonly (int X,int Y,float Angulo)? rio=continente?.MargemRio();
+
+    private bool Clareira(int x,int y,int raio)
+    {
+        if(continente==null) return false;
+        bool Perto(int a,int b)=>(x-a)*(x-a)+(y-b)*(y-b)<=raio*raio;
+        return Perto(continente.Inicio.X,continente.Inicio.Y) || Perto(continente.Costa.X,continente.Costa.Y)
+            || (rio is {} r && Perto(r.X,r.Y));
+    }
+
+    private Ambiente AmbienteEm(int x,int y)=>continente!.Biomas.Dados[
+        y/Escalas.BlocosPorCelula*Escalas.Mapa+x/Escalas.BlocosPorCelula];
+
+    private ConfigArvore? Especie(int x,int y,Coluna solo,int delta)
+    {
+        if(solo.Agua>=0 || solo.Superficie<86 || delta>2 || Clareira(x,y,8)) return null;
+        var a=AmbienteEm(x,y);
+        if(a.Tipo is Bioma.Deserto or Bioma.Neve or Bioma.Montanha ||
+            campo.Value(x,y,323)>=a.Densidade*1.45) return null;
+        foreach(var (dx,dy) in Direcoes)
+            if(Fonte.Amostrar(x+dx*3,y+dy*3).Agua>=0) return null;
+        float carvalho=a.Tipo==Bioma.Taiga ? 0 : a.Carvalho;
+        float pinheiro=a.Tipo==Bioma.Selva ? 0 : a.Pinheiro;
+        float soma=carvalho+pinheiro+a.Morta;
+        if(soma<=0) return null;
+        double sorte=campo.Value(x,y,324)*soma;
+        return sorte<carvalho ? ConfigArvore.Carvalho :
+            sorte<carvalho+pinheiro ? ConfigArvore.Pinheiro : ConfigArvore.Morta;
+    }
     readonly Relevo campo=new(seed);
     readonly ConcurrentDictionary<Raiz,Lazy<Arvore>> cache=new();
 
@@ -31,17 +60,24 @@ internal sealed class Floresta(int seed,bool lago=false)
 
     internal IEnumerable<Raiz> Raizes(int x0,int y0,int x1,int y1)
     {
-        const int passo=14;
+        int passo=continente==null?14:12;
         for(int i=Math.Max(0,x0)/passo;i<=Math.Min(M-1,x1)/passo;i++)
         for(int j=Math.Max(0,y0)/passo;j<=Math.Min(M-1,y1)/passo;j++)
         {
-            int x=i*passo+2+(int)(campo.Value(i,j,201)*10)%10;
-            int y=j*passo+2+(int)(campo.Value(i,j,202)*10)%10;
+            int x=i*passo+2+(int)(campo.Value(i,j,201)*(passo-4))%(passo-4);
+            int y=j*passo+2+(int)(campo.Value(i,j,202)*(passo-4))%(passo-4);
             if(x<x0 || y<y0 || x>x1 || y>y1 || x<14 || y<14 || x>=M-14 || y>=M-14) continue;
-            int z=Fonte.Amostrar(x,y).Topo;
+            var solo=Fonte.Amostrar(x,y);
+            int z=solo.Topo;
             int delta=0;
             foreach(var (dx,dy) in Direcoes)
                 delta=Math.Max(delta,Math.Abs(Fonte.Amostrar(x+2*dx,y+2*dy).Topo-z));
+            if(continente!=null)
+            {
+                var tipo=Especie(x,y,solo,delta);
+                if(tipo!=null) yield return new(x,y,z+1,tipo);
+                continue;
+            }
             // Lago e túnel virtuais, sem geometria.
             double agua=Math.Sqrt((x-100)*(x-100)+(y-92)*(y-92))-9;
             if(!Valido(agua,Caminho(x,y),x is >=12 and <=16 && y>65,delta)) continue;
@@ -80,13 +116,30 @@ internal sealed class Floresta(int seed,bool lago=false)
         for(int y=Math.Max(0,y0-1);y<=Math.Min(M-1,y1+1);y++)
         {
             if(lago && Lago.Distancia(x,y)<11) continue;
-            if(campo.Value(x,y,210)>.024 || Caminho(x,y)<4) continue;
-            int z=Fonte.Amostrar(x,y).Topo+1;
+            double chance=campo.Value(x,y,210);
+            if(continente==null ? chance>.024 || Caminho(x,y)<4 : chance>.065 || Clareira(x,y,2)) continue;
+            var solo=Fonte.Amostrar(x,y);
+            int z=solo.Topo+1;
             double t=campo.Value(x,y,211);
             bool pedra=t<.21, tufo=t>=.21 && t<.84;
+            if(continente!=null)
+            {
+                if(solo.Agua>=0 || z>=Escalas.Altura-1) continue;
+                var a=AmbienteEm(x,y);
+                bool seco=solo.Superficie<86 || a.Tipo is Bioma.Neve or Bioma.Deserto or Bioma.Montanha;
+                if(chance>(seco ? .008 : .022+.043*a.Densidade)) continue;
+                pedra=seco || t<.11;
+                tufo=!pedra && (t<.86 || a.Densidade<.2);
+            }
             void Por(int i,int j,int k,byte id)
             {
-                if(Dentro(i,j)) dados.TryAdd((i,j,k),id);
+                if(!Dentro(i,j)) return;
+                if(continente!=null && (i!=x || j!=y))
+                {
+                    var lado=Fonte.Amostrar(i,j);
+                    if(lado.Agua>=0 || lado.Topo!=z-1 || (!pedra && lado.Superficie<86)) return;
+                }
+                dados.TryAdd((i,j,k),id);
             }
             Por(x,y,z,(byte)(pedra?69:tufo?71:72));
             if(tufo) continue;

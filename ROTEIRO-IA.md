@@ -11,7 +11,7 @@ Cada identificador representa uma entrega independente. Abra a ficha da fase e e
 | [A · Fundação técnica](docs/etapas/A.md) | 0 → 1 → 2 → 3 → 4 → 5 |
 | [B · Identidade visual](docs/etapas/B.md) | 6a → 6b → 7 → 8 → 9 → 10 → 11 |
 | [B.1 · Refinamento do personagem](docs/etapas/B.1.md) | 11a → 11a.1 → 11a.2 → 11b → 11c → 11d → 11d.1 → 11e → 11e.1 → 11e.2 → 11e.3 |
-| [C · Mundo procedural](docs/etapas/C.md) | 12a → 12b → 13a → 13b → 13c → 14 → 15 → 16a → 16b → 16c → 17 |
+| [C · Mundo procedural](docs/etapas/C.md) | 12a → 12b → 13a → 13b → 13c → 14 → 15 → 16a → 16b → 16b.1 → 16b.2 → 16b.3 → 16b.4 → 16c → 17 |
 | [D · Primeira experiência jogável](docs/etapas/D.md) | 18a → 18b → 18c → 19 → 20 → 21 → 22 → 23 → 24 |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
@@ -439,6 +439,22 @@ Teste.
 - O rio do mapa 2D continua visível no 3D.
 - O personagem tem uns 2 blocos de altura e fica bem menor que o carvalho.
 - Plano de uma cor, ou árvore de cilindro, é falha.
+
+### 16b.1 — Refinamento da locomoção
+
+Encurtar a passada do Modelo D, integrar corrida com Shift e suavizar as transições. Usar 4 e 8 blocos por segundo e ciclos de 16 e 22 voxels como referência. Diferenciar braços, inclinação e contato dos pés sem alterar a anatomia aprovada. Conservar o impulso horizontal ao saltar. Validar no F5, inclusive em degraus e emendas, e repetir as medições de exploração. Stamina fica fora da etapa.
+
+### 16b.2 — Câmera de exploração
+
+Preservar a orientação escolhida pelo mouse, permitir órbita baixa e superior, oferecer zoom pela roda e amortecer degraus e saltos. Encurtar a distância diante de obstáculos e recuperá-la suavemente. Preservar V, mapa e locomoção. Medir variação vertical e tempo de quadro separadamente.
+
+### 16b.3 — Física aquática
+
+Distinguir terra, água rasa e natação pela imersão. Reduzir velocidade no raso, amortecer a queda e flutuar com a cabeça fora da água em repouso. Usar WASD para nadar, Espaço para subir e sair pela margem, Ctrl para mergulhar e Shift para acelerar. Verificar colisão e saídas de rios profundos sem depender de salto no fundo.
+
+### 16b.4 — Animação e visão aquática
+
+Inclinar o corpo e alternar mãos e pernas ao nadar. Fazer transições suaves entre caminhada, flutuação e mergulho. Adaptar câmera e visibilidade ao cruzar a superfície. Preservar a aparência e o controle em terra. Oxigênio, afogamento, correnteza e stamina ficam para decisões futuras.
 
 ## Conteúdo da fase D e expansões opcionais
 

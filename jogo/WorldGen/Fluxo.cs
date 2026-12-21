@@ -9,11 +9,12 @@ namespace Cubetuzas.WorldGen;
 
 internal readonly record struct Chunk(int X,int Y);
 internal record Parte(Secao Chave,Grade Grade,Malha Malha,Malha Agua);
-internal record Resultado(Chunk Chave,int Versao,List<Parte> Partes,double DadosMs,double MalhaMs);
+internal record Resultado(Chunk Chave,int Versao,List<Parte> Partes,double DadosMs,double MalhaMs,double VegetacaoMs=0);
 
 // Somente a thread principal altera a janela. Cada tarefa recebe um recorte independente.
 internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,params Arvore[] arvores)
 {
+    internal IFonteColunas? Fonte { get; init; }
     private const int N=Escalas.Secao, L=Escalas.Janela/N, M=Escalas.Mapa*Escalas.BlocosPorCelula;
     private readonly Queue<Chunk> fila=new();
     private readonly List<Task<Resultado>> ativos=new();
@@ -29,9 +30,12 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
         => GerarComCamada(chave,pedido,s,paleta,null,arvores);
 
     internal static Resultado GerarComCamada(Chunk chave,int pedido,int s,Vector3[] paleta,Floresta? floresta,params Arvore[] arvores)
+        => GerarFonte(chave,pedido,s,paleta,null,floresta,arvores);
+
+    internal static Resultado GerarFonte(Chunk chave,int pedido,int s,Vector3[] paleta,IFonteColunas? origem,Floresta? floresta=null,params Arvore[] arvores)
     {
         long inicio=Stopwatch.GetTimestamp();
-        var fonte=floresta?.Fonte ?? new Relevo(s);
+        var fonte=origem ?? floresta?.Fonte ?? new Relevo(s);
         var colunas=new Coluna[N+2,N+2];
         int max=0;
         for (int y=-1;y<=N;y++)
@@ -42,6 +46,7 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
             colunas[x+1,y+1]=c;
             if ((uint)x<N && (uint)y<N) max=Math.Max(max,Math.Max(c.Topo,c.Agua));
         }
+        long inicioVegetacao=Stopwatch.GetTimestamp();
         var recorte=new Dictionary<(int x,int y,int z),byte>();
         if(floresta!=null)
         {
@@ -66,6 +71,7 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
                 if((uint)x<N && (uint)y<N) max=Math.Max(max,z);
             }
         }
+        double vegetacaoMs=Stopwatch.GetElapsedTime(inicioVegetacao).TotalMilliseconds;
         byte Margem(int x,int y,int z)
         {
             byte terreno=colunas[x+1,y+1].Material(z);
@@ -94,12 +100,13 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
             var agua=new Malha();
             partes.Add(new(new(chave.X,chave.Y,k),grades[k],Mesher.Build(grades[k],paleta,agua),agua));
         }
-        return new(chave,pedido,partes,Stopwatch.GetElapsedTime(inicio,t).TotalMilliseconds,Stopwatch.GetElapsedTime(t).TotalMilliseconds);
+        return new(chave,pedido,partes,Stopwatch.GetElapsedTime(inicio,t).TotalMilliseconds,Stopwatch.GetElapsedTime(t).TotalMilliseconds,vegetacaoMs);
     }
+
+    internal static int Base(float p)=>Math.Clamp((int)MathF.Round(p/N,MidpointRounding.AwayFromZero)-L/2,0,M/N-L);
 
     public void Planejar(Vector3 pos,Action<Chunk> remover)
     {
-        static int Base(float p)=>Math.Clamp((int)MathF.Round(p/N,MidpointRounding.AwayFromZero)-L/2,0,M/N-L);
         var nova=new Chunk(Base(pos.X),Base(pos.Y));
         if (nova==Origem) return;
         Origem=nova;
@@ -122,7 +129,7 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
     {
         while (fila.TryDequeue(out var c))
         {
-            instalar(GerarComCamada(c,versao,seed,cores,floresta,arvores));
+            instalar(GerarFonte(c,versao,seed,cores,Fonte,floresta,arvores));
             prontos.Add(c);
         }
     }
@@ -143,7 +150,7 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
         {
             var c=chave;
             int pedido=versao;
-            ativos.Add(Task.Run(()=>GerarComCamada(c,pedido,seed,cores,floresta,arvores)));
+            ativos.Add(Task.Run(()=>GerarFonte(c,pedido,seed,cores,Fonte,floresta,arvores)));
         }
     }
 }

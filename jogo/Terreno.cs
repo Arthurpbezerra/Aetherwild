@@ -15,7 +15,9 @@ public partial class Terreno : Node3D
         new(.10f,.39f,.38f), new(.12f,.48f,.40f), new(.17f,.56f,.40f),
         new(.27f,.63f,.41f), new(.40f,.70f,.42f), new(.56f,.77f,.42f),
         new(.72f,.82f,.47f), new(.86f,.86f,.54f), new(.99f,.90f,.64f), ..Arvore.Cores, ..Floresta.Cores,
-        new(.65f,.53f,.32f),new(.81f,.72f,.48f),new(.83f,.74f,.56f),new(.04f,.53f,.69f)];
+        new(.65f,.53f,.32f),new(.81f,.72f,.48f),new(.83f,.74f,.56f),new(.04f,.53f,.69f), ..TerrenoContinental.Cores];
+    internal bool Historico { get; set; }
+    internal TerrenoContinental? Continente { get; private set; }
     private readonly Camera3D camera = new() { Projection=Camera3D.ProjectionType.Orthogonal };
     private int vista;
     internal Secoes Mundo { get; private set; } = null!;
@@ -25,9 +27,12 @@ public partial class Terreno : Node3D
     internal bool Automatico { get; set; }
     internal Avatar Personagem { get; private set; } = null!;
     private bool terceira=true;
-    private float yaw, pitch, suavizacao;
+    private float yaw, pitch;
+    private readonly Orbita orbita=new();
     private bool salto;
     private readonly Label ajuda = new();
+    private TesteContinentes? atlas;
+    private readonly CanvasLayer camada=new();
 
     public override void _Ready()
     {
@@ -41,14 +46,18 @@ public partial class Terreno : Node3D
         Construir();
         Personagem=new Avatar(FiguraAnterior);
         AddChild(Personagem.Raiz);
-        var camada = new CanvasLayer();
         AddChild(camada);
+        PrepararVisao();
         camada.AddChild(ajuda);
         ajuda.Position = new Vector2(16,14);
         ajuda.AddThemeConstantOverride("outline_size",5);
         ajuda.AddThemeColorOverride("font_outline_color",new Color("142236"));
         Reiniciar();
         Mostrar(-1);
+        if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-nado")>=0) ValidarNado();
+        if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-camera")>=0) ValidarCamera();
+        if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-locomocao")>=0) ValidarLocomocao();
+        if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-16c")>=0) ValidarContinente();
     }
 
     internal Fluxo Fluxo { get; private set; } = null!;
@@ -76,16 +85,22 @@ public partial class Terreno : Node3D
 
     internal int Faces { get; private set; }
     internal int Instalados { get; private set; }
-    internal double DadosMs, MalhaMs, EnvioMs, MaiorEnvioMs;
+    internal double VegetacaoMs, DadosMs, MalhaMs, EnvioMs, MaiorEnvioMs;
 
+    private Floresta? vegetacao;
     private void Construir()
     {
         Mundo=new Secoes();
-        Fluxo=Mostruario ? new Fluxo(Semente,Cores,null,Arvore.Demonstracao(Semente))
+        long inicioMapa=Stopwatch.GetTimestamp();
+        if(!Mostruario && !Historico) Continente=new(Semente);
+        double mapaMs=Stopwatch.GetElapsedTime(inicioMapa).TotalMilliseconds;
+        if(Continente!=null) vegetacao=new Floresta(Semente,continente:Continente);
+        Fluxo=Continente!=null ? new Fluxo(Semente,Cores,vegetacao){Fonte=Continente} : Mostruario ? new Fluxo(Semente,Cores,null,Arvore.Demonstracao(Semente))
             : new Fluxo(Semente,Cores,new Floresta(Semente,true));
-        Fluxo.Planejar(new V(75.5f,40.5f,0),Remover);
+        var (x,y)=Continente?.Inicio ?? (75,40);
+        Fluxo.Planejar(new V(x+.5f,y+.5f,0),Remover);
         Fluxo.Inicializar(Instalar);
-        GD.Print(FormattableString.Invariant($"seed={Semente} sections={Mundo.Quantidade} faces={Faces} fill={DadosMs:F3} mesh={MalhaMs:F3} upload={EnvioMs:F3} ms"));
+        GD.Print(FormattableString.Invariant($"seed={Semente} sections={Mundo.Quantidade} faces={Faces} mapa={mapaMs:F3} fill={DadosMs-VegetacaoMs:F3} vegetacao={VegetacaoMs:F3} mesh={MalhaMs:F3} upload={EnvioMs:F3} ms"));
         MaiorEnvioMs=0;
     }
 
@@ -129,6 +144,7 @@ public partial class Terreno : Node3D
         }
         Instalados++;
         DadosMs+=resultado.DadosMs;
+        VegetacaoMs+=resultado.VegetacaoMs;
         MalhaMs+=resultado.MalhaMs;
         double ms=Stopwatch.GetElapsedTime(t).TotalMilliseconds;
         EnvioMs+=ms;
@@ -150,127 +166,142 @@ public partial class Terreno : Node3D
         camera.Projection=vista<0 ? Camera3D.ProjectionType.Perspective : Camera3D.ProjectionType.Orthogonal;
         if (vista<0) AtualizarCamera();
         else Enquadrar();
+        AtualizarVisao(0,true);
         if (!Automatico) Capturar(vista<0);
     }
 
     private void Capturar(bool ativo)
     {
         Input.MouseMode=ativo ? Input.MouseModeEnum.Captured : Input.MouseModeEnum.Visible;
+        AtualizarAjuda();
+    }
+
+    private void AtualizarAjuda()
+    {
+        bool ativo=Input.MouseMode==Input.MouseModeEnum.Captured;
         ajuda.Text=vista>=0 ? "1–3  Vistas     4  Explorar" :
-            ativo ? "WASD  Andar     Espaço  Pular     V  Câmera     5  Lago     R  Reiniciar     1–3  Vistas     Esc  Soltar mouse" :
+            ativo && Jogador.Nadando ? "WASD  Nadar   Shift  Acelerar   Espaço  Subir / sair   Ctrl  Mergulhar   M  Mapa   R  Início" :
+            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   Roda  Zoom   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   Esc  Cursor" :
             "Clique para explorar";
     }
 
     internal void Reiniciar(bool margem=false)
     {
         int x=margem ? Lago.X : 75,y=margem ? Lago.Y+10 : 40;
+        if(Continente!=null) (x,y)=margem ? Continente.Costa : Continente.Inicio;
+        Posicionar(x,y,margem ? Mathf.Pi : Mathf.Pi/2);
+    }
+
+    private void Posicionar(int x,int y,float angulo)
+    {
         Fluxo.Planejar(new V(x+.5f,y+.5f,0),Remover);
         Fluxo.Inicializar(Instalar);
         int z=Escalas.Altura-1;
-        while (z>0 && !Liquido.Solido(Mundo.Ler(x,y,z))) z--;
+        if(Continente!=null) z=Continente.Amostrar(x,y).Topo;
+        else while (z>0 && !Liquido.Solido(Mundo.Ler(x,y,z))) z--;
+        Velocidade=Corpo.Caminhada;
         Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,z+1));
-        yaw=margem ? Mathf.Pi : Mathf.Pi/2;
+        yaw=angulo;
         pitch=-.42f;
         Personagem.Reiniciar(yaw+Mathf.Pi);
         Personagem.Raiz.Position=MalhaGodot.World(Jogador.Posicao);
-        suavizacao=0;
+        orbita.Reiniciar(Jogador.Posicao.Z);
+        mergulhoCamera=0;
         salto=false;
         AtualizarCamera();
+        AtualizarVisao(0,true);
     }
 
-    private void AtualizarCamera()
+    private void AtualizarCamera(float dt=0)
     {
         camera.Rotation=new Vector3(pitch,yaw,0);
-        var pes=MalhaGodot.World(Jogador.Posicao);
-        var alvo=pes+Vector3.Up*(1.25f-suavizacao*.45f);
-        float distancia=0;
-        if(terceira)
+        var pes=Jogador.Posicao;
+        float imersao=Mathf.SmoothStep(1.2f,2.5f,Jogador.Imersao);
+        mergulhoCamera=Mathf.MoveToward(mergulhoCamera,imersao,dt*5);
+        if(!terceira)
         {
-            // Eleva o braço da câmera em encostas antes de recorrer à visão interna.
-            float melhor=pitch;
-            for(float inclinacao=pitch;inclinacao>=-1.55f;inclinacao-=.12f)
-            {
-                var eixo=Basis.FromEuler(new Vector3(inclinacao,yaw,0)).Z;
-                float livre=0;
-                for(int i=1;i<=48;i++)
-                {
-                    var p=alvo+eixo*(i*.1f);
-                    if(Liquido.Solido(Mundo.Ler(Mathf.FloorToInt(p.X),Mathf.FloorToInt(-p.Z),Mathf.FloorToInt(p.Y)))) break;
-                    livre=i*.1f;
-                }
-                if(livre<=distancia) continue;
-                var basePes=pes+Vector3.Up*.08f;
-                var ateCamera=alvo+eixo*(livre-.2f)-basePes;
-                for(int i=1;i<60;i++)
-                {
-                    var p=basePes+ateCamera*(i/60f);
-                    if(!Liquido.Solido(Mundo.Ler(Mathf.FloorToInt(p.X),Mathf.FloorToInt(-p.Z),Mathf.FloorToInt(p.Y)))) continue;
-                    livre=0;
-                    break;
-                }
-                if(livre>distancia) { distancia=livre; melhor=inclinacao; }
-                if(distancia>=3.8f) break;
-            }
-            camera.Rotation=new Vector3(melhor,yaw,0);
+            Personagem.Raiz.Visible=false;
+            // Na descida, manter os olhos dentro do volume livre do corpo.
+            float olhos=Math.Min(orbita.Altura+1.93f-.36f*mergulhoCamera,pes.Z+Corpo.Altura-.16f);
+            camera.Position=MalhaGodot.World(new V(pes.X,pes.Y,olhos));
+            AtualizarVisao(dt);
+            return;
         }
-        Personagem.Raiz.Visible=distancia>=1.9f;
-        camera.Position=Personagem.Raiz.Visible ? alvo+camera.Basis.Z*(distancia-.2f) :
-            pes+Vector3.Up*(1.93f-suavizacao);
+        var alvo=new V(pes.X,pes.Y,orbita.Altura+1.25f-.22f*mergulhoCamera);
+        var eixo=camera.Basis.Z;
+        float distancia=orbita.Resolver(Mundo,alvo,new V(eixo.X,-eixo.Z,eixo.Y),dt);
+        // Aproximar no mergulho sem reescrever o zoom nem ultrapassar a colisão.
+        distancia=Mathf.Lerp(distancia,Mathf.Min(distancia,2.65f),mergulhoCamera);
+        Personagem.Raiz.Visible=distancia>=1.15f;
+        camera.Position=MalhaGodot.World(alvo)+eixo*distancia;
+        AtualizarVisao(dt);
     }
 
     internal void AlternarCamera()
     {
         terceira=!terceira;
         AtualizarCamera();
+        AtualizarVisao(0,true);
     }
 
-    internal void Mover(D direcao,bool pular,float dt)
+    internal float Velocidade { get; private set; }=Corpo.Caminhada;
+    internal void Mover(D direcao,bool pular,float dt,bool correr=false,bool subir=false,bool mergulhar=false)
     {
+        bool ativoAntes=Jogador.Nadando;
         var anterior=Jogador.Posicao;
-        Jogador.Avancar(direcao,pular,dt);
+        if(Jogador.NoChao || Jogador.Nadando)
+            Velocidade=Mathf.MoveToward(Velocidade,correr && direcao!=D.Zero ? Corpo.Corrida : Corpo.Caminhada,dt*24);
+        Jogador.Avancar(direcao,pular,dt,Historico ? 6 : Velocidade,subir || pular,mergulhar);
+        if(ativoAntes!=Jogador.Nadando && !Automatico && atlas==null && vista<0 && Input.MouseMode==Input.MouseModeEnum.Captured)
+            AtualizarAjuda();
         Fluxo.Planejar(Jogador.Posicao,Remover);
         var deslocamento=Jogador.Posicao-anterior;
         Personagem.Raiz.Position=MalhaGodot.World(Jogador.Posicao);
-        Personagem.Avancar(deslocamento,Jogador.NoChao,dt);
-        float subida=deslocamento.Z;
-        if (subida>.8f && Jogador.NoChao) suavizacao=Math.Min(1,suavizacao+subida);
-        suavizacao=Mathf.MoveToward(suavizacao,0,dt*8);
-        AtualizarCamera();
+        Personagem.Avancar(deslocamento,Jogador.NoChao,dt,(Velocidade-Corpo.Caminhada)/(Corpo.Corrida-Corpo.Caminhada),Jogador.Nadando,Jogador.Vertical);
+        orbita.Acompanhar(Jogador.Posicao.Z,dt);
+        AtualizarCamera(dt);
     }
 
     public override void _PhysicsProcess(double delta)
     {
-        if (Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
+        if (atlas!=null || Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
         static int Tecla(Key k) => Input.IsPhysicalKeyPressed(k) ? 1 : 0;
         var frente=new D(-MathF.Sin(yaw),MathF.Cos(yaw));
         var direita=new D(frente.Y,-frente.X);
-        Mover(frente*(Tecla(Key.W)-Tecla(Key.S))+direita*(Tecla(Key.D)-Tecla(Key.A)),salto,(float)delta);
+        Mover(frente*(Tecla(Key.W)-Tecla(Key.S))+direita*(Tecla(Key.D)-Tecla(Key.A)),salto,(float)delta,Input.IsPhysicalKeyPressed(Key.Shift),
+            Input.IsPhysicalKeyPressed(Key.Space),Input.IsPhysicalKeyPressed(Key.Ctrl));
         salto=false;
     }
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (Automatico || vista>=0) return;
+        if (atlas!=null || Automatico || vista>=0) return;
         if (e is InputEventMouseButton {Pressed:true,ButtonIndex:MouseButton.Left}) Capturar(true);
         if (Input.MouseMode!=Input.MouseModeEnum.Captured) return;
+        if(terceira && e is InputEventMouseButton {Pressed:true} roda)
+        {
+            float passos=roda.Factor>0 ? roda.Factor : 1;
+            if(roda.ButtonIndex==MouseButton.WheelUp) orbita.Aproximar(passos);
+            if(roda.ButtonIndex==MouseButton.WheelDown) orbita.Aproximar(-passos);
+        }
         if (e is InputEventMouseMotion m)
         {
             yaw-=m.Relative.X*.0025f;
-            pitch=Math.Clamp(pitch-m.Relative.Y*.0025f,-1.5f,1.5f);
+            pitch=Math.Clamp(pitch-m.Relative.Y*.0025f,-1.56f,1.56f);
             AtualizarCamera();
         }
         if (e is InputEventKey {Pressed:true,Echo:false} k)
         {
             if (k.Keycode==Key.Escape) { salto=false; Capturar(false); }
             if (k.Keycode==Key.Space) salto=true;
-            if (k.Keycode==Key.R) Reiniciar();
+            if (k.Keycode==Key.R) { Reiniciar(); AtualizarAjuda(); }
             if (k.Keycode==Key.V) AlternarCamera();
         }
     }
 
     public override void _Notification(int what)
     {
-        if (what==NotificationApplicationFocusOut && !Automatico && IsNodeReady() && vista<0)
+        if (what==NotificationApplicationFocusOut && atlas==null && !Automatico && IsNodeReady() && vista<0)
         {
             salto=false;
             Capturar(false);
@@ -283,21 +314,49 @@ public partial class Terreno : Node3D
         var size=GetViewport().GetVisibleRect().Size;
         if (size.X<=0 || size.Y<=0) return;
         var center=MalhaGodot.World(new V(Escalas.Janela/2+Fluxo.Origem.X*Escalas.Secao,
-            Escalas.Janela/2+Fluxo.Origem.Y*Escalas.Secao,24));
+            Escalas.Janela/2+Fluxo.Origem.Y*Escalas.Secao,Continente==null?24:Jogador.Posicao.Z*.65f));
         var offset=vista switch {1=>Vector3.Up,2=>Vector3.Back,_=>new Vector3(1,1.12f,1.4f)};
         camera.LookAtFromPosition(center+offset.Normalized()*250,center,vista==1 ? Vector3.Forward : Vector3.Up);
-        float height=vista switch {1=>138,2=>75,_=>164};
+        float height=vista switch {1=>138,2=>Continente==null?75:150,_=>Continente==null?164:202};
         camera.Size=Math.Max(height,(vista==0 ? 193 : 138)*size.Y/size.X);
     }
 
     public override void _UnhandledKeyInput(InputEvent @event)
     {
         if (Automatico || @event is not InputEventKey {Pressed:true,Echo:false} key) return;
+        if(key.Keycode==Key.M && Continente!=null)
+        {
+            if(atlas==null)
+            {
+                atlas=GD.Load<PackedScene>("res://TesteContinentes.tscn").Instantiate<TesteContinentes>();
+                atlas.Semente=Semente;
+                atlas.EmJogo=true;
+                camada.AddChild(atlas);
+                Input.MouseMode=Input.MouseModeEnum.Visible;
+                ajuda.Visible=false;
+                salto=false;
+            }
+            else
+            {
+                atlas.QueueFree();
+                atlas=null;
+                Mostrar(vista);
+            }
+            return;
+        }
+        if(atlas!=null) return;
         switch (key.Keycode)
         {
             case Key.Key1: Mostrar(0); break;
             case Key.Key2: Mostrar(1); break;
             case Key.Key3: Mostrar(2); break;
+            case Key.Key6:
+                if(Continente?.MargemRio() is { } rio)
+                {
+                    Posicionar(rio.X,rio.Y,rio.Angulo);
+                    Mostrar(-1);
+                }
+                break;
             case Key.Key5: Reiniciar(true); Mostrar(-1); break;
             case Key.Key4: Mostrar(-1); break;
         }

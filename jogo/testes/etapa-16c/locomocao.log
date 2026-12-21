@@ -1,0 +1,10 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+seed=42 sections=42 faces=63395 fill=174.182 mesh=551.908 upload=77.781 ms
+PASS velocidade=4 abertura=8,000 suspensão=0 diagonal, impulso, pouso, degrau e parede
+PASS velocidade=8 abertura=9,536 suspensão=588 diagonal, impulso, pouso, degrau e parede
+F5 caminhada deslocamento=3,999 velocidade=4,00 abertura=7,99
+F5 corrida deslocamento=7,698 velocidade=8,00 abertura=9,53
+F5 desaceleracao deslocamento=4,299 velocidade=4,00 abertura=8,00
+PASS S, Shift, transições e repouso no F5

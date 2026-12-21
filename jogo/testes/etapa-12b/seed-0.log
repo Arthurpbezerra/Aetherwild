@@ -1,0 +1,12 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+primeira=30.090 ms
+v=1 seed=0 células=65536 min=0.000 média=52.524 max=107.504
+mediana5=24.748 ms pico=137539584 bytes
+SHA256=EC990ACF32C0EBA94C38D726A1221EA727C5E39C21855A0FC157278846666BAA
+PASS dimensões, intervalos, repetição, ordem inversa e semente distinta
+litoral primeira=1.127 ms
+PASS ilha, bacia interna, costa, nível 48, diagonal e canal
+litoral mediana5=0.731 ms
+interior=39609 costa=1265 oceano=24396 depressão=266
+PASS litoral SHA256=ABA76AF5EFBB7249D6E955C602D7C1B26D87C06EAB23D2AAFDA14C945CBCDEEB

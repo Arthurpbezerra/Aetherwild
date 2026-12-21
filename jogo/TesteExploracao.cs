@@ -22,7 +22,7 @@ public partial class TesteExploracao : Node
         for (int tick=1;tick<=190;tick++)
         {
             var p=corpo.Posicao;
-            corpo.Avancar(D.UnitX,false,Dt);
+            corpo.Avancar(D.UnitX,false,Dt,6);
             var q=corpo.Posicao;
             Check(corpo.NoChao && q.Z>=p.Z && q.Z<=p.Z+1 && corpo.Vertical==0,$"Piso no tick {tick}: {q}");
             if (q.Z>p.Z) subidas++;
@@ -68,7 +68,7 @@ public partial class TesteExploracao : Node
         try
         {
             var cena=GD.Load<PackedScene>("res://Terreno.tscn").Instantiate<Terreno>();
-            cena.Automatico=true;
+            cena.Historico=true; cena.Automatico=true;
             cena.Semente=42;
             AddChild(cena);
             cena.AlternarCamera();

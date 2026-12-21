@@ -47,7 +47,7 @@ public partial class TesteTerreno : Node
                 for (int i=0;i<6;i++)
                 {
                     var terrain=scene.Instantiate<Terreno>();
-                    terrain.Automatico=true;
+                    terrain.Historico=true; terrain.Automatico=true;
                     AddChild(terrain);
                     if (i==0)
                     {

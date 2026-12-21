@@ -1,10 +1,14 @@
-# Cubetuzas · etapas 0 a 11e.3
+# Cubetuzas · etapas 0 a 17
 
 Pasta `jogo/`. Ambiente validado em Windows x64 com Godot 4.6.1.stable.mono.official.14d19694e, Godot.NET.Sdk 4.6.1, .NET SDK 8.0.206 e alvo net8.0. Sessão local de desktop para diagnóstico. As hipóteses de gameplay permanecem abertas.
 
 ## Visualização no Godot
 
-**F5** abre a exploração com o Modelo D. Para o estúdio, abra [EstudoD.tscn](testes/etapa-11a.2/EstudoD.tscn) e pressione F6. Terreno.tscn abre em terceira pessoa com o personagem animado. V alterna entre terceira e primeira pessoa. Clique na janela para capturar o mouse se necessário. Use **5** para ir à margem do lago e **R** para retornar ao início. Use WASD para andar, mouse para olhar, Espaço para pular, R para voltar ao início e Esc para liberar o cursor. F8 encerra. Com a janela em foco, use **1** para panorama, **2** para vista superior e **3** para lateral e **4** para retomar a exploração. Para outra formação, altere Semente no nó raiz da cena, salve e execute novamente. A referência usa 42. A janela acompanha o jogador automaticamente. Para sair do recorte inicial, siga em direção ao interior do mapa, por exemplo andando para trás com S a partir da orientação inicial. A solução Cubetuzas.sln inclui o projeto C#.
+**F5** abre o terreno continental com o Modelo D. **M** abre o mapa da mesma semente e suspende o movimento. Pressione M de novo para voltar. Para o estúdio, abra [EstudoD.tscn](testes/etapa-11a.2/EstudoD.tscn) e pressione F6. Terreno.tscn abre em terceira pessoa com o personagem animado. V alterna entre terceira e primeira pessoa. Na terceira pessoa use a roda do mouse para aproximar e afastar. Clique na janela para capturar o mouse se necessário. Use **5** para ir à costa, **6** para visitar o rio destacado e **R** para retornar ao início. Use WASD para andar, Shift + WASD para correr, mouse para olhar, Espaço para pular, R para voltar ao início e Esc para liberar o cursor. F8 encerra. Com a janela em foco, use **1** para panorama, **2** para vista superior e **3** para lateral e **4** para retomar a exploração. Para outra formação, altere Semente no nó raiz da cena, salve e execute novamente. A referência usa 42. A janela acompanha o jogador automaticamente. Para sair do recorte inicial, siga em direção ao interior do mapa, por exemplo andando para trás com S a partir da orientação inicial. A solução Cubetuzas.sln inclui o projeto C#.
+
+**F6** executa a cena aberta no editor. Abra [TesteContinentes.tscn](TesteContinentes.tscn) para consultar o mapa sem limite de tempo. A seta direita ou Espaço avança uma vista e a seta esquerda volta. A e B identificam os recortes inicial e costeiro em biomas, altitude e litoral. F8 encerra. Outras cenas de teste podem avançar e fechar automaticamente.
+
+As instruções das etapas passadas descrevem as versões da época. A partir da 16a o lago e a floresta de ensaio ficam nas regressões históricas. A etapa 16b preenche oceano, lagos e canais. Desde 16b.3 o personagem anda no raso e flutua em água profunda. Segure Ctrl para mergulhar e Espaço para subir ou sair pela margem. Desde 16c, o continente tem vegetação e pedras.
 
 ## Reprodução em PowerShell a partir da raiz (ambiente e etapa 0)
 
@@ -364,3 +368,195 @@ foreach ($scene in 'Diagnostico','TesteGrade','TesteSecoes','TesteTerreno','Test
 ```
 
 Conferir PASS altura, integração e fluxo. [Resultados e imagens](../docs/DESEMPENHO.md).
+
+## Etapa 12a — Continentes
+
+Abra [TesteContinentes.tscn](TesteContinentes.tscn) e pressione F6. Use Espaço oito vezes para exibir a altitude. Para outro mapa, altere Semente no nó raiz. O gráfico mostra altitude contínua, com Y crescente para cima. A marca de 48 blocos é uma referência de altura. As cores não classificam água ou biomas. O F5 mantém a exploração provisória até a integração da 16a.
+
+## Etapa 12b — Oceano e costa
+
+Na vista de litoral, consulte o [litoral](testes/etapa-12b/litoral-42.png). Espaço alterna com a [altitude](testes/etapa-12b/altitude-42.png). Azul indica oceano, amarelo indica costa terrestre, verde indica interior e rosa indica depressão isolada abaixo do nível 48. A porcentagem de costa mede área, não comprimento. F5 mantém Terreno.tscn.
+
+## Etapa 13a — Lagos e saídas
+
+Abra TesteContinentes.tscn com F6. Use Espaço seis vezes para chegar aos lagos. Nessa vista, S alterna entre o [mapa com saídas](testes/etapa-13a/lagos-42.png) e as [superfícies](testes/etapa-13a/superficie-42.png). Turquesa indica lago e laranja indica o ponto por onde a água transborda. Lagos distintos podem compartilhar a mesma saída. O litoral continua mostrando as depressões abaixo de 48. A vista de lagos também inclui depressões em terrenos altos. Na época desta etapa, o F5 usava o terreno provisório.
+
+## Etapa 13b — Drenagem
+
+Na época desta etapa, o F5 usava o terreno provisório. Abra TesteContinentes.tscn com F6. Espaço percorre biomas, temperatura, umidade, rios, [fluxo acumulado](testes/etapa-13b/fluxo-42.png), [direções](testes/etapa-13b/direcoes-42.png), lagos, litoral e altitude. A escala logarítmica representa quantas células contribuem em cada ponto. As cores da vista de direções representam cada célula e as setas mostram uma amostra a cada oito células. Cada célula fora do oceano contribui uma unidade. Os traços de fluxo ainda não representam canais de rios.
+
+## Etapa 13c — Rios
+
+Abra [TesteContinentes.tscn](TesteContinentes.tscn) e pressione **F6**. O [mapa de rios](testes/etapa-13c/rios-42.png) mostra canais em azul, pontos de confluência e lagos em turquesa. **R** alterna o destaque do percurso da nascente até o lago ou oceano. **Espaço** percorre biomas, temperatura, umidade, rios, fluxo, direções, lagos, litoral e altitude. Em lagos, **S** alterna as saídas. O F5 passou a usar o relevo continental na 16a. Os canais estão nos dados globais e no mapa.
+
+[Rios.cs](WorldGen/Rios.cs) usa por padrão 48 células contribuintes para iniciar um canal. [TesteContinentes.Rios.cs](TesteContinentes.Rios.cs) verifica o perfil de cada trecho e o encontro dos afluentes.
+
+## Etapa 14 — Clima
+
+Abra [TesteContinentes.tscn](TesteContinentes.tscn) e pressione **F6** e depois **Espaço** para ver a [temperatura final](testes/etapa-14/temperatura-42.png). Pressione **Espaço** uma vez para ver a [umidade final](testes/etapa-14/umidade-42.png). Continue para rios, fluxo, direções, lagos, litoral, altitude e retorno aos biomas. O F5 passou a usar o relevo continental na 16a.
+
+Nas duas vistas climáticas, **C** percorre o resultado, o ruído de base, o posto desse ruído e dois campos auxiliares. Para temperatura, são o posto da altitude e o ruído de rocha. Para umidade, são o posto do fluxo e a umidade antes da evaporação. O azul escuro do oceano fica fora do cálculo. A escala é fixa e o painel informa os extremos observados. São índices sem unidade física, de −1 a 1 para temperatura final e de 0 a 1 para os demais campos.
+
+Consulte [Clima.cs](WorldGen/Clima.cs) e [os testes](TesteContinentes.Clima.cs).
+
+## Etapa 15 — Biomas
+
+Abra [TesteContinentes.tscn](TesteContinentes.tscn) e pressione **F6**. O [painel](testes/etapa-15/vista-painel-42.png) mostra as contagens por classe ao lado de altitude, temperatura e umidade. A faixa clara da costa sobrepõe a cor do bioma sem mudar sua contagem. Para comparar sementes, altere Semente no nó raiz.
+
+**Espaço** percorre biomas, temperatura, umidade, rios, fluxo, direções, lagos, litoral e altitude. **C** alterna campos climáticos, **R** destaca o percurso na vista de rios e **S** alterna saídas na vista de lagos. O F5 passou a usar o relevo continental na 16a. A [classificação](WorldGen/Biomas.cs) e as afinidades de árvores ficam no mapa global.
+
+Com o ambiente da etapa 0 configurado em jogo, execute os comandos abaixo. O [gerador](WorldGen/Continentes.cs) mantém os campos em memória e o [diagnóstico](TesteContinentes.cs) grava a prancha na captura.
+
+```powershell
+$dir="$PWD\testes\etapa-16b"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build --no-restore -p:UseSharedCompilation=false
+if ($LASTEXITCODE) { throw "Compilação" }
+foreach ($semente in 0,1,2,42) {
+    & $godot --headless --log-file "$dir/seed-$semente.log" --quit-after 300 res://TesteContinentes.tscn -- --teste --hidrografia "--seed=$semente"
+    if ($LASTEXITCODE) { throw $semente }
+    & $godot --resolution 1080x768 --log-file "$dir/captura-$semente.log" --quit-after 300 res://TesteContinentes.tscn -- --capturar --painel "--seed=$semente"
+    if ($LASTEXITCODE) { throw $semente }
+}
+foreach ($scene in 'Diagnostico','TesteTerreno','TesteExploracao','TesteAgua') {
+    & $godot --headless --log-file "$dir/$scene.log" --quit-after 300 "res://$scene.tscn" -- --teste
+    if ($LASTEXITCODE) { throw $scene }
+}
+```
+
+Comparar separadamente os hashes do relevo, do litoral, dos lagos, da drenagem, dos rios, do clima e dos biomas entre seed-N.log e captura-N.log para cada semente N. [Resultados](../docs/DESEMPENHO.md).
+
+## Etapa 16a — Relevo continental
+
+A [fonte de colunas](WorldGen/TerrenoContinental.cs) lê o mesmo gerador do [mapa](testes/etapa-16a/mapa.png). Com a semente 42, caminhe com S para seguir o percurso de teste rumo a leste. Use 1 para ver a [janela A](testes/etapa-16a/janela-A.png), 4 para voltar, 5 para ir à [janela B](testes/etapa-16a/janela-B.png) e R durante a exploração para retornar. O mapa independente usa a semente do próprio nó. Com M a semente acompanha Terreno.tscn.
+
+## Etapa 16b — Água continental
+
+Com a semente 42, use F5 e 5 para ver a [costa](testes/etapa-16b/costa.png). A tecla 6 leva a uma margem seca no terço final do [rio](testes/etapa-16b/rio.png) destacado no mapa, quando disponível. Use 2 para a [vista superior](testes/etapa-16b/rio-superior.png) e 4 para retomar a exploração. O mapa abre com M ou pelo F6 em TesteContinentes.tscn. Avance três vistas a partir dos biomas para consultar os rios. R alterna o destaque nessa vista.
+
+O [teste da rede](Terreno.Hidrografia.cs) usa a opção --hidrografia nos comandos de sementes acima. As capturas do mapa e do terreno vão para testes/etapa-16b. Os resultados da 16a são históricos.
+
+Para reproduzir, use o ambiente da etapa 0 e execute em jogo. O modo de validação automatiza as teclas e encerra. O modo normal permanece aberto.
+
+```powershell
+$dir="$PWD\testes\etapa-16b"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build --no-restore -p:UseSharedCompilation=false
+if ($LASTEXITCODE) { throw "Compilação" }
+& $godot --resolution 1152x768 --log-file "$dir/principal.log" -- --validar-16b
+& $godot --headless --log-file "$dir/rapido.log" --quit-after 5000 res://TesteFluxo.tscn -- --rapido --continental
+& $godot --resolution 1152x768 --disable-vsync --log-file "$dir/percurso.log" res://TesteFluxo.tscn -- --continental
+```
+
+## Etapa 16b.1 — Locomoção
+
+No F5, use WASD para caminhar, segure Shift para acelerar e solte Shift para voltar à caminhada. Espaço conserva a direção e a velocidade horizontal do instante de saída até pousar, sujeito às colisões. Para comparar as animações, observe as botas de perfil na [caminhada](testes/etapa-16b.1/caminhada.png) e na [corrida](testes/etapa-16b.1/corrida.png). O mapa segue em M ou F6 com TesteContinentes.tscn.
+
+Ajustes de velocidade ficam em [Corpo.cs](Exploracao/Corpo.cs) e [Terreno.cs](Terreno.cs). A trajetória dos pés e mãos fica em [Passada.cs](Figuras/Passada.cs), a postura em [Avatar.cs](Figuras/Avatar.cs) e a flexão visual da calça em [Calca.gdshader](Figuras/Calca.gdshader). As cenas de regressão da fase B usam a velocidade histórica de 6 blocos/s para conservar as posições e os instantes de referência.
+
+Com o ambiente da etapa 0 na pasta jogo, execute os testes da cena principal, animação, colisão e percurso.
+
+```powershell
+$dir="$PWD\testes\etapa-16b.1"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build --no-restore -p:UseSharedCompilation=false
+if ($LASTEXITCODE) { throw "Compilação" }
+& $godot --resolution 1152x768 --log-file "$dir/principal.log" -- --validar-locomocao
+foreach ($scene in 'TesteAnimacao','TesteExploracao','TesteAgua') {
+    & $godot --headless --log-file "$dir/$scene.log" "res://$scene.tscn" -- --teste
+    if ($LASTEXITCODE) { throw $scene }
+}
+& $godot --headless --log-file "$dir/rapido.log" --quit-after 5000 res://TesteFluxo.tscn -- --rapido --continental
+& $godot --resolution 1152x768 --disable-vsync --log-file "$dir/percurso.log" res://TesteFluxo.tscn -- --continental
+```
+
+## Etapa 16b.2 — Câmera
+
+No F5, mova o mouse para girar. A câmera pode ficar [baixa](testes/etapa-16b.2/baixa.png) ou [quase vertical](testes/etapa-16b.2/superior.png). A roda aproxima ou afasta em passos de meio bloco, entre 2,4 e 9 blocos. O padrão é 4,6. A distância escolhida permanece ao alternar V e ao correr. Em espaços apertados a câmera se aproxima sem girar sozinha. A figura é ocultada quando a câmera está muito perto. Ao sair, a distância volta gradualmente.
+
+Acompanhe o desnível caminhando e correndo com Shift. M abre o mapa, F6 continua disponível em TesteContinentes.tscn. A física aquática entrou em 16b.3. A animação e a visão aquáticas entraram em 16b.4.
+
+Com o ambiente da etapa 0 configurado em jogo, use os comandos abaixo. O primeiro teste simula movimentos do mouse, roda e V na cena principal e grava imagens. A execução normal pelo F5 continua aberta.
+
+```powershell
+$dir="$PWD\testes\etapa-16b.2"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build --no-restore -p:UseSharedCompilation=false
+if ($LASTEXITCODE) { throw "Compilação" }
+& $godot --resolution 1152x768 --log-file "$dir/principal.log" -- --validar-camera
+foreach ($scene in 'TesteAnimacao','TesteExploracao','TesteAgua') {
+    & $godot --headless --log-file "$dir/$scene.log" "res://$scene.tscn" -- --teste
+    if ($LASTEXITCODE) { throw $scene }
+}
+& $godot --resolution 1152x768 --disable-vsync --log-file "$dir/percurso.log" res://TesteFluxo.tscn -- --continental
+```
+
+## Etapa 16b.3 — Física aquática
+
+No F5, pressione 5 para visitar a costa ou 6 para ir à margem do rio destacado. Entre na água com WASD. Com um bloco de profundidade, o personagem anda mais devagar. Com dois ou mais, ele começa a nadar ao afundar 0,35 bloco. A ajuda muda quando a natação começa.
+
+- WASD controla o deslocamento horizontal. Shift acelera.
+- Segure Ctrl para mergulhar. Solte para flutuar automaticamente, mesmo depois de tocar o fundo.
+- Segure Espaço para subir mais rápido. Na superfície, mova-se para a margem com Espaço para vencer um degrau de até um bloco acima da água. Procure uma margem mais baixa se houver penhasco ou teto.
+- M abre o mapa e R retorna ao início. V continua alternando a câmera.
+
+A [física](Exploracao/Corpo.cs) mantém a caixa de colisão em pé. A pose de nado e o tratamento da câmera submersa são da 16b.4. Para reproduzir os [testes](Terreno.Nado.cs) com a semente 42, execute na pasta jogo com o ambiente da etapa 0.
+
+```powershell
+$dir="$PWD\testes\etapa-16b.4"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build --no-restore -p:UseSharedCompilation=false
+if ($LASTEXITCODE) { throw "Compilação" }
+& $godot --resolution 1152x768 --log-file "$dir/principal.log" -- --validar-nado
+foreach ($scene in 'TesteAnimacao','TesteExploracao','TesteAgua','TesteContinentes') {
+    & $godot --headless --log-file "$dir/$scene.log" "res://$scene.tscn" -- --teste
+    if ($LASTEXITCODE) { throw $scene }
+}
+& $godot --headless --log-file "$dir/rapido.log" --quit-after 5000 res://TesteFluxo.tscn -- --rapido --continental
+& $godot --resolution 1152x768 --disable-vsync --log-file "$dir/percurso.log" res://TesteFluxo.tscn -- --continental
+```
+
+## Etapa 16b.4 — Animação e visão aquática
+
+No F5, use 5 ou 6 para chegar à margem. Entre em água profunda, pare para flutuar e nade com WASD. Shift acelera as braçadas. Segure Ctrl para mergulhar e use Espaço para subir. Compare as perspectivas com V. A câmera em terceira pessoa se aproxima no mergulho e recupera o zoom ao subir. Se estiver acima da superfície, a imagem permanece sem filtro subaquático mesmo com a figura submersa.
+
+[Nado.cs](Figuras/Nado.cs) controla ritmo e postura. [Avatar.cs](Figuras/Avatar.cs) aplica a pose ao Modelo D sem mudar o volume físico. [Visão aquática](Terreno.VisaoAquatica.cs) combina névoa, luz ambiente e [filtro](VisaoAquatica.gdshader) atrás dos controles. Os comandos de teste da 16b.3 acima incluem as validações visuais e salvam em testes/etapa-16b.4.
+
+## Etapa 16c — Bosques e detalhes naturais
+
+Na semente 42, use F5 e gire a câmera para o interior da clareira. Use 6 para ver o bosque ribeirinho, 5 para a costa e R para voltar. M abre o mapa com os recortes A e B. Para o mapa independente, abra TesteContinentes.tscn e pressione F6. As setas mudam a camada manualmente.
+
+[Floresta](WorldGen/Floresta.cs) distribui carvalhos, pinheiros, árvores mortas, pedras, tufos e arbustos. [Validação](Terreno.Bosque.cs) percorre colunas secas com a física de caminhada. Os registros das etapas passadas são históricos. Os comandos atuais de captura gravam em testes/etapa-16c.
+
+~~~powershell
+# Na pasta jogo, com $godot apontando para o executável .NET
+$dir="$PWD\testes\etapa-16c"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/principal.log" -- --validar-16c
+& $godot --resolution 1080x768 --log-file "$dir/captura-42.log" res://TesteContinentes.tscn -- --capturar --painel
+& $godot --resolution 1152x768 --log-file "$dir/inicio.log" res://TesteFluxo.tscn -- --inicio --continental
+& $godot --resolution 1152x768 --disable-vsync --log-file "$dir/percurso.log" res://TesteFluxo.tscn -- --continental
+~~~
+
+Para regressões da cena principal, substitua --validar-16c por --validar-camera, --validar-locomocao ou --validar-nado, usando logs próprios.
+
+## Etapa 17 — Lote e diagnóstico de quadros
+
+Na pasta jogo, com $godot definido como acima, execute em sequência para não disputar recursos com a medição gráfica.
+
+~~~powershell
+$dir="$PWD\testes\etapa-17"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --headless --log-file "$dir/direto.log" res://TesteContinentes.tscn -- --lote
+& $godot --headless --log-file "$dir/inverso.log" res://TesteContinentes.tscn -- --lote --inverso
+& $godot --resolution 1152x768 --log-file "$dir/inicio.log" res://TesteFluxo.tscn -- --inicio --continental
+& $godot --resolution 1152x768 --disable-vsync --log-file "$dir/percurso.log" res://TesteFluxo.tscn -- --continental
+~~~
+
+[TesteContinentes.Lote.cs](TesteContinentes.Lote.cs) percorre 0 a 29 em cada processo. A segunda execução gera a janela na ordem inversa de chunks e compara os registros com direto.csv. O SHA-256 do mapa inclui relevo, litoral, lagos, drenagem, canais, clima, biomas e afinidades em ordem fixa. O segundo hash cobre os voxels instalados. As medições ficam fora da comparação. A janela do lote inclui geração das malhas e colisão na CPU. A carga gráfica é medida separadamente na semente 42.
+
+No [painel](testes/etapa-17/painel.png), leia seis mapas por linha, da esquerda para a direita, começando em 0. As frações água e terra usam o mapa inteiro. Água reúne oceano, lago e rio. As colunas pct usam somente terra. Cada nascente inicia um trajeto até o primeiro lago, oceano ou borda, excluídos emissários. Comprimentos em células incluem trechos compartilhados por nascente. A coluna canais conta cada trecho uma vez. Áreas dos lagos em células e altitudes em blocos.
+
+[TesteFluxo.cs](TesteFluxo.cs) guarda intervalos acima de 16,67 ms em memória e imprime após cada volta. Simulação mede o trabalho do teste antes de aguardar o sinal ProcessFrame. Espera inclui o processamento do motor entre sinais. Forçar mede a chamada extra de desenho quando necessária. Pausas do GC e envio de malhas podem estar contidos nessas parcelas e não devem ser somados ao total.
