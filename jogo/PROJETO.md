@@ -690,3 +690,19 @@ dotnet build
 & $godot --resolution 1152x768 --log-file "$dir/inventario.log" -- --validar-20
 & $godot --resolution 1152x768 --log-file "$dir/criacao.log" res://Criacao.tscn -- --validar-18c --validar-18c2 --validar-itens
 ~~~
+
+## 21 — Brumelo
+
+Pressione F5 com a semente 42. Olhe para a direita do personagem, um bloco abaixo da clareira inicial. Aguarde dois segundos para observar o passeio. Aproxime-se a menos de 3,1 blocos para ver o Brumelo erguer as orelhas, olhar para você e tentar fugir. Afaste-se para vê-lo retomar a rota. V ajuda a observar de perto. R restaura a posição inicial de ambos. Mapa e inventário suspendem a simulação.
+
+Existe um exemplar perto da partida quando há trecho seco e plano disponível. Ele evita água e desníveis. O contato com o jogador é lateral. A criatura não oferece itens ou combate.
+
+Testes na pasta jogo, com $godot definido acima.
+
+~~~powershell
+$dir="$PWD\testes\etapa-21"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/brumelo.log" -- --validar-21
+& $godot --resolution 1152x768 --log-file "$dir/inventario.log" -- --validar-20 --regressao-21
+~~~

@@ -70,3 +70,7 @@ Examinar com E testa a interação sem decidir a atividade principal. O alcance 
 ## 20 — Limites provisórios
 
 Frutas e ervas permitem testar coleta e remoção sem definir sistemas de fome ou cura. Limite de 20 por tipo. Cada planta produz uma vez na sessão e uma tentativa com a pilha cheia preserva a fonte. Equipamentos iniciais são registrados uma vez por exploração e não podem ser consumidos. Persistência segue na etapa 23.
+
+## 21 — Primeiro animal
+
+Um Brumelo local na área inicial permite observar o ciclo sem alterar o gerador. A rota é plana, limitada à vizinhança e reiniciada por R. A fuga respeita o espaço disponível. Não há distribuição global, persistência, combate ou vínculo com objetivo.

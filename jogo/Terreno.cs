@@ -65,6 +65,7 @@ public partial class Terreno : Node3D
         ajuda.AddThemeColorOverride("font_outline_color",new Color("142236"));
         Reiniciar();
         Mostrar(-1);
+        if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-21")>=0) ValidarBrumelo();
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-19")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-20")>=0) ValidarInteracao();
         if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-nado")>=0) ValidarNado();
         if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-camera")>=0) ValidarCamera();
@@ -214,6 +215,7 @@ public partial class Terreno : Node3D
         else while (z>0 && !Liquido.Solido(Mundo.Ler(x,y,z))) z--;
         rampa=0;
         Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,z+1));
+        SituarBrumelo(x,y);
         yaw=angulo;
         pitch=-.42f;
         Personagem.Reiniciar(yaw+Mathf.Pi);
@@ -283,6 +285,7 @@ public partial class Terreno : Node3D
         static int Tecla(Key k) => Input.IsPhysicalKeyPressed(k) ? 1 : 0;
         var frente=new D(-MathF.Sin(yaw),MathF.Cos(yaw));
         var direita=new D(frente.Y,-frente.X);
+        AvancarBrumelo((float)delta);
         Mover(frente*(Tecla(Key.W)-Tecla(Key.S))+direita*(Tecla(Key.D)-Tecla(Key.A)),salto,(float)delta,Input.IsPhysicalKeyPressed(Key.Shift),
             Input.IsPhysicalKeyPressed(Key.Space),Input.IsPhysicalKeyPressed(Key.Ctrl));
         salto=false;

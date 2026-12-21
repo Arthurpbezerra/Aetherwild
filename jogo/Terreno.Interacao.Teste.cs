@@ -66,7 +66,8 @@ public partial class Terreno
             TestarAlcance();
             bool testarBolsa=Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-20")>=0;
             if(testarBolsa) TestarInventario();
-            var dir=ProjectSettings.GlobalizePath(testarBolsa?"res://testes/etapa-20/":"res://testes/etapa-19/");
+            var dir=ProjectSettings.GlobalizePath(Array.IndexOf(OS.GetCmdlineUserArgs(),"--regressao-21")>=0
+                ?"res://testes/etapa-21/coleta/":testarBolsa?"res://testes/etapa-20/":"res://testes/etapa-19/");
             System.IO.Directory.CreateDirectory(dir);
             async Task Foto(string nome)
             {

@@ -1,0 +1,17 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+seed=42 sections=42 faces=63395 mapa=255.911 fill=30.298 vegetacao=53.822 mesh=260.186 upload=41.632 ms
+PASS 3,99 / 4 / 4,01 blocos, divisa, água, parede e câmera alta
+PASS seis classes, duas adagas, limite, saldos e fonte única
+Seleção média 3,33 µs
+PASS arbusto no início nas duas câmeras
+PASS coleta, bloqueio, exibição, clique, consumo, I e Esc
+primeira=27.901 ms
+litoral primeira=0.865 ms
+lagos primeira=45.583 ms
+drenagem primeira=6.787 ms
+rios primeira=2.422 ms
+clima primeira=75.886 ms
+mapa frio=240.183 ms
+PASS primeira e terceira pessoa, E, eco, giro, mapa, cursor e dados intactos

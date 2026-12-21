@@ -184,3 +184,7 @@ Exploracao/Interacao.cs percorre as faces da grade por DDA em coordenadas da sim
 ## 20 — Inventário da sessão
 
 Cada Terreno possui um Inventario em C# puro. Equipado é a fonte única para o conjunto vestido e sua contagem por mão. O inventário separa esses itens das pilhas consumíveis. Fonte.Localizar usa a posição global da copa do arbusto (73) inclusive ao mirar na base ou nas laterais (72). Tufos (71) usam a própria posição. O conjunto de fontes colhidas permanece ao descarregar chunks e reposicionar o personagem. A coleta consulta a seleção da etapa 19 no evento de tecla. Não há alteração de voxel ou versão do gerador.
+
+## 21 — Criatura terrestre
+
+Exploracao/Brumelo.cs simula estados e deslocamento em C# puro sobre Secoes. Cada subpasso de até 0,12 bloco exige apoio contínuo e dois blocos livres. Corpo verifica o contato lateral com o animal ativo. Figuras/BrumeloVisual.cs monta volumes separados e anima os pivôs sem reconstruir malhas. Terreno.Brumelo.cs coordena a instância, suspensa fora de 32 blocos ou sem região residente.

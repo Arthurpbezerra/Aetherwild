@@ -307,6 +307,10 @@ Na exploração, mirar e pressionar E examina um elemento próximo da paisagem. 
 
 Na exploração, F coleta uma fruta por arbusto ou uma erva por tufo visível ao alcance da etapa 19. I abre a bolsa e mostra o conjunto inicial e as pilhas de recursos. Consumir reduz a pilha em uma unidade. O limite provisório é de 20 por recurso, separado dos equipamentos. Coleta e consumo duram uma sessão. [Controles e validação](jogo/PROJETO.md#20--inventário-e-coleta).
 
+## Criatura — 21
+
+O [Brumelo](jogo/PROJETO.md#21--brumelo) é um quadrúpede original que passeia em solo firme, observa a aproximação do jogador e tenta se afastar. O teste cobre colisão e comportamento simples perto do início da exploração. A definição do objetivo jogável continua em aberto.
+
 ## Árvores — 8 a 10 e 16c
 
 ### O que o código faz

@@ -60,9 +60,13 @@ public sealed class Corpo
         else Nadando=false;
     }
 
+    internal Brumelo? Animal {get;set;}
+
     private void Andar(Vector3 delta,bool subir)
     {
         var alvo=Posicao+delta;
+        if(Animal is {} animal && animal.Encosta(alvo) &&
+            Vector3.DistanceSquared(alvo,animal.Posicao)<Vector3.DistanceSquared(Posicao,animal.Posicao)) return;
         if (!Ocupado(alvo)) Posicao=alvo;
         else if(Nadando && Imersao<=LinhaAgua+.15f)
         {

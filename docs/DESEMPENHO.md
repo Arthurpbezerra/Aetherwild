@@ -605,3 +605,7 @@ Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. [Laboratór
 ## 20 — Inventário e coleta
 
 Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. [Cena principal](../jogo/testes/etapa-20/inventario.log) com média de 3,64 µs por seleção em 10.000 chamadas, sem desenho da interface. Inspeção da bolsa com fruta e após consumo. [Criação](../jogo/testes/etapa-20/criacao.log) com 36 pares, seis travessias e inspeção das quantidades equipadas após reinício de posição. Pico residente de 401,2 MiB na execução da criação. Cliques do editor de aparência e classe sem confirmação ou renderização com mediana de 4,00 ms e máximo de 30,03 ms. Regressões de animação, exploração, água e biomas passaram.
+
+## 21 — Brumelo
+
+[Cena principal](../jogo/testes/etapa-21/brumelo.log), semente 42, Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. Passeio de 1,45 bloco antes do alerta e fuga de 1,89 bloco na janela observada. 3.600 atualizações com verificação de apoio em 20,36 ms no total, cerca de 5,66 µs por atualização, sem renderização. Inspecionadas quatro capturas. Parede, teto, água, precipício, contato lateral, retorno e reinício passaram. [Coleta e inventário](../jogo/testes/etapa-21/inventario.log), animação, exploração, água e biomas aprovados.

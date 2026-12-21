@@ -36,3 +36,7 @@ Exame de arbusto com E nas duas câmeras da exploração. Alcance inclusivo e pa
 ## Validação da 20
 
 Conferidos os seis inventários após travessia e reinício de posição. Verificados limite, tentativa de duplicação, consumo por clique, saldo vazio e rejeição de quantidades inválidas. [Controles e comandos](../../jogo/PROJETO.md#20--inventário-e-coleta).
+
+## Validação da 21
+
+Brumelo testado na cena principal da semente 42 e em grade controlada. [Instruções](../../jogo/PROJETO.md#21--brumelo) e [medições](../DESEMPENHO.md#21--brumelo). Etapa 21 aprovada pelo autor.
