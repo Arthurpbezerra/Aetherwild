@@ -13,6 +13,20 @@ internal sealed class Avatar
 	public Node3D this[Osso id]=>nos[(int)id];
 
 	private readonly bool legado;
+	internal bool CaminhadaAnterior {get;init;}
+	internal void Amostrar(float fase,bool corrida)
+	{
+		if(Natacao.Peso>0) Natacao=new();
+		Movimento.Original=CaminhadaAnterior;
+		Movimento.Amostrar(fase,corrida);
+		Aplicar();
+	}
+	internal void ExibirPassada(Passada pose,Nado? nado=null)
+	{
+		Natacao=nado??new();
+		Movimento=pose;
+		Aplicar();
+	}
 	internal Nado Natacao {get; private set;}=new();
 	private Node3D corpo=null!;
 
@@ -32,7 +46,9 @@ internal sealed class Avatar
 		legado=anterior;
 		if(!anterior)
 		{
-			MontarD(visual??new());
+			visual??=new();
+			Movimento=new Passada{Proporcao=1+.04f*visual.DeltaPerna};
+			MontarD(visual);
 			Aplicar();
 			return;
 		}
@@ -57,6 +73,29 @@ internal sealed class Avatar
 		Aplicar();
 	}
 
+	private readonly Porte?[] itens=new Porte?[2];
+	internal void Desarmar(bool esquerda)
+	{
+		int i=esquerda?1:0;
+		itens[i]?.Suporte.Free();
+		itens[i]=null;
+	}
+	internal void Equipar(bool esquerda,Porte item)=>itens[esquerda?1:0]=item;
+
+	private Transform3D punhoD,punhoE;
+
+	internal void PosarPunho(bool esquerda,Transform3D? pose)
+	{
+		var mao=this[esquerda?Osso.MaoE:Osso.MaoD].GetChild<Node3D>(0);
+		var marcador=esquerda?EmpunhaduraE:EmpunhaduraD;
+		var original=esquerda?punhoE:punhoD;
+		// Repartir sempre do repouso, sem acumular rotações ao trocar de classe.
+		marcador.Transform=pose??new Transform3D(original.Basis.Orthonormalized(),Vector3.Zero);
+		mao.Transform=pose.HasValue
+			? marcador.Transform*new Transform3D(original.Basis.Orthonormalized().Inverse(),Vector3.Zero)*original
+			: original;
+	}
+
 	private void MontarD(ModeloD modelo)
 	{
 		var escala=new Node3D { Scale=Vector3.One*(float)Escalas.VoxelFigura };
@@ -77,20 +116,24 @@ internal sealed class Avatar
 				if(id==Osso.Calca) parte.GetChild<MeshInstance3D>(0).MaterialOverride=calca;
 			}
 		}
-		Vincular(Osso.Cabeca,new(0,13,0),"Cabeca");
-		Vincular(Osso.Peito,new(0,8,0),"Roupa","Mochila");
+		float delta=modelo.DeltaPerna*.5f;
+		Vincular(Osso.Cabeca,new(0,13+delta+modelo.Pescoco*.5f,0),"Cabeca");
+		Vincular(Osso.Peito,new(0,8+delta,0),"Roupa","Mochila");
 		Vincular(Osso.Calca,Vector3.Zero,"Calca");
 		calca.SetShaderParameter("modelo_d",true);
+		calca.SetShaderParameter("cintura",14f+modelo.DeltaPerna);
 		foreach(int lado in new[]{-1,1})
 		{
 			Vincular(lado<0?Osso.PeD:Osso.PeE,new(lado*2.25f,2,0),$"Bota{lado}");
-			Vincular(lado<0?Osso.OmbroD:Osso.OmbroE,new(lado*6.5f,11,0),$"Manga{lado}");
+			Vincular(lado<0?Osso.OmbroD:Osso.OmbroE,new(lado*(modelo.Robusto?7.5f:6.5f),11+delta,0),$"Manga{lado}");
 			var punho=partes.GetNode<Node3D>($"Mao{lado}");
 			var centro=punho.Transform*(Vector3.Up*3);
 			Vincular(lado<0?Osso.MaoD:Osso.MaoE,centro,punho.Name);
 		}
 		// Eixos do punho sem a escala de meia célula. +Y acompanha o cabo.
 		Basis Eixos(Osso id)=>this[id].GetChild<Node3D>(0).Basis.Orthonormalized();
+		punhoD=this[Osso.MaoD].GetChild<Node3D>(0).Transform;
+		punhoE=this[Osso.MaoE].GetChild<Node3D>(0).Transform;
 		EmpunhaduraD=Encaixar(Osso.MaoD,"EmpunhaduraD",Vector3.Zero,Eixos(Osso.MaoD));
 		EmpunhaduraE=Encaixar(Osso.MaoE,"EmpunhaduraE",Vector3.Zero,Eixos(Osso.MaoE));
 		Costas=Encaixar(Osso.Peito,"Costas",new(0,1.5f,-7),Basis.Identity);
@@ -100,7 +143,7 @@ internal sealed class Avatar
 	public void Reiniciar(float angulo)
 	{
 		Raiz.Rotation=new Vector3(0,angulo,0);
-		Movimento=new();
+		Movimento=new Passada{Proporcao=Movimento.Proporcao};
 		Natacao=new();
 		Aplicar();
 	}
@@ -135,15 +178,42 @@ internal sealed class Avatar
 		float peso=Movimento.Peso;
 		float fase=Movimento.Fase*Mathf.Tau;
 		float ar=Mathf.Sin(Movimento.Tempo*Mathf.Tau/3)*(1-peso);
+		float andar=legado || CaminhadaAnterior ? 0 : peso*(1-Movimento.Corrida)*(1-Natacao.Peso);
+		float corrida=legado || CaminhadaAnterior ? 0 : peso*Movimento.Corrida*(1-Natacao.Peso);
 		float alto=.18f*ar-.32f*peso*Mathf.Cos(2*fase);
+		alto+=andar*(.12f*Mathf.Cos(2*fase)-.12f*Mathf.Sin(2*fase));
+		// Pico de elevação na suspensão, compressão na recepção do peso.
+		alto+=corrida*(.32f*Mathf.Cos(2*fase)-.46f*Mathf.Sin(2*fase)-.08f);
+		// O pé livre ainda está atrás do quadril na passagem central.
+		// A curva tem velocidade nula nos dois extremos e não altera o apoio.
+		float recuo=2.3f*andar*Movimento.Proporcao*Mathf.Pow(Mathf.Sin(fase),2);
+		if(Movimento.Fase<.5f) esquerdo.Z-=recuo;
+		else direito.Z-=recuo;
 		var subida=Vector3.Up*alto;
 		this[Osso.PeD].Position=repouso[(int)Osso.PeD]+direito;
 		this[Osso.PeE].Position=repouso[(int)Osso.PeE]+esquerdo;
+		// Girar a bota sobre a aresta apoiada, sem deslocar o ponto de contato.
+		float Bota(Osso id,bool esquerda,ref Vector3 deslocamento)
+		{
+			if(legado) return 0;
+			float angulo=(andar+corrida)*Movimento.Inclinacao(esquerda);
+			var giro=new Basis(Vector3.Right,angulo);
+			var apoio=new Vector3(0,-2,angulo<0?-2.5f:3.5f);
+			var tornozelo=Vector3.Up;
+			var parte=this[id].GetChild<Node3D>(0);
+			parte.Transform=new Transform3D(giro.Scaled(Vector3.One*.5f),
+				apoio-giro*(apoio+repouso[(int)id]));
+			deslocamento+=apoio+giro*(tornozelo-apoio)-tornozelo;
+			return angulo;
+		}
+		float ad=Bota(Osso.PeD,false,ref direito);
+		float ae=Bota(Osso.PeE,true,ref esquerdo);
+		calca.SetShaderParameter("passo",new Vector3(ad,ae,andar+.4f*corrida));
 		calca.SetShaderParameter("pe_d",direito);
 		calca.SetShaderParameter("pe_e",esquerdo);
 		calca.SetShaderParameter("quadril",alto);
 		float correr=Movimento.Corrida;
-		var peito=new Basis(Vector3.Right,Mathf.DegToRad(2+8*correr)*peso)*
+		var peito=new Basis(Vector3.Right,Mathf.DegToRad((2+8*correr)*peso+5*corrida))*
 			new Basis(Vector3.Up,(.07f+.05f*correr)*peso*Mathf.Cos(fase));
 		var centro=repouso[(int)Osso.Peito];
 		this[Osso.Peito].Transform=new Transform3D(peito,centro+subida);
@@ -153,7 +223,7 @@ internal sealed class Avatar
 		void Braco(Osso ombro,Osso mao,float sentido)
 		{
 			var pos=centro+subida+peito*(repouso[(int)ombro]-centro);
-			var rot=peito*new Basis(Vector3.Right,sentido*(legado?.52f:.10f+.09f*correr)*peso*Mathf.Cos(fase)+.035f*ar);
+			var rot=peito*new Basis(Vector3.Right,sentido*((legado?.52f:.10f+.09f*correr)*peso+.29f*andar+.38f*corrida)*Mathf.Cos(fase)+.035f*ar);
 			this[ombro].Transform=new Transform3D(rot,pos);
 			if(legado)
 			{
@@ -162,9 +232,16 @@ internal sealed class Avatar
 			}
 			var delta=Movimento.Mao(mao==Osso.MaoE);
 			var trajeto=new Vector3(delta.X,delta.Y,delta.Z).Lerp(Natacao.Mao(mao==Osso.MaoE),Natacao.Peso);
-			var giro=new Basis(Vector3.Right,-.11f*trajeto.Z);
+			float balanco=-sentido*Mathf.Cos(fase);
+			trajeto+=andar*new Vector3(-sentido*.24f,.28f*balanco*balanco,.80f*balanco-2.05f);
+			trajeto+=corrida*new Vector3(-sentido*.48f,.34f+.40f*balanco,.78f*balanco-1.48f);
+			var giro=new Basis(Vector3.Right,-.11f*(trajeto.Z+2.05f*andar+1.48f*corrida));
+			var item=itens[mao==Osso.MaoE?1:0];
+			if(item!=null) item.Liberar(this,Natacao.Peso,mao==Osso.MaoE?punhoE:punhoD);
+			item?.Animar(ref giro,ref trajeto,ar,andar,corrida,balanco,Natacao.Peso);
 			var origem=repouso[(int)mao]+subida+trajeto;
 			this[mao].Transform=new Transform3D(giro,origem);
+			item?.Recolher(this,mao,Natacao.Peso);
 		}
 		Braco(Osso.OmbroD,Osso.MaoD,1);
 		Braco(Osso.OmbroE,Osso.MaoE,-1);

@@ -25,6 +25,10 @@ public partial class Terreno : Node3D
     internal bool Mostruario { get; set; }
     internal bool FiguraAnterior { get; set; }
     internal bool Automatico { get; set; }
+    internal Cubetuzas.Figuras.Aparencia? VisualInicial {get;init;}
+    internal Cubetuzas.Figuras.Classe? ClasseInicial {get;init;}
+    internal Cubetuzas.Figuras.Equipamento? Equipado=>Bolsa.Equipado;
+    internal string NomeJogador {get;init;}="";
     internal Avatar Personagem { get; private set; } = null!;
     private bool terceira=true;
     private float yaw, pitch;
@@ -44,16 +48,24 @@ public partial class Terreno : Node3D
             LightColor=new Color("fff0ce"), LightEnergy=.7f });
         GetViewport().SizeChanged += Enquadrar;
         Construir();
-        Personagem=new Avatar(FiguraAnterior);
+        Personagem=new Avatar(FiguraAnterior,VisualInicial?.Montar());
+        if(ClasseInicial is {} classe)
+        {
+            Bolsa.Iniciar(classe);
+            Bolsa.Equipado?.Vestir(Personagem);
+        }
         AddChild(Personagem.Raiz);
         AddChild(camada);
         PrepararVisao();
+        PrepararInteracao();
+        PrepararBolsa();
         camada.AddChild(ajuda);
         ajuda.Position = new Vector2(16,14);
         ajuda.AddThemeConstantOverride("outline_size",5);
         ajuda.AddThemeColorOverride("font_outline_color",new Color("142236"));
         Reiniciar();
         Mostrar(-1);
+        if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-19")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-20")>=0) ValidarInteracao();
         if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-nado")>=0) ValidarNado();
         if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-camera")>=0) ValidarCamera();
         if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-locomocao")>=0) ValidarLocomocao();
@@ -154,6 +166,7 @@ public partial class Terreno : Node3D
     public override void _Process(double delta)
     {
         if (Fluxo.Pendentes>0) Fluxo.Processar(Instalar);
+        AtualizarInteracao((float)delta);
     }
 
     internal void Mostrar(int index)
@@ -181,7 +194,7 @@ public partial class Terreno : Node3D
         bool ativo=Input.MouseMode==Input.MouseModeEnum.Captured;
         ajuda.Text=vista>=0 ? "1–3  Vistas     4  Explorar" :
             ativo && Jogador.Nadando ? "WASD  Nadar   Shift  Acelerar   Espaço  Subir / sair   Ctrl  Mergulhar   M  Mapa   R  Início" :
-            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   Roda  Zoom   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   Esc  Cursor" :
+            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Examinar   I  Inventário   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   Esc  Cursor" :
             "Clique para explorar";
     }
 
@@ -199,7 +212,7 @@ public partial class Terreno : Node3D
         int z=Escalas.Altura-1;
         if(Continente!=null) z=Continente.Amostrar(x,y).Topo;
         else while (z>0 && !Liquido.Solido(Mundo.Ler(x,y,z))) z--;
-        Velocidade=Corpo.Caminhada;
+        rampa=0;
         Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,z+1));
         yaw=angulo;
         pitch=-.42f;
@@ -207,6 +220,7 @@ public partial class Terreno : Node3D
         Personagem.Raiz.Position=MalhaGodot.World(Jogador.Posicao);
         orbita.Reiniciar(Jogador.Posicao.Z);
         mergulhoCamera=0;
+        duracao=0;
         salto=false;
         AtualizarCamera();
         AtualizarVisao(0,true);
@@ -244,13 +258,14 @@ public partial class Terreno : Node3D
         AtualizarVisao(0,true);
     }
 
-    internal float Velocidade { get; private set; }=Corpo.Caminhada;
+    private float rampa;
+    internal float Velocidade=>Mathf.Lerp(Corpo.Caminhada,Corpo.Corrida,Cubetuzas.Figuras.Passada.Suave(rampa));
     internal void Mover(D direcao,bool pular,float dt,bool correr=false,bool subir=false,bool mergulhar=false)
     {
         bool ativoAntes=Jogador.Nadando;
         var anterior=Jogador.Posicao;
         if(Jogador.NoChao || Jogador.Nadando)
-            Velocidade=Mathf.MoveToward(Velocidade,correr && direcao!=D.Zero ? Corpo.Corrida : Corpo.Caminhada,dt*24);
+            rampa=Cubetuzas.Figuras.Passada.Rampa(rampa,correr && direcao!=D.Zero,dt);
         Jogador.Avancar(direcao,pular,dt,Historico ? 6 : Velocidade,subir || pular,mergulhar);
         if(ativoAntes!=Jogador.Nadando && !Automatico && atlas==null && vista<0 && Input.MouseMode==Input.MouseModeEnum.Captured)
             AtualizarAjuda();
@@ -264,7 +279,7 @@ public partial class Terreno : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (atlas!=null || Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
+        if (BolsaAberta || atlas!=null || Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
         static int Tecla(Key k) => Input.IsPhysicalKeyPressed(k) ? 1 : 0;
         var frente=new D(-MathF.Sin(yaw),MathF.Cos(yaw));
         var direita=new D(frente.Y,-frente.X);
@@ -275,7 +290,7 @@ public partial class Terreno : Node3D
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (atlas!=null || Automatico || vista>=0) return;
+        if (BolsaAberta || atlas!=null || Automatico || vista>=0) return;
         if (e is InputEventMouseButton {Pressed:true,ButtonIndex:MouseButton.Left}) Capturar(true);
         if (Input.MouseMode!=Input.MouseModeEnum.Captured) return;
         if(terceira && e is InputEventMouseButton {Pressed:true} roda)
@@ -293,6 +308,8 @@ public partial class Terreno : Node3D
         if (e is InputEventKey {Pressed:true,Echo:false} k)
         {
             if (k.Keycode==Key.Escape) { salto=false; Capturar(false); }
+            if (k.Keycode==Key.E) Examinar();
+            if (k.Keycode==Key.F) Coletar();
             if (k.Keycode==Key.Space) salto=true;
             if (k.Keycode==Key.R) { Reiniciar(); AtualizarAjuda(); }
             if (k.Keycode==Key.V) AlternarCamera();
@@ -324,6 +341,18 @@ public partial class Terreno : Node3D
     public override void _UnhandledKeyInput(InputEvent @event)
     {
         if (Automatico || @event is not InputEventKey {Pressed:true,Echo:false} key) return;
+        if(BolsaAberta)
+        {
+            if(key.Keycode is Key.I or Key.Escape) AbrirBolsa(false);
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if(key.Keycode==Key.I && PodeExaminar)
+        {
+            AbrirBolsa(true);
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if(key.Keycode==Key.M && Continente!=null)
         {
             if(atlas==null)

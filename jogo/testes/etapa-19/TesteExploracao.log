@@ -1,0 +1,18 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+seed=42 sections=40 faces=130984 mapa=0.025 fill=16.105 vegetacao=191.475 mesh=237.506 upload=65.570 ms
+190 ticks #0 4.6956 ms
+190 ticks #1 1.0407 ms
+190 ticks #2 0.9799 ms
+190 ticks #3 0.9492 ms
+190 ticks #4 0.9396 ms
+190 ticks #5 0.9827 ms
+tick 22 pés=<24,699966. 11,5. 24> chão=True
+tick 72 pés=<29,69989. 11,5. 25> chão=True
+tick 96 pés=<32,099854. 11,5. 25> chão=True
+tick 112 pés=<33,69983. 11,5. 26> chão=True
+PASS travessia e três degraus <41,49971. 11,5. 26>
+PASS queda de 8 blocos em 52 ticks na emenda e repouso 120 ticks <32. 11,5. 25>
+PASS salto, pouso e bloqueio lateral <52,655544. 36,5. 20>
+PASS três vistas e retorno à primeira pessoa
+PASS cena <75,5. 40,5. 36> → <65,50015. 40,5. 32,57222>

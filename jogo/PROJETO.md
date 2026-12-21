@@ -1,4 +1,4 @@
-# Cubetuzas · etapas 0 a 17
+# Cubetuzas · etapas 0 a 18b.3
 
 Pasta `jogo/`. Ambiente validado em Windows x64 com Godot 4.6.1.stable.mono.official.14d19694e, Godot.NET.Sdk 4.6.1, .NET SDK 8.0.206 e alvo net8.0. Sessão local de desktop para diagnóstico. As hipóteses de gameplay permanecem abertas.
 
@@ -560,3 +560,133 @@ dotnet build
 No [painel](testes/etapa-17/painel.png), leia seis mapas por linha, da esquerda para a direita, começando em 0. As frações água e terra usam o mapa inteiro. Água reúne oceano, lago e rio. As colunas pct usam somente terra. Cada nascente inicia um trajeto até o primeiro lago, oceano ou borda, excluídos emissários. Comprimentos em células incluem trechos compartilhados por nascente. A coluna canais conta cada trecho uma vez. Áreas dos lagos em células e altitudes em blocos.
 
 [TesteFluxo.cs](TesteFluxo.cs) guarda intervalos acima de 16,67 ms em memória e imprime após cada volta. Simulação mede o trabalho do teste antes de aguardar o sinal ProcessFrame. Espera inclui o processamento do motor entre sinais. Forçar mede a chamada extra de desenho quando necessária. Pausas do GC e envio de malhas podem estar contidos nessas parcelas e não devem ser somados ao total.
+
+## Etapa 18a — Galeria de aparência
+
+Abra [TesteAparencia.tscn](TesteAparencia.tscn) e pressione F6. A última página reúne os seis visuais. Use ← e → para percorrer as seis páginas estruturais. Cada linha mostra um corte. Os pares de frente e perfil mostram, da esquerda para a direita, nenhuma barba, curta e cheia. F5 continua na exploração original. A galeria não altera o personagem em jogo.
+
+[Aparencia.cs](Figuras/Aparencia.cs) contém os modelos e as paletas por espécie. [ModeloD.cs](Figuras/ModeloD.cs) define os volumes. Para reproduzir as verificações na pasta jogo, use o executável Godot .NET em $godot.
+
+~~~powershell
+$dir="$PWD\testes\etapa-18a"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/grade.log" res://TesteAparencia.tscn -- --teste
+foreach($scene in "TesteAnimacao","TesteExploracao","TesteAgua","TesteContinentes"){
+    & $godot --headless --log-file "$dir/$scene.log" "res://$scene.tscn" -- --teste
+}
+~~~
+
+## Etapa 18b — Criar e testar um personagem
+
+Abra [Criacao.tscn](Criacao.tscn) no Godot e pressione F6. A tela fica aberta até você encerrar. Selecione Manual ou um dos seis modelos. Trocar de base substitui as edições visuais e preserva o nome. As setas alteram espécie, corpo, corte, barba, olhar e vestuário. Clique nas cores para escolher pele, cabelo e íris.
+
+Arraste o personagem para girar e use a roda para aproximar. Perfil mostra a lateral. Frente restaura o ângulo e o zoom. Digite um nome e clique em **Escolher classe**. Confira os itens e clique em **Confirmar e explorar**. Pressione **F2** para voltar à criação com as escolhas intactas. Cada teste abre uma nova exploração. Ao encerrar a cena, as escolhas são descartadas. F5 mantém a exploração original.
+
+Apenas para o teste automatizado, que captura as telas e encerra, use na pasta jogo com $godot definido como acima.
+
+~~~powershell
+$dir="$PWD\testes\etapa-18c.1"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/criacao.log" res://Criacao.tscn -- --validar-18c
+~~~
+
+## 18b.1 — Conferir a Silvane
+
+Abra Criacao.tscn com F6. Selecione Patrulheiro para o corpo regular com cabelo longo e Mago para o robusto com barba cheia. Use Frente, Perfil e arraste para conferir a nuca. A alteração de ModeloD.cs vale também para a criação manual. O pivô da cabeça já acompanha a medida Pescoco. F5 continua abrindo a exploração original.
+
+Para repetir o teste de Criacao.Teste.cs, use o comando atualizado da 18b com --validar-18c. A subpasta antes guarda as referências anteriores à mudança. A revisão da corrida é descrita em 18b.3.
+
+## 18b.2 — Laboratório de animações
+
+Abra [Laboratorio.tscn](Laboratorio.tscn) e pressione F6. A cena permanece aberta e começa com o Patrulheiro de perfil a 0,5×. À esquerda fica a caminhada anterior e à direita a nova. Escolha modelo, vista, movimento e velocidade nos menus. Na 18b.2 a corrida era a mesma nos dois lados. A 18b.3 passou a comparar também a corrida.
+
+Espaço pausa ou continua. As setas percorrem intervalos de 1/60 s. Arraste a barra ou clique em 0%, 25%, 50% e 75% para examinar os contatos e passagens. F5 mantém a exploração com a nova caminhada. A criação pelo F6 em Criacao.tscn também usa a nova caminhada ao testar no mundo.
+
+Testes automáticos na pasta jogo, com $godot definido como acima.
+
+~~~powershell
+$dir="$PWD\testes\etapa-18b.2"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/lab.log" res://Laboratorio.tscn -- --validar-18b3
+& $godot --resolution 1152x768 --log-file "$dir/f5.log" -- --validar-locomocao
+& $godot --headless --log-file "$dir/TesteAnimacao.log" res://TesteAnimacao.tscn -- --teste
+~~~
+
+## 18b.3 — Corrida e transições
+
+No F5, caminhe com WASD e mantenha Shift para correr. Solte apenas Shift para voltar à caminhada. No F6, abra [Laboratorio.tscn](Laboratorio.tscn). O laboratório inicia na corrida do Patrulheiro de perfil a 0,5×. À esquerda fica a animação original, à direita a atual. Os ciclos isolados usam a mesma fase nos dois lados para facilitar a comparação. O modo Transições simula quatro segundos com os mesmos comandos, permitindo que cada lado avance no próprio ritmo. Pause com Espaço e use as setas para inspecionar a troca de velocidade.
+
+Para testar cada visual no mundo, abra Criacao.tscn pelo F6, dê um nome, escolha o visual e selecione a classe e confirme a exploração. F2 volta à criação.
+
+Na pasta jogo, com o executável .NET em $godot, execute os testes em sequência.
+
+~~~powershell
+$dir="$PWD\testes\etapa-18b.3"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/lab.log" res://Laboratorio.tscn -- --validar-18b3
+foreach($tipo in "locomocao","camera","nado"){
+    & $godot --resolution 1152x768 --log-file "$dir/$tipo.log" -- "--validar-$tipo"
+}
+& $godot --resolution 1152x768 --disable-vsync --log-file "$dir/percurso.log" res://TesteFluxo.tscn -- --continental
+~~~
+
+## 18c — Classe e equipamento
+
+Abra Criacao.tscn com F6. Escolha um modelo ou use Manual, dê um nome e avance em **Escolher classe**. Aventureiro vem selecionado na primeira vez. Experimente o modelo Mago com a classe Patrulheiro para ver o arco sobre o manto roxo. **Voltar à aparência** mantém a classe. **Confirmar e explorar** usa o conjunto exibido. F2 retorna à seleção de classe. F5 continua abrindo a exploração original.
+
+O comando de teste da 18b com --validar-18c verifica os 36 pares e três entradas no mundo. As evidências originais ficam em testes/etapa-18c.
+
+## 18c.1 — Repouso
+
+Abra Criacao.tscn pelo F6, informe o nome e avance para a classe. Compare Frente e Perfil e arraste para observar o cabo em perspectiva. No Ladino, confira a diferença de altura entre as adagas. No Paladino, observe o escudo à frente. O teste --validar-18c grava em testes/etapa-18c.1 e confere os encaixes e a distância das malhas ao chão em repouso. A comparação com equipamento está na 18c.2.
+
+## 18c.2 — Equipamentos em movimento
+
+Abra Laboratorio.tscn com F6. A aparência inicial é Patrulheiro, com classe Ladino. Escolha aparência e classe independentemente. À esquerda estão as mãos livres e à direita o conjunto escolhido. Sem equipamento recupera a comparação antiga nos modos terrestres da 18b.3.
+
+Use Perfil para conferir o balanço e Mochila para acompanhar a guarda dos itens na natação. Experimente 0,1×, Espaço para pausar, setas para avançar ou voltar e a barra para rever a entrada e a saída. O salto é uma demonstração de pose com elevação simulada. Para explorar com equipamento use Criacao.tscn pelo F6. F5 mantém a exploração direta.
+
+Testes automáticos na pasta jogo com $godot definido acima.
+
+~~~powershell
+$dir="$PWD\testes\etapa-18c.2"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/lab.log" res://Laboratorio.tscn -- --validar-18c2
+& $godot --resolution 1152x768 --log-file "$dir/criacao.log" res://Criacao.tscn -- --validar-18c --validar-18c2
+~~~
+
+## 19 — Examinar
+
+Abra a exploração com F5 ou confirme um personagem em Criacao.tscn pelo F6. Na semente 42, avance alguns passos em direção ao arbusto à frente. Mire com o mouse. O ponto fica à direita do personagem em terceira pessoa e no centro em primeira (V). Quando o ponto ficar dourado e aparecer o nome, pressione E. A leitura exibe tipo, X, Y e altitude do bloco por 2,5 segundos. Sem alvo, E orienta a se aproximar. Mapa, vistas de inspeção e cursor livre suspendem a interação. A roda continua ajustando o zoom.
+
+Teste automático na pasta jogo com a variável $godot definida acima.
+
+~~~powershell
+$dir="$PWD\testes\etapa-19"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/interacao.log" -- --validar-19
+~~~
+
+## 20 — Inventário e coleta
+
+No F5, caminhe alguns passos em direção ao arbusto inicial da semente 42. Mire na planta até aparecer F Coletar. F colhe uma fruta do arbusto ou uma erva de um tufo de grama. E mantém o exame. A planta continua na paisagem com a indicação Já colhida. Cada fonte rende uma unidade por exploração. Ao chegar a 20 do mesmo recurso, consuma uma unidade antes de tentar novamente.
+
+I abre o inventário e suspende o movimento. Clique em Consumir 1 para remover uma unidade da pilha. O consumo ainda não concede atributos. I, Esc ou Voltar à exploração fecham a janela. R reposiciona o personagem e mantém o conteúdo.
+
+O F5 começa com mãos livres. Para conferir itens equipados, abra Criacao.tscn pelo F6, confirme uma classe e use I. Ladino mostra duas adagas. Paladino mostra espada e escudo. Voltar por F2 e confirmar outra exploração cria uma nova sessão. Não há salvamento nesta etapa.
+
+Testes na pasta jogo com $godot definido acima.
+
+~~~powershell
+$dir="$PWD\testes\etapa-20"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/inventario.log" -- --validar-20
+& $godot --resolution 1152x768 --log-file "$dir/criacao.log" res://Criacao.tscn -- --validar-18c --validar-18c2 --validar-itens
+~~~

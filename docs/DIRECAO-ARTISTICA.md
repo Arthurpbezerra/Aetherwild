@@ -127,3 +127,21 @@ Comparar uma mudança de cada vez com a 11e.2. Hipóteses iniciais incluem estre
 [Estudo com oito figuras](../jogo/testes/etapa-11e.3/variantes.png), da esquerda para a direita. Acima aparecem o controle, o cabelo mais estreito, o crânio menor e o topo elevado. Abaixo aparecem as mangas mais largas, as orelhas realçadas, os punhos sem chanfro e a combinação proposta.
 
 Comparar a [11e.2](../jogo/testes/etapa-11e.2/regua.png) com a [11e.3](../jogo/testes/etapa-11e.3/regua.png). O cabelo passa de 26 para 24 células de largura e as mangas ganham uma célula externa de cada lado. A borda das orelhas avança meia unidade de figura e os punhos mantêm o polegar e o recorte de cor. O crânio de 20 células deixava pouca margem para os olhos. O topo alto levava a figura a 26 voxels. A proposta mantém o crânio de 22 células, a altura de 25 voxels e a câmera de exploração original. O autor aprovou a 11e.3 como referência visual para a fase C.
+
+## 18a — Variações visuais
+
+Vareli mantém a referência do Modelo D. Silvane tem queixo estreito, pescoço discreto, pernas alongadas e orelhas afiladas acima do crânio. Brumor tem crânio largo e baixo, mandíbula maior e pernas curtas. O corpo robusto amplia o tronco e a distância entre os ombros. Os dois corpos mantêm os punhos flutuantes.
+
+[Seis propostas](../jogo/testes/etapa-18a/modelos.png) em ordem de leitura. Aventureiro e Ladino usam Vareli, Patrulheiro e Mago usam Silvane, Guerreiro e Paladino usam Brumor. Essas associações são valores iniciais editáveis. As roupas não atribuem classe ou equipamento.
+
+## 18b.1 — Silvane
+
+A cabeça repousa uma célula acima do tronco. O pescoço de dez células de largura recebe sombra derivada da pele. A gola sobe nas laterais e atrás. O cabelo longo afunila na nuca para evitar uma faixa sob o queixo. Preservar o contorno facial e as orelhas. Em 18b.2 e 18b.3, manter as mãos flutuantes e a estabilidade da cabeça durante o movimento.
+
+## 18b.2 — Caminhada
+
+Conferir o contato do calcanhar, o apoio da planta e a saída pela ponta. Nas passagens de 25% e 75%, a bota livre fica elevada atrás da perna de apoio. Ombros e mãos flutuantes acompanham a perna oposta. A referência comparativa é o Patrulheiro de perfil em Laboratorio.tscn.
+
+## 18b.3 — Corrida
+
+Na vista lateral do laboratório, observar a inclinação do peito, os braços em oposição às pernas e o intervalo com as duas botas fora do chão. Personagens de pernas curtas usam ciclos menores e mais frequentes para acompanhar a mesma velocidade. O modo Transições permite conferir a aceleração e o retorno ao repouso.

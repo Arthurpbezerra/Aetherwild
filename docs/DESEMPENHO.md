@@ -533,3 +533,75 @@ Windows x64, i7-12700H, 23,7 GiB, RTX 3060 Laptop, Godot 4.6.1 .NET Debug, SDK 8
 | 3 | 238,97 | 4,185 | 4,670 | 5,276 | 12,290 | 0 | 328,6 |
 
 **Causa histórica não verificada.** O quadro de 405,566 ms da 16c não reapareceu. Em 42.611 quadros houve dez acima do orçamento, três com instalação de chunk e dois desses com pausa do GC. O pior ocorreu no tick 2408 da primeira volta, com 0,330 ms na simulação, 64,546 ms aguardando ProcessFrame, sem tarefa de chunk ativa, envio ou pausa gerenciada. A terceira volta percorreu a mesma região sem exceder o orçamento. Não há evidência de travamento reproduzível nessa coordenada. A espera inclui motor, renderização e agendamento do sistema. O registro não separa esses custos. Não houve desenhos forçados nesta série, contra 15.073 na 16c. A diferença entre séries impede atribuir a melhora a uma correção. A instrumentação fica disponível para capturar recorrências.
+
+## 18a — Variações e modelos
+
+Godot 4.6.1 .NET Debug, SDK 8.0.206, equipamento da etapa 0, OpenGL Compatibility, 1152×768, sincronização do projeto. [Comandos](../jogo/PROJETO.md#etapa-18a--galeria-de-aparência). Compilação passou sem avisos ou erros. Mudanças em Figuras/Aparencia, ModeloD, Avatar, Calca.gdshader e na cena e script TesteAparencia. Sem aleatoriedade na aparência.
+
+- **Passou** na [grade](../jogo/testes/etapa-18a/grade.log). Três espécies × dois corpos × quatro cortes × três barbas. As 144 vistas em tons de cinza foram abertas e conferidas. O teste encontrou 72 máscaras laterais distintas. Paletas de quatro peles, seis cabelos e quatro íris por espécie. Conferidos o recorte oco, a ponta da orelha e a presença dos olhos.
+- **Passou** na inspeção de [Vareli regular](../jogo/testes/etapa-18a/Vareli-Regular.png) e [robusto](../jogo/testes/etapa-18a/Vareli-Robusto.png), [Silvane regular](../jogo/testes/etapa-18a/Silvane-Regular.png) e [robusto](../jogo/testes/etapa-18a/Silvane-Robusto.png), [Brumor regular](../jogo/testes/etapa-18a/Brumor-Regular.png) e [robusto](../jogo/testes/etapa-18a/Brumor-Robusto.png). [Seis modelos coloridos](../jogo/testes/etapa-18a/modelos.png) conferidos de frente e perfil.
+- Montagem das páginas de 12 figuras entre 676 e 1.064 ms. Seis figuras coloridas em 317 ms. Pico residente de 360,7 MiB. A troca de página é síncrona e pode pausar a galeria. Estes tempos medem montagem e não FPS. Não havia galeria equivalente na 17.
+- **Passou** na abertura da [cena principal](../jogo/testes/etapa-18a/f5.log) na semente 42, com as mesmas 42 seções e 63.395 faces da 17, e da [galeria](../jogo/testes/etapa-18a/f6.log) via linha de comando. TesteAnimacao, TesteExploracao, TesteAgua e TesteContinentes passaram. Navegação manual por teclado não verificada. Criação interativa e escolha de classe permanecem fora da etapa.
+
+## 18b — Criação e prévia interativa
+
+Godot 4.6.1 .NET Debug, SDK 8.0.206, máquina da etapa 0, Compatibility, 1152×768, VSync desligado no projeto. [Comandos](../jogo/PROJETO.md#etapa-18b--criar-e-testar-um-personagem). Compilação passou sem avisos ou erros. Arquivos de implementação em Criacao.tscn, Criacao.cs, Criacao.Teste.cs, Terreno.cs, Figuras/ModeloD.cs e Voxels/Grade.cs.
+
+- **Passou** no [teste gráfico](../jogo/testes/etapa-18b/criacao.log) com eventos simulados. [Abertura](../jogo/testes/etapa-18b/inicio.png), seis modelos, preservação de nome, apoio, espaço entre mangas e mãos, nove opções de edição, giro por arrasto, roda e F2. Conferidos [manual de frente](../jogo/testes/etapa-18b/manual.png), [perfil](../jogo/testes/etapa-18b/perfil.png) e [retorno](../jogo/testes/etapa-18b/retorno.png).
+- **Passou** na comparação de geometria, cores e movimento nas entradas com [Paladino](../jogo/testes/etapa-18b/paladino.png) [no mundo](../jogo/testes/etapa-18b/mundo-modelo.png) e [criação manual no mundo](../jogo/testes/etapa-18b/mundo-manual.png). Semente 42, 42 seções e 63.395 faces. Conferidas as sete imagens. As cenas equivalentes ao F5 e F6 também abriram pela linha de comando, sem validação automática e com encerramento temporizado externo.
+- **Passou** nas regressões TesteAnimacao, TesteExploracao, TesteAgua, TesteContinentes e [TesteAparencia](../jogo/testes/etapa-18b/grade.log). As seis grades estruturais de 18a mantiveram os hashes de imagem. O PNG colorido mudou, sem diferença aparente na inspeção. A verificação adicional confirmou vértices, cores e índices idênticos entre a varredura integral e a otimizada em todas as peças dos seis modelos. A causa da diferença no PNG não foi isolada.
+- Mediana de 23,21 ms e máximo de 30,95 ms no processamento síncrono dos cliques do teste, incluindo a tentativa sem nome e sem contabilizar a apresentação do quadro. Pico de 339,3 MiB. Montagem da galeria colorida em 92,67 ms frente a 316,82 ms em 18a. Escolha de classe, equipamento e persistência fora do escopo.
+
+## 18b.1 — Pescoço da Silvane
+
+Godot 4.6.1 .NET Debug, SDK 8.0.206, equipamento da etapa 0, Compatibility, 1152×768. [Comandos](../jogo/PROJETO.md#18b1--conferir-a-silvane). Compilação passou sem erros nem avisos. Alterados Figuras/ModeloD.cs e Criacao.Teste.cs.
+
+- **Passou** na cena Criacao.tscn do F6, executada pelo console com eventos simulados. Conferidas vistas frontal, lateral e traseira do Patrulheiro e Mago [antes](../jogo/testes/etapa-18b.1/antes/) e [depois](../jogo/testes/etapa-18b.1/). A faixa loira sob o queixo saiu da vista frontal. As capturas inicio.png e paladino.png mantiveram o mesmo SHA-256 individual de antes, cobrindo Vareli e Brumor.
+- **Passou** no [teste de criação](../jogo/testes/etapa-18b.1/criacao.log). Conferidos os seis modelos, nome, apoio, vão das mãos, edição, giro, zoom, F2 e correspondência de malhas e cores nas duas entradas no mundo com semente 42. TesteAnimacao, TesteExploracao, TesteAgua e TesteContinentes passaram.
+- Cliques com mediana de 22,30 ms e máximo de 25,64 ms, contra 23,21 e 30,95 ms em 18b. Pico de 339,3 MiB. Sem mudança de animação. Não se repetiu o percurso de FPS nesta revisão visual.
+
+## 18b.2 — Caminhada e laboratório
+
+Godot 4.6.1 .NET Debug, SDK 8.0.206, equipamento da etapa 0, Compatibility, 1152×768, VSync desligado. [Comandos](../jogo/PROJETO.md#18b2--laboratório-de-animações). Compilação passou sem erros ou avisos. Alterados Avatar, Passada, Calca.gdshader, TesteAnimacao e Terreno.Locomocao. Adicionados Laboratorio.tscn e scripts de cena e validação.
+
+- **Passou** no [laboratório](../jogo/testes/etapa-18b.2/lab.log). 240 amostras por modelo, seis modelos, folga mínima entre manga e punho de 1,8183 voxel de figura e erro máximo de apoio de 0,000002 voxel na caminhada em piso plano. Conferidos pausa, avanço e retorno por quadro, cinco ritmos e igualdade da pose de corrida a 20%. Cena normal aberta também sem modo de teste.
+- **Passou** na inspeção das 18 comparações de frente, perfil e costas, das quatro fases do Patrulheiro, da corrida e das três capturas da exploração. [Pasta com as 26 imagens](../jogo/testes/etapa-18b.2/), [contato](../jogo/testes/etapa-18b.2/fase-0.png) e [passagem](../jogo/testes/etapa-18b.2/fase-1.png).
+- **Passou** na [exploração](../jogo/testes/etapa-18b.2/f5.log) com entradas simuladas e semente 42. Caminhada a 4 blocos/s sem suspensão, corrida a 8, desaceleração e parada. [Animação](../jogo/testes/etapa-18b.2/TesteAnimacao.log) com três degraus, 24 alternâncias, salto e pouso. Após ajustar o arco, o máximo de deslocamento da mão caiu de 1,303 para 1,219 voxel por quadro, dentro do limite anterior de 1,25. TesteExploracao, TesteAgua e TesteContinentes também passaram.
+- Custo de 600 poses em CPU de 6,622 ms na primeira medição e mediana de 6,265 ms nas cinco seguintes. O percurso completo de FPS e a revisão da corrida ficam para 18b.3.
+
+## 18b.3 — Corrida e transições
+
+Godot 4.6.1 .NET Debug, SDK 8.0.206, equipamento da etapa 0, OpenGL Compatibility, 1152×768, VSync desligado. [Comandos](../jogo/PROJETO.md#18b3--corrida-e-transições). Compilação passou sem erros ou avisos. Alterados Passada, Avatar, Terreno, Laboratorio, seus testes de ciclo, locomoção, câmera e nado e destino de captura do TesteFluxo.
+
+- **Passou** no [laboratório](../jogo/testes/etapa-18b.3/lab.log). Seis modelos em três vistas. Por ciclo e modelo, 240 amostras, 66 em suspensão na corrida e zero na caminhada. Folga mínima de 1,0009 voxel entre manga e mão na corrida. Erro de apoio máximo de 0,000002 voxel nos ciclos estáveis. Verificadas pausa, ritmos, avanço e retorno e 240 quadros de transição por visual.
+- **Passou** na [exploração](../jogo/testes/etapa-18b.3/locomocao.log) com entradas simuladas na semente 42. As três espécies nos dois corpos percorreram 19 blocos cada com aceleração, salto, pouso e parada. Velocidades estáveis de 4 e 8 blocos/s. [Câmera](../jogo/testes/etapa-18b.3/camera.log) com quatro degraus, salto, órbita, zoom, V e M. [Natação](../jogo/testes/etapa-18b.3/nado.log) a 3 e 5 blocos/s, mergulho e saída. Regressões TesteAnimacao, TesteExploracao, TesteAgua e TesteContinentes passaram. Cenas abertas pela linha de comando. Inspeção visual das [capturas](../jogo/testes/etapa-18b.3/) incluindo corrida, transições e retorno.
+
+[Percurso](../jogo/testes/etapa-18b.3/percurso.log) da etapa 17, semente 42. Cada volta durou 60 s, cruzou dez fronteiras e instalou 48 chunks. Fila final vazia e mesmo hash da 17. Pico de 365,3 MiB, 59 seções, quatro pedidos e dois trabalhadores.
+
+| Volta | FPS | Média ms | p95 ms | p99 ms | Pior ms | Acima de 16,67 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 221,55 | 4,514 | 6,104 | 9,660 | 60,376 | 21 |
+| 2 | 231,37 | 4,322 | 5,120 | 7,665 | 48,397 | 15 |
+| 3 | 228,74 | 4,372 | 5,448 | 8,410 | 31,412 | 17 |
+
+**Passou** nas metas de média e memória. Média de 227,2 FPS frente a 236,7 na etapa 17. Houve 53 quadros acima do orçamento contra dez na 17. Todos os 53 coincidiram com instalação de chunks. No pior, o envio levou 51,538 ms e houve pausa de GC de 33,226 ms, intervalos potencialmente sobrepostos. A causa da variação entre execuções não foi isolada.
+
+## 18c — Criação com equipamento
+
+Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. [Registro](../jogo/testes/etapa-18c/criacao.log). Uma execução com 36 pares na prévia, edição manual e três entradas na semente 42. Processamento síncrono dos cliques da interface sem confirmação teve mediana de 3,87 ms e máximo de 35,23 ms. A medição exclui a renderização posterior. Pico residente do processo de 378,5 MiB. A geração do mapa levou de 254,68 a 257,38 ms nas três entradas. Esse intervalo mede somente o mapa.
+
+## 18c.1 — Armas em repouso
+
+[Registro](../jogo/testes/etapa-18c.1/criacao.log) em Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. Inspeção frontal e lateral das seis classes sobre o modelo Mago. Nos 36 pares, os cabos coincidiram com o centro e eixo dos punhos e a menor altura de vértice foi 0,76 unidade local do esqueleto. Três entradas no mundo. Cliques sem confirmação, sem contar renderização, tiveram mediana de 8,38 ms e máximo de 65,16 ms. Pico residente de 357,4 MiB. Um ensaio anterior com poses intermediárias marcou 5,22 ms e 48,27 ms. A variação entre execuções impede atribuir os tempos apenas às armas.
+
+## 18c.2 — Equipamentos em movimento
+
+Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. [Laboratório](../jogo/testes/etapa-18c.2/lab.log) com 480 amostras aquáticas em dois sentidos e 600 terrestres por classe. Inspeção das poses de corrida, salto, nado e mergulho. [Criação e exploração](../jogo/testes/etapa-18c.2/criacao.log) com 36 pares na prévia, três entradas de referência e seis travessias no rio da semente 42. Cliques da criação sem confirmação ou renderização com mediana de 4,76 ms e máximo de 36,72 ms. Pico residente de 378,8 MiB. Esses valores não medem FPS. TesteAnimacao, TesteExploracao e TesteAgua passaram.
+
+## 19 — Interação
+
+[Execução](../jogo/testes/etapa-19/interacao.log) na cena principal em Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768, semente 42. Média de 1,72 µs em 10.000 chamadas de seleção em primeira pessoa, sem desenho da interface. Mapa frio de 293,85 ms. Grade de teste aceitou 3,99 e 4 blocos, rejeitou 4,01 e bloqueou o objeto atrás de uma parede. Inspeção das seis capturas de mira, resposta e arbusto. Dados das seções intactos. TesteAnimacao, TesteExploracao, TesteAgua e TesteContinentes passaram.
+
+## 20 — Inventário e coleta
+
+Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. [Cena principal](../jogo/testes/etapa-20/inventario.log) com média de 3,64 µs por seleção em 10.000 chamadas, sem desenho da interface. Inspeção da bolsa com fruta e após consumo. [Criação](../jogo/testes/etapa-20/criacao.log) com 36 pares, seis travessias e inspeção das quantidades equipadas após reinício de posição. Pico residente de 401,2 MiB na execução da criação. Cliques do editor de aparência e classe sem confirmação ou renderização com mediana de 4,00 ms e máximo de 30,03 ms. Regressões de animação, exploração, água e biomas passaram.

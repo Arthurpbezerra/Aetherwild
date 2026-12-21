@@ -1,0 +1,20 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+PASS altura mínima 0,76, 36 pares, seis modelos, nome, apoio, mãos e equivalência da varredura integral
+seed=42 sections=42 faces=63395 mapa=253.397 fill=31.552 vegetacao=55.860 mesh=271.475 upload=33.560 ms
+seed=42 sections=42 faces=63395 mapa=265.928 fill=29.308 vegetacao=28.213 mesh=263.381 upload=31.941 ms
+seed=42 sections=42 faces=63395 mapa=279.426 fill=28.189 vegetacao=25.666 mesh=257.550 upload=29.224 ms
+seed=42 sections=42 faces=63395 mapa=210.158 fill=29.679 vegetacao=25.309 mesh=273.274 upload=31.011 ms
+PASS rio e margem Aventureiro
+seed=42 sections=42 faces=63395 mapa=202.263 fill=28.462 vegetacao=21.453 mesh=263.202 upload=30.495 ms
+PASS rio e margem Patrulheiro
+seed=42 sections=42 faces=63395 mapa=197.147 fill=27.336 vegetacao=20.197 mesh=256.913 upload=28.864 ms
+PASS rio e margem Ladino
+seed=42 sections=42 faces=63395 mapa=208.766 fill=28.240 vegetacao=21.255 mesh=261.822 upload=32.609 ms
+PASS rio e margem Mago
+seed=42 sections=42 faces=63395 mapa=199.578 fill=28.803 vegetacao=21.123 mesh=257.513 upload=30.350 ms
+PASS rio e margem Guerreiro
+seed=42 sections=42 faces=63395 mapa=202.207 fill=29.175 vegetacao=21.284 mesh=262.029 upload=30.513 ms
+PASS rio e margem Paladino
+PASS edição, giro, zoom, nome, F2 e três explorações com malhas e cores iguais. Mediana=4,00 ms pior=30,03 ms pico=420737024

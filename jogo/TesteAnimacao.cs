@@ -123,8 +123,9 @@ public partial class TesteAnimacao : Node3D
                 Verificar(Math.Abs(Math.Min(Limites(a,Osso.PeD).Position.Y,Limites(a,Osso.PeE).Position.Y))<.001f,"Sola no piso");
             if(i>12 && i<=190)
             {
-                float z=direita.GetCenter().Z-2.5f;
-                Verificar(Math.Abs(z+esquerda.GetCenter().Z-2.5f)<.001f,"Alternância");
+                float centro=2.5f-2.05f*a.Movimento.Peso;
+                float z=direita.GetCenter().Z-centro;
+                Verificar(Math.Abs(z+esquerda.GetCenter().Z-centro)<.001f,"Alternância");
                 if(z*anterior<0) alternancias++;
                 anterior=z;
             }

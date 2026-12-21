@@ -6,9 +6,16 @@ namespace Cubetuzas.Figuras;
 // Deslocamento em voxels de figura. Y é a elevação e Z aponta para a frente do modelo.
 public sealed class Passada
 {
-    public const float Ciclo=16, CicloCorrida=22;
+    public const float Ciclo=16, CicloCorrida=22.8f;
+    private const float CicloAntigo=22;
     public float Corrida { get; private set; }
-    public float Comprimento=>Ciclo+(CicloCorrida-Ciclo)*Corrida;
+    internal float Proporcao {get;init;}=1;
+    internal bool Original {get;set;}
+    internal float Apoio=>.5f-.14f*Corrida;
+    public float Comprimento=>(Original?1:Proporcao)*(Ciclo+((Original?CicloAntigo:CicloCorrida)-Ciclo)*Corrida);
+    internal static float Suave(float x)=>x*x*(3-2*x);
+    internal static float Rampa(float atual,bool acelerar,float dt)=>
+        Math.Clamp(atual+(acelerar?1:-1)*dt/.25f,0,1);
     public float Fase { get; private set; }
     public float Peso { get; private set; }
     public float Tempo { get; private set; }
@@ -53,15 +60,47 @@ public sealed class Passada
         if(Peso==0) Fase=0;
     }
 
+    // O laboratório amostra a mesma curva usada na exploração.
+    internal void Amostrar(float fase,bool corrida)
+    {
+        Fase=fase-MathF.Floor(fase);
+        Peso=1;
+        Corrida=corrida?1:0;
+    }
+
+    internal float Inclinacao(bool esquerda)
+    {
+        float t=(Fase+(esquerda?.5f:0))%1;
+
+        // Calcanhar, planta, ponta e retorno com o joelho à frente.
+        float graus=t switch {
+            <.12f=>-13*(1-Suave(t/.12f)),
+            <.36f=>0,
+            <.50f=>16*Suave((t-.36f)/.14f),
+            <.68f=>16+10*Suave((t-.50f)/.18f),
+            _=>26-39*Suave((t-.68f)/.32f)
+        };
+        float corrida=t switch {
+            <.09f=>-10*(1-Suave(t/.09f)),
+            <.22f=>0,
+            <.36f=>18*Suave((t-.22f)/.14f),
+            <.52f=>18+13*Suave((t-.36f)/.16f),
+            <.91f=>31-41*Suave((t-.52f)/.39f),
+            _=>-10
+        };
+        return (graus+(corrida-graus)*Corrida)*MathF.PI/180;
+    }
+
     public Vector3 Pe(bool esquerdo)
     {
         float t=(Fase+(esquerdo ? .5f:0))%1;
         // O pé apoiado compensa exatamente o avanço da raiz em piso plano.
-        float apoio=.5f-.14f*Corrida;
+        float apoio=Apoio;
         if(t<apoio) return new Vector3(0,0,Comprimento*(apoio*.5f-t)*Peso);
         float u=(t-apoio)/(1-apoio);
         float curva=u*u*(3-2*u);
         float arco=MathF.Sin(MathF.PI*u);
-        return new Vector3(0,(1.45f+.9f*Corrida)*arco*arco,Comprimento*(apoio*.5f-t+curva))*Peso;
+        float altura=Original?1.45f+.9f*Corrida:(1.45f+1.38f*Corrida)*Proporcao;
+        return new Vector3(0,altura*arco*arco,Comprimento*(apoio*.5f-t+curva))*Peso;
     }
 }

@@ -1,0 +1,20 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+PASS altura mínima 0,76, 36 pares, seis modelos, nome, apoio, mãos e equivalência da varredura integral
+seed=42 sections=42 faces=63395 mapa=263.354 fill=36.344 vegetacao=66.989 mesh=315.884 upload=40.310 ms
+seed=42 sections=42 faces=63395 mapa=299.642 fill=31.786 vegetacao=27.967 mesh=286.046 upload=34.028 ms
+seed=42 sections=42 faces=63395 mapa=329.442 fill=33.251 vegetacao=27.483 mesh=306.557 upload=33.684 ms
+seed=42 sections=42 faces=63395 mapa=235.935 fill=34.855 vegetacao=28.084 mesh=286.680 upload=33.817 ms
+PASS rio e margem Aventureiro
+seed=42 sections=42 faces=63395 mapa=233.353 fill=31.542 vegetacao=23.707 mesh=277.625 upload=37.001 ms
+PASS rio e margem Patrulheiro
+seed=42 sections=42 faces=63395 mapa=209.519 fill=31.069 vegetacao=23.243 mesh=278.785 upload=32.360 ms
+PASS rio e margem Ladino
+seed=42 sections=42 faces=63395 mapa=224.401 fill=29.967 vegetacao=22.434 mesh=267.341 upload=33.559 ms
+PASS rio e margem Mago
+seed=42 sections=42 faces=63395 mapa=216.985 fill=29.724 vegetacao=23.027 mesh=265.748 upload=31.781 ms
+PASS rio e margem Guerreiro
+seed=42 sections=42 faces=63395 mapa=220.632 fill=28.941 vegetacao=21.462 mesh=261.214 upload=32.108 ms
+PASS rio e margem Paladino
+PASS edição, giro, zoom, nome, F2 e três explorações com malhas e cores iguais. Mediana=4,76 ms pior=36,72 ms pico=397193216

@@ -140,3 +140,47 @@ A imersão do jogador ajusta a distância da câmera durante o mergulho sem subs
 Terreno fornece a mesma instância de TerrenoContinental a Fluxo e Floresta. Os candidatos usam células globais de 12×12 com deslocamento de 2 a 9 nos domínios 201 e 202. Os domínios 323 e 324 controlam aceitação por densidade e sorteio por afinidades climáticas. A raiz requer solo vegetal seco, variação de até dois blocos a dois de distância e ausência de água nos quatro pontos cardinais a três blocos. Não há árvores em deserto, neve ou montanha. Taiga exclui carvalho e selva exclui pinheiro.
 
 O recorte inclui raízes externas em até 24 blocos, ordenadas por coordenadas. A malha usa a borda do vizinho. Apenas o ar recebe decoração. Os domínios 210 a 212 controlam os detalhes, com pedras também em solo árido e extensões apoiadas no mesmo nível. As chegadas de início, costa e rio reservam raios de 8 para raízes e 2 para centros de detalhes. Liquido.Bloqueia separa a colisão da solidez de renderização dos materiais 71 a 73. O ensaio histórico mantém as regras anteriores de distribuição.
+
+## 18a — Montagem das variações
+
+[Aparencia](../jogo/Figuras/Aparencia.cs) reúne espécie, corpo, corte, barba, olhar, índices de paleta e roupa visual. Cada modelo fornece uma instância inicial. Use uma cópia com with para editar sem alterar o catálogo. Montar resolve as cores da espécie e entrega um ModeloD para Avatar. A geração do mundo não depende dessas escolhas.
+
+ModeloD compõe a grade antes da malha. O corte raspado apaga células da nuca. DeltaPerna desloca cintura, tronco, mãos e cabeça, enquanto Pescoco ajusta a altura da cabeça. Avatar ajusta os pivôs, inclusive dos ombros, e passa a altura da cintura ao shader da calça. As botas mantêm o apoio. O caminho sem aparência explícita preserva o controle de 11e.3. A cena de teste reutiliza a mesma malha para as duas vistas de cada figura.
+
+## 18b — Prévia e teste no mundo
+
+Criacao mantém o nome separado da cópia editável de Aparencia. A seleção de um modelo ou da base manual só troca a aparência. A prévia usa Avatar em SubViewport com mundo 3D próprio. A câmera ortográfica fica a três metros. Mudanças visuais recriam a figura, enquanto o giro e o zoom só solicitam um novo desenho. ModeloD registra os limites pintados de cada peça e Mesher.BuildRegion restringe a varredura sem recortar os vizinhos usados para oclusão. O terreno continua usando a grade inteira.
+
+Ao testar, a cena instancia Terreno com VisualInicial e NomeJogador, suspendendo o desenho da prévia. F2 libera o mundo e devolve o cursor ao editor. O nome e a aparência duram até fechar a cena. A cena principal não depende da criação.
+
+## 18b.2 — Caminhada
+
+Passada calcula a fase pela distância e a inclinação da bota por interpolação suave. Avatar usa a mesma fase para contrapor mãos e ombros, amortecer o quadril e recuar o pé livre. A rotação local preserva a aresta do calcanhar ou da ponta. O shader da calça recebe a posição corrigida do tornozelo e os ângulos para ligar cintura, joelho e bota. O peso dos ajustes zera no repouso, na corrida plena e no nado pleno. A física e as colisões não mudam.
+
+Laboratorio amostra Avatar diretamente para manter os dois lados na mesma fase, sem mover o mundo. CaminhadaAnterior desliga os ajustes só no controle à esquerda.
+
+## 18b.3 — Corrida e transições
+
+Avatar conserva o fator 1 + 0,04 × DeltaPerna ao reiniciar. Passada escala os ciclos de 16 e 22,8 voxels de figura e as elevações de 1,45 e 2,83. A fase depende da distância real. O apoio ocupa metade do ciclo por pé ao caminhar e 36% ao correr. A corrida aplica rotação própria das botas, inclinação do peito, impulso vertical e balanço de punhos e ombros. Os pesos são atenuados na água.
+
+Terreno interpola a velocidade entre 4 e 8 blocos/s com a curva cúbica de Passada.Suave. A rampa pausa no ar e reinicia no reposicionamento. O laboratório reproduz a sequência a 60 Hz a partir do início para permitir revisão em qualquer sentido.
+
+## 18c — Equipamento do personagem
+
+Criacao.Classe.cs mantém Classe separada de Aparencia. Equipamento.Inicial resolve o par ordenado de itens. Vestir substitui apenas o suporte Item em cada marcador de empunhadura do Avatar. As malhas acompanham a animação das mãos. Terreno recebe ClasseInicial opcional e monta Equipado uma vez na criação do personagem. Sem classe inicial, o F5 mantém as mãos livres.
+
+## 18c.1 — Referencial dos punhos
+
+Equipamento.Repouso define o eixo do cabo, o giro e o deslocamento no espaço do osso. Avatar.PosarPunho aplica a pose ao marcador e à parte visual a partir da transformação original, preservando escala e pivô. O suporte Item permanece na origem local. Sem item, restaura-se o punho original.
+
+## 18c.2 — Porte
+
+Porte mantém o suporte original de cada item e a pose base do punho. Avatar aplica amortecimento por item à trajetória de Passada. O peso de Nado libera a mão e conduz uma interpolação no espaço do corpo. Ao cruzar metade da transição o mesmo suporte muda de pai entre a empunhadura e Costas. O laboratório reconstrói os estados a 60 Hz para permitir busca reversa.
+
+## 19 — Seleção de voxel
+
+Exploracao/Interacao.cs percorre as faces da grade por DDA em coordenadas da simulação. Consulta apenas seções residentes, atravessa ar e água e seleciona o primeiro sólido, inclusive vegetação baixa. Uma segunda consulta do peito até a face confirma alcance e visibilidade da mesma célula. Terreno.Interacao.cs projeta a mira, revalida na tecla E e apresenta a resposta. O alvo é transitório e não altera a geração.
+
+## 20 — Inventário da sessão
+
+Cada Terreno possui um Inventario em C# puro. Equipado é a fonte única para o conjunto vestido e sua contagem por mão. O inventário separa esses itens das pilhas consumíveis. Fonte.Localizar usa a posição global da copa do arbusto (73) inclusive ao mirar na base ou nas laterais (72). Tufos (71) usam a própria posição. O conjunto de fontes colhidas permanece ao descarregar chunks e reposicionar o personagem. A coleta consulta a seleção da etapa 19 no evento de tecla. Não há alteração de voxel ou versão do gerador.

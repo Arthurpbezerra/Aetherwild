@@ -1,0 +1,7 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+PASS seis modelos, nome, apoio, mãos e equivalência da varredura integral
+seed=42 sections=42 faces=63395 mapa=236.353 fill=28.022 vegetacao=50.637 mesh=252.166 upload=31.704 ms
+seed=42 sections=42 faces=63395 mapa=274.670 fill=26.780 vegetacao=25.617 mesh=253.611 upload=30.701 ms
+PASS edição, giro, zoom, nome, F2 e duas explorações com malhas e cores iguais. Mediana=22,30 ms pior=25,64 ms pico=355790848

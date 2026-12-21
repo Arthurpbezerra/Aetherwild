@@ -73,7 +73,7 @@ public partial class Terreno
             {
                 await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
                 using var img=GetViewport().GetTexture().GetImage();
-                Verificar(img.SavePng($"res://testes/etapa-16c/{nome}.png")==Error.Ok,"Foto");
+                Verificar(img.SavePng($"res://testes/etapa-18b.3/{nome}.png")==Error.Ok,"Foto");
             }
             var tempos=new double[3600];
             for(int i=0;i<tempos.Length;i++)
