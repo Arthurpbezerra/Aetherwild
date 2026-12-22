@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using Cubetuzas.Exploracao;
 using Cubetuzas.Figuras;
@@ -62,6 +63,37 @@ public partial class Terreno
         }
     }
 
+    // O mesmo trecho para todas as proporções, inclusive as combinações manuais.
+    private void ValidarProporcoes()
+    {
+        foreach(var especie in Enum.GetValues<Especie>())
+        foreach(var corpo in Enum.GetValues<CorpoVisual>())
+        {
+            var visual=Aparencia.Modelos.First(m=>m.Visual.Especie==especie).Visual with {Corpo=corpo};
+            Personagem.Raiz.Free();
+            Personagem=new Avatar(visual:visual.Montar());
+            AddChild(Personagem.Raiz);
+            Reiniciar();
+            float proporcao=Personagem.Movimento.Proporcao;
+            Verificar(Math.Abs(proporcao-(1+.04f*visual.Montar().DeltaPerna))<.0001f,"Proporção após reinício");
+            float inicio=Jogador.Posicao.X;
+            bool voo=false,pousou=false,acelerou=false,retomou=false;
+            for(int i=0;i<240;i++)
+            {
+                float v=Velocidade;
+                Mover(i<210?D.UnitX:D.Zero,i==97,PassoTeste,i>=75 && i<150);
+                Verificar(Math.Abs(Velocidade-v)<=.401f,"Rampa de velocidade");
+                if(i==89) acelerou=Velocidade>7.99f;
+                if(i==165) retomou=Velocidade<4.01f;
+                if(i>=97 && !Jogador.NoChao) voo=true;
+                if(voo && Jogador.NoChao) pousou=true;
+            }
+            Verificar(acelerou && retomou && voo && pousou && Jogador.Posicao.X>inicio+12 &&
+                Personagem.Movimento.Peso==0 && Velocidade==4,"Transição no mundo");
+            GD.Print($"PASS mundo {especie} {corpo} escala={proporcao:F2} deslocamento={Jogador.Posicao.X-inicio:F2}");
+        }
+    }
+
     private async void ValidarLocomocao()
     {
         SetPhysicsProcess(false);
@@ -96,7 +128,7 @@ public partial class Terreno
                     camera.LookAtFromPosition(alvo+Vector3.Back*2.5f,alvo);
                     await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
                     using var img=GetViewport().GetTexture().GetImage();
-                    Verificar(img.SavePng($"res://testes/etapa-16c/{nome}.png")==Error.Ok,"Perfil");
+                    Verificar(img.SavePng($"res://testes/etapa-18b.3/{nome}.png")==Error.Ok,"Perfil");
                 }
                 float dx=Jogador.Posicao.X-inicio;
                 GD.Print($"F5 {nome} deslocamento={dx:F3} velocidade={Velocidade:F2} abertura={max:F2}");
@@ -108,6 +140,7 @@ public partial class Terreno
             Tecla(Key.S,false);
             for(int i=0;i<20;i++) _PhysicsProcess(PassoTeste);
             Verificar(Personagem.Movimento.Peso==0 && Personagem.Movimento.Corrida==0,"Parada");
+            ValidarProporcoes();
             GD.Print("PASS S, Shift, transições e repouso no F5");
             GetTree().Quit();
         }

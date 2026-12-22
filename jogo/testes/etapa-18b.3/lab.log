@@ -1,0 +1,17 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Aventureiro corrida=False ciclo=16,00 altura=1,45 suspenso=0 folga=1,8183 erroApoio=0,000002
+Aventureiro corrida=True ciclo=22,80 altura=2,83 suspenso=66 folga=1,1660 erroApoio=0,000001
+Patrulheiro corrida=False ciclo=17,28 altura=1,57 suspenso=0 folga=1,8183 erroApoio=0,000002
+Patrulheiro corrida=True ciclo=24,62 altura=3,06 suspenso=66 folga=1,1660 erroApoio=0,000002
+Ladino corrida=False ciclo=16,00 altura=1,45 suspenso=0 folga=1,8183 erroApoio=0,000002
+Ladino corrida=True ciclo=22,80 altura=2,83 suspenso=66 folga=1,1660 erroApoio=0,000001
+Mago corrida=False ciclo=16,64 altura=1,51 suspenso=0 folga=1,8218 erroApoio=0,000001
+Mago corrida=True ciclo=23,71 altura=2,94 suspenso=66 folga=1,1660 erroApoio=0,000002
+Guerreiro corrida=False ciclo=14,08 altura=1,28 suspenso=0 folga=1,8213 erroApoio=0,000002
+Guerreiro corrida=True ciclo=20,06 altura=2,49 suspenso=66 folga=1,0068 erroApoio=0,000002
+Paladino corrida=False ciclo=14,72 altura=1,33 suspenso=0 folga=1,8183 erroApoio=0,000002
+Paladino corrida=True ciclo=20,98 altura=2,60 suspenso=66 folga=1,0009 erroApoio=0,000002
+PASS transições nos seis modelos
+PASS laboratório

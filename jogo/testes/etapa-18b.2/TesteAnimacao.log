@@ -1,0 +1,21 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+PASS recorte, brilhos e paletas D crista=False
+PASS recorte, brilhos e paletas D crista=True
+PASS 12 combinações D com três encaixes
+mão (7.061443, 6.4344573, 2.5) vão=1,082
+mão (-7.061442, 6.4344573, 2.5) vão=1,082
+PASS altura=25 cabeça=(14, 12, 12) vão botas=1
+PASS respiração, apoio, encaixes, transição e repouso
+600 poses #0 6.622 ms
+600 poses #1 6.265 ms
+600 poses #2 5.927 ms
+600 poses #3 6.385 ms
+600 poses #4 6.103 ms
+600 poses #5 8.753 ms
+seed=42 sections=40 faces=130984 mapa=0.023 fill=16.168 vegetacao=185.754 mesh=239.621 upload=57.068 ms
+degraus=3 alternâncias=24 folga=0,663 máximo/tick=1,219
+vão após pouso=1,057
+vão após pouso=1,057
+PASS mãos no piso, degraus, salto, pouso e repouso
+PASS integração com exploração

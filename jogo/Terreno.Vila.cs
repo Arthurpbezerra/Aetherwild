@@ -1,0 +1,68 @@
+using Godot;
+using Cubetuzas.Exploracao;
+using Cubetuzas.Figuras;
+using Cubetuzas.WorldGen;
+using V=System.Numerics.Vector3;
+
+public partial class Terreno
+{
+    private Povoado? vila;
+    private Avatar? nara;
+    private bool falouComNara;
+    private Label? guia;
+    private V Casa=>vila!.Ponto(0,16);
+
+    private void PrepararVila()
+    {
+        if(vila==null || Automatico) return;
+        var visual=new Aparencia(Especie.Vareli,CorpoVisual.Regular,Corte.Coque,BarbaVisual.Nenhuma,
+            2,4,1,RoupaVisual.Faixa).Montar();
+        visual.Mochila=false;
+        nara=new Avatar(visual:visual);
+        nara.Raiz.Position=MalhaGodot.World(Casa);
+        nara.Reiniciar(Mathf.Atan2(-vila.Dx,vila.Dy));
+        AddChild(nara.Raiz);
+        guia=new Label{Position=new(16,177),MouseFilter=Control.MouseFilterEnum.Ignore};
+        guia.AddThemeColorOverride("font_color",new Color("FFE195"));
+        guia.AddThemeConstantOverride("outline_size",5);
+        camada.AddChild(guia);
+    }
+
+    private bool PodeConversar()
+    {
+        if(nara==null || !PodeExaminar || V.DistanceSquared(Casa,Jogador.Posicao)>3.8f*3.8f) return false;
+        var p=Jogador.Posicao+V.UnitZ*1.5f;
+        var alvo=Casa+V.UnitZ*1.6f;
+        return V.Dot(alvo-p,new V(-Mathf.Sin(yaw),Mathf.Cos(yaw),0))>0 &&
+            Interacao.CaminhoLivre(Mundo,p,alvo);
+    }
+
+    private bool Conversar()
+    {
+        if(!PodeConversar()) return false;
+        bool conhecida=falouComNara;
+        falouComNara=true;
+        leitura.Text=animal?.Amigo==true
+            ? conhecida?"Nara  ·  Que bom rever vocês dois!":"Nara  ·  Um Brumelo já confia em você! Bem-vindos!"
+            : Bolsa.Quantidade(Recurso.Fruta)>0?"Nara  ·  Ofereça a fruta com G perto do Brumelo."
+            :"Nara  ·  Colha uma fruta com F para o Brumelo da clareira.";
+        duracao=5;
+        materialExibido=0;
+        AtualizarInteracao(0);
+        return true;
+    }
+
+    private void AtualizarVila(float dt)
+    {
+        if(vila==null || nara==null || guia==null) return;
+        var delta=Casa-Jogador.Posicao;
+        nara.Raiz.Visible=Mundo.Residente((int)Casa.X,(int)Casa.Y);
+        if(nara.Raiz.Visible && PodeExaminar) nara.Avancar(V.Zero,true,dt);
+        guia.Visible=PodeExaminar;
+        if(!guia.Visible) return;
+        float angulo=Mathf.Wrap(Mathf.Atan2(-delta.X,delta.Y)-yaw,-Mathf.Pi,Mathf.Pi);
+        string seta=Mathf.Abs(angulo)<.13f?"↑":angulo>0?"←":"→";
+        guia.Text=delta.Length()<4?"Nara   ·   Guardiã dos Brumelos":
+            $"{seta}   {vila.Nome}   ·   Casa do telhado azul   ·   {delta.Length():0} blocos";
+    }
+}

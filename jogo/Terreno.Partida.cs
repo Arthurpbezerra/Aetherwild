@@ -1,0 +1,155 @@
+using Godot;
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Cubetuzas.Exploracao;
+using V=System.Numerics.Vector3;
+
+public partial class Terreno
+{
+    private Guid partidaId=Guid.NewGuid();
+    private string arquivoPartida="";
+    private string? erroPartida;
+    private Guid? confirmarTroca;
+    private ulong ate;
+    private static bool Teste23=>OS.GetCmdlineUserArgs().Any(x=>x is "--gravar-23" or "--carregar-23" or "--incompativel-23");
+
+    private Partida? AbrirPartida()
+    {
+        var args=OS.GetCmdlineUserArgs();
+        if(args.Contains("--validar-24") || args.Contains("--retomar-24"))
+        {
+            arquivoPartida=ProjectSettings.GlobalizePath("res://testes/etapa-24/partida.json");
+            if(args.Contains("--legado-24"))
+            {
+                arquivoPartida=ProjectSettings.GlobalizePath("res://testes/etapa-24/legado.json");
+                if(args.Contains("--validar-24"))
+                    File.Copy(ProjectSettings.GlobalizePath("res://testes/etapa-23/partida.json"),arquivoPartida,true);
+            }
+            else if(args.Contains("--validar-24")) return null;
+        }
+        else if(Automatico || Historico || Mostruario || (!Teste23 && args.Any(x=>x.StartsWith("--validar-") || x=="--teste")))
+            return null;
+        else arquivoPartida=ProjectSettings.GlobalizePath(Teste23?"res://testes/etapa-23/partida.json":"user://partida.json");
+        if(args.Contains("--incompativel-23"))
+            arquivoPartida=ProjectSettings.GlobalizePath("res://testes/etapa-23/incompativel.json");
+        if(GetParent()!=GetTree().Root) return null;
+        try
+        {
+            var dados=Partida.Ler(arquivoPartida);
+            if(dados==null) return null;
+            Semente=dados.Semente;
+            partidaId=dados.Id;
+            VisualInicial=dados.Visual;
+            NomeJogador=dados.Nome;
+            ClasseInicial=dados.Classe;
+            Bolsa.Restaurar(dados);
+            return dados;
+        }
+        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            erroPartida=ex is InvalidDataException?ex.Message:"Falha ao abrir partida.";
+            return null;
+        }
+    }
+
+    private void RestaurarPartida(Partida dados)
+    {
+        var p=dados.Posicao;
+        falouComNara=dados.FalouComNara;
+        V Ajustar(V pos)
+        {
+            if(dados.Gerador!=1 || vila==null) return pos;
+            for(int x=(int)(pos.X-.34f);x<=pos.X+.34f;x++)
+            for(int y=(int)(pos.Y-.34f);y<=pos.Y+.34f;y++)
+                if(vila.Reservado(x,y)) return vila.Ponto(0,0);
+            return pos;
+        }
+        p=Ajustar(p);
+        Fluxo.Planejar(p,Remover);
+        Fluxo.Inicializar(Instalar);
+        try
+        {
+            Jogador=new Corpo(Mundo,p){Morador=Casa};
+            if(dados.Pet is {} pet)
+            {
+                if(animal==null) throw new ArgumentException();
+                // Um pet deixado em região descarregada volta a se reagrupar com o jogador.
+                animal.RestaurarVinculo(V.DistanceSquared(pet,p)<32*32?Ajustar(pet):p);
+            }
+        }
+        catch(ArgumentException)
+        {
+            erroPartida="Posição incompatível com o terreno.";
+            Reiniciar();
+            return;
+        }
+        encontrou=dados.Encontrou;
+        yaw=dados.Yaw;
+        pitch=dados.Pitch;
+        terceira=dados.Terceira;
+        Personagem.Reiniciar(yaw+Mathf.Pi);
+        Personagem.Raiz.Position=MalhaGodot.World(p);
+        orbita.Reiniciar(p.Z);
+        AvancarBrumelo(0);
+        AtualizarCamera();
+        AtualizarVisao(0,true);
+    }
+
+    private Partida CapturarPartida()=>new(Partida.Versao,Partida.VersaoGerador,partidaId,
+        Semente,Jogador.Posicao,yaw,pitch,terceira,NomeJogador,VisualInicial,ClasseInicial,Equipado,
+        Bolsa.Quantidade(Recurso.Fruta),Bolsa.Quantidade(Recurso.Erva),Bolsa.Fontes,encontrou,
+        animal is {Amigo:true}?animal.Posicao:null,falouComNara);
+
+    private void AvisoPartida(string texto)
+    {
+        if(BolsaAberta) { avisoBolsa.Text=texto; return; }
+        leitura.Text=texto;
+        materialExibido=0;
+        duracao=4;
+        AtualizarInteracao(0);
+    }
+
+    private Task<Guid?>? gravacao;
+
+    private void SalvarPartida()
+    {
+        if(gravacao!=null) return;
+        if(arquivoPartida=="") return;
+        if(erroPartida!=null) {AvisoPartida("Gravação bloqueada. Arquivo preservado.");return;}
+
+        var dados=CapturarPartida();
+        var caminho=arquivoPartida;
+        var autorizado=Time.GetTicksMsec()<=ate?confirmarTroca:null;
+        confirmarTroca=null;
+        AvisoPartida("Salvando…");
+        // A thread de trabalho só acessa dados copiados e o sistema de arquivos.
+        gravacao=Task.Run<Guid?>(()=>{
+            var anterior=Partida.Ler(caminho);
+            if(anterior!=null && anterior.Id!=dados.Id && autorizado!=anterior.Id) return anterior.Id;
+            dados.Gravar(caminho,anterior?.Id);
+            return null;
+        });
+    }
+
+    private void FinalizarGravacao(bool saindo=false)
+    {
+        if(gravacao==null || (!saindo && !gravacao.IsCompleted)) return;
+        try
+        {
+            confirmarTroca=gravacao.GetAwaiter().GetResult();
+            if(saindo) return;
+            ate=Time.GetTicksMsec()+4000;
+            AvisoPartida(confirmarTroca.HasValue
+                ?"Substituir outra partida? Pressione P de novo."
+                :"Partida salva. Use F5 para continuar.");
+        }
+        catch(Exception ex)
+        {
+            GD.Print("Salvamento recusado: "+ex.Message);
+            if(!saindo) AvisoPartida(ex is InvalidDataException?ex.Message:"Não foi possível gravar a partida.");
+        }
+        finally {gravacao=null;}
+    }
+}

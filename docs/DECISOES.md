@@ -45,3 +45,48 @@ Ao mudar uma escolha, acrescente uma entrada com data, estado, motivo, alternati
 | 39 | 16b.3 | Usar as colunas líquidas existentes para detectar imersão. Movimento no raso a 65% da velocidade terrestre, nado de 3 a 5 blocos/s e flutuação automática. Espaço permite vencer uma margem até um bloco acima da superfície. Manter animações e câmera aquáticas para 16b.4. |
 | 40 | 16b.4 | Separar pose visual, volume físico e posição da lente. A física da 16b.3 continua vertical. Somente a câmera dentro de água ativa a visão subaquática. |
 | 41 | 16c | Compartilhar a fonte continental de colunas com a floresta. Reservar clareiras de chegada e preservar o relevo, a água e o mapa da etapa 15. Tufos e arbustos baixos deixam passar personagem e câmera. Troncos e pedras mantêm colisão. A decoração altera o hash da janela 3D. |
+| 42 | 18a | Usar Aparencia como conjunto de escolhas editáveis do Modelo D. Espécie e corpo alteram volumes e pivôs visuais. A colisão física permanece comum. A galeria é uma cena de teste separada da exploração. |
+| 43 | 18b | Oferecer criação em cena independente. Testar no mundo usa o terreno real e conserva o nome e as escolhas em memória ao voltar com F2. Abrir pelo F5 mantém o Modelo D original. A seleção de classe permanece em 18c. |
+| 44 | 18b.1 | Restringir o refinamento da gola, nuca e pescoço à Silvane. Reservar caminhada e laboratório para 18b.2 e corrida e transições para 18b.3, antes das classes. |
+| 45 | 18b.2 | Preservar o ciclo por distância e girar a bota sobre a aresta apoiada. O laboratório mantém a versão anterior para comparação sincronizada. Corrida existente preservada. |
+| 46 | 18b.3 | Variar o comprimento do ciclo e a elevação conforme as pernas, sem mudar a velocidade final ou a colisão por espécie. Aplicar uma curva suave de 0,25 s ao Shift. Preservar a referência visual anterior no laboratório. |
+
+## 18c — Escolha independente
+
+Aventureiro é a seleção inicial para qualquer aparência. A classe permanece durante as edições da mesma sessão. Cada confirmação abre uma nova exploração. As duas adagas são instâncias distintas. O conjunto inicial fica em memória até o fim da exploração. Integração com inventário e persistência seguem nas etapas 20 e 23.
+
+## 18c.1 — Posturas por item
+
+A pose de repouso pertence ao item e ao lado da mão. Assim a mesma espada serve a duas classes e as adagas podem ter alturas distintas. As mãos continuam flutuantes. A 18c.2 tratará movimento e recolhimento. Combate permanece fora destas etapas.
+
+## 18c.2 — Recolhimento
+
+O recolhimento acompanha a natação, inclusive flutuação e mergulho. Caminhar no raso mantém os itens nas mãos. A transferência é visual e preserva a identidade do conjunto. A vista Mochila compensa a inclinação do nado apenas no laboratório.
+
+## 19 — Inspeção provisória
+
+Examinar com E testa a interação sem decidir a atividade principal. O alcance inicial de quatro blocos é medido do peito à face atingida, independentemente do zoom. A parede pode ser examinada e impede selecionar o objeto atrás dela. Não há coleta, edição ou concessão de itens.
+
+## 20 — Limites provisórios
+
+Frutas e ervas permitem testar coleta e remoção sem definir sistemas de fome ou cura. Limite de 20 por tipo. Cada planta produz uma vez na sessão e uma tentativa com a pilha cheia preserva a fonte. Equipamentos iniciais são registrados uma vez por exploração e não podem ser consumidos. Persistência segue na etapa 23.
+
+## 21 — Primeiro animal
+
+Um Brumelo local na área inicial permite observar o ciclo sem alterar o gerador. A rota é plana, limitada à vizinhança e reiniciada por R. A fuga respeita o espaço disponível. Não há distribuição global, persistência, combate ou vínculo com objetivo.
+
+## 22 — Um amigo na floresta
+
+O autor aprovou a primeira missão e o Brumelo como pet. Para o protótipo, uma fruta basta. G distingue ofertar de F para colher e E para examinar. A descoberta pode ocorrer depois da coleta. O vínculo é a conclusão e não exige chegada a um povoado. A geração de cidades permanece proposta de planejamento.
+
+## 23 — Um espaço local
+
+Gravação manual com P ou pelo inventário. O F5 retoma a última partida e a criação F6 permanece independente. A troca de partida pede confirmação e arquivos incompatíveis ficam preservados. Regenerar o continente e aplicar as diferenças evita armazenar chunks e malhas. Não persistir estados transitórios de animação ou movimento.
+
+## Etapa 24 · compatibilidade de mundos
+
+Formato JSON 1 mantido. Gerador 2 inclui a vila e exige FalouComNara. O gerador 1 ainda é aceito com a conversa inicialmente pendente. Ao carregar o mundo anterior, posições na área reservada à nova vila ou estrada são transferidas para a praça para evitar colisões. A migração só grava no salvamento manual. Antes de substituir uma partida de gerador 1, copia o original ao lado do arquivo com sufixo .v1.bak. Geradores desconhecidos continuam protegidos. A missão não depende de conversar com Nara.
+
+## D.1 · planejamento de assets originais
+
+Adotar MagicaVoxel e fontes `.vox` próprias para objetos do ambiente. O terreno mantém sua resolução. A [ficha D.1](etapas/D.1.md) separa estudos, importação, produção, integração e medição. A escolha do importador fica para 24b. Preservar sementes, posições salvas e chaves de coleta na 24f. Se a integração exigir mudança incompatível, definir versão e migração antes da entrega. Este planejamento mantém o formato e o gerador atuais.

@@ -1,0 +1,16 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+seed=42 sections=42 faces=63395 mapa=1388.122 fill=160.840 vegetacao=247.382 mesh=1409.000 upload=233.943 ms
+PASS velocidade=4 abertura=8,000 suspensão=0 diagonal, impulso, pouso, degrau e parede
+PASS velocidade=8 abertura=9,883 suspensão=567 diagonal, impulso, pouso, degrau e parede
+F5 caminhada deslocamento=3,999 velocidade=4,00 abertura=7,99
+F5 corrida deslocamento=7,532 velocidade=8,00 abertura=9,88
+F5 desaceleracao deslocamento=4,466 velocidade=4,00 abertura=8,00
+PASS mundo Vareli Regular escala=1,00 deslocamento=19,00
+PASS mundo Vareli Robusto escala=0,96 deslocamento=19,00
+PASS mundo Silvane Regular escala=1,08 deslocamento=19,00
+PASS mundo Silvane Robusto escala=1,04 deslocamento=19,00
+PASS mundo Brumor Regular escala=0,92 deslocamento=19,00
+PASS mundo Brumor Robusto escala=0,88 deslocamento=19,00
+PASS S, Shift, transições e repouso no F5

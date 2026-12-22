@@ -1,0 +1,236 @@
+using System;
+using System.Linq;
+using Godot;
+using Cubetuzas.Figuras;
+
+public partial class Laboratorio : Node3D
+{
+    private const float U=(float)Escalas.VoxelFigura;
+    private readonly Control tela=new(){Size=new(1152,768)};
+    private readonly Camera3D camera=new(){Projection=Camera3D.ProjectionType.Orthogonal,Position=new(0,14.8f*U,6)};
+    private readonly HSlider tempo=new(){MinValue=0,MaxValue=1000,Step=1};
+    private readonly OptionButton modelo=new(),vista=new(),ritmo=new(),modo=new(),classe=new();
+    private readonly Label referencia=new();
+    private readonly Label etapa=new(),estado=new();
+    private Button pausa=null!;
+    private Avatar anterior=null!,atual=null!;
+    private float fase;
+    private bool parado,sincronizando;
+    private readonly float[] velocidades=[.1f,.25f,.5f,1,1.5f];
+    private bool Corrida=>modo.Selected==1;
+    private bool Transicao=>modo.Selected>=2;
+    private static void Especial(Avatar a,int modo,int quadro)
+    {
+        var pose=new Passada{Proporcao=a.Movimento.Proporcao};
+        var agua=new Nado();
+        const float dt=1f/60;
+        for(int i=0;i<=quadro;i++)
+        {
+            bool nadando=modo==4 && i>=36 && i<180;
+            bool salto=modo==3 && i>=65 && i<110;
+            bool andando=modo==3 && i>=30 && i<180;
+            pose.Avancar(andando?4*dt:0,!salto,dt,salto?(87-i)*.005f:0);
+            agua.Avancar(nadando,nadando?3:0,i>=105 && i<135?-2:0,dt);
+        }
+        a.ExibirPassada(pose,agua);
+    }
+    private float Frequencia=>modo.Selected==5?1f/3:Transicao?.25f:(Corrida?8f:4f)/(U*atual.Movimento.Comprimento);
+
+    // Reproduzir os mesmos comandos a 60 Hz, inclusive ao arrastar a barra para trás.
+    private static Passada Sequencia(Avatar a,int quadro)
+    {
+        var pose=new Passada{Original=a.CaminhadaAnterior,Proporcao=a.Movimento.Proporcao};
+        float rampa=0;
+        const float dt=1f/60;
+        for(int i=0;i<=quadro;i++)
+        {
+            bool andando=i>=30 && i<210;
+            bool shift=i>=75 && i<150;
+            rampa=a.CaminhadaAnterior?Mathf.MoveToward(rampa,shift?1:0,6*dt):Passada.Rampa(rampa,shift,dt);
+            float fator=a.CaminhadaAnterior?rampa:Passada.Suave(rampa);
+            pose.Avancar(andando?(4+4*fator)*dt:0,true,dt,0,fator);
+        }
+        return pose;
+    }
+
+    private void Montar()
+    {
+        anterior?.Raiz.Free();
+        atual?.Raiz.Free();
+        var visual=Aparencia.Modelos[modelo.Selected].Visual;
+        anterior=new Avatar(visual:visual.Montar()){CaminhadaAnterior=classe.Selected==0 && modo.Selected<3};
+        atual=new Avatar(visual:visual.Montar());
+        if(classe.Selected>0) Equipamento.Inicial((Classe)(classe.Selected-1)).Vestir(atual);
+        referencia.Text=anterior.CaminhadaAnterior?"ANTERIOR":"MÃOS LIVRES";
+        AddChild(anterior.Raiz);
+        AddChild(atual.Raiz);
+        anterior.Raiz.Position=Vector3.Left*19*U;
+        atual.Raiz.Position=Vector3.Right*19*U;
+        Mostrar(fase);
+    }
+
+    private void Mostrar(float ponto)
+    {
+        fase=Mathf.PosMod(ponto,1);
+        foreach(var a in new[]{anterior,atual})
+        {
+            if(modo.Selected>=3) Especial(a,modo.Selected,(int)(fase*(modo.Selected==5?180:240)+.0001f));
+            else if(Transicao) a.ExibirPassada(Sequencia(a,(int)(fase*240+.0001f)));
+            else a.Amostrar(fase,Corrida);
+            float salto=modo.Selected==3?Math.Clamp((fase*240-65)/45,0,1):0;
+            var pos=(a==atual?Vector3.Right:Vector3.Left)*19*U;
+            pos.Y=4*U*Mathf.Sin(Mathf.Pi*salto);
+            if(vista.Selected==3)
+            {
+                // Manter a câmera voltada para a mochila mesmo no mergulho.
+                a.Raiz.Basis=new Basis(Vector3.Up,Mathf.Pi)*new Basis(Vector3.Right,-a.Natacao.Angulo);
+                var centro=Vector3.Up*(12*U);
+                pos+=centro-a.Raiz.Basis*centro;
+            }
+            a.Raiz.Position=pos;
+            if(vista.Selected!=3) a.Raiz.RotationDegrees=new(0,vista.Selected switch {0=>0,1=>90,_=>180},0);
+        }
+        sincronizando=true;
+        tempo.Value=fase*1000;
+        sincronizando=false;
+        string pose=Transicao?((int)(fase*240) switch {
+            <30=>"Repouso", <75=>"Caminhada", <90=>"Acelerando", <150=>"Corrida",
+            <165=>"Desacelerando", <210=>"Caminhada", _=>"Parada"
+        }):Corrida?(fase%.5f>=.36f?"Suspensão":"Apoio"):((int)(fase*4)) switch {
+            0=>"Apoio direito",1=>"Passagem esquerda",2=>"Apoio esquerdo",_=>"Passagem direita"};
+        int quadro=(int)(fase*240+.0001f);
+        if(modo.Selected==3) pose=quadro switch {<30=>"Repouso",<65=>"Impulso",<88=>"Subida",<110=>"Queda",<180=>"Pouso e caminhada",_=>"Repouso"};
+        if(modo.Selected==4) pose=quadro switch {<36=>"Margem",<51=>"Recolhendo",<105=>"Natação",<135=>"Mergulho",<180=>"Natação",<195=>"Retomando",_=>"Margem"};
+        if(modo.Selected==5) pose="Respiração";
+        etapa.Text=$"{pose}    ·    {fase*100:0.0}%";
+        estado.Text=modo.Text.ToUpperInvariant()+"   /   "+(classe.Selected>0?classe.Text:"ATUAL");
+    }
+
+    private void Pausar(bool valor)
+    {
+        parado=valor;
+        pausa.Text=parado?"Continuar":"Pausar";
+    }
+
+    private void Quadro(int sentido)
+    {
+        Pausar(true);
+        Mostrar(fase+sentido*Frequencia/60);
+    }
+
+    public override void _Process(double delta)
+    {
+        if(!parado) Mostrar(fase+(float)delta*velocidades[ritmo.Selected]*Frequencia);
+    }
+
+    public override void _UnhandledKeyInput(InputEvent e)
+    {
+        if(e is not InputEventKey {Pressed:true} k) return;
+        switch(k.Keycode)
+        {
+            case Key.Space when !k.Echo: Pausar(!parado); break;
+            case Key.Left: Quadro(-1); break;
+            case Key.Right: Quadro(1); break;
+        }
+    }
+
+    private static StyleBoxFlat Caixa(string cor)
+    {
+        var caixa=new StyleBoxFlat{BgColor=new Color(cor)};
+        caixa.SetCornerRadiusAll(7);
+        caixa.ContentMarginLeft=12;
+        caixa.ContentMarginRight=12;
+        return caixa;
+    }
+
+    private void Item(Control c,int x,int y,int w,int h)
+    {
+        tela.AddChild(c);
+        c.Position=new(x,y);
+        c.Size=new(w,h);
+        c.FocusMode=Control.FocusModeEnum.None;
+        if(c is Button b)
+        {
+            b.AddThemeStyleboxOverride("normal",Caixa("263F56"));
+            b.AddThemeStyleboxOverride("hover",Caixa("34546D"));
+            b.MouseDefaultCursorShape=Control.CursorShape.PointingHand;
+        }
+    }
+
+    private void Legenda(Label l,string texto,int x,int y,int w,int tamanho,string cor)
+    {
+        l.Text=texto;
+        l.HorizontalAlignment=HorizontalAlignment.Center;
+        l.AddThemeFontSizeOverride("font_size",tamanho);
+        l.AddThemeColorOverride("font_color",new Color(cor));
+        Item(l,x,y,w,28);
+    }
+
+    private Button Botao(string texto,int x,int y,int w,Action acao)
+    {
+        var b=new Button{Text=texto};
+        Item(b,x,y,w,40);
+        b.Pressed+=acao;
+        return b;
+    }
+
+    private void Lista(OptionButton b,int x,int w,string[] opcoes,int inicial,Action mudar)
+    {
+        foreach(string nome in opcoes) b.AddItem(nome);
+        b.Select(inicial);
+        Item(b,x,69,w,41);
+        b.ItemSelected+=_=>mudar();
+    }
+
+    private void Ajustar()
+    {
+        var size=GetViewport().GetVisibleRect().Size;
+        if(size.X<=0 || size.Y<=0) return;
+        float escala=Math.Min(size.X/1152,size.Y/768);
+        tela.Scale=Vector2.One*escala;
+        tela.Position=(size-tela.Size*escala)/2;
+        camera.Size=59.2f*U*size.Y/(768*escala);
+    }
+
+    public override void _Ready()
+    {
+        RenderingServer.SetDefaultClearColor(new Color("112235"));
+        AddChild(camera);
+        var camada=new CanvasLayer();
+        AddChild(camada);
+        camada.AddChild(tela);
+        Legenda(new(),"A E T H E R W I L D    /    Laboratório de animações",0,8,1152,22,"F4F6EE");
+        Legenda(new(),"APARÊNCIA",40,42,224,13,"A5BACD");
+        Legenda(new(),"CLASSE",276,42,230,13,"A5BACD");
+        Legenda(new(),"VISTA",518,42,158,13,"A5BACD");
+        Legenda(new(),"MOVIMENTO",688,42,236,13,"A5BACD");
+        Legenda(new(),"VELOCIDADE",936,42,172,13,"A5BACD");
+        Lista(modelo,40,224,Aparencia.Modelos.Select(m=>m.Nome).ToArray(),1,Montar);
+        Lista(classe,276,230,["Sem equipamento",..Enum.GetNames<Classe>()],3,Montar);
+        Lista(vista,518,158,["Frente","Perfil","Costas","Mochila"],1,()=>Mostrar(fase));
+        Lista(modo,688,236,["Caminhada","Corrida","Transições","Salto","Natação","Repouso"],1,Montar);
+        Lista(ritmo,936,172,["0,1×","0,25×","0,5×","1×","1,5×"],2,()=>{});
+        Legenda(referencia,"ANTERIOR",104,129,400,16,"A5BACD");
+        Legenda(estado,"",648,129,400,16,"6AE3CB");
+        Item(new ColorRect{Color=new("30485D")},575,139,2,437);
+        Item(new ColorRect{Color=new("647C8B")},72,576,1008,2);
+        Legenda(etapa,"",0,591,1152,17,"FFCF83");
+        Item(tempo,100,622,952,26);
+        tempo.ValueChanged+=v=>{if(!sincronizando){Pausar(true);Mostrar((float)v/1000);}};
+        Botao("←  Quadro",110,670,148,()=>Quadro(-1));
+        pausa=Botao("Pausar",270,670,144,()=>Pausar(!parado));
+        Botao("Quadro  →",426,670,148,()=>Quadro(1));
+        for(int i=0;i<4;i++)
+        {
+            int j=i;
+            Botao((25*j)+"%",602+112*j,670,102,()=>{Pausar(true);Mostrar(j*.25f);});
+        }
+        Legenda(new(),"Espaço para pausar   ·   Setas para avançar ou voltar um quadro   ·   Arraste a barra para examinar a passada",0,724,1152,15,"AEC1D1");
+        GetViewport().SizeChanged+=Ajustar;
+        Ajustar();
+        if(OS.GetCmdlineUserArgs().Contains("--validar-18b3")) classe.Select(0);
+        Montar();
+        if(OS.GetCmdlineUserArgs().Contains("--validar-18c2")) ValidarPorte();
+        if(OS.GetCmdlineUserArgs().Contains("--validar-18b3")) Validar();
+    }
+}

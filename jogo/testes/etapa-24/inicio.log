@@ -1,0 +1,22 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=18,36 ms
+seed=42 sections=44 faces=67509 mapa=351.984 fill=41.587 vegetacao=76.261 mesh=352.125 upload=74.654 ms
+carga=0 totalMs=1109,77
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=2,26 ms
+seed=42 sections=44 faces=67509 mapa=249.976 fill=30.887 vegetacao=31.391 mesh=285.048 upload=39.861 ms
+carga=1 totalMs=659,04
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=2,14 ms
+seed=42 sections=44 faces=67509 mapa=261.389 fill=29.794 vegetacao=25.917 mesh=265.483 upload=34.990 ms
+carga=2 totalMs=639,86
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=2,24 ms
+seed=42 sections=44 faces=67509 mapa=204.195 fill=27.964 vegetacao=25.587 mesh=249.556 upload=29.442 ms
+carga=3 totalMs=558,90
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=1,95 ms
+seed=42 sections=44 faces=67509 mapa=197.595 fill=27.262 vegetacao=22.902 mesh=258.851 upload=31.244 ms
+carga=4 totalMs=560,16
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=2,74 ms
+seed=42 sections=44 faces=67509 mapa=233.816 fill=30.100 vegetacao=25.962 mesh=282.461 upload=33.205 ms
+carga=5 totalMs=627,36
+PASS seis inicializações

@@ -1,0 +1,69 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+seed=42 sections=42 faces=63395 mapa=397.535 fill=39.234 vegetacao=76.452 mesh=333.912 upload=65.133 ms
+inicial hash=5CF5F440AB71B81CB1100AB79562649EC343F0B47D5E440DE2A68FC09D59B8A7 sections=42 faces=63395
+PASS obsoletos=2
+lento volta=1 tick=48 ms=17.547 simulacao=0.430 espera=17.116 forcar=0.001 gc=0.000 upload=12.743 novos=1 ativos=2
+lento volta=1 tick=58 ms=26.709 simulacao=0.011 espera=26.697 forcar=0.001 gc=0.000 upload=21.611 novos=1 ativos=0
+lento volta=1 tick=524 ms=22.419 simulacao=0.007 espera=22.410 forcar=0.002 gc=0.000 upload=18.598 novos=1 ativos=2
+lento volta=1 tick=525 ms=17.642 simulacao=0.442 espera=17.197 forcar=0.002 gc=0.000 upload=11.678 novos=1 ativos=2
+lento volta=1 tick=534 ms=19.406 simulacao=0.423 espera=18.982 forcar=0.001 gc=0.000 upload=10.858 novos=1 ativos=0
+lento volta=1 tick=812 ms=36.234 simulacao=0.739 espera=35.494 forcar=0.001 gc=8.061 upload=30.124 novos=1 ativos=2
+lento volta=1 tick=814 ms=27.562 simulacao=0.499 espera=27.060 forcar=0.002 gc=0.000 upload=19.676 novos=1 ativos=2
+lento volta=1 tick=1056 ms=31.392 simulacao=0.013 espera=31.376 forcar=0.002 gc=0.000 upload=25.702 novos=1 ativos=2
+lento volta=1 tick=1062 ms=27.714 simulacao=0.014 espera=27.700 forcar=0.000 gc=0.000 upload=26.097 novos=1 ativos=1
+lento volta=1 tick=1292 ms=27.680 simulacao=0.422 espera=27.256 forcar=0.001 gc=0.000 upload=22.758 novos=1 ativos=2
+lento volta=1 tick=1301 ms=24.267 simulacao=0.579 espera=23.687 forcar=0.002 gc=0.000 upload=18.622 novos=1 ativos=1
+lento volta=1 tick=1571 ms=35.438 simulacao=0.559 espera=34.873 forcar=0.005 gc=0.000 upload=29.649 novos=1 ativos=2
+lento volta=1 tick=1580 ms=22.060 simulacao=0.011 espera=22.048 forcar=0.001 gc=0.000 upload=18.730 novos=1 ativos=1
+lento volta=1 tick=2440 ms=27.643 simulacao=0.456 espera=27.182 forcar=0.005 gc=0.000 upload=21.959 novos=1 ativos=0
+lento volta=1 tick=2679 ms=33.707 simulacao=0.012 espera=33.694 forcar=0.000 gc=0.000 upload=27.661 novos=1 ativos=1
+lento volta=1 tick=2909 ms=60.376 simulacao=0.018 espera=60.356 forcar=0.001 gc=33.226 upload=51.538 novos=1 ativos=2
+lento volta=1 tick=2913 ms=20.126 simulacao=0.010 espera=20.112 forcar=0.003 gc=0.000 upload=10.456 novos=1 ativos=2
+lento volta=1 tick=2918 ms=31.146 simulacao=0.490 espera=30.653 forcar=0.003 gc=0.000 upload=20.877 novos=1 ativos=1
+lento volta=1 tick=2920 ms=20.318 simulacao=1.101 espera=19.215 forcar=0.002 gc=0.000 upload=15.319 novos=1 ativos=0
+lento volta=1 tick=3157 ms=20.798 simulacao=0.010 espera=20.786 forcar=0.002 gc=0.000 upload=14.782 novos=1 ativos=0
+lento volta=1 tick=3392 ms=19.458 simulacao=0.367 espera=19.090 forcar=0.001 gc=5.391 upload=14.376 novos=1 ativos=2
+desenhados=13294 forçados=0
+volta=1 tempo=60003.65 frames=13294 fps=221.55 media=4.514 p95=6.104 p99=9.660 pior=60.376 acima16=21 rss=377012224 pico=383086592
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=59 sections=42 residentes=16 fila=0 fill=869.53 mesh=4545.59 upload=638.61 maxUpload=51.54 movimento=1375.98 finalX=397.5000 hash=5CF5F440AB71B81CB1100AB79562649EC343F0B47D5E440DE2A68FC09D59B8A7
+lento volta=2 tick=526 ms=21.472 simulacao=0.009 espera=21.459 forcar=0.004 gc=0.000 upload=16.780 novos=1 ativos=2
+lento volta=2 tick=527 ms=17.333 simulacao=0.703 espera=16.628 forcar=0.001 gc=0.000 upload=10.815 novos=1 ativos=2
+lento volta=2 tick=808 ms=23.158 simulacao=0.716 espera=22.439 forcar=0.002 gc=0.000 upload=16.842 novos=1 ativos=2
+lento volta=2 tick=809 ms=22.761 simulacao=0.531 espera=22.229 forcar=0.002 gc=0.000 upload=16.586 novos=1 ativos=2
+lento volta=2 tick=814 ms=18.425 simulacao=0.015 espera=18.406 forcar=0.005 gc=0.000 upload=10.712 novos=1 ativos=1
+lento volta=2 tick=1051 ms=27.906 simulacao=0.316 espera=27.589 forcar=0.001 gc=0.000 upload=22.462 novos=1 ativos=2
+lento volta=2 tick=1060 ms=28.828 simulacao=0.012 espera=28.815 forcar=0.002 gc=0.000 upload=25.107 novos=1 ativos=1
+lento volta=2 tick=1568 ms=30.629 simulacao=0.021 espera=30.605 forcar=0.003 gc=0.000 upload=27.221 novos=1 ativos=2
+lento volta=2 tick=1572 ms=35.916 simulacao=0.562 espera=35.352 forcar=0.002 gc=0.000 upload=25.694 novos=1 ativos=2
+lento volta=2 tick=1577 ms=31.136 simulacao=0.004 espera=31.130 forcar=0.002 gc=0.000 upload=24.461 novos=1 ativos=1
+lento volta=2 tick=1888 ms=19.888 simulacao=0.297 espera=19.590 forcar=0.002 gc=0.000 upload=16.404 novos=1 ativos=2
+lento volta=2 tick=2434 ms=16.695 simulacao=0.013 espera=16.678 forcar=0.004 gc=0.000 upload=11.604 novos=1 ativos=0
+lento volta=2 tick=2673 ms=20.455 simulacao=0.020 espera=20.430 forcar=0.005 gc=0.000 upload=13.044 novos=1 ativos=2
+lento volta=2 tick=2682 ms=48.397 simulacao=0.522 espera=47.872 forcar=0.003 gc=6.850 upload=42.352 novos=1 ativos=0
+lento volta=2 tick=3157 ms=18.925 simulacao=0.012 espera=18.911 forcar=0.002 gc=0.000 upload=14.622 novos=1 ativos=1
+desenhados=13883 forçados=0
+volta=2 tempo=60002.25 frames=13883 fps=231.37 media=4.322 p95=5.120 p99=7.665 pior=48.397 acima16=15 rss=372826112 pico=383086592
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=59 sections=42 residentes=16 fila=0 fill=469.79 mesh=3661.70 upload=503.35 maxUpload=42.35 movimento=1256.43 finalX=397.5000 hash=5CF5F440AB71B81CB1100AB79562649EC343F0B47D5E440DE2A68FC09D59B8A7
+lento volta=3 tick=46 ms=18.253 simulacao=0.012 espera=18.238 forcar=0.003 gc=0.000 upload=9.881 novos=1 ativos=2
+lento volta=3 tick=47 ms=24.859 simulacao=0.751 espera=24.106 forcar=0.002 gc=0.000 upload=16.729 novos=1 ativos=2
+lento volta=3 tick=54 ms=25.235 simulacao=0.640 espera=24.591 forcar=0.004 gc=0.000 upload=16.638 novos=1 ativos=1
+lento volta=3 tick=59 ms=30.538 simulacao=0.408 espera=30.129 forcar=0.001 gc=0.000 upload=28.089 novos=1 ativos=0
+lento volta=3 tick=1049 ms=25.641 simulacao=0.474 espera=25.164 forcar=0.003 gc=0.000 upload=17.989 novos=1 ativos=2
+lento volta=3 tick=1050 ms=31.412 simulacao=0.781 espera=30.630 forcar=0.001 gc=0.000 upload=23.329 novos=1 ativos=2
+lento volta=3 tick=1060 ms=29.789 simulacao=0.026 espera=29.760 forcar=0.003 gc=0.000 upload=24.120 novos=1 ativos=1
+lento volta=3 tick=1287 ms=17.553 simulacao=0.004 espera=17.547 forcar=0.001 gc=1.412 upload=13.280 novos=1 ativos=2
+lento volta=3 tick=1572 ms=21.500 simulacao=0.007 espera=21.491 forcar=0.001 gc=0.000 upload=16.697 novos=1 ativos=1
+lento volta=3 tick=1888 ms=21.994 simulacao=0.010 espera=21.984 forcar=0.001 gc=2.010 upload=17.413 novos=1 ativos=2
+lento volta=3 tick=2437 ms=20.667 simulacao=0.426 espera=20.240 forcar=0.001 gc=0.000 upload=15.706 novos=1 ativos=0
+lento volta=3 tick=2680 ms=20.061 simulacao=0.240 espera=19.820 forcar=0.001 gc=0.000 upload=16.256 novos=1 ativos=0
+lento volta=3 tick=3154 ms=17.896 simulacao=1.469 espera=16.425 forcar=0.002 gc=1.492 upload=12.324 novos=1 ativos=1
+lento volta=3 tick=3157 ms=26.585 simulacao=0.023 espera=26.560 forcar=0.002 gc=0.000 upload=19.614 novos=1 ativos=0
+lento volta=3 tick=3392 ms=23.428 simulacao=0.739 espera=22.688 forcar=0.002 gc=0.000 upload=13.945 novos=1 ativos=2
+lento volta=3 tick=3397 ms=24.709 simulacao=0.636 espera=24.072 forcar=0.000 gc=0.000 upload=16.147 novos=1 ativos=1
+lento volta=3 tick=3398 ms=24.550 simulacao=0.038 espera=24.511 forcar=0.002 gc=0.000 upload=17.406 novos=1 ativos=0
+desenhados=13725 forçados=0
+volta=3 tempo=60002.26 frames=13725 fps=228.74 media=4.372 p95=5.448 p99=8.410 pior=31.412 acima16=17 rss=372539392 pico=383086592
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=59 sections=42 residentes=16 fila=0 fill=398.40 mesh=3861.05 upload=518.53 maxUpload=28.09 movimento=1286.20 finalX=397.5000 hash=5CF5F440AB71B81CB1100AB79562649EC343F0B47D5E440DE2A68FC09D59B8A7
+PASS fluxo

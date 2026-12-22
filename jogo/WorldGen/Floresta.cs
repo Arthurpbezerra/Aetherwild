@@ -11,6 +11,7 @@ internal readonly record struct Raiz(int X,int Y,int Z,ConfigArvore Tipo);
 // Apenas o ensaio histórico usa faixas livres. No continente vale o ambiente do mapa.
 internal sealed class Floresta(int seed,bool lago=false,TerrenoContinental? continente=null)
 {
+    internal Povoado? Vila {get;init;}
     const int M=Escalas.Mapa*Escalas.BlocosPorCelula, Alcance=24;
     internal static readonly Vector3[] Cores=[
         new(.46f,.47f,.54f),new(.62f,.61f,.64f),new(.70f,.80f,.31f),
@@ -104,6 +105,7 @@ internal sealed class Floresta(int seed,bool lago=false,TerrenoContinental? cont
         if(cache.Count>192) cache.Clear();
         foreach(var r in Raizes(x0-Alcance,y0-Alcance,x1+Alcance,y1+Alcance).OrderBy(r=>r.X).ThenBy(r=>r.Y))
         {
+            if(Vila?.Reservado(r.X,r.Y)==true) continue;
             var arvore=cache.GetOrAdd(r,k=>new Lazy<Arvore>(()=>Criar(k))).Value;
             foreach(var (p,id) in arvore.Blocos)
             {

@@ -12,9 +12,38 @@ Cada identificador representa uma entrega independente. Abra a ficha da fase e e
 | [B · Identidade visual](docs/etapas/B.md) | 6a → 6b → 7 → 8 → 9 → 10 → 11 |
 | [B.1 · Refinamento do personagem](docs/etapas/B.1.md) | 11a → 11a.1 → 11a.2 → 11b → 11c → 11d → 11d.1 → 11e → 11e.1 → 11e.2 → 11e.3 |
 | [C · Mundo procedural](docs/etapas/C.md) | 12a → 12b → 13a → 13b → 13c → 14 → 15 → 16a → 16b → 16b.1 → 16b.2 → 16b.3 → 16b.4 → 16c → 17 |
-| [D · Primeira experiência jogável](docs/etapas/D.md) | 18a → 18b → 18c → 19 → 20 → 21 → 22 → 23 → 24 |
+| [D · Primeira experiência jogável](docs/etapas/D.md) | 18a → 18b → 18b.1 → 18b.2 → 18b.3 → 18c → 18c.1 → 18c.2 → 19 → 20 → 21 → 22 → 23 → 24 |
+| [D.1 · Assets voxel do mundo](docs/etapas/D.1.md) | 24a → 24b → 24c → 24d → 24e → 24f → 24g |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
+
+## Fase D.1 · Assets voxel do mundo
+
+Planejada entre o primeiro povoado e o combate. A [ficha D.1](docs/etapas/D.1.md) delimita os testes de cada entrega. A cama e o arbusto com frutas serão os primeiros exemplos de objetos detalhados em uma grade mais fina que o terreno.
+
+| Etapa | Entrega prevista |
+|---|---|
+| 24a | Direção artística, escala, pivôs, paleta e referências ao lado do Modelo D |
+| 24b | Importação de arquivos `.vox` originais do MagicaVoxel e laboratório permanente pelo F6 |
+| 24c | Móveis modulares para os interiores |
+| 24d | Vegetação, frutas e pedras com variações |
+| 24e | Componentes arquitetônicos, cercas e iluminação |
+| 24f | Integração procedural nas casas, no povoado e na natureza pelo F5 |
+| 24g | Otimização, regressões e validação visual e de desempenho |
+
+A referência inicial é uma biblioteca de 25 a 40 modelos originais. Ajustar a quantidade à utilidade e ao desempenho. A restrição de uso dos arquivos do clone permanece. O fluxo de criação do personagem continua independente.
+
+## Direção proposta após a fase D.1
+
+| Fase | Tema para planejamento |
+|---|---|
+| E | Combate, inimigos e esquiva |
+| F | Experiência, níveis, atributos e habilidades de classe |
+| G | Armas, armaduras, raridades e recompensas |
+| H | Masmorras e chefes |
+| I | Cidades, moradores, comércio e expansão dos pets |
+
+São propostas para revisão antes de abrir cada fase. [Visão do RPG e geração de cidades](docs/VISAO-DO-JOGO.md#mundos-e-cidades).
 
 ## O projeto
 
@@ -258,7 +287,23 @@ Teste, com a câmera a uns três metros, de frente e de lado.
 - Trocar a espécie na tela muda a figura inteira.
 - Personagem feito de cinco caixas é falha.
 
+### 18b.1. Encaixe da cabeça da Silvane
+
+Reduzir o pescoço de duas para uma célula de desenho e ampliar a largura de oito para dez. Elevar as laterais da gola, sombrear o contato sob o queixo e recolher as mechas que aparecem na frente. Preservar rosto, orelhas, pernas, mãos e animações. Comparar frente, perfil e costas nos dois corpos em Criacao.tscn pelo F6. Conferir Vareli e Brumor como controles e testar a entrada no mundo.
+
+### 18b.2. Caminhada e laboratório de animação
+
+Reformular a caminhada das três espécies. Interpolar contato direito, passagem, contato esquerdo e passagem oposta, incluindo absorção de impacto e elevação. Articular pernas a partir do quadril, inclinar as botas durante o contato e a saída, levantar o pé livre e coordenar ombros e mãos flutuantes em oposição às pernas. Manter cabeça estável, tronco com balanço discreto e pé apoiado sem deslizar. Preservar velocidade e colisões.
+
+Criar cena permanente de laboratório pelo F6. Alternar os seis personagens, comparar animação anterior e nova de frente, perfil e costas, pausar, avançar quadro a quadro e ajustar velocidade. Exibir caminhada e corrida existente. Conferir apoio, folga das mãos, transição ao repouso e degraus na exploração. Os ângulos sugeridos de 25° a 35° nas pernas, 10° a 20° nas botas e 20° a 30° nos ombros são hipóteses para ensaio.
+
+### 18b.3. Corrida e transições
+
+Ajustar a passada às pernas das três espécies nos dois corpos. Dar à corrida maior amplitude, inclinação do tronco, elevação dos pés, ação das mãos e breve suspensão. Suavizar aceleração e desaceleração com Shift. Conferir no laboratório e no mundo a passagem entre repouso, caminhada e corrida, mantendo 4 e 8 blocos/s, salto, pouso, degraus, câmera e natação. Repetir testes de apoio e desempenho antes da escolha de classe.
+
 ### 18c. Classe e equipamento inicial
+
+Validada na fase-d. [Como testar no F6](jogo/PROJETO.md#18c--classe-e-equipamento).
 
 Apresentar a escolha de classe em um passo próprio. Embora os nomes coincidam com os modelos visuais, a seleção de classe é independente. Um jogador pode começar com o visual de Mago, escolher Patrulheiro e entrar no mundo de manto roxo com um arco.
 
@@ -274,6 +319,36 @@ Apresentar a escolha de classe em um passo próprio. Embora os nomes coincidam c
 Ao alternar classes, atualizar o equipamento na prévia e preservar todas as edições de aparência. Ao voltar à aparência, preservar a classe. Aplicar o conjunto escolhido uma única vez ao confirmar a criação. Conferir os encaixes de 11e, inclusive nas duas mãos do Ladino e do Paladino.
 
 A ficha da [fase D](docs/etapas/D.md) define os testes e a integração posterior com inventário e salvamento. Habilidades, ataques, animações de combate e progressão por classe dependem das decisões de gameplay registradas na [visão do jogo](docs/VISAO-DO-JOGO.md).
+
+### 18c.1. Armas, empunhaduras e repouso
+
+Modelar gumes, espessura, relevos e cabos em voxel. Alinhar cada punho flutuante ao cabo em três dimensões. Em repouso, apontar a espada para frente e para baixo, inclinar o arco ao lado do corpo e diferenciar as alturas e inclinações das duas adagas. Manter o cajado próximo da vertical, o machado baixo e o escudo adiantado. Validar frente e perfil em Criacao.tscn pelo F6, os 36 pares, a distância ao chão e a troca de classe sem deslocamento acumulado.
+
+### 18c.2. Equipamentos em movimento
+
+Integrar o equipamento à respiração, caminhada, corrida e salto. Recolher os itens nas costas na natação e restaurar cada empunhadura ao sair da água. Incluir as seis classes no Laboratorio.tscn pelo F6. Conferir transições em câmera lenta e na exploração, inclusive duas mãos, mochila, retorno ao repouso e ausência de duplicação. Manter ataques, guarda, combos e bloqueios para combate futuro.
+
+## Interação — 19
+
+Na exploração, mirar e pressionar E examina um elemento próximo da paisagem. O protótipo informa o tipo, as coordenadas e a altitude do bloco, sem modificar o mundo. A câmera e o personagem precisam ver o alvo, com alcance de quatro blocos a partir do personagem. [Teste da etapa 19](jogo/PROJETO.md#19--examinar).
+
+## Inventário e coleta — 20
+
+Na exploração, F coleta uma fruta por arbusto ou uma erva por tufo visível ao alcance da etapa 19. I abre a bolsa e mostra o conjunto inicial e as pilhas de recursos. Consumir reduz a pilha em uma unidade. O limite provisório é de 20 por recurso, separado dos equipamentos. Coleta e consumo duram uma sessão. [Controles e validação](jogo/PROJETO.md#20--inventário-e-coleta).
+
+## Criatura — 21
+
+O [Brumelo](jogo/PROJETO.md#21--brumelo) é um quadrúpede original que passeia em solo firme, observa a aproximação do jogador e tenta se afastar. O teste cobre colisão e comportamento simples perto do início da exploração. A etapa 22 amplia esse comportamento.
+
+## 22 — Um amigo na floresta
+
+Encontrar o Brumelo, descobrir seu alimento preferido, colher uma fruta em um arbusto com F e oferecê-la com G. O primeiro vínculo consome uma fruta e transforma o mesmo animal em companheiro. Mostrar instruções, conclusão e mudança visual. Permitir coleta anterior ao encontro. Verificar a jornada na cena principal sem teleporte nem criação artificial de itens. [Controles e teste](jogo/PROJETO.md#22--um-amigo-na-floresta).
+
+A etapa 23 mantém o vínculo e o progresso ao salvar. Na 24, a estrada liga o início à praça de um povoado gerado pela semente. Quatro moradias e a casa de Nara têm interiores acessíveis. Nara orienta a missão do Brumelo e reconhece o vínculo. A missão da 22 continua jogável sem depender do povoado.
+
+## 23 — Persistência local
+
+Salvar com P ou pelo inventário. F5 retoma a última gravação válida. A semente e a versão do gerador permitem reconstruir o mapa. O arquivo registra posição, câmera, nome, aparência, classe, equipamento, recursos, plantas colhidas, encontro e vínculo com o pet. Rejeitar incompatibilidades sem sobrescrever. [Controles e testes](jogo/PROJETO.md#23--salvar-e-continuar).
 
 ## Árvores — 8 a 10 e 16c
 

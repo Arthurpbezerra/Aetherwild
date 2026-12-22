@@ -62,11 +62,16 @@ public static class Mesher
     private static readonly float[] Light = [1f, .81f, .62f, .43f];
 
     public static Malha Build(Grade grid, Vector3[] palette, Malha? agua=null)
+        => BuildRegion(grid,palette,(0,0,0),(grid.Width,grid.Depth,grid.Height),agua);
+
+    // Restringe apenas a varredura. Vizinhança, AO e coordenadas permanecem na grade original.
+    internal static Malha BuildRegion(Grade grid,Vector3[] palette,(int x,int y,int z) inicio,
+        (int x,int y,int z) fim,Malha? agua=null)
     {
         var mesh = new Malha();
-        for (int z = 0; z < grid.Height; z++)
-        for (int y = 0; y < grid.Depth; y++)
-        for (int x = 0; x < grid.Width; x++)
+        for (int z = inicio.z; z < fim.z; z++)
+        for (int y = inicio.y; y < fim.y; y++)
+        for (int x = inicio.x; x < fim.x; x++)
         {
             byte id = grid[x,y,z];
             if (id == 0) continue;

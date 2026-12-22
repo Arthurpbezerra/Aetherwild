@@ -38,7 +38,7 @@ public partial class TesteFluxo : Node
         using var img=GetViewport().GetTexture().GetImage();
         Exigir(img.GetWidth()==1152 && img.GetHeight()==768 &&
             img.GetPixel(0,0)!=img.GetPixel(576,700),"Imagem ausente ou uniforme");
-        string dir=ProjectSettings.GlobalizePath(cena.Continente!=null ? "res://testes/etapa-17/" : OS.GetCmdlineUserArgs().Contains("--agua") ? "res://testes/etapa-11/" : OS.GetCmdlineUserArgs().Contains("--floresta") ? "res://testes/etapa-10/" : "res://testes/etapa-5/");
+        string dir=ProjectSettings.GlobalizePath(OS.GetCmdlineUserArgs().Contains("--vila") ? "res://testes/etapa-24/fluxo/" : cena.Continente!=null ? "res://testes/etapa-18b.3/" : OS.GetCmdlineUserArgs().Contains("--agua") ? "res://testes/etapa-11/" : OS.GetCmdlineUserArgs().Contains("--floresta") ? "res://testes/etapa-10/" : "res://testes/etapa-5/");
         System.IO.Directory.CreateDirectory(dir);
         Exigir(img.SavePng(dir+nome+".png")==Error.Ok,"PNG");
     }

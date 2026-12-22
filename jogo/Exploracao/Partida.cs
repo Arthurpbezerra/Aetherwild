@@ -1,0 +1,97 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Numerics;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
+using Cubetuzas.Figuras;
+
+namespace Cubetuzas.Exploracao;
+
+internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vector3 Posicao,
+    float Yaw,float Pitch,bool Terceira,string Nome,Aparencia? Visual,Classe? Classe,
+    Equipamento? Equipado,int Frutas,int Ervas,Fonte[] Colhidas,bool Encontrou,Vector3? Pet,bool FalouComNara=false)
+{
+    internal const int Versao=1,VersaoGerador=2;
+    private const int Lado=Escalas.Mapa*Escalas.BlocosPorCelula;
+    private static readonly JsonSerializerOptions Opcoes=new()
+    {
+        IncludeFields=true,WriteIndented=true,
+        UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,
+        Converters={new JsonStringEnumConverter(allowIntegerValues:false)},
+        TypeInfoResolver=new DefaultJsonTypeInfoResolver
+        {
+            Modifiers={info=>{
+                if(info.Kind==JsonTypeInfoKind.Object)
+                    foreach(var campo in info.Properties) campo.IsRequired=campo.Name!=nameof(FalouComNara);
+            }}
+        }
+    };
+
+    private static bool Dentro(Vector3 p)=>p.X>=0 && p.Y>=0 && p.X<Lado && p.Y<Lado &&
+        p.Z>=0 && p.Z<Escalas.Altura+16;
+
+    private void Validar()
+    {
+        if(Formato!=Versao || Gerador is not (1 or VersaoGerador))
+            throw new InvalidDataException("Versão de partida ou gerador incompatível.");
+        if(Id==Guid.Empty || Nome==null || !Dentro(Posicao) || !float.IsFinite(Yaw) || Math.Abs(Pitch)>1.56f ||
+            Pet is {} pet && (!Encontrou || !Dentro(pet)) ||
+            Visual==null != (Classe==null) || Classe.HasValue!=Equipado.HasValue ||
+            Classe is {} c && (!Enum.IsDefined(c) || string.IsNullOrWhiteSpace(Nome)) ||
+            Equipado is {} e && (!Enum.IsDefined(e.Direita) || e.Esquerda is {} esq && !Enum.IsDefined(esq)))
+            throw new InvalidDataException("Personagem ou posição inválidos.");
+        if(Visual is {} a && (!Aparencia.Paletas.TryGetValue(a.Especie,out var p) || !Enum.IsDefined(a.Corpo) ||
+            !Enum.IsDefined(a.Corte) || !Enum.IsDefined(a.Barba) || !Enum.IsDefined(a.Olhar) || !Enum.IsDefined(a.Roupa) ||
+            (uint)a.Pele>=p.Peles.Length || (uint)a.Cabelo>=p.Cabelos.Length || (uint)a.Olhos>=p.Olhos.Length))
+            throw new InvalidDataException("Aparência inválida.");
+        if(Colhidas==null || Frutas is <0 or >Inventario.Limite || Ervas is <0 or >Inventario.Limite ||
+            Colhidas.Distinct().Count()!=Colhidas.Length ||
+            Colhidas.Any(f=>(uint)f.X>=Lado || (uint)f.Y>=Lado || (uint)f.Z>=Escalas.Altura || !Enum.IsDefined(f.Tipo)) ||
+            Colhidas.Count(f=>f.Tipo==Recurso.Fruta)<Frutas+(Pet.HasValue?1:0) ||
+            Colhidas.Count(f=>f.Tipo==Recurso.Erva)<Ervas)
+            throw new InvalidDataException("Inventário inválido.");
+    }
+
+    internal static Partida? Ler(string caminho)
+    {
+        try
+        {
+            using var arquivo=File.OpenRead(caminho);
+            using var json=JsonDocument.Parse(arquivo);
+            var raiz=json.RootElement;
+            if(raiz.ValueKind!=JsonValueKind.Object ||
+                !raiz.TryGetProperty("Formato",out var formato) || !raiz.TryGetProperty("Gerador",out var gerador) ||
+                formato.ValueKind!=JsonValueKind.Number || gerador.ValueKind!=JsonValueKind.Number ||
+                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f!=Versao || g is not (1 or VersaoGerador) ||
+                g==2 && !raiz.TryGetProperty(nameof(FalouComNara),out _))
+                throw new InvalidDataException("Versão de partida ou gerador incompatível.");
+            var dados=raiz.Deserialize<Partida>(Opcoes)??throw new InvalidDataException("Partida vazia.");
+            dados.Validar();
+            return dados;
+        }
+        catch(FileNotFoundException) {return null;}
+        catch(JsonException ex) {throw new InvalidDataException("Arquivo de partida inválido.",ex);}
+    }
+
+    internal void Gravar(string caminho,Guid? anterior)
+    {
+        Validar();
+        if(Ler(caminho)?.Id!=anterior) throw new IOException("A partida mudou no disco.");
+        string temp=caminho+"."+Guid.NewGuid().ToString("N")+".tmp";
+        try
+        {
+            using(var arquivo=new FileStream(temp,FileMode.CreateNew,FileAccess.Write))
+            {
+                JsonSerializer.Serialize(arquivo,this,Opcoes);
+                arquivo.Flush(true);
+            }
+            if(Ler(temp)?.Id!=Id) throw new IOException("Falha ao verificar gravação.");
+            if(anterior.HasValue && Ler(caminho)?.Gerador==1)
+                File.Copy(caminho,caminho+"."+Guid.NewGuid().ToString("N")+".v1.bak",false);
+            File.Move(temp,caminho,anterior.HasValue);
+        }
+        finally {File.Delete(temp);}
+    }
+}

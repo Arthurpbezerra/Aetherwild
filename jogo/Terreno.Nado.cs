@@ -10,6 +10,31 @@ using V=System.Numerics.Vector3;
 
 public partial class Terreno
 {
+    internal void TestarTravessiaEquipada()
+    {
+        var (x,y,dx,dy,_)=RioDeTeste();
+        Posicionar(x,y,Mathf.Atan2(-dx,dy));
+        var a=Personagem;
+        var direita=a.EmpunhaduraD.GetChild<Node3D>(0);
+        var esquerda=a.EmpunhaduraE.GetChildOrNull<Node3D>(0);
+        var direcao=new D(dx,dy);
+        const float dt=1f/60;
+        Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,Continente!.Amostrar(x,y).Agua+9));
+        for(int i=0;i<180;i++) Mover(D.Zero,false,dt);
+        Verificar(Jogador.Nadando && a.Costas.GetChildCount()==(esquerda==null?1:2) &&
+            a.EmpunhaduraD.GetChildCount()+a.EmpunhaduraE.GetChildCount()==0,"Recolhimento");
+        for(int i=0;i<32;i++) Mover(D.Zero,false,dt,mergulhar:true);
+        Verificar(Jogador.Imersao>Corpo.Altura,"Mergulho equipado");
+        for(int i=0;i<90;i++) Mover(D.Zero,false,dt,subir:true);
+        for(int i=0;i<300 && Jogador.Nadando;i++) Mover(direcao,false,dt,subir:true);
+        for(int i=0;i<8;i++) Mover(direcao,false,dt);
+        for(int i=0;i<40;i++) Mover(D.Zero,false,dt);
+        Verificar(!Jogador.Nadando && Jogador.NoChao && a.Costas.GetChildCount()==0 &&
+            direita.GetParent()==a.EmpunhaduraD && (esquerda==null || esquerda.GetParent()==a.EmpunhaduraE),
+            "Retorno dos itens "+ClasseInicial);
+        GD.Print($"PASS rio e margem {ClasseInicial}");
+    }
+
     private static void TestarPiscina()
     {
         const float dt=1f/60;
@@ -121,7 +146,7 @@ public partial class Terreno
             await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
             await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
             using var img=GetViewport().GetTexture().GetImage();
-            Verificar(img.SavePng($"res://testes/etapa-16c/{nome}.png")==Error.Ok,"Foto");
+            Verificar(img.SavePng($"res://testes/etapa-18b.3/{nome}.png")==Error.Ok,"Foto");
         }
         try
         {

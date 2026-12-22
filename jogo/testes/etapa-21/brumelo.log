@@ -1,0 +1,9 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+seed=42 sections=42 faces=63395 mapa=255.079 fill=30.034 vegetacao=55.579 mesh=256.425 upload=42.233 ms
+PASS parede, água, precipício, teto e contato lateral
+início <397,5. 737,5. 60> animal <394. 739. 59>
+passeio=1,45 fuga=1,89 estado=Fuga
+3600 atualizações com verificação 20,36 ms
+PASS repouso, passeio, alerta, fuga, retorno e reinício
