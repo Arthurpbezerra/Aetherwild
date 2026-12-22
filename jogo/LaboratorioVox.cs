@@ -13,6 +13,9 @@ public partial class LaboratorioVox : Node3D
     private readonly Label dados=new(), medida=new(), aviso=new();
     private readonly CheckButton regua=new(){Text="Régua  [G]",ButtonPressed=true};
     private readonly CheckButton caixa=new(){Text="Colisão  [C]"};
+    private readonly CheckButton comparar=new(){Text="Modelo D  [D]"};
+    private readonly Avatar figura=new();
+    private bool cama;
     private readonly List<string> caminhos=new();
     private float giro,elevacao,zoom,baseZoom;
     private Vector3 alvo;
@@ -28,9 +31,12 @@ public partial class LaboratorioVox : Node3D
         var corpo=new StaticBody3D();
         AddChild(corpo);
         corpo.AddChild(colisao);
+        figura.Raiz.Visible=false;
+        AddChild(figura.Raiz);
         Interface();
         AtualizarLista();
         if(OS.GetCmdlineUserArgs().Contains("--validar-24b")) Testar();
+        else if(OS.GetCmdlineUserArgs().Contains("--validar-24c")) TestarMoveis();
     }
 
     private void Interface()
@@ -67,16 +73,18 @@ public partial class LaboratorioVox : Node3D
         painel.AddChild(controles);
         controles.AddChild(regua);
         controles.AddChild(caixa);
+        controles.AddChild(comparar);
+        comparar.Toggled+=_=>Posicionar();
         regua.TooltipText="Cada quadrado mede um bloco. A barra verde tem oito divisões.";
-        caixa.TooltipText="A caixa dourada representa a colisão de referência do volume ocupado.";
+        caixa.TooltipText="A caixa dourada representa a colisão de referência. A cama usa um bloco de altura física.";
         regua.Toggled+=visivel=>grade.Visible=visivel;
         caixa.Toggled+=visivel=>contorno.Visible=visivel;
-        controles.AddChild(new Label{Text="Arraste para girar     ·     Roda para zoom     ·     ← → modelo",
+        controles.AddChild(new Label{Text="Arraste para girar   ·   Roda para zoom   ·   ← →",
             HorizontalAlignment=HorizontalAlignment.Center,SizeFlagsHorizontal=Control.SizeFlags.ExpandFill});
         var reset=new Button{Text="Enquadrar  [Espaço]"};
         controles.AddChild(reset);
         reset.Pressed+=Enquadrar;
-        foreach(var b in new BaseButton[]{lista,recarregar,regua,caixa,reset}) b.FocusMode=Control.FocusModeEnum.None;
+        foreach(var b in new BaseButton[]{lista,recarregar,regua,caixa,comparar,reset}) b.FocusMode=Control.FocusModeEnum.None;
     }
 
     private void Catalogar(string pasta)
@@ -94,7 +102,7 @@ public partial class LaboratorioVox : Node3D
 
     private void AtualizarLista()
     {
-        string anterior=lista.Selected>=0?caminhos[lista.Selected]:"";
+        string anterior=lista.Selected>=0?caminhos[lista.Selected]:"res://Assets/Furniture/Bed_Wood_01.vox";
         lista.Clear();
         caminhos.Clear();
         Catalogar("res://Assets");
@@ -107,6 +115,7 @@ public partial class LaboratorioVox : Node3D
     {
         modelo.Mesh=contorno.Mesh=grade.Mesh=null;
         colisao.Shape=null;
+        figura.Raiz.Visible=false;
         dados.Text=medida.Text=aviso.Text="";
         if(caminhos.Count==0){aviso.Text="Adicione um .vox em res://Assets/ e importe no editor.";return;}
         lista.Select(i);
@@ -125,13 +134,15 @@ public partial class LaboratorioVox : Node3D
             var g=m.GetMeta("grade").AsVector3I();
             int n=m.GetMeta("escala").AsInt32();
             var b=m.GetAabb();
-            colisao.Shape=new BoxShape3D{Size=b.Size};
-            colisao.Position=b.GetCenter();
+            cama=nome.StartsWith("res://Assets/Furniture/Bed_Wood_",StringComparison.Ordinal);
+            var limite=cama?new Aabb(b.Position,new Vector3(b.Size.X,1,b.Size.Z)):b;
+            colisao.Shape=new BoxShape3D{Size=limite.Size};
+            colisao.Position=limite.GetCenter();
             dados.Text=$"{g.X} × {g.Y} × {g.Z} voxels     /     {n} por bloco     /     {m.GetMeta("ocupados")} ocupados     /     {m.GetMeta("faces")} faces";
             medida.Text=$"Volume ocupado     {b.Size.X:0.###} × {b.Size.Z:0.###} × {b.Size.Y:0.###} blocos     ·     largura × profundidade × altura";
             alvo=b.GetCenter();
             baseZoom=b.Size.Length()*1.32f;
-            Guias(b);
+            Guias(limite);
             Enquadrar();
         }
         catch(System.IO.InvalidDataException e){aviso.Text=nome+"  ·  "+e.Message;}
@@ -189,17 +200,29 @@ public partial class LaboratorioVox : Node3D
 
     private void Enquadrar()
     {
-        giro=.48f;
-        elevacao=.31f;
+        giro=cama?.92f:.48f;
+        elevacao=cama?.42f:.31f;
         zoom=1;
         Posicionar();
     }
 
     private void Posicionar()
     {
-        camera.Size=Mathf.Max(.1f,baseZoom*zoom);
         camera.Rotation=new(-elevacao,giro,0);
-        camera.Position=alvo+camera.Basis.Z*(baseZoom+2);
+        var centro=alvo;
+        float campo=baseZoom;
+        figura.Raiz.Visible=comparar.ButtonPressed && modelo.Mesh!=null;
+        if(figura.Raiz.Visible)
+        {
+            var eixo=camera.Basis.X;
+            float metade=modelo.Mesh!.GetAabb().Size.Dot(eixo.Abs())*.5f;
+            figura.Raiz.Position=eixo*(metade+1.18f);
+            figura.Raiz.Rotation=new(0,giro,0);
+            centro=eixo*1.05f+Vector3.Up*Mathf.Max(alvo.Y,1.1f);
+            campo=Mathf.Max(campo,Mathf.Max(3.95f,(2*metade+2.6f)*.8f));
+        }
+        camera.Size=Mathf.Max(.1f,campo*zoom);
+        camera.Position=centro+camera.Basis.Z*(campo+2);
     }
 
     public override void _Input(InputEvent e)
@@ -221,6 +244,7 @@ public partial class LaboratorioVox : Node3D
         if(e is not InputEventKey {Pressed:true,Echo:false} k) return;
         switch(k.Keycode)
         {
+            case Key.D: comparar.ButtonPressed=!comparar.ButtonPressed;break;
             case Key.G: regua.ButtonPressed=!regua.ButtonPressed;break;
             case Key.C: caixa.ButtonPressed=!caixa.ButtonPressed;break;
             case Key.Space: Enquadrar();break;

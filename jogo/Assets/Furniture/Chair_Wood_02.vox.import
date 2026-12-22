@@ -1,0 +1,15 @@
+[remap]
+
+importer="aetherwild.vox"
+type="ArrayMesh"
+uid="uid://d38c4xh5y4kbw"
+path="res://.godot/imported/Chair_Wood_02.vox-1b739c1e2e256b9b995c350df7eb0b01.res"
+
+[deps]
+
+source_file="res://Assets/Furniture/Chair_Wood_02.vox"
+dest_files=["res://.godot/imported/Chair_Wood_02.vox-1b739c1e2e256b9b995c350df7eb0b01.res"]
+
+[params]
+
+voxels_por_bloco=16

@@ -791,3 +791,11 @@ dotnet build
 & $godot --headless --import
 & $godot --resolution 1152x768 res://LaboratorioVox.tscn -- --validar-24b
 ~~~
+
+### 24c · Mobília
+
+Abra [LaboratorioVox.tscn](LaboratorioVox.tscn) com F6. A cama turquesa é a seleção inicial. Use ← → ou o menu para selecionar as peças de [Furniture](Assets/Furniture/). D mostra o Modelo D na mesma escala. C mostra a caixa de colisão proposta, G a régua. A altura indicada na tela é a da malha, incluindo a cabeceira.
+
+Os arquivos .vox são fontes editáveis originais. O código 01 corresponde ao conjunto de madeira clara e turquesa, 02 ao de madeira escura e vermelho. A cama de 2 × 3 usa a geometria aprovada na 24a. As medidas e referências estão na [direção artística](../docs/DIRECAO-ARTISTICA.md#24c--mobília). F5 mantém os objetos provisórios até 24f.
+
+Para repetir as verificações após compilar e importar, execute na pasta jogo `& $godot --resolution 1152x768 --log-file "$PWD/testes/etapa-24c/moveis.log" res://LaboratorioVox.tscn -- --validar-24c`. O modo de teste grava as capturas e encerra. Na execução normal a janela permanece aberta.

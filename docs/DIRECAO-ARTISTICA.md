@@ -189,3 +189,16 @@ Cores sRGB antes da iluminação por face e da oclusão. Conservar áreas grande
 ### Recomendação da 24a para avaliação do autor
 
 A [comparação das larguras](../jogo/testes/etapa-24a/largura.png) apresenta a revisão de 1 para 2 blocos com dois travesseiros e o bordado centralizado. Na [comparação das camas](../jogo/testes/etapa-24a/camas.png), preferir 16 voxels por bloco para o móvel principal. O relevo do travesseiro, a barra e o losango dourado continuam visíveis na vista de exploração. A versão de 8 mantém a leitura geral e custa menos faces. Para o [arbusto](../jogo/testes/etapa-24a/coleta.png), manter 8. O vermelho destaca os cachos contra a folhagem em degraus, e retirar as frutas preserva a forma da planta. O autor aprovou a 24a com a cama de 2 × 3 blocos.
+
+## 24c · Mobília
+
+Dois conjuntos de quatro volumes originais a 16 voxels por bloco. O acabamento 01 usa madeira cor de mel e tecido turquesa. O 02 usa madeira escura e tecido vermelho. As cores de destaque douradas, os pés com base escura e o bordado em losango unem as peças. A estante alterna cores, ordem e altura dos livros. Os links mostram as peças ao lado do Modelo D.
+
+| Peça | Grade XYZ | Tamanho em blocos, largura × profundidade × altura | Acabamentos |
+|---|---|---|---|
+| Cama | 32 × 48 × 20 | 2 × 3 × 1,25 | [01](../jogo/testes/etapa-24c/Bed_Wood_01.png) · [02](../jogo/testes/etapa-24c/Bed_Wood_02.png) |
+| Cadeira | 16 × 16 × 28 | 1 × 1 × 1,75 | [01](../jogo/testes/etapa-24c/Chair_Wood_01.png) · [02](../jogo/testes/etapa-24c/Chair_Wood_02.png) |
+| Mesa | 36 × 22 × 19 | 2,25 × 1,375 × 1,1875 | [01](../jogo/testes/etapa-24c/Table_Wood_01.png) · [02](../jogo/testes/etapa-24c/Table_Wood_02.png) |
+| Estante | 32 × 14 × 40 | 2 × 0,875 × 2,5 | [01](../jogo/testes/etapa-24c/Bookshelf_Wood_01.png) · [02](../jogo/testes/etapa-24c/Bookshelf_Wood_02.png) |
+
+Pivô central no piso. A caixa da cama tem 1 bloco de altura e a cabeceira sobe mais 0,25. Nas outras três peças a caixa acompanha os limites ocupados. Reservar 3 × 2 blocos para a mesa em grade inteira. O assento chega a 13/16 e o tampo de madeira a 18/16 de bloco. A passagem da casa menor foi testada com a cama ampliada e a mobília fixa da planta anterior. A distribuição da coleção completa pertence à 24f.
