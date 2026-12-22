@@ -135,6 +135,7 @@ public partial class Terreno : Node3D
 
     private void Remover(Chunk c)
     {
+        RemoverObjetos(c);
         for (int z=0;z<Escalas.Altura/Escalas.Secao;z++)
         {
             var s=new Secao(c.X,c.Y,z);
@@ -171,6 +172,7 @@ public partial class Terreno : Node3D
             AddChild(node);
             Faces+=m.Faces+l.Faces;
         }
+        if(vila!=null) InstalarObjetos(resultado.Chave,resultado.Modelos);
         Instalados++;
         DadosMs+=resultado.DadosMs;
         VegetacaoMs+=resultado.VegetacaoMs;

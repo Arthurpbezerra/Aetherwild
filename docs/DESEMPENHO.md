@@ -667,3 +667,7 @@ Repetir a referência da 24g em ambiente e resolução iguais. Medir três volta
 | 11 | 36 | 51,74 ms | 1.375,4 |
 
 O teste amostrou a região central da imagem a cada dois pixels, subtraindo a vista apagada da acesa. A inspeção visual confirmou a luz quente na fachada. Conferidos 14 volumes, ausência de interseção entre os limites das peças com margem de 0,001 bloco e vão livre de 3 × 4. Corpo caminhou oito blocos na ida e oito na volta em cada montagem. Regressões de [animação](../jogo/testes/etapa-24e/TesteAnimacao.log) e [exploração](../jogo/testes/etapa-24e/TesteExploracao.log) passaram. Medir novamente na integração antes de definir orçamento para múltiplas casas.
+
+## 24f · Verificação funcional
+
+Godot 4.6.1 .NET, cena principal renderizada a 1152 × 768, semente 42. Em [720 passos](../jogo/testes/etapa-24f/vila.log), mediana de 0,029 ms, p95 de 0,147 ms e máximo de 2,771 ms. Maior envio de 14,35 ms. São tempos parciais do percurso automatizado. A comparação com a etapa 24 e as séries completas pertencem à 24g.

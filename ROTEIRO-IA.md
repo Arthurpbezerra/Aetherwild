@@ -29,7 +29,7 @@ Entre o primeiro povoado e o combate. A [direção visual da 24a](docs/DIRECAO-A
 | 24c | [Móveis modulares para os interiores](jogo/PROJETO.md#24c--mobília) em dois acabamentos |
 | 24d | [Vegetação, frutas e pedras com variações](jogo/PROJETO.md#24d--natureza) |
 | 24e | [Componentes arquitetônicos, cercas e iluminação](jogo/PROJETO.md#24e--fachada) |
-| 24f | Integração procedural nas casas, no povoado e na natureza pelo F5 |
+| 24f | [Integração procedural pelo F5](docs/etapas/D.1.md#validação-da-24f) · validada, aguarda aprovação |
 | 24g | Otimização, regressões e validação visual e de desempenho |
 
 A referência inicial é uma biblioteca de 25 a 40 modelos originais. Ajustar a quantidade à utilidade e ao desempenho. A restrição de uso dos arquivos do clone permanece. O fluxo de criação do personagem continua independente.

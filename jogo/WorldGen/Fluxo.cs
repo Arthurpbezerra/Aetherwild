@@ -9,7 +9,10 @@ namespace Cubetuzas.WorldGen;
 
 internal readonly record struct Chunk(int X,int Y);
 internal record Parte(Secao Chave,Grade Grade,Malha Malha,Malha Agua);
-internal record Resultado(Chunk Chave,int Versao,List<Parte> Partes,double DadosMs,double MalhaMs,double VegetacaoMs=0);
+internal record Resultado(Chunk Chave,int Versao,List<Parte> Partes,double DadosMs,double MalhaMs,double VegetacaoMs=0)
+{
+    internal List<ObjetoVox> Modelos {get;init;}=new();
+}
 
 // Somente a thread principal altera a janela. Cada tarefa recebe um recorte independente.
 internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,params Arvore[] arvores)
@@ -86,11 +89,30 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
                 }
             }
         }
+        var modelos=new List<ObjetoVox>();
+        if(fonte is Povoado plantaVila)
+        {
+            modelos.AddRange(plantaVila.Modelos(chave));
+            floresta?.Detalhar(chave,colunas,recorte,modelos);
+            // Eliminar braços provisórios também no halo. Pedra ocupa só a base.
+            foreach(var (x,y,z) in new List<(int,int,int)>(recorte.Keys))
+            {
+                byte id=recorte[(x,y,z)];
+                if(id is 69 or 72 && recorte.GetValueOrDefault((x,y,z+1))!=(id==69?70:73))
+                    recorte.Remove((x,y,z));
+            }
+            foreach(var (x,y,z) in new List<(int,int,int)>(recorte.Keys))
+                if(recorte[(x,y,z)]==70)recorte.Remove((x,y,z));
+        }
+        bool visual=fonte is Povoado;
+        static bool Proxy(byte id)=>id is >=69 and <=73 or 112;
         double vegetacaoMs=Stopwatch.GetElapsedTime(inicioVegetacao).TotalMilliseconds;
         byte Margem(int x,int y,int z)
         {
             byte terreno=colunas[x+1,y+1].Material(z);
-            return terreno==0 ? recorte.GetValueOrDefault((x,y,z)) : terreno;
+            if(terreno!=0)return terreno;
+            byte id=recorte.GetValueOrDefault((x,y,z));
+            return visual && Proxy(id)?(byte)0:id;
         }
         var grades=new List<Grade>();
         for (int k=0;k<=max/N;k++)
@@ -107,7 +129,7 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
             grades.Add(g);
         }
         foreach(var ((x,y,z),id) in recorte)
-            if((uint)x<N && (uint)y<N) grades[z/N][x,y,z%N]=id;
+            if((uint)x<N && (uint)y<N && (!visual || !Proxy(id))) grades[z/N][x,y,z%N]=id;
         long t=Stopwatch.GetTimestamp();
         var partes=new List<Parte>();
         for (int k=0;k<grades.Count;k++)
@@ -115,7 +137,17 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
             var agua=new Malha();
             partes.Add(new(new(chave.X,chave.Y,k),grades[k],Mesher.Build(grades[k],paleta,agua),agua));
         }
-        return new(chave,pedido,partes,Stopwatch.GetElapsedTime(inicio,t).TotalMilliseconds,Stopwatch.GetElapsedTime(t).TotalMilliseconds,vegetacaoMs);
+        // Só após a malha, instalar os blocos usados pela física e pela coleta.
+        if(visual)
+        {
+            visual=false;
+            foreach(var ((x,y,z),id) in recorte)
+            {
+                if((uint)x>=N || (uint)y>=N || !Proxy(id))continue;
+                grades[z/N][x,y,z%N]=id;
+            }
+        }
+        return new(chave,pedido,partes,Stopwatch.GetElapsedTime(inicio,t).TotalMilliseconds,Stopwatch.GetElapsedTime(t).TotalMilliseconds,vegetacaoMs){Modelos=modelos};
     }
 
     internal static int Base(float p)=>Math.Clamp((int)MathF.Round(p/N,MidpointRounding.AwayFromZero)-L/2,0,M/N-L);

@@ -29,7 +29,7 @@ public partial class Terreno
         }
         try
         {
-            string dir=ProjectSettings.GlobalizePath(Teste23?"res://testes/etapa-23/":
+            string dir=ProjectSettings.GlobalizePath(Ensaio24f?"res://testes/etapa-24f/missao/":Teste23?"res://testes/etapa-23/":
                 Array.IndexOf(OS.GetCmdlineUserArgs(),"--regressao-24")>=0?"res://testes/etapa-24/missao/":"res://testes/etapa-22/");
             System.IO.Directory.CreateDirectory(dir);
             async Task Foto(string nome)
@@ -42,6 +42,16 @@ public partial class Terreno
             var b=animal??throw new InvalidOperationException("Brumelo ausente");
             await Foto("inicio");
             Capturar(true);
+            if(Ensaio24f && Continuar24f)
+            {
+                Verificar(erroPartida==null && Bolsa.Quantidade(Recurso.Fruta)==1 && encontrou && !terceira,"Retomar coleta");
+                Tocar(Key.F);
+                Verificar(leitura.Text.Contains("já colhida") && Bolsa.Quantidade(Recurso.Fruta)==1,"Bloquear repetição");
+                ConferirColheita();
+                await Foto("retomada");
+            }
+            else
+            {
             Tocar(Key.G);
             Verificar(!b.Amigo && !encontrou,"Conclusão antecipada");
             Andar(Key.W,35);
@@ -53,8 +63,26 @@ public partial class Terreno
             for(int j=0;j<36 && Selecionar() is not {Material:72 or 73};j++)
             for(int k=0;k<12 && Selecionar() is not {Material:72 or 73};k++)
                 Mirar(Mathf.Pi/2+(j-16)*.06f,-.08f*k);
+            if(Ensaio24f)await Foto("disponivel");
             Tocar(Key.F);
             Verificar(!b.Amigo && Bolsa.Quantidade(Recurso.Fruta)==1,"Coleta sozinha");
+            if(Ensaio24f)
+            {
+                ConferirColheita();
+                await Foto("colhida");
+                Tocar(Key.P);
+                while(gravacao!=null)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                if(confirmarTroca.HasValue)
+                {
+                    Tocar(Key.P);
+                    while(gravacao!=null)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                }
+                Verificar(Partida.Ler(arquivoPartida)?.Id==partidaId,"Salvar fruta");
+                GD.Print("PASS fruta colhida e salva");
+                GetTree().Quit();
+                return;
+            }
+            }
             Mirar(Mathf.Pi/2,-.45f);
             Tocar(Key.V);
             Andar(Key.S,45);

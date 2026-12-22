@@ -34,4 +34,12 @@ O [catálogo de móveis](../DIRECAO-ARTISTICA.md#24c--mobília) registra duas va
 
 ## Validação da 24e
 
-[Kit](../DIRECAO-ARTISTICA.md#24e--kit-de-fachada) com duas variantes por família. As [verificações](../../jogo/testes/etapa-24e/fachada.log) começam no catálogo e abrem a fachada por A. Conferir a passagem nos dois sentidos com Espaço e comparar as luminárias com L. A cena permite inspecionar a frente e o verso da fachada. A montagem de edifícios no continente aguarda a 24f.
+[Kit](../DIRECAO-ARTISTICA.md#24e--kit-de-fachada) com duas variantes por família. As [verificações](../../jogo/testes/etapa-24e/fachada.log) começam no catálogo e abrem a fachada por A. Conferir a passagem nos dois sentidos com Espaço e comparar as luminárias com L. A cena permite inspecionar a frente e o verso da fachada. A montagem no continente está na 24f.
+
+## Validação da 24f
+
+Na [cena principal](../../jogo/PROJETO.md#24f--mundo-procedural), regenerar 16 chunks em ordem inversa reproduziu todos os descritores, incluindo orientação e escala. As sementes 0, 1, 2, 42 e 73 produziram respectivamente 657, 819, 702, 498 e 735 objetos, com quatro camas e dez folhas de porta em cada amostra. [Registro do percurso](../../jogo/testes/etapa-24f/vila.log).
+
+Na 42, o teste atravessou as cinco entradas nos dois sentidos, conversou com Nara e recuperou a posição interior e o diálogo em outro processo. A porta de Nara abre para dentro para liberar a rua transversal. Em partida separada, a [coleta](../../jogo/testes/etapa-24f/coleta.log) persistiu com o visual colhido, a segunda tentativa foi bloqueada e a [missão](../../jogo/testes/etapa-24f/concluir.log) terminou com Brumelo seguindo o jogador. A cópia da partida da 24 manteve pet e inventário antes e depois da migração. Backup idêntico ao original por SHA-256.
+
+Capturas de interiores, fachada e missão inspecionadas. Regressões de animação, exploração, água e continentes passaram. A comparação de desempenho da 24g permanece pendente.

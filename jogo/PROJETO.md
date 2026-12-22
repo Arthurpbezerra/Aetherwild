@@ -751,7 +751,7 @@ O primeiro processo completa a missão pelo fluxo de criação e acrescenta uma 
 
 F5 abre a exploração ou retoma a partida. R retorna à clareira. Gire até a seta apontar para cima e siga a estrada até a praça. Na semente 42 são 35 blocos até a praça da Vila Cedro. Entre pela porta aberta sob o telhado azul e olhe para Nara junto ao balcão. E conversa, V facilita a visão interna, P salva. As quatro casas laterais também permitem entrar e sair. Nara orienta conforme a fruta e o vínculo do Brumelo. A conversa não concede nem consome itens.
 
-Gerador 2. Partidas do gerador 1 recebem o povoado ao carregar e uma cópia .v1.bak ao salvar. Posições antigas sobre a área reservada são transferidas para a praça. Para reproduzir os testes na pasta jogo, o modo legado requer a gravação original da etapa 23.
+Na etapa 24, gerador 2. Partidas do gerador 1 recebem o povoado ao carregar e uma cópia .v1.bak ao salvar. Posições antigas sobre a área reservada são transferidas para a praça. Para reproduzir os testes na pasta jogo, o modo legado requer a gravação original da etapa 23.
 
 ~~~powershell
 $dir="$PWD\testes\etapa-24"
@@ -768,7 +768,7 @@ dotnet build
 
 ## Fase D.1 · estudos de ambiente
 
-A [ficha de assets](../docs/etapas/D.1.md) inclui o importador de arquivos `.vox` originais e o laboratório da 24b. A integração na exploração está prevista para 24f. O projeto atual continua com os controles e requisitos da 24. Nenhuma instalação adicional é necessária nesta etapa.
+A [ficha de assets](../docs/etapas/D.1.md) inclui o importador de arquivos `.vox` originais e o laboratório da 24b. A integração pelo F5 está ativa desde a 24f. O projeto atual continua com os controles e requisitos da 24. Nenhuma instalação adicional é necessária nesta etapa.
 
 ### 24a · Comparação de escala
 
@@ -796,7 +796,7 @@ dotnet build
 
 Abra [LaboratorioVox.tscn](LaboratorioVox.tscn) com F6. Selecione Furniture/Bed_Wood_01.vox para ver a cama turquesa. Use ← → ou o menu para selecionar as peças de [Furniture](Assets/Furniture/). D mostra o Modelo D na mesma escala. C mostra a caixa de colisão proposta, G a régua. A altura indicada na tela é a da malha, incluindo a cabeceira.
 
-Os arquivos .vox são fontes editáveis originais. O código 01 corresponde ao conjunto de madeira clara e turquesa, 02 ao de madeira escura e vermelho. A cama de 2 × 3 usa a geometria aprovada na 24a. As medidas e referências estão na [direção artística](../docs/DIRECAO-ARTISTICA.md#24c--mobília). F5 mantém os objetos provisórios até 24f.
+Os arquivos .vox são fontes editáveis originais. O código 01 corresponde ao conjunto de madeira clara e turquesa, 02 ao de madeira escura e vermelho. A cama de 2 × 3 usa a geometria aprovada na 24a. As medidas e referências estão na [direção artística](../docs/DIRECAO-ARTISTICA.md#24c--mobília). O F5 usa os modelos da 24c.
 
 Para repetir as verificações após compilar e importar, execute na pasta jogo `& $godot --resolution 1152x768 --log-file "$PWD/testes/etapa-24c/moveis.log" res://LaboratorioVox.tscn -- --validar-24c`. O modo de teste grava as capturas e encerra. Na execução normal a janela permanece aberta.
 
@@ -821,3 +821,18 @@ Após compilar e importar, abra [Fachada.tscn](Fachada.tscn) com F6. Também é 
 | A | Voltar ao catálogo para inspecionar as peças em Architecture |
 
 As portas permanecem abertas. Gire a câmera para ver o outro lado depois de atravessar. O estudo não altera a vila do F5. Para reproduzir a validação automatizada, execute na pasta jogo após compilar e importar `& $godot --resolution 1152x768 --log-file "$PWD/testes/etapa-24e/fachada.log" res://LaboratorioVox.tscn -- --validar-24e`.
+
+### 24f · Mundo procedural
+
+Use F5 e siga a indicação do povoado. Entre pelas portas abertas e use E para conversar com Nara. Perto do início, mire nas frutas, use F para colher e P para salvar. Reabra pelo F5 e use G perto do Brumelo para oferecer a fruta. O gerador 3 lê os geradores 1 e 2 e guarda uma cópia da versão antiga ao atualizar o arquivo.
+
+Para repetir a validação, execute a cena principal em processos sucessivos com os argumentos abaixo após o executável do Godot .NET, na pasta jogo. Cada par usa uma partida isolada em `testes/etapa-24f`. O último requer `testes/etapa-24/legado.json`.
+
+```text
+-- --24f --validar-24
+-- --24f --retomar-24
+-- --24f --validar-22
+-- --24f --validar-22 --continuar-24f
+-- --24f --retomar-24 --legado-24
+-- --24f --retomar-24 --legado-24 --continuar-24f
+```

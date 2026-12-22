@@ -207,7 +207,7 @@ WorldGen/Povoado.cs envolve TerrenoContinental como IFonteColunas. Avalia até 1
 
 O MagicaVoxel será ferramenta de autoria. A 24b define o subconjunto de `.vox` aceito abaixo. Converter no editor para recursos que o jogo possa carregar sem instalar o modelador. Gerar uma malha compartilhada por variante com faces internas removidas e colisões simples por objeto. Evitar um nó por voxel.
 
-Na 24f, a geração em C# puro deve produzir descritores com identificador estável, variante, posição e orientação. A camada Godot resolverá recursos por catálogo. Determinar o chunk responsável pelo pivô e reservar o volume ocupado nas bordas. Instanciar e descarregar com o chunk. Avaliar MultiMesh por região para objetos repetidos e níveis de detalhe conforme as medições.
+Na 24f, Povoado e Floresta produzem ObjetoVox em C# puro. O chunk do pivô recebe tipo, variante, posição, giro e escala. Fluxo separa a malha do terreno da grade lógica de colisão e seleção. Terreno.Modelos resolve os arquivos VOX e agrupa por modelo em MultiMesh por chunk. Descarregar o chunk libera o lote e suas luzes. A coleta reconstrói o lote afetado usando as fontes registradas na bolsa.
 
 Preservar a identidade das fontes de coleta da etapa 20, hoje associadas aos blocos do arbusto. Resolver o alvo de F e E pela mesma chave persistente mesmo ao trocar a malha. Reconstruir os frutos a partir das fontes já colhidas. Validar a colisão na lógica de movimento do jogo e manter os dados de ocupação separados da aparência.
 

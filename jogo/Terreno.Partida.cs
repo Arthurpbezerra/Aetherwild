@@ -15,10 +15,23 @@ public partial class Terreno
     private ulong ate;
     private static bool Teste23=>OS.GetCmdlineUserArgs().Any(x=>x is "--gravar-23" or "--carregar-23" or "--incompativel-23");
 
+    private static bool Ensaio24f=>OS.GetCmdlineUserArgs().Contains("--24f");
+    private static bool Continuar24f=>OS.GetCmdlineUserArgs().Contains("--continuar-24f");
+
     private Partida? AbrirPartida()
     {
         var args=OS.GetCmdlineUserArgs();
-        if(args.Contains("--validar-24") || args.Contains("--retomar-24"))
+        if(Ensaio24f)
+        {
+            string pasta=ProjectSettings.GlobalizePath("res://testes/etapa-24f/");
+            Directory.CreateDirectory(pasta);
+            bool pet=args.Contains("--legado-24");
+            arquivoPartida=pasta+(pet?"pet":args.Contains("--validar-22")?"coleta":"vila")+".json";
+            if(pet && !Continuar24f)
+                File.Copy(ProjectSettings.GlobalizePath("res://testes/etapa-24/legado.json"),arquivoPartida,true);
+            else if(!args.Contains("--retomar-24") && !Continuar24f)return null;
+        }
+        else if(args.Contains("--validar-24") || args.Contains("--retomar-24"))
         {
             arquivoPartida=ProjectSettings.GlobalizePath("res://testes/etapa-24/partida.json");
             if(args.Contains("--legado-24"))
@@ -60,15 +73,26 @@ public partial class Terreno
         falouComNara=dados.FalouComNara;
         V Ajustar(V pos)
         {
-            if(dados.Gerador!=1 || vila==null) return pos;
+            if(dados.Gerador==Partida.VersaoGerador || vila==null) return pos;
+            if(dados.Gerador==2)
+            {
+                try { _=new Corpo(Mundo,pos); return pos; }
+                catch(ArgumentException){return vila.Ponto(0,0);}
+            }
             for(int x=(int)(pos.X-.34f);x<=pos.X+.34f;x++)
             for(int y=(int)(pos.Y-.34f);y<=pos.Y+.34f;y++)
                 if(vila.Reservado(x,y)) return vila.Ponto(0,0);
             return pos;
         }
-        p=Ajustar(p);
+        if(dados.Gerador==1)p=Ajustar(p);
         Fluxo.Planejar(p,Remover);
         Fluxo.Inicializar(Instalar);
+        if(dados.Gerador==2 && Ajustar(p) is var segura && segura!=p)
+        {
+            p=segura;
+            Fluxo.Planejar(p,Remover);
+            Fluxo.Inicializar(Instalar);
+        }
         try
         {
             Jogador=new Corpo(Mundo,p){Morador=Casa};

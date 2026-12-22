@@ -96,3 +96,7 @@ Adotar MagicaVoxel e fontes `.vox` próprias para objetos do ambiente. O terreno
 Cada fruto ou erva disponível usa um modelo com sua versão colhida em arquivo irmão de sufixo _Picked. Essa representação preserva o importador de volume único. O laboratório só simula a troca. Ao integrar na 24f, manter a chave de coleta original e ler o estado persistido. Flores, cogumelos e pedras são visuais nesta entrega.
 
 A [D.2](etapas/D.2.md) fica entre 24g e E. O plano não altera o renderizador atual nem fixa uma técnica de sombras, AA ou níveis de detalhe. A seleção deverá comparar resultados e custo com a referência da 24g.
+
+## 24f · Ocupação e compatibilidade
+
+O gerador passa a 3 porque a mobília e a arquitetura mudam o espaço acessível. O formato continua 1. Preservar as coordenadas lógicas das fontes de coleta e derivar a variante colhida da bolsa evita gravar instâncias visuais. Ao carregar o gerador 2, deslocar para a praça se a posição ficar obstruída. Manter a regra da área reservada para o gerador 1. No primeiro salvamento sobre uma versão anterior, copiar o original com identificador único e extensão .v1.bak ou .v2.bak.

@@ -95,6 +95,45 @@ internal sealed class Floresta(int seed,bool lago=false,TerrenoContinental? cont
     }
     static readonly (int,int)[] Direcoes=[(1,0),(-1,0),(0,1),(0,-1)];
 
+    // A mesma âncora global identifica a fonte interativa e sua variante visual.
+    internal void Detalhar(Chunk chave,Coluna[,] solo,Dictionary<(int,int,int),byte> mapa,List<ObjetoVox> itens)
+    {
+        const int n=Escalas.Secao;
+        for(int x=0;x<n;x++)
+        for(int y=0;y<n;y++)
+        {
+            int gx=chave.X*n+x,gy=chave.Y*n+y;
+            var c=solo[x+1,y+1];
+            if(c.Topo<0 || c.Agua>=0 || Vila!.Reservado(gx,gy))continue;
+            int z=c.Topo+1;
+            byte id=mapa.GetValueOrDefault((x,y,z));
+            byte cima=mapa.GetValueOrDefault((x,y,z+1));
+            var ambiente=AmbienteEm(gx,gy);
+            bool mata=ambiente.Tipo is Bioma.Floresta or Bioma.Selva or Bioma.Taiga;
+            string tipo;
+            if(cima==73)tipo="Bush_Berry";
+            else if(cima==70)tipo="Rock_Field";
+            else if(id==71)tipo="Herb_Sprig";
+            else
+            {
+                if(id!=0 || cima!=0 || c.Superficie<86 || Clareira(gx,gy,2) ||
+                   campo.Value(gx,gy,507)>.006+.018*ambiente.Densidade)continue;
+                tipo=mata && campo.Value(gx,gy,508)<.65?"Mushroom_Grove":"Flower_Meadow";
+            }
+            bool plano=true;
+            foreach(var (dx,dy) in Direcoes)
+            {
+                var vizinho=solo[x+1+dx,y+1+dy];
+                if(vizinho.Topo!=c.Topo || vizinho.Agua>=0 || Vila.Reservado(gx+dx,gy+dy) ||
+                    mapa.GetValueOrDefault((x+dx,y+dy,z)) is >0 and <69)plano=false;
+            }
+            if(!plano && tipo is "Flower_Meadow" or "Mushroom_Grove")continue;
+            int variante=tipo=="Rock_Field" && !mata?2:campo.Value(gx,gy,509)<(mata?.35:.65)?1:2;
+            float angulo=Math.Min(3,(int)(campo.Value(gx,gy,510)*4))*MathF.PI/2;
+            itens.Add(new(tipo,variante,new(gx+.5f,gy+.5f,z),angulo,plano?1:.8f));
+        }
+    }
+
     internal Arvore Criar(Raiz r)=>new(seed,r.X,r.Y,r.Z,r.Tipo);
 
     // Retângulo inclusivo, com a margem de oclusão já incluída pelo chamador.
