@@ -29,6 +29,17 @@ internal sealed class Inventario
     private readonly Dictionary<Recurso,int> recursos=new();
     internal Equipamento? Equipado {get;private set;}
 
+    internal Fonte[] Fontes=>[..colhidas];
+
+    internal void Restaurar(Partida dados)
+    {
+        Equipado=dados.Equipado;
+        recursos[Recurso.Fruta]=dados.Frutas;
+        recursos[Recurso.Erva]=dados.Ervas;
+        colhidas.Clear();
+        colhidas.UnionWith(dados.Colhidas);
+    }
+
     internal bool Iniciar(Classe classe)
     {
         if(Equipado.HasValue) return false;

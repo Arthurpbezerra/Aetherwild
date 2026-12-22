@@ -71,6 +71,13 @@ internal sealed class Brumelo
     internal bool Perto(Vector3 jogador)=>Vector3.DistanceSquared(jogador,Posicao)<=3.2f*3.2f &&
         Interacao.CaminhoLivre(mundo,jogador+Vector3.UnitZ*1.4f,Posicao+Vector3.UnitZ*.9f);
 
+    internal void RestaurarVinculo(Vector3 p)
+    {
+        seguidor=new Corpo(mundo,p);
+        Posicao=p;
+        Estado=Comportamento.Repouso;
+    }
+
     internal bool Alimentar(Vector3 jogador,Inventario bolsa)
     {
         if(Amigo || !Perto(jogador) || bolsa.Quantidade(Recurso.Fruta)<1) return false;

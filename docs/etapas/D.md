@@ -40,3 +40,7 @@ Conferidos os seis inventários após travessia e reinício de posição. Verifi
 ## Validação da 21
 
 Brumelo testado na cena principal da semente 42 e em grade controlada. [Instruções](../../jogo/PROJETO.md#21--brumelo) e [medições](../DESEMPENHO.md#21--brumelo). Etapa 21 aprovada pelo autor.
+
+## Validação da 23
+
+Criar Lia da Serra com Mago editado e classe Ladino, completar a missão, salvar e reabrir na cena principal. Conferir cada mão, itens, recursos, fonte já colhida, posição, missão e pet. Recusar formato e gerador desconhecidos e JSON truncado, preservando os bytes. [Comandos](../../jogo/PROJETO.md#23--salvar-e-continuar).

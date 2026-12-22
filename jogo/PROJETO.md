@@ -679,7 +679,7 @@ No F5, caminhe alguns passos em direção ao arbusto inicial da semente 42. Mire
 
 I abre o inventário e suspende o movimento. Clique em Consumir 1 para remover uma unidade da pilha. O consumo ainda não concede atributos. I, Esc ou Voltar à exploração fecham a janela. R reposiciona o personagem e mantém o conteúdo.
 
-O F5 começa com mãos livres. Para conferir itens equipados, abra Criacao.tscn pelo F6, confirme uma classe e use I. Ladino mostra duas adagas. Paladino mostra espada e escudo. Voltar por F2 e confirmar outra exploração cria uma nova sessão. Não há salvamento nesta etapa.
+Sem partida salva, o F5 começa com mãos livres. Para conferir itens equipados, abra Criacao.tscn pelo F6, confirme uma classe e use I. Ladino mostra duas adagas. Paladino mostra espada e escudo. Voltar por F2 e confirmar outra exploração cria uma nova sessão. A partir da etapa 23 use P para salvar antes de voltar.
 
 Testes na pasta jogo com $godot definido acima.
 
@@ -709,7 +709,7 @@ dotnet build
 
 ## 22 — Um amigo na floresta
 
-No F5 com semente 42, caminhe até o Brumelo à direita. Quando descobrir que ele gosta de frutas, mire em um arbusto próximo com o mouse e pressione F. A câmera em primeira pessoa (V) pode facilitar a mira. Guarde a fruta para o Brumelo. Volte a até 3,2 blocos dele, sem barreira, e pressione G. Também vale colher antes de encontrá-lo. O pet recebe um lenço e acompanha você. O vínculo dura a sessão atual.
+No F5 com semente 42, caminhe até o Brumelo à direita. Quando descobrir que ele gosta de frutas, mire em um arbusto próximo com o mouse e pressione F. A câmera em primeira pessoa (V) pode facilitar a mira. Guarde a fruta para o Brumelo. Volte a até 3,2 blocos dele, sem barreira, e pressione G. Também vale colher antes de encontrá-lo. O pet recebe um lenço e acompanha você. Use P para manter o vínculo ao reabrir o jogo.
 
 Teste na pasta jogo com $godot definido acima.
 
@@ -719,3 +719,30 @@ New-Item -ItemType Directory -Force $dir | Out-Null
 dotnet build
 & $godot --resolution 1152x768 --log-file "$dir/amizade.log" -- --validar-22
 ~~~
+
+## 23 — Salvar e continuar
+
+1. Abra o projeto pelo F5. Se não houver gravação, a exploração começa na semente configurada (42 por padrão). Para criar outro personagem, abra Criacao.tscn pelo F6 e confirme a aparência e a classe.
+2. Pressione P enquanto explora ou clique em Salvar partida no inventário (I). Espere a mensagem Partida salva antes de encerrar. O salvamento é manual. R apenas reposiciona o jogador.
+3. Encerre e pressione F5. A cena principal retoma a última gravação. Confira o nome, a classe e os itens com I. F2 permanece exclusivo da cena de criação.
+4. Há um espaço local em user://partida.json. No editor, abra a pasta de dados do usuário pelo menu Projeto. Ao salvar outra partida, confirme com P em até quatro segundos para substituir a anterior. Para manter ambas, copie a anterior para outro local antes.
+5. Versões incompatíveis e arquivos inválidos produzem aviso e ficam protegidos. Para iniciar de novo sem perder o original, feche o jogo e mova o arquivo para uma pasta de backup.
+
+Testes isolados em testes/etapa-23. Use dois processos consecutivos na pasta jogo, com $godot definido acima.
+
+~~~powershell
+$dir="$PWD\testes\etapa-23"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/gravar.log" res://Criacao.tscn -- --gravar-23
+& $godot --resolution 1152x768 --log-file "$dir/carregar.log" -- --carregar-23
+$json=Get-Content "$dir/partida.json" -Raw -Encoding utf8
+foreach($caso in 'Gerador','Formato','Corrompido'){
+$alterado=if($caso -eq 'Corrompido'){'{'}else{$json.Replace(('"{0}": 1' -f $caso),('"{0}": 999' -f $caso))}
+[IO.File]::WriteAllText("$dir/incompativel.json",$alterado)
+& $godot --resolution 1152x768 --log-file "$dir/$caso.log" -- --incompativel-23
+if($LASTEXITCODE){exit 1}
+}
+~~~
+
+O primeiro processo completa a missão pelo fluxo de criação e acrescenta uma erva de controle para comparar quantidades. O segundo verifica a restauração na cena principal. Os demais comparam os bytes antes e depois de duas tentativas de gravar sobre o arquivo incompatível.

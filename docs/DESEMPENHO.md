@@ -613,3 +613,7 @@ Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. [Cena princ
 ## 22 — Missão e pet
 
 [Execução na cena principal](../jogo/testes/etapa-22/amizade.log), semente 42, Godot 4.6.1 .NET Debug, RTX 3060 Laptop, Compatibility, 1152 × 768. Partida com teclado e mouse simulados sem teleporte. Cinco capturas inspecionadas. Encontro, coleta, oferta à distância e repetição não concluíram antecipadamente nem duplicaram o consumo. O pet deslocou-se 6,85 blocos e parou a 1,85 do jogador. Foram 9,44 ms para 185 passos físicos em lote, sem renderização. Regressões de animação, exploração, água e biomas passaram.
+
+## 23 — Partida local
+
+Godot 4.6.1 .NET Debug, RTX 3060 Laptop, Compatibility, 1152 × 768. [Gravação](../jogo/testes/etapa-23/gravar.log) com disparo em 5,01 ms e 155,21 ms totais incluindo confirmação de substituição no teste. [Retomada](../jogo/testes/etapa-23/carregar.log) em outro processo com releitura aquecida do JSON em 0,73 ms e geração do mapa em 349,22 ms. A releitura não mede a inicialização completa. Inspeção das telas da missão, confirmação e inventário. [Formato](../jogo/testes/etapa-23/Formato.log), [gerador](../jogo/testes/etapa-23/Gerador.log) e [arquivo truncado](../jogo/testes/etapa-23/Corrompido.log) rejeitados sem sobrescrita. Regressões de animação, exploração, água e biomas passaram.

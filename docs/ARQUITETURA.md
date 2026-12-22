@@ -192,3 +192,9 @@ Exploracao/Brumelo.cs simula estados e deslocamento em C# puro sobre Secoes. Cad
 ## 22 — Vínculo e acompanhamento
 
 Terreno.Amizade apresenta a descoberta, oferta e conclusão. Brumelo.Alimentar verifica vínculo, distância, visibilidade e inventário. Só depois do consumo cria o vínculo no mesmo animal. O companheiro usa Corpo e deixa de bloquear o jogador. Segue em linha direta, com colisão e reagrupamento em solo seco livre próximo ao jogador se ficar travado ou muito distante. Não há busca de caminhos global. A simulação pausa com mapa ou inventário.
+
+## 23 — Partida local
+
+Exploracao/Partida.cs define o contrato JSON de formato 1 e gerador 1. Alterações incompatíveis no gerador exigem nova versão. A cena principal lê antes de construir o continente, restaura os equipamentos sem Iniciar e carrega a janela da posição salva. Fontes colhidas representam as diferenças persistentes da paisagem. Vetores seguem as coordenadas da simulação, com Z vertical. O pet vinculado retorna sem exigir nova fruta. Um pet distante da janela ativa é reunido ao jogador.
+
+Terreno.Partida.cs copia o estado na thread principal. Uma tarefa sem acesso a nós grava o temporário na mesma pasta, descarrega os dados, relê para validar e renomeia sobre o destino. A cena aguarda a tarefa ao sair normalmente. Não sincroniza processos simultâneos. O identificador da partida distingue retomada e troca de personagem.

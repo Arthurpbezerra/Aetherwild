@@ -25,10 +25,10 @@ public partial class Terreno : Node3D
     internal bool Mostruario { get; set; }
     internal bool FiguraAnterior { get; set; }
     internal bool Automatico { get; set; }
-    internal Cubetuzas.Figuras.Aparencia? VisualInicial {get;init;}
-    internal Cubetuzas.Figuras.Classe? ClasseInicial {get;init;}
+    internal Cubetuzas.Figuras.Aparencia? VisualInicial {get;set;}
+    internal Cubetuzas.Figuras.Classe? ClasseInicial {get;set;}
     internal Cubetuzas.Figuras.Equipamento? Equipado=>Bolsa.Equipado;
-    internal string NomeJogador {get;init;}="";
+    internal string NomeJogador {get;set;}="";
     internal Avatar Personagem { get; private set; } = null!;
     private bool terceira=true;
     private float yaw, pitch;
@@ -47,11 +47,12 @@ public partial class Terreno : Node3D
         AddChild(new DirectionalLight3D { RotationDegrees=new(-54,-32,0),
             LightColor=new Color("fff0ce"), LightEnergy=.7f });
         GetViewport().SizeChanged += Enquadrar;
+        var salva=AbrirPartida();
         Construir();
         Personagem=new Avatar(FiguraAnterior,VisualInicial?.Montar());
         if(ClasseInicial is {} classe)
         {
-            Bolsa.Iniciar(classe);
+            if(salva==null) Bolsa.Iniciar(classe);
             Bolsa.Equipado?.Vestir(Personagem);
         }
         AddChild(Personagem.Raiz);
@@ -65,8 +66,12 @@ public partial class Terreno : Node3D
         ajuda.AddThemeConstantOverride("outline_size",5);
         ajuda.AddThemeColorOverride("font_outline_color",new Color("142236"));
         Reiniciar();
+        if(salva!=null) RestaurarPartida(salva);
         Mostrar(-1);
-        if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0) ValidarAmizade();
+        if(erroPartida!=null) AvisoPartida(erroPartida+" Arquivo preservado.");
+        else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
+        if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--gravar-23")>=0) ValidarAmizade();
+        else if(Teste23) ValidarRetomada();
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-21")>=0) ValidarBrumelo();
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-19")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-20")>=0) ValidarInteracao();
         if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-nado")>=0) ValidarNado();
@@ -93,6 +98,7 @@ public partial class Terreno : Node3D
     };
     public override void _ExitTree()
     {
+        FinalizarGravacao(true);
         // Desvincula os recursos exclusivos antes que a próxima câmera ocupe a janela.
         camera.Environment=null;
         atmosfera.Dispose();
@@ -169,6 +175,7 @@ public partial class Terreno : Node3D
     public override void _Process(double delta)
     {
         if (Fluxo.Pendentes>0) Fluxo.Processar(Instalar);
+        FinalizarGravacao();
         AtualizarMissao((float)delta);
         AtualizarInteracao((float)delta);
     }
@@ -198,7 +205,7 @@ public partial class Terreno : Node3D
         bool ativo=Input.MouseMode==Input.MouseModeEnum.Captured;
         ajuda.Text=vista>=0 ? "1–3  Vistas     4  Explorar" :
             ativo && Jogador.Nadando ? "WASD  Nadar   Shift  Acelerar   Espaço  Subir / sair   Ctrl  Mergulhar   M  Mapa   R  Início" :
-            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Examinar   I  Inventário   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   Esc  Cursor" :
+            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Examinar   I  Inventário   P  Salvar   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   Esc  Cursor" :
             "Clique para explorar";
     }
 
@@ -348,6 +355,12 @@ public partial class Terreno : Node3D
     public override void _UnhandledKeyInput(InputEvent @event)
     {
         if (Automatico || @event is not InputEventKey {Pressed:true,Echo:false} key) return;
+        if(key.Keycode==Key.P && (BolsaAberta || PodeExaminar))
+        {
+            GetViewport().SetInputAsHandled();
+            SalvarPartida();
+            return;
+        }
         if(BolsaAberta)
         {
             if(key.Keycode is Key.I or Key.Escape) AbrirBolsa(false);

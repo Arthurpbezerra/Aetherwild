@@ -36,6 +36,7 @@ public partial class Terreno
             coluna.AddChild(l);
         }
         Texto(new(),"Inventário",28,"FFCF75");
+        if(NomeJogador.Length>0) Texto(new(),NomeJogador,18,"F4F6EE");
         Texto(new(),"EQUIPAMENTO   ·   "+(ClasseInicial?.ToString()??"Exploração livre"),15,"6AE3CB");
         Texto(armas,"",18,"F4F6EE");
         coluna.AddChild(new HSeparator());
@@ -56,6 +57,9 @@ public partial class Terreno
             };
         }
         Texto(avisoBolsa,"",15,"B6CADA");
+        var salvar=new Button{Text="Salvar partida    ·    P",CustomMinimumSize=new(0,40)};
+        coluna.AddChild(salvar);
+        salvar.Pressed+=SalvarPartida;
         var fechar=new Button{Text="Voltar à exploração    ·    I / Esc",CustomMinimumSize=new(0,40)};
         coluna.AddChild(fechar);
         fechar.Pressed+=()=>AbrirBolsa(false);

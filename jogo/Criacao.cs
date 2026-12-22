@@ -288,6 +288,15 @@ public partial class Criacao : Control
         MontarTela();
         Resized+=Ajustar;
         Ajustar();
+        if(OS.GetCmdlineUserArgs().Contains("--gravar-23"))
+        {
+            nome.Text="Lia da Serra";
+            Selecionar(3);
+            Editar(visual with {Pele=1,Olhar=Olhar.Estreito});
+            Avancar();
+            Escolher(Classe.Ladino);
+            Explorar();
+        }
         if(OS.GetCmdlineUserArgs().Any(x=>x is "--validar-18b" or "--validar-18c")) ValidarCriacao();
     }
 }

@@ -327,7 +327,11 @@ O [Brumelo](jogo/PROJETO.md#21--brumelo) é um quadrúpede original que passeia 
 
 Encontrar o Brumelo, descobrir seu alimento preferido, colher uma fruta em um arbusto com F e oferecê-la com G. O primeiro vínculo consome uma fruta e transforma o mesmo animal em companheiro. Mostrar instruções, conclusão e mudança visual. Permitir coleta anterior ao encontro. Verificar a jornada na cena principal sem teleporte nem criação artificial de itens. [Controles e teste](jogo/PROJETO.md#22--um-amigo-na-floresta).
 
-A etapa 23 deverá considerar o vínculo e o progresso ao planejar a persistência. Na 24, propor um primeiro povoado acessível com um NPC ligado à aventura. A missão da 22 continua jogável sem depender do povoado.
+A etapa 23 mantém o vínculo e o progresso ao salvar. Na 24, propor um primeiro povoado acessível com um NPC ligado à aventura. A missão da 22 continua jogável sem depender do povoado.
+
+## 23 — Persistência local
+
+Salvar com P ou pelo inventário. F5 retoma a última gravação válida. A semente e a versão do gerador permitem reconstruir o mapa. O arquivo registra posição, câmera, nome, aparência, classe, equipamento, recursos, plantas colhidas, encontro e vínculo com o pet. Rejeitar incompatibilidades sem sobrescrever. [Controles e testes](jogo/PROJETO.md#23--salvar-e-continuar).
 
 ## Árvores — 8 a 10 e 16c
 

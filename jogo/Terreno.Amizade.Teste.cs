@@ -29,7 +29,7 @@ public partial class Terreno
         }
         try
         {
-            string dir=ProjectSettings.GlobalizePath("res://testes/etapa-22/");
+            string dir=ProjectSettings.GlobalizePath(Teste23?"res://testes/etapa-23/":"res://testes/etapa-22/");
             System.IO.Directory.CreateDirectory(dir);
             async Task Foto(string nome)
             {
@@ -91,6 +91,22 @@ public partial class Terreno
             var reserva=new Inventario();
             reserva.Colher(new(0,0,0,Recurso.Fruta));
             Verificar(!b.Alimentar(b.Posicao,reserva) && reserva.Quantidade(Recurso.Fruta)==1,"Consumo duplo");
+            if(Teste23)
+            {
+                Verificar(Bolsa.Colher(new(45,32,57,Recurso.Erva)),"Erva de controle");
+                var t0=System.Diagnostics.Stopwatch.GetTimestamp();
+                Tocar(Key.P);
+                GD.Print($"Disparo {System.Diagnostics.Stopwatch.GetElapsedTime(t0).TotalMilliseconds:F2} ms");
+                while(gravacao!=null) await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                if(confirmarTroca.HasValue)
+                {
+                    Tocar(Key.P);
+                    while(gravacao!=null) await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                }
+                GD.Print($"Gravação {System.Diagnostics.Stopwatch.GetElapsedTime(t0).TotalMilliseconds:F2} ms");
+                Verificar(Partida.Ler(arquivoPartida)?.Id==partidaId,"Gravação");
+                await Foto("salva");
+            }
             GD.Print("PASS missão pelo teclado e mouse, sem atalhos de posição");
             GetTree().Quit();
         }

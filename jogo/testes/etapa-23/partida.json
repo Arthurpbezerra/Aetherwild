@@ -1,0 +1,53 @@
+{
+  "Formato": 1,
+  "Gerador": 1,
+  "Id": "458f010b-ccea-49a8-ac4c-89021a436540",
+  "Semente": 42,
+  "Posicao": {
+    "X": 401.27097,
+    "Y": 736.2481,
+    "Z": 60
+  },
+  "Yaw": 1.2254112,
+  "Pitch": -0.537244,
+  "Terceira": false,
+  "Nome": "Lia da Serra",
+  "Visual": {
+    "Especie": "Silvane",
+    "Corpo": "Robusto",
+    "Corte": "Coque",
+    "Barba": "Cheia",
+    "Pele": 1,
+    "Cabelo": 3,
+    "Olhos": 3,
+    "Roupa": "Manto",
+    "Olhar": "Estreito"
+  },
+  "Classe": "Ladino",
+  "Equipado": {
+    "Direita": "Adaga",
+    "Esquerda": "Adaga"
+  },
+  "Frutas": 0,
+  "Ervas": 1,
+  "Colhidas": [
+    {
+      "X": 391,
+      "Y": 736,
+      "Z": 60,
+      "Tipo": "Fruta"
+    },
+    {
+      "X": 45,
+      "Y": 32,
+      "Z": 57,
+      "Tipo": "Erva"
+    }
+  ],
+  "Encontrou": true,
+  "Pet": {
+    "X": 399.53342,
+    "Y": 736.8733,
+    "Z": 60
+  }
+}

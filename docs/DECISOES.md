@@ -78,3 +78,7 @@ Um Brumelo local na área inicial permite observar o ciclo sem alterar o gerador
 ## 22 — Um amigo na floresta
 
 O autor aprovou a primeira missão e o Brumelo como pet. Para o protótipo, uma fruta basta. G distingue ofertar de F para colher e E para examinar. A descoberta pode ocorrer depois da coleta. O vínculo é a conclusão e não exige chegada a um povoado. A geração de cidades permanece proposta de planejamento.
+
+## 23 — Um espaço local
+
+Gravação manual com P ou pelo inventário. O F5 retoma a última partida e a criação F6 permanece independente. A troca de partida pede confirmação e arquivos incompatíveis ficam preservados. Regenerar o continente e aplicar as diferenças evita armazenar chunks e malhas. Não persistir estados transitórios de animação ou movimento.
