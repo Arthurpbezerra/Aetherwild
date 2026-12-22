@@ -768,10 +768,26 @@ dotnet build
 
 ## Fase D.1 · estudos de ambiente
 
-A [ficha de assets](../docs/etapas/D.1.md) prevê autoria no MagicaVoxel, importação de arquivos `.vox` originais e laboratório pelo F6 na 24b. A integração na exploração está prevista para 24f. O projeto atual continua com os controles e requisitos da 24. Nenhuma instalação adicional é necessária nesta etapa.
+A [ficha de assets](../docs/etapas/D.1.md) inclui o importador de arquivos `.vox` originais e o laboratório da 24b. A integração na exploração está prevista para 24f. O projeto atual continua com os controles e requisitos da 24. Nenhuma instalação adicional é necessária nesta etapa.
 
 ### 24a · Comparação de escala
 
 Abrir [conjunto](testes/etapa-24a/conjunto.png), [frente](testes/etapa-24a/frente.png), [perfil](testes/etapa-24a/perfil.png), [distância](testes/etapa-24a/distancia.png), [larguras](testes/etapa-24a/largura.png), [resoluções](testes/etapa-24a/camas.png) e [coleta](testes/etapa-24a/coleta.png). Para reproduzir, na pasta jogo após compilar, executar `& $godot --resolution 1152x768 res://Estudo24a.tscn`. A cena gera sete PNGs e encerra. As imagens ficam disponíveis em testes/etapa-24a.
 
 As grades de 8 e 16 voxels por bloco pertencem somente ao estudo. F5 mantém o mundo da etapa 24. A [direção artística](../docs/DIRECAO-ARTISTICA.md#24a--escala-do-ambiente) registra dimensões, pivôs e folgas propostas.
+
+### 24b · Laboratório voxel
+
+1. Compile o projeto .NET. Em uma cópia nova, execute `dotnet build` na pasta jogo antes de abrir o editor. Se já estava aberto sem a DLL, reabra e confira **Projeto → Configurações do projeto → Plugins → Aetherwild VOX**.
+2. Abra [LaboratorioVox.tscn](LaboratorioVox.tscn) e pressione **F6**. A cena fica aberta. F5 continua abrindo a exploração.
+3. Escolha o barco ou foguete na lista ou use ← →. Arraste com o botão esquerdo para girar, use a roda para zoom e Espaço para enquadrar. G alterna a grade de um bloco e a régua verde com oito divisões. C mostra a caixa de colisão dourada do laboratório.
+4. Para testar arte própria, salve um volume estático do MagicaVoxel em `res://Assets/` ou subpasta. Volte ao editor, selecione o arquivo, ajuste **Voxels por bloco** para 8 ou 16 no painel de importação e clique em **Reimportar**. Após a importação, pressione R no laboratório para reler o catálogo e o recurso. R não executa o importador. Em caso de erro, confira o painel Saída e a [lista de limites](../docs/ARQUITETURA.md#24b--importação-vox).
+5. Para reutilizar a malha, carregue o caminho original, por exemplo `GD.Load<ArrayMesh>("res://Assets/Controles/Barco.vox")`. Versione o arquivo .vox e seu .import. O cache .godot fica local.
+
+Os dois modelos de controle foram criados em código para verificar o formato. A execução normal não requer o MagicaVoxel. Para repetir a validação automática com os controles originais, use os comandos abaixo na pasta jogo. Somente o modo de teste encerra a cena após as verificações.
+
+~~~powershell
+dotnet build
+& $godot --headless --import
+& $godot --resolution 1152x768 res://LaboratorioVox.tscn -- --validar-24b
+~~~

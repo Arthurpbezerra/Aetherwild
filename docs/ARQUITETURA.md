@@ -205,8 +205,17 @@ WorldGen/Povoado.cs envolve TerrenoContinental como IFonteColunas. Avalia até 1
 
 ## Fase D.1 · arquitetura proposta para assets
 
-O MagicaVoxel será ferramenta de autoria. Na 24b, definir e testar o subconjunto de `.vox` aceito, incluindo paleta, eixos, escala e tratamento de múltiplos volumes. Converter no editor para recursos que o jogo possa carregar sem instalar o modelador. Gerar uma malha compartilhada por variante com faces internas removidas e colisões simples por objeto. Evitar um nó por voxel.
+O MagicaVoxel será ferramenta de autoria. A 24b define o subconjunto de `.vox` aceito abaixo. Converter no editor para recursos que o jogo possa carregar sem instalar o modelador. Gerar uma malha compartilhada por variante com faces internas removidas e colisões simples por objeto. Evitar um nó por voxel.
 
 Na 24f, a geração em C# puro deve produzir descritores com identificador estável, variante, posição e orientação. A camada Godot resolverá recursos por catálogo. Determinar o chunk responsável pelo pivô e reservar o volume ocupado nas bordas. Instanciar e descarregar com o chunk. Avaliar MultiMesh por região para objetos repetidos e níveis de detalhe conforme as medições.
 
 Preservar a identidade das fontes de coleta da etapa 20, hoje associadas aos blocos do arbusto. Resolver o alvo de F e E pela mesma chave persistente mesmo ao trocar a malha. Reconstruir os frutos a partir das fontes já colhidas. Validar a colisão na lógica de movimento do jogo e manter os dados de ocupação separados da aparência.
+
+## 24b · Importação VOX
+
+O [plugin de editor](../jogo/addons/vox/ImportadorVox.cs) associa .vox a ArrayMesh. O [leitor C# independente](../jogo/Voxels/LeitorVox.cs) interpreta o [formato do MagicaVoxel](https://github.com/ephtracy/voxel-model/blob/master/MagicaVoxel-file-format-vox.txt). A [conversão](../jogo/Voxels/MalhaVox.cs) usa Mesher e MalhaGodot. A paleta RGB alimenta cores de vértice com oclusão e sombreamento por face. O recurso guarda grade XYZ, escala, contagem de voxels e faces.
+
+- Aceita versões 150 e 200 para um único par SIZE/XYZI, com PACK opcional de um modelo, RGBA ou paleta padrão. O índice 1 lê a primeira cor. O material é opaco. Seções auxiliares planas são ignoradas, inclusive materiais, camadas e transformações de cena. Exportar um único volume local estático. Não há composição de cenas ou animações.
+- Até 16 MiB, 256 por eixo, 2.097.152 células e 65.536 voxels ocupados. Coordenadas repetidas ou fora da grade, índice zero, volumes adicionais e seções truncadas ou aninhadas geram diagnóstico.
+- X, Y, Z locais passam a X, Z, −Y. Centro horizontal da grade e base do voxel ocupado mais baixo como pivô. Escala em voxels por bloco configurada no .import. Padrão 16. A caixa do laboratório usa os limites ocupados da malha, independentemente das margens da grade. A colisão do jogo permanece separada.
+- O [laboratório](../jogo/LaboratorioVox.cs) usa apenas uma instância de modelo. A atualização recarrega o recurso pelo caminho da fonte, sem criar novos nós. A [API de importação do Godot](https://docs.godotengine.org/en/stable/tutorials/plugins/editor/import_plugins.html) administra o recurso derivado.

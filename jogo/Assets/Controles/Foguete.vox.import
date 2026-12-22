@@ -1,0 +1,15 @@
+[remap]
+
+importer="aetherwild.vox"
+type="ArrayMesh"
+uid="uid://csq7nn0x0lxr5"
+path="res://.godot/imported/Foguete.vox-0565a21fcdc6126f38458dbb749ec786.res"
+
+[deps]
+
+source_file="res://Assets/Controles/Foguete.vox"
+dest_files=["res://.godot/imported/Foguete.vox-0565a21fcdc6126f38458dbb749ec786.res"]
+
+[params]
+
+voxels_por_bloco=8

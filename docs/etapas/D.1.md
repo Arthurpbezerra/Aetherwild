@@ -1,6 +1,6 @@
 # Fase D.1 — Assets voxel do mundo
 
-**24a aprovada com cama de 2 × 3 blocos.** [Pranchas e medidas](../DIRECAO-ARTISTICA.md#24a--escala-do-ambiente). Executar uma etapa por vez. Preservar a exploração da [fase D](D.md), o Modelo D, o mapa e as cenas de teste existentes.
+**24a aprovada com cama de 2 × 3 blocos. 24b aprovada.** [Pranchas e medidas](../DIRECAO-ARTISTICA.md#24a--escala-do-ambiente). Executar uma etapa por vez. Preservar a exploração da [fase D](D.md), o Modelo D, o mapa e as cenas de teste existentes.
 
 ## Entregas e critérios de aceitação
 
@@ -19,3 +19,7 @@
 Manter fontes editáveis originais em `jogo/Assets/Furniture/`, `Nature/`, `Architecture/` e `Decorations/` sob a mesma raiz. Catalogar identificador estável, arquivo, variante, escala, pivô, ocupação, colisão e estados aplicáveis. Separar fontes dos dados gerados pelo importador. Exemplos de nomes futuros incluem `Bed_Wood_01.vox` e `Bush_Berry_01.vox`.
 
 Planejar 25 a 40 modelos como estimativa para a coleção completa. Priorizar objetos reutilizáveis. Armas, criaturas, comércio, combate e novos tipos de cidade ficam fora desta fase.
+
+## Validação da 24b
+
+[Laboratório e controles](../../jogo/PROJETO.md#24b--laboratório-voxel). Modelos originais de controle em arquivos VOX 150 e 200 produzidos por código. A [edição de um voxel](../../jogo/testes/etapa-24b/edicao.log) e a [restauração](../../jogo/testes/etapa-24b/laboratorio.log) mantiveram o caminho e UID do barco, sem duplicação. Foram inspecionadas as vistas do [barco](../../jogo/testes/etapa-24b/barco.png), da [colisão](../../jogo/testes/etapa-24b/colisao.png) e do [foguete](../../jogo/testes/etapa-24b/foguete.png). A edição dentro do aplicativo MagicaVoxel não foi testada. Etapa aprovada pelo autor.

@@ -637,3 +637,9 @@ Repetir o percurso da 24 com a mesma configuração e separar o custo do terreno
 ## 24a · custo geométrico dos estudos
 
 [Godot 4.6.1 .NET, Compatibility, 1152 × 768](../jogo/testes/etapa-24a/estudo.log). A cama de 2 × 3 a 8 voxels por bloco gerou 1.376 faces expostas e a 16 gerou 5.572 (4,05 vezes). A anterior de 1 × 3 a 16 gerou 3.332. O arbusto a 8 gerou 904 com frutas e 894 sem elas. Contagens do mesher atual nas maquetes, sem inferir FPS do mundo ou custo do importador. O F5 não carrega as maquetes. Regressões de [animação](../jogo/testes/etapa-24a/TesteAnimacao.log) e [exploração](../jogo/testes/etapa-24a/TesteExploracao.log) passaram. Validação de colisões e medições com instâncias no povoado ficam para a integração.
+
+## 24b · laboratório voxel
+
+[Ensaio de 30 conversões em memória](../jogo/testes/etapa-24b/laboratorio.log) no Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. Barco com 1.387 voxels e 1.552 faces. Mediana de 3,636 ms e p95 de 8,557 ms para leitura dos bytes, construção e envio da malha. Exclui disco, serialização e início do editor. O laboratório carregou dois controles, cada um com um único recurso derivado. A abertura normal foi limitada externamente a 360 quadros no ensaio.
+
+A [reimportação](../jogo/testes/etapa-24b/importacao.log) registrou erro de consulta à configuração Android na saída do editor. A [nova verificação](../jogo/testes/etapa-24b/verificacao-editor.log) e a abertura do editor concluíram sem repetir o erro. Regressões de [animação](../jogo/testes/etapa-24b/TesteAnimacao.log) e [exploração](../jogo/testes/etapa-24b/TesteExploracao.log) passaram.

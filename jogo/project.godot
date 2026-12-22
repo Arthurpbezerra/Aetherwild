@@ -23,6 +23,10 @@ window/vsync/vsync_mode=0
 
 project/assembly_name="Cubetuzas"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/vox/plugin.cfg")
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

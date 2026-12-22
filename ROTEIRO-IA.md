@@ -24,7 +24,7 @@ Entre o primeiro povoado e o combate. A [direção visual da 24a](docs/DIRECAO-A
 | Etapa | Entrega prevista |
 |---|---|
 | 24a | Direção artística, escala, pivôs, paleta e referências ao lado do Modelo D |
-| 24b | Importação de arquivos `.vox` originais do MagicaVoxel e laboratório permanente pelo F6 |
+| 24b | Importação de arquivos `.vox` originais do MagicaVoxel e [laboratório permanente pelo F6](jogo/PROJETO.md#24b--laboratório-voxel) |
 | 24c | Móveis modulares para os interiores |
 | 24d | Vegetação, frutas e pedras com variações |
 | 24e | Componentes arquitetônicos, cercas e iluminação |
