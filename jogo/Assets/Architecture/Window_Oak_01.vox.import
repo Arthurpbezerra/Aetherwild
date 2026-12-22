@@ -1,0 +1,15 @@
+[remap]
+
+importer="aetherwild.vox"
+type="ArrayMesh"
+uid="uid://jxkocwach01y"
+path="res://.godot/imported/Window_Oak_01.vox-f587ede625d331aa4d681c27980fc9f2.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Window_Oak_01.vox"
+dest_files=["res://.godot/imported/Window_Oak_01.vox-f587ede625d331aa4d681c27980fc9f2.res"]
+
+[params]
+
+voxels_por_bloco=16

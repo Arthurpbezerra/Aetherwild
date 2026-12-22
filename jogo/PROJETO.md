@@ -807,3 +807,17 @@ Abra [LaboratorioVox.tscn](LaboratorioVox.tscn) com F6. A seleção inicial é o
 O laboratório não dá itens e não acessa a partida. Na pasta jogo, após compilar e importar, o teste automatizado é `& $godot --resolution 1152x768 --log-file "$PWD/testes/etapa-24d/natureza.log" res://LaboratorioVox.tscn -- --validar-24d`. Para regressões do laboratório, use --validar-24b ou --validar-24c com --regressao-24d para separar as capturas.
 
 A [fase D.2](../docs/etapas/D.2.md) está planejada para depois da 24g. As configurações gráficas da exploração continuam inalteradas.
+
+### 24e · Fachada
+
+Após compilar e importar, abra [Fachada.tscn](Fachada.tscn) com F6. Também é possível abrir [LaboratorioVox.tscn](LaboratorioVox.tscn) e pressionar A. As duas cenas ficam abertas até sair ou alternar a vista.
+
+| Controle da fachada | Ação |
+|---|---|
+| 1, 2 ou 3 | Escolher largura de 7, 9 ou 11 blocos e voltar ao ponto inicial |
+| Espaço | Atravessar a entrada com o Modelo D ou inverter o sentido |
+| L | Alternar as três luminárias |
+| Arrastar, roda e R | Girar, aproximar e restaurar o enquadramento |
+| A | Voltar ao catálogo para inspecionar as peças em Architecture |
+
+As portas permanecem abertas. Gire a câmera para ver o outro lado depois de atravessar. O estudo não altera a vila do F5. Para reproduzir a validação automatizada, execute na pasta jogo após compilar e importar `& $godot --resolution 1152x768 --log-file "$PWD/testes/etapa-24e/fachada.log" res://LaboratorioVox.tscn -- --validar-24e`.

@@ -38,6 +38,7 @@ public partial class LaboratorioVox : Node3D
         if(OS.GetCmdlineUserArgs().Contains("--validar-24b")) Testar();
         else if(OS.GetCmdlineUserArgs().Contains("--validar-24c")) TestarMoveis();
         else if(OS.GetCmdlineUserArgs().Contains("--validar-24d")) TestarNatureza();
+        else if(OS.GetCmdlineUserArgs().Contains("--validar-24e")) TestarArquitetura();
     }
 
     private void Interface()
@@ -56,6 +57,9 @@ public partial class LaboratorioVox : Node3D
             SizeFlagsHorizontal=Control.SizeFlags.ExpandFill};
         titulo.AddThemeFontSizeOverride("font_size",24);
         topo.AddChild(titulo);
+        var fachada=new Button{Text="Fachada [A]",FocusMode=Control.FocusModeEnum.None};
+        fachada.Pressed+=AbrirFachada;
+        topo.AddChild(fachada);
         topo.AddChild(lista);
         lista.ItemSelected+=i=>Selecionar((int)i);
         var recarregar=new Button{Text="Atualizar  [R]"};
@@ -88,6 +92,8 @@ public partial class LaboratorioVox : Node3D
         reset.Pressed+=Enquadrar;
         foreach(var b in new BaseButton[]{lista,recarregar,regua,caixa,comparar,reset}) b.FocusMode=Control.FocusModeEnum.None;
     }
+
+    private void AbrirFachada()=>GetTree().ChangeSceneToFile("res://Fachada.tscn");
 
     private void Catalogar(string pasta)
     {
@@ -259,6 +265,7 @@ public partial class LaboratorioVox : Node3D
         if(e is not InputEventKey {Pressed:true,Echo:false} k) return;
         switch(k.Keycode)
         {
+            case Key.A: AbrirFachada();break;
             case Key.F: if(alternativo!=null) AlternarColeta();break;
             case Key.V: if(natureza.Visible) alcance.ButtonPressed=!alcance.ButtonPressed;break;
             case Key.D: comparar.ButtonPressed=!comparar.ButtonPressed;break;

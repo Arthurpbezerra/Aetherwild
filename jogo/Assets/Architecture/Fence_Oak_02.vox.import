@@ -1,0 +1,15 @@
+[remap]
+
+importer="aetherwild.vox"
+type="ArrayMesh"
+uid="uid://cm7c4nedgl0q0"
+path="res://.godot/imported/Fence_Oak_02.vox-14966c12e4ee343063c469a5c779c312.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Fence_Oak_02.vox"
+dest_files=["res://.godot/imported/Fence_Oak_02.vox-14966c12e4ee343063c469a5c779c312.res"]
+
+[params]
+
+voxels_por_bloco=16

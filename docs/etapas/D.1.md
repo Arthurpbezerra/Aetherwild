@@ -1,6 +1,6 @@
 # Fase D.1 — Assets voxel do mundo
 
-**24a aprovada com cama de 2 × 3 blocos. 24b aprovada. 24c aprovada. 24d aprovada.** [Pranchas e medidas](../DIRECAO-ARTISTICA.md#24a--escala-do-ambiente). Executar uma etapa por vez. Preservar a exploração da [fase D](D.md), o Modelo D, o mapa e as cenas de teste existentes.
+**24a aprovada com cama de 2 × 3 blocos. 24b aprovada. 24c aprovada. 24d aprovada. 24e aprovada.** [Pranchas e medidas](../DIRECAO-ARTISTICA.md#24a--escala-do-ambiente). Executar uma etapa por vez. Preservar a exploração da [fase D](D.md), o Modelo D, o mapa e as cenas de teste existentes.
 
 ## Entregas e critérios de aceitação
 
@@ -31,3 +31,7 @@ O [catálogo de móveis](../DIRECAO-ARTISTICA.md#24c--mobília) registra duas va
 ## Validação da 24d
 
 [Catálogo](../DIRECAO-ARTISTICA.md#24d--natureza) com duas variações por família. A [validação do laboratório](../../jogo/testes/etapa-24d/natureza.log) cobre a identificação, a escala e a leitura a quatro blocos. A coleta simulada é reversível e não grava progresso. Etapa aprovada pelo autor.
+
+## Validação da 24e
+
+[Kit](../DIRECAO-ARTISTICA.md#24e--kit-de-fachada) com duas variantes por família. As [verificações](../../jogo/testes/etapa-24e/fachada.log) começam no catálogo e abrem a fachada por A. Conferir a passagem nos dois sentidos com Espaço e comparar as luminárias com L. A cena permite inspecionar a frente e o verso da fachada. A montagem de edifícios no continente aguarda a 24f.

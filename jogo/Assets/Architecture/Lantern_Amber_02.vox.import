@@ -1,0 +1,15 @@
+[remap]
+
+importer="aetherwild.vox"
+type="ArrayMesh"
+uid="uid://cddu5iik4uyth"
+path="res://.godot/imported/Lantern_Amber_02.vox-18bcb9b93f111065853704d11fa6f5d3.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Lantern_Amber_02.vox"
+dest_files=["res://.godot/imported/Lantern_Amber_02.vox-18bcb9b93f111065853704d11fa6f5d3.res"]
+
+[params]
+
+voxels_por_bloco=16

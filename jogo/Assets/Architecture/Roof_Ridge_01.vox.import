@@ -1,0 +1,15 @@
+[remap]
+
+importer="aetherwild.vox"
+type="ArrayMesh"
+uid="uid://cx080cc7axrvj"
+path="res://.godot/imported/Roof_Ridge_01.vox-9a07bf0ff41a45c70a491a96201c00c2.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Roof_Ridge_01.vox"
+dest_files=["res://.godot/imported/Roof_Ridge_01.vox-9a07bf0ff41a45c70a491a96201c00c2.res"]
+
+[params]
+
+voxels_por_bloco=16

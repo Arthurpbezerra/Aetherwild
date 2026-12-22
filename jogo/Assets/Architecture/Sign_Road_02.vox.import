@@ -1,0 +1,15 @@
+[remap]
+
+importer="aetherwild.vox"
+type="ArrayMesh"
+uid="uid://twjquh80grnm"
+path="res://.godot/imported/Sign_Road_02.vox-c670d554a852c66729fcc6b9796f224b.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Sign_Road_02.vox"
+dest_files=["res://.godot/imported/Sign_Road_02.vox-c670d554a852c66729fcc6b9796f224b.res"]
+
+[params]
+
+voxels_por_bloco=16

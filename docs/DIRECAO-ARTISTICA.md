@@ -218,3 +218,19 @@ Modelos originais em [Assets/Nature](../jogo/Assets/Nature/) a 8 voxels por bloc
 ## D.2 · intenção visual futura
 
 Na [24h](etapas/D.2.md), comparar a paleta atual sob luz de sol dourada e sombras azuladas com uma alternativa de contraste mais suave. Manter o recorte voxel, o rosto do Modelo D, o telhado azul e os cachos visíveis a quatro blocos. Reservar brilho para superfícies luminosas. Usar céu e névoa para separar planos distantes. A escolha de estilo ainda depende da comparação visual.
+
+## 24e · Kit de fachada
+
+Os [14 volumes editáveis](../jogo/Assets/Architecture/) usam 16 voxels por bloco. Cada família tem variantes 01 e 02. Madeira quente, ferragens escuras, tons de mel e detalhes turquesa ligam o kit à mobília. A cobertura azul distingue a referência da casa de Nara. Os dois acabamentos compartilham medidas.
+
+| Família | Grade XYZ | Variações e encaixe |
+|---|---|---|
+| Door_Oak | 24 × 6 × 62 | Uma folha de 1,5 bloco, losango ou cruz. Duas folhas abertas flanqueiam a entrada. |
+| Window_Oak | 16 × 8 × 32 | Caixilho aberto ou floreira. Ocupa a janela de 1 × 2 a um bloco do piso. |
+| Roof_Tile | 16 × 32 × 22 | Telha terracota ou azul. Avança um bloco e sobe um a cada módulo, com dois blocos de profundidade. |
+| Roof_Ridge | 16 × 32 × 9 | Cumeeira central nas mesmas cores. |
+| Fence_Oak | 32 × 6 × 22 | Cerca com diagonal ou ripas verticais. |
+| Sign_Road | 28 × 7 × 32 | Seta dourada ou símbolo de casa. |
+| Lantern_Amber | 12 × 12 × 22 | Lanterna com cantos de ferro ou grade cruzada. |
+
+Comparar [7 blocos](../jogo/testes/etapa-24e/fachada-7.png), [9 blocos](../jogo/testes/etapa-24e/fachada-9.png) e [11 blocos](../jogo/testes/etapa-24e/fachada-11.png). A iluminação é local ao estudo.

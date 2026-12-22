@@ -655,3 +655,15 @@ A [reimportação](../jogo/testes/etapa-24b/importacao.log) registrou erro de co
 ## D.2 · protocolo proposto
 
 Repetir a referência da 24g em ambiente e resolução iguais. Medir três voltas de 60 segundos com cada alteração isolada e registrar tempo médio, p95, p99, pico, memória, chamadas de desenho e alcance em blocos. Comparar o AA durante giros de câmera e os níveis de detalhe em movimento. Na 24o registrar hardware, renderizador e custo de cada perfil, incluindo o menor que atenda à meta de 60 FPS. Restringir conclusões aos dispositivos testados.
+
+## 24e · fachada no F6
+
+[Godot 4.6.1 .NET, Compatibility, RTX 3060 Laptop, 1152 × 768](../jogo/testes/etapa-24e/fachada.log). Tempo de montagem síncrona da parede, piso, peças, iluminação e personagem em cena isolada após inicializar a primeira fachada. Uma amostra por largura, sem esperar o desenho. Os tempos não representam o custo por quadro.
+
+| Largura em blocos | Instâncias de peças | Montagem | Soma da diferença no canal vermelho |
+|---|---:|---:|---:|
+| 7 | 28 | 24,57 ms | 1.616,1 |
+| 9 | 32 | 36,27 ms | 1.556,8 |
+| 11 | 36 | 51,74 ms | 1.375,4 |
+
+O teste amostrou a região central da imagem a cada dois pixels, subtraindo a vista apagada da acesa. A inspeção visual confirmou a luz quente na fachada. Conferidos 14 volumes, ausência de interseção entre os limites das peças com margem de 0,001 bloco e vão livre de 3 × 4. Corpo caminhou oito blocos na ida e oito na volta em cada montagem. Regressões de [animação](../jogo/testes/etapa-24e/TesteAnimacao.log) e [exploração](../jogo/testes/etapa-24e/TesteExploracao.log) passaram. Medir novamente na integração antes de definir orçamento para múltiplas casas.

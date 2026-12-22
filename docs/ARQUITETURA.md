@@ -227,3 +227,9 @@ O [plugin de editor](../jogo/addons/vox/ImportadorVox.cs) associa .vox a ArrayMe
 ## D.2 · plano de renderização
 
 Separar parâmetros gráficos por dispositivo da semente e do progresso da partida. Durante a 24h, inventariar iluminação por vértice, materiais sem iluminação, efeitos subaquáticos e compatibilidade. Aumentar o alcance visual por representações distantes sem exigir simulação e colisão em toda a paisagem. Conservar fontes de coleta, silhuetas, animações e geometria de colisão ao trocar de perfil. Nenhum desses ajustes é ativado pela 24d.
+
+## 24e · fachada isolada
+
+[Fachada.cs](../jogo/Fachada.cs) monta uma parede e piso de teste com Grade e Mesher. As peças usam recursos ArrayMesh reutilizados por caminho. Cada lado recebe uma série de telhas que sobe um bloco por passo, em duas fileiras de profundidade. O centro recebe a cumeeira. As folhas de porta abertas ficam fora dos três blocos centrais. A parede de teste alimenta Corpo numa grade local e o teste compara o vão com os limites transformados dos módulos. O catálogo exibe as caixas individuais. O movimento na fachada é restrito ao trajeto central.
+
+O material local recebe iluminação ambiente, direcional e três OmniLight3D. Ao acender, a lanterna recupera as cores de vértice originais e a luz pontual ilumina os objetos próximos. O material importado compartilhado permanece intacto. A cena não altera WorldGen, Terreno.tscn ou a partida.

@@ -1,0 +1,15 @@
+[remap]
+
+importer="aetherwild.vox"
+type="ArrayMesh"
+uid="uid://opet05gkmcvy"
+path="res://.godot/imported/Roof_Tile_02.vox-c81b0cff1fbc04e0f4dbe7d4e2f0870e.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Roof_Tile_02.vox"
+dest_files=["res://.godot/imported/Roof_Tile_02.vox-c81b0cff1fbc04e0f4dbe7d4e2f0870e.res"]
+
+[params]
+
+voxels_por_bloco=16

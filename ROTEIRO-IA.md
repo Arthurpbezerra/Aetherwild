@@ -28,7 +28,7 @@ Entre o primeiro povoado e o combate. A [direção visual da 24a](docs/DIRECAO-A
 | 24b | Importação de arquivos `.vox` originais do MagicaVoxel e [laboratório permanente pelo F6](jogo/PROJETO.md#24b--laboratório-voxel) |
 | 24c | [Móveis modulares para os interiores](jogo/PROJETO.md#24c--mobília) em dois acabamentos |
 | 24d | [Vegetação, frutas e pedras com variações](jogo/PROJETO.md#24d--natureza) |
-| 24e | Componentes arquitetônicos, cercas e iluminação |
+| 24e | [Componentes arquitetônicos, cercas e iluminação](jogo/PROJETO.md#24e--fachada) |
 | 24f | Integração procedural nas casas, no povoado e na natureza pelo F5 |
 | 24g | Otimização, regressões e validação visual e de desempenho |
 
