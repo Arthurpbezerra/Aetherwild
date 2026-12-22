@@ -44,7 +44,8 @@ public partial class LaboratorioVox
     {
         try
         {
-            string dir=ProjectSettings.GlobalizePath("res://testes/etapa-24c/");
+            string dir=ProjectSettings.GlobalizePath(Array.IndexOf(OS.GetCmdlineUserArgs(),"--regressao-24d")>=0
+                ?"res://testes/etapa-24d/24c/":"res://testes/etapa-24c/");
             System.IO.Directory.CreateDirectory(dir);
             async Task Foto(string nome)
             {

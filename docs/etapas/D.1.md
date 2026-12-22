@@ -1,6 +1,6 @@
 # Fase D.1 — Assets voxel do mundo
 
-**24a aprovada com cama de 2 × 3 blocos. 24b aprovada. 24c aprovada.** [Pranchas e medidas](../DIRECAO-ARTISTICA.md#24a--escala-do-ambiente). Executar uma etapa por vez. Preservar a exploração da [fase D](D.md), o Modelo D, o mapa e as cenas de teste existentes.
+**24a aprovada com cama de 2 × 3 blocos. 24b aprovada. 24c aprovada. 24d aprovada.** [Pranchas e medidas](../DIRECAO-ARTISTICA.md#24a--escala-do-ambiente). Executar uma etapa por vez. Preservar a exploração da [fase D](D.md), o Modelo D, o mapa e as cenas de teste existentes.
 
 ## Entregas e critérios de aceitação
 
@@ -12,7 +12,7 @@
 | 24d | Produzir arbustos com galhos, folhas e frutas removíveis, ervas, flores, cogumelos e pedras. | Alternar estados disponível e colhido no laboratório. Distinguir a fruta à distância de coleta. Conferir apoio, variações e identificação de cada recurso. |
 | 24e | Produzir portas, janelas, módulos de telhado, cercas, placas e luminárias. | Montar uma fachada de teste. Conferir encaixes, variações de largura das casas, iluminação e passagem do personagem. Preservar as aberturas acessíveis. |
 | 24f | Integrar os conjuntos pelo F5. Variar por semente e contexto, respeitando bioma, relevo, ruas e planta das casas. Retirar a representação provisória de cada objeto substituído. | Testar sementes 0, 1, 2, 42 e 73. Recarregar chunks em ordem diferente e comparar posições e variantes. Na 42, entrar e sair dos cinco interiores, conversar com Nara, colher uma fruta, salvar, reabrir e concluir a missão sem duplicar a coleta. Testar também partida da 24 com pet. |
-| 24g | Medir e otimizar malhas, instâncias, colisões e carregamento. Revisar o conjunto no F5 e no laboratório. | Comparar com a etapa 24 pelo [protocolo](../DESEMPENHO.md). Verificar vegetação densa, vila e interiores, ausência de objetos duplicados nas emendas e retorno da memória após descarregamento. Registrar custos, regressões e pendências. Parar antes da fase E. |
+| 24g | Medir e otimizar malhas, instâncias, colisões e carregamento. Revisar o conjunto no F5 e no laboratório. | Comparar com a etapa 24 pelo [protocolo](../DESEMPENHO.md). Verificar vegetação densa, vila e interiores, ausência de objetos duplicados nas emendas e retorno da memória após descarregamento. Registrar custos, regressões e pendências. Parar antes da [fase D.2](D.2.md). |
 
 ## Organização prevista
 
@@ -27,3 +27,7 @@ Planejar 25 a 40 modelos como estimativa para a coleção completa. Priorizar ob
 ## Validação da 24c
 
 O [catálogo de móveis](../DIRECAO-ARTISTICA.md#24c--mobília) registra duas variantes para cada peça. [Teste do laboratório](../../jogo/testes/etapa-24c/moveis.log) com comparação visual, verificação dos volumes e passagem na planta mínima. Etapa aprovada pelo autor. F5 e a fase de integração permanecem inalterados.
+
+## Validação da 24d
+
+[Catálogo](../DIRECAO-ARTISTICA.md#24d--natureza) com duas variações por família. A [validação do laboratório](../../jogo/testes/etapa-24d/natureza.log) cobre a identificação, a escala e a leitura a quatro blocos. A coleta simulada é reversível e não grava progresso. Etapa aprovada pelo autor.

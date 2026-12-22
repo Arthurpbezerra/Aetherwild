@@ -202,3 +202,19 @@ Dois conjuntos de quatro volumes originais a 16 voxels por bloco. O acabamento 0
 | Estante | 32 × 14 × 40 | 2 × 0,875 × 2,5 | [01](../jogo/testes/etapa-24c/Bookshelf_Wood_01.png) · [02](../jogo/testes/etapa-24c/Bookshelf_Wood_02.png) |
 
 Pivô central no piso. A caixa da cama tem 1 bloco de altura e a cabeceira sobe mais 0,25. Nas outras três peças a caixa acompanha os limites ocupados. Reservar 3 × 2 blocos para a mesa em grade inteira. O assento chega a 13/16 e o tampo de madeira a 18/16 de bloco. A passagem da casa menor foi testada com a cama ampliada e a mobília fixa da planta anterior. A distribuição da coleção completa pertence à 24f.
+
+## 24d · Natureza
+
+Modelos originais em [Assets/Nature](../jogo/Assets/Nature/) a 8 voxels por bloco. Cada par usa o mesmo pivô no centro da base. A vegetação conserva a silhueta em degraus. A variação 01 usa verdes mais quentes e a 02 usa verdes azulados.
+
+| Família | Variante 01 | Variante 02 | Leitura |
+|---|---|---|---|
+| Arbusto | [Frutas vermelhas](../jogo/testes/etapa-24d/Bush_Berry_01.png) | [Frutas alaranjadas](../jogo/testes/etapa-24d/Bush_Berry_02.png) | Copa de 2 × 1,75 × 1,625 blocos. Ao colher, só os frutos somem. |
+| Erva | [Broto lima](../jogo/testes/etapa-24d/Herb_Sprig_01.png) | [Broto turquesa](../jogo/testes/etapa-24d/Herb_Sprig_02.png) | Três hastes com pontas claras. Depois da coleta fica a base folhosa. |
+| Flores | [Marfim](../jogo/testes/etapa-24d/Flower_Meadow_01.png) | [Lilás](../jogo/testes/etapa-24d/Flower_Meadow_02.png) | Pétalas em cruz e miolos dourados. |
+| Cogumelos | [Vermelhos](../jogo/testes/etapa-24d/Mushroom_Grove_01.png) | [Violetas](../jogo/testes/etapa-24d/Mushroom_Grove_02.png) | Pares de alturas diferentes com pintas claras. |
+| Pedras | [Com musgo](../jogo/testes/etapa-24d/Rock_Field_01.png) | [Cinza](../jogo/testes/etapa-24d/Rock_Field_02.png) | Maciços escalonados com bases escuras. |
+
+## D.2 · intenção visual futura
+
+Na [24h](etapas/D.2.md), comparar a paleta atual sob luz de sol dourada e sombras azuladas com uma alternativa de contraste mais suave. Manter o recorte voxel, o rosto do Modelo D, o telhado azul e os cachos visíveis a quatro blocos. Reservar brilho para superfícies luminosas. Usar céu e névoa para separar planos distantes. A escolha de estilo ainda depende da comparação visual.

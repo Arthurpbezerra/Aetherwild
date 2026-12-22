@@ -14,26 +14,42 @@ Cada identificador representa uma entrega independente. Abra a ficha da fase e e
 | [C · Mundo procedural](docs/etapas/C.md) | 12a → 12b → 13a → 13b → 13c → 14 → 15 → 16a → 16b → 16b.1 → 16b.2 → 16b.3 → 16b.4 → 16c → 17 |
 | [D · Primeira experiência jogável](docs/etapas/D.md) | 18a → 18b → 18b.1 → 18b.2 → 18b.3 → 18c → 18c.1 → 18c.2 → 19 → 20 → 21 → 22 → 23 → 24 |
 | [D.1 · Assets voxel do mundo](docs/etapas/D.1.md) | 24a → 24b → 24c → 24d → 24e → 24f → 24g |
+| [D.2 · Identidade gráfica e renderização](docs/etapas/D.2.md) | 24h → 24i → 24j → 24k → 24l → 24m → 24n → 24o |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
 ## Fase D.1 · Assets voxel do mundo
 
-Entre o primeiro povoado e o combate. A [direção visual da 24a](docs/DIRECAO-ARTISTICA.md#24a--escala-do-ambiente) foi aprovada com a cama de 2 × 3 blocos. A [ficha D.1](docs/etapas/D.1.md) delimita os testes de cada entrega. A cama e o arbusto com frutas serão os primeiros exemplos de objetos detalhados em uma grade mais fina que o terreno.
+Entre o primeiro povoado e o combate. A [direção visual da 24a](docs/DIRECAO-ARTISTICA.md#24a--escala-do-ambiente) foi aprovada com a cama de 2 × 3 blocos. A [ficha D.1](docs/etapas/D.1.md) delimita os testes de cada entrega. A cama e o arbusto com frutas são os primeiros exemplos de objetos detalhados em uma grade mais fina que o terreno.
 
 | Etapa | Entrega prevista |
 |---|---|
 | 24a | Direção artística, escala, pivôs, paleta e referências ao lado do Modelo D |
 | 24b | Importação de arquivos `.vox` originais do MagicaVoxel e [laboratório permanente pelo F6](jogo/PROJETO.md#24b--laboratório-voxel) |
 | 24c | [Móveis modulares para os interiores](jogo/PROJETO.md#24c--mobília) em dois acabamentos |
-| 24d | Vegetação, frutas e pedras com variações |
+| 24d | [Vegetação, frutas e pedras com variações](jogo/PROJETO.md#24d--natureza) |
 | 24e | Componentes arquitetônicos, cercas e iluminação |
 | 24f | Integração procedural nas casas, no povoado e na natureza pelo F5 |
 | 24g | Otimização, regressões e validação visual e de desempenho |
 
 A referência inicial é uma biblioteca de 25 a 40 modelos originais. Ajustar a quantidade à utilidade e ao desempenho. A restrição de uso dos arquivos do clone permanece. O fluxo de criação do personagem continua independente.
 
-## Direção proposta após a fase D.1
+## Fase D.2 · Identidade gráfica e renderização
+
+Planejada após 24g e antes do combate. Usar a vila mobiliada, o bosque e a água para comparar o mesmo mundo em condições controladas. A [ficha D.2](docs/etapas/D.2.md) define os limites de cada entrega.
+
+| Etapa | Entrega prevista |
+|---|---|
+| 24h | Comparação de estilos e escolha da direção gráfica |
+| 24i | Iluminação solar e sombras dinâmicas |
+| 24j | Oclusão ambiente e sombras de contato |
+| 24k | Shaders de água, vegetação e vento |
+| 24l | Céu, nuvens, atmosfera e distância de renderização |
+| 24m | Cor, brilho seletivo e pós-processamento |
+| 24n | Antisserrilhamento e opções gráficas |
+| 24o | Otimização, níveis de detalhe e perfis de qualidade |
+
+## Direção proposta após a fase D.2
 
 | Fase | Tema para planejamento |
 |---|---|

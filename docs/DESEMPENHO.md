@@ -647,3 +647,11 @@ A [reimportação](../jogo/testes/etapa-24b/importacao.log) registrou erro de co
 ## 24c · móveis no laboratório
 
 [Godot 4.6.1 .NET, Compatibility, 1152 × 768, RTX 3060 Laptop](../jogo/testes/etapa-24c/moveis.log). Seleção das oito variantes entre 3,40 e 5,44 ms, uma amostra por peça, incluindo leitura e configuração, sem aguardar desenho. A cama mantém 5.572 faces, a cadeira tem 1.726 e a mesa 3.440. Estantes com 6.136 e 6.030 faces. As oito caixas, o apoio no piso e a escala foram conferidos. Na reprodução de 5 × 6, o Corpo percorreu sete blocos em cada sentido pelo eixo da porta, com os pés no piso nos 210 passos. [Animação](../jogo/testes/etapa-24c/TesteAnimacao.log) e [exploração](../jogo/testes/etapa-24c/TesteExploracao.log) passaram. O impacto na exploração depende da distribuição em 24f e será medido na 24g.
+
+## 24d · natureza no laboratório
+
+[Testes a 1152 × 768](../jogo/testes/etapa-24d/natureza.log), Godot 4.6.1 .NET Debug, RTX 3060 Laptop. Selecionar cada um dos dez modelos uma vez levou em média 10,62 ms, incluindo a leitura do par quando disponível e sem esperar pelo desenho. Na região central, a quatro blocos, os dois arbustos passaram de 6.385 e 3.968 pixels de tons quentes a zero após F. A inspeção visual confirmou a diferença no fundo neutro. [Importador](../jogo/testes/etapa-24d/24b.log) e [móveis](../jogo/testes/etapa-24d/24c.log) passaram novamente. O custo e a legibilidade no mundo dependem da integração da 24f.
+
+## D.2 · protocolo proposto
+
+Repetir a referência da 24g em ambiente e resolução iguais. Medir três voltas de 60 segundos com cada alteração isolada e registrar tempo médio, p95, p99, pico, memória, chamadas de desenho e alcance em blocos. Comparar o AA durante giros de câmera e os níveis de detalhe em movimento. Na 24o registrar hardware, renderizador e custo de cada perfil, incluindo o menor que atenda à meta de 60 FPS. Restringir conclusões aos dispositivos testados.

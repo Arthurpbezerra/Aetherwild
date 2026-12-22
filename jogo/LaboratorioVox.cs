@@ -37,6 +37,7 @@ public partial class LaboratorioVox : Node3D
         AtualizarLista();
         if(OS.GetCmdlineUserArgs().Contains("--validar-24b")) Testar();
         else if(OS.GetCmdlineUserArgs().Contains("--validar-24c")) TestarMoveis();
+        else if(OS.GetCmdlineUserArgs().Contains("--validar-24d")) TestarNatureza();
     }
 
     private void Interface()
@@ -62,6 +63,7 @@ public partial class LaboratorioVox : Node3D
         recarregar.Pressed+=AtualizarLista;
         dados.Modulate=new("AFD4E9");
         painel.AddChild(dados);
+        PainelNatureza(painel);
         aviso.Modulate=new("FF9D81");
         aviso.AutowrapMode=TextServer.AutowrapMode.WordSmart;
         painel.AddChild(aviso);
@@ -77,7 +79,7 @@ public partial class LaboratorioVox : Node3D
         comparar.Toggled+=_=>Posicionar();
         regua.TooltipText="Cada quadrado mede um bloco. A barra verde tem oito divisões.";
         caixa.TooltipText="A caixa dourada representa a colisão de referência. A cama usa um bloco de altura física.";
-        regua.Toggled+=visivel=>grade.Visible=visivel;
+        regua.Toggled+=visivel=>grade.Visible=visivel && !alcance.ButtonPressed;
         caixa.Toggled+=visivel=>contorno.Visible=visivel;
         controles.AddChild(new Label{Text="Arraste para girar   ·   Roda para zoom   ·   ← →",
             HorizontalAlignment=HorizontalAlignment.Center,SizeFlagsHorizontal=Control.SizeFlags.ExpandFill});
@@ -94,7 +96,8 @@ public partial class LaboratorioVox : Node3D
         foreach(string f in d.GetFiles())
         {
             string nome=f.EndsWith(".vox.remap")?f[..^6]:f;
-            if(nome.EndsWith(".vox",StringComparison.OrdinalIgnoreCase)) caminhos.Add(pasta+"/"+nome);
+            if(nome.EndsWith(".vox",StringComparison.OrdinalIgnoreCase) && !nome.EndsWith("_Picked.vox",StringComparison.OrdinalIgnoreCase))
+                caminhos.Add(pasta+"/"+nome);
         }
         foreach(string sub in d.GetDirectories())
             if(!sub.StartsWith('.') && !d.IsLink(sub)) Catalogar(pasta+"/"+sub);
@@ -102,7 +105,7 @@ public partial class LaboratorioVox : Node3D
 
     private void AtualizarLista()
     {
-        string anterior=lista.Selected>=0?caminhos[lista.Selected]:"res://Assets/Furniture/Bed_Wood_01.vox";
+        string anterior=lista.Selected>=0?caminhos[lista.Selected]:"res://Assets/Nature/Bush_Berry_01.vox";
         lista.Clear();
         caminhos.Clear();
         Catalogar("res://Assets");
@@ -113,6 +116,12 @@ public partial class LaboratorioVox : Node3D
 
     private void Selecionar(int i)
     {
+        coleta.Visible=false;
+        natureza.Visible=false;
+        alternativo=null;
+        disponivel=null;
+        alcance.SetPressedNoSignal(false);
+        camera.Projection=Camera3D.ProjectionType.Orthogonal;
         modelo.Mesh=contorno.Mesh=grade.Mesh=null;
         colisao.Shape=null;
         figura.Raiz.Visible=false;
@@ -130,19 +139,17 @@ public partial class LaboratorioVox : Node3D
             }
             var m=ResourceLoader.Load<ArrayMesh>(nome,"ArrayMesh",ResourceLoader.CacheMode.Ignore);
             if(m==null || !m.HasMeta("grade")) throw new System.IO.InvalidDataException("Compile o projeto, ative Aetherwild VOX no editor e reimporte.");
+            PrepararNatureza(nome,m);
             modelo.Mesh=m;
-            var g=m.GetMeta("grade").AsVector3I();
-            int n=m.GetMeta("escala").AsInt32();
             var b=m.GetAabb();
             cama=nome.StartsWith("res://Assets/Furniture/Bed_Wood_",StringComparison.Ordinal);
             var limite=cama?new Aabb(b.Position,new Vector3(b.Size.X,1,b.Size.Z)):b;
             colisao.Shape=new BoxShape3D{Size=limite.Size};
             colisao.Position=limite.GetCenter();
-            dados.Text=$"{g.X} × {g.Y} × {g.Z} voxels     /     {n} por bloco     /     {m.GetMeta("ocupados")} ocupados     /     {m.GetMeta("faces")} faces";
-            medida.Text=$"Volume ocupado     {b.Size.X:0.###} × {b.Size.Z:0.###} × {b.Size.Y:0.###} blocos     ·     largura × profundidade × altura";
             alvo=b.GetCenter();
             baseZoom=b.Size.Length()*1.32f;
             Guias(limite);
+            DescreverEstado();
             Enquadrar();
         }
         catch(System.IO.InvalidDataException e){aviso.Text=nome+"  ·  "+e.Message;}
@@ -208,6 +215,13 @@ public partial class LaboratorioVox : Node3D
 
     private void Posicionar()
     {
+        grade.Visible=regua.ButtonPressed && !alcance.ButtonPressed;
+        if(alcance.ButtonPressed)
+        {
+            VistaColeta();
+            return;
+        }
+        camera.Projection=Camera3D.ProjectionType.Orthogonal;
         camera.Rotation=new(-elevacao,giro,0);
         var centro=alvo;
         float campo=baseZoom;
@@ -227,6 +241,7 @@ public partial class LaboratorioVox : Node3D
 
     public override void _Input(InputEvent e)
     {
+        if(alcance.ButtonPressed && (e is InputEventMouseMotion || e is InputEventMouseButton)) return;
         if(e is InputEventMouseButton botao && botao.ButtonIndex==MouseButton.Left)
             arrastando=botao.Pressed && botao.Position.Y>110 && botao.Position.Y<GetViewport().GetVisibleRect().Size.Y-90;
         if(e is InputEventMouseMotion m && arrastando)
@@ -244,10 +259,12 @@ public partial class LaboratorioVox : Node3D
         if(e is not InputEventKey {Pressed:true,Echo:false} k) return;
         switch(k.Keycode)
         {
+            case Key.F: if(alternativo!=null) AlternarColeta();break;
+            case Key.V: if(natureza.Visible) alcance.ButtonPressed=!alcance.ButtonPressed;break;
             case Key.D: comparar.ButtonPressed=!comparar.ButtonPressed;break;
             case Key.G: regua.ButtonPressed=!regua.ButtonPressed;break;
             case Key.C: caixa.ButtonPressed=!caixa.ButtonPressed;break;
-            case Key.Space: Enquadrar();break;
+            case Key.Space: alcance.ButtonPressed=false;Enquadrar();break;
             case Key.R: AtualizarLista();break;
             case Key.Right: case Key.Left:
                 if(caminhos.Count>0) Selecionar((lista.Selected+(k.Keycode==Key.Left?-1:1)+caminhos.Count)%caminhos.Count);

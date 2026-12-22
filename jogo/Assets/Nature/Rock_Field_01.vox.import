@@ -1,0 +1,15 @@
+[remap]
+
+importer="aetherwild.vox"
+type="ArrayMesh"
+uid="uid://b5kewxg0t1ii8"
+path="res://.godot/imported/Rock_Field_01.vox-e9adb7eb72f3322e68518733882fe602.res"
+
+[deps]
+
+source_file="res://Assets/Nature/Rock_Field_01.vox"
+dest_files=["res://.godot/imported/Rock_Field_01.vox-e9adb7eb72f3322e68518733882fe602.res"]
+
+[params]
+
+voxels_por_bloco=8

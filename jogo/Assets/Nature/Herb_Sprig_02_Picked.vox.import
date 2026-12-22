@@ -1,0 +1,15 @@
+[remap]
+
+importer="aetherwild.vox"
+type="ArrayMesh"
+uid="uid://c3sqgm3liv3pk"
+path="res://.godot/imported/Herb_Sprig_02_Picked.vox-0a3d3fcbdfe0b5df1302282fdf300e64.res"
+
+[deps]
+
+source_file="res://Assets/Nature/Herb_Sprig_02_Picked.vox"
+dest_files=["res://.godot/imported/Herb_Sprig_02_Picked.vox-0a3d3fcbdfe0b5df1302282fdf300e64.res"]
+
+[params]
+
+voxels_por_bloco=8

@@ -219,3 +219,11 @@ O [plugin de editor](../jogo/addons/vox/ImportadorVox.cs) associa .vox a ArrayMe
 - Até 16 MiB, 256 por eixo, 2.097.152 células e 65.536 voxels ocupados. Coordenadas repetidas ou fora da grade, índice zero, volumes adicionais e seções truncadas ou aninhadas geram diagnóstico.
 - X, Y, Z locais passam a X, Z, −Y. Centro horizontal da grade e base do voxel ocupado mais baixo como pivô. Escala em voxels por bloco configurada no .import. Padrão 16. A caixa do laboratório usa os limites ocupados da malha, independentemente das margens da grade. A colisão do jogo permanece separada.
 - O [laboratório](../jogo/LaboratorioVox.cs) usa apenas uma instância de modelo. A atualização recarrega o recurso pelo caminho da fonte, sem criar novos nós. A [API de importação do Godot](https://docs.godotengine.org/en/stable/tutorials/plugins/editor/import_plugins.html) administra o recurso derivado.
+
+## 24d · estados de natureza
+
+[LaboratorioVox.Natureza.cs](../jogo/LaboratorioVox.Natureza.cs) resolve pares .vox com grade e escala iguais. A lista omite _Picked e alterna a malha da instância atual sem mover pivô, câmera ou caixa de referência. A vista de alcance usa Interacao.Alcance medido da câmera ao centro do modelo cheio. É um ensaio de legibilidade isolado. A seleção real pelo peito e a oclusão no terreno continuam a cargo da exploração.
+
+## D.2 · plano de renderização
+
+Separar parâmetros gráficos por dispositivo da semente e do progresso da partida. Durante a 24h, inventariar iluminação por vértice, materiais sem iluminação, efeitos subaquáticos e compatibilidade. Aumentar o alcance visual por representações distantes sem exigir simulação e colisão em toda a paisagem. Conservar fontes de coleta, silhuetas, animações e geometria de colisão ao trocar de perfil. Nenhum desses ajustes é ativado pela 24d.

@@ -1,0 +1,15 @@
+[remap]
+
+importer="aetherwild.vox"
+type="ArrayMesh"
+uid="uid://0snua2eunhcj"
+path="res://.godot/imported/Flower_Meadow_01.vox-f06415e10e6728dc6f3ce8e396f9436a.res"
+
+[deps]
+
+source_file="res://Assets/Nature/Flower_Meadow_01.vox"
+dest_files=["res://.godot/imported/Flower_Meadow_01.vox-f06415e10e6728dc6f3ce8e396f9436a.res"]
+
+[params]
+
+voxels_por_bloco=8

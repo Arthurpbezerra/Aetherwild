@@ -1,0 +1,16 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Bush_Berry_01 Arbusto · Fruta disponível 16 × 14 × 13 voxels     /     8 por bloco     /     1011 ocupados     /     904 faces seleção=14,33 ms
+Pixels vermelhos ou laranja a 4 blocos 6385 → 0
+Bush_Berry_02 Arbusto · Fruta disponível 16 × 14 × 13 voxels     /     8 por bloco     /     1039 ocupados     /     912 faces seleção=12,93 ms
+Pixels vermelhos ou laranja a 4 blocos 3968 → 0
+Herb_Sprig_01 Tufo · Erva disponível 11 × 11 × 12 voxels     /     8 por bloco     /     128 ocupados     /     396 faces seleção=14,32 ms
+Herb_Sprig_02 Tufo · Erva disponível 11 × 11 × 12 voxels     /     8 por bloco     /     130 ocupados     /     402 faces seleção=16,73 ms
+Flower_Meadow_01 Flores · Decoração 11 × 11 × 12 voxels     /     8 por bloco     /     150 ocupados     /     470 faces seleção=5,99 ms
+Flower_Meadow_02 Flores · Decoração 11 × 11 × 12 voxels     /     8 por bloco     /     152 ocupados     /     474 faces seleção=9,18 ms
+Mushroom_Grove_01 Cogumelos · Decoração 14 × 12 × 11 voxels     /     8 por bloco     /     306 ocupados     /     444 faces seleção=6,85 ms
+Mushroom_Grove_02 Cogumelos · Decoração 14 × 12 × 11 voxels     /     8 por bloco     /     306 ocupados     /     444 faces seleção=7,65 ms
+Rock_Field_01 Pedra · Cenário 16 × 12 × 10 voxels     /     8 por bloco     /     450 ocupados     /     564 faces seleção=8,85 ms
+Rock_Field_02 Pedra · Cenário 16 × 12 × 10 voxels     /     8 por bloco     /     701 ocupados     /     680 faces seleção=9,34 ms
+PASS dez modelos, quatro estados de coleta, escala, apoio e identificação. Média=10,62 ms.

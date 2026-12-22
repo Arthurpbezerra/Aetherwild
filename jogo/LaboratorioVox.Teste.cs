@@ -18,7 +18,8 @@ public partial class LaboratorioVox
                 using var tecla=new InputEventKey{Keycode=k,Pressed=true};
                 _Input(tecla);
             }
-            string dir=ProjectSettings.GlobalizePath("res://testes/etapa-24b/");
+            string dir=ProjectSettings.GlobalizePath(Array.IndexOf(OS.GetCmdlineUserArgs(),"--regressao-24d")>=0
+                ?"res://testes/etapa-24d/24b/":"res://testes/etapa-24b/");
             System.IO.Directory.CreateDirectory(dir);
             async System.Threading.Tasks.Task Foto(string nome)
             {

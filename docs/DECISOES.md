@@ -90,3 +90,9 @@ Formato JSON 1 mantido. Gerador 2 inclui a vila e exige FalouComNara. O gerador 
 ## D.1 · planejamento de assets originais
 
 Adotar MagicaVoxel e fontes `.vox` próprias para objetos do ambiente. O terreno mantém sua resolução. A [ficha D.1](etapas/D.1.md) separa estudos, importação, produção, integração e medição. Na 24b foi escolhido um EditorImportPlugin em C# que gera ArrayMesh e usa o mesher existente. Preservar o .vox e seu .import, sem versionar o cache. A primeira versão trata volumes estáticos individuais. Preservar sementes, posições salvas e chaves de coleta na 24f. Se a integração exigir mudança incompatível, definir versão e migração antes da entrega. Este planejamento mantém o formato e o gerador atuais.
+
+## 24d · estados locais e planejamento gráfico
+
+Cada fruto ou erva disponível usa um modelo com sua versão colhida em arquivo irmão de sufixo _Picked. Essa representação preserva o importador de volume único. O laboratório só simula a troca. Ao integrar na 24f, manter a chave de coleta original e ler o estado persistido. Flores, cogumelos e pedras são visuais nesta entrega.
+
+A [D.2](etapas/D.2.md) fica entre 24g e E. O plano não altera o renderizador atual nem fixa uma técnica de sombras, AA ou níveis de detalhe. A seleção deverá comparar resultados e custo com a referência da 24g.
