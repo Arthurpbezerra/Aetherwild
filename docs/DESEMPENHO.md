@@ -617,3 +617,19 @@ Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. [Cena princ
 ## 23 — Partida local
 
 Godot 4.6.1 .NET Debug, RTX 3060 Laptop, Compatibility, 1152 × 768. [Gravação](../jogo/testes/etapa-23/gravar.log) com disparo em 5,01 ms e 155,21 ms totais incluindo confirmação de substituição no teste. [Retomada](../jogo/testes/etapa-23/carregar.log) em outro processo com releitura aquecida do JSON em 0,73 ms e geração do mapa em 349,22 ms. A releitura não mede a inicialização completa. Inspeção das telas da missão, confirmação e inventário. [Formato](../jogo/testes/etapa-23/Formato.log), [gerador](../jogo/testes/etapa-23/Gerador.log) e [arquivo truncado](../jogo/testes/etapa-23/Corrompido.log) rejeitados sem sobrescrita. Regressões de animação, exploração, água e biomas passaram.
+
+## Etapa 24 · povoado
+
+Godot 4.6.1 .NET, Compatibility, RTX 3060 Laptop, 1152×768 sem VSync, semente 42. [Seis cargas](../jogo/testes/etapa-24/inicio.log) de 559 a 1110 ms, planejamento de 1,95 a 18,36 ms. [TesteFluxo](../jogo/testes/etapa-24/fluxo.log) com o terreno da vila em três voltas de 60 s, sem simular Nara e pet. Pico de memória 323 MiB. Dez cruzamentos e 48 instalações por volta, fila final zerada e mesmo hash de retorno.
+
+| Volta | FPS | Média ms | p95 ms | Máx. ms | Quadros acima de 16,67 ms |
+|---|---:|---:|---:|---:|---:|
+| 1 | 188,18 | 5,314 | 7,111 | 32,157 | 4 |
+| 2 | 144,96 | 6,898 | 7,243 | 11,044 | 0 |
+| 3 | 144,95 | 6,899 | 7,290 | 10,441 | 0 |
+
+No pior quadro, 31,898 ms em desenho forçado, sem upload ou GC registrados. O [percurso da cena principal](../jogo/testes/etapa-24/vila.log) mede separadamente 720 passos de física até Nara. Os tempos de física não incluem renderização.
+
+## Fase D.1 · medições previstas para 24g
+
+Repetir o percurso da 24 com a mesma configuração e separar o custo do terreno do teste completo com personagens. Medir antes e depois na mesma rota pela mata, praça e interior, com três execuções de 60 segundos. Registrar média, p95, pior quadro, memória residente e de pico, tempo de carga, chamadas de desenho e instâncias ativas. Conferir descarregamento ao sair e voltar. Aplicar as metas do início deste protocolo. Comparar agrupamento por MultiMesh e níveis de detalhe somente onde o custo justificar.

@@ -145,3 +145,11 @@ Conferir o contato do calcanhar, o apoio da planta e a saída pela ponta. Nas pa
 ## 18b.3 — Corrida
 
 Na vista lateral do laboratório, observar a inclinação do peito, os braços em oposição às pernas e o intervalo com as duas botas fora do chão. Personagens de pernas curtas usam ciclos menores e mais frequentes para acompanhar a mesma velocidade. O modo Transições permite conferir a aceleração e o retorno ao repouso.
+
+## Ambiente · proposta para a [fase D.1](etapas/D.1.md)
+
+Usar o Modelo D como referência de proporção. Na 24a, comparar 8 e 16 voxels por aresta de um bloco para móveis e partir de 8 para vegetação pequena e 16 para decoração. Manter um bloco como unidade do terreno e das paredes. Escolher a menor resolução que preserve a silhueta na câmera de exploração.
+
+- **Cama** com pés, estrutura de madeira, cabeceira, colchão, travesseiro e cobertor de cor legível. Preservar o espaço de três blocos de comprimento e a passagem ao lado.
+- **Arbusto** com galhos, folhagem irregular em poucos tons e frutas contrastantes. Remover só os frutos após a coleta.
+- **Povoado** com materiais coerentes entre fachadas, móveis e detalhes. Manter a identificação da casa de Nara pelo telhado azul.

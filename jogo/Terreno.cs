@@ -15,7 +15,7 @@ public partial class Terreno : Node3D
         new(.10f,.39f,.38f), new(.12f,.48f,.40f), new(.17f,.56f,.40f),
         new(.27f,.63f,.41f), new(.40f,.70f,.42f), new(.56f,.77f,.42f),
         new(.72f,.82f,.47f), new(.86f,.86f,.54f), new(.99f,.90f,.64f), ..Arvore.Cores, ..Floresta.Cores,
-        new(.65f,.53f,.32f),new(.81f,.72f,.48f),new(.83f,.74f,.56f),new(.04f,.53f,.69f), ..TerrenoContinental.Cores];
+        new(.65f,.53f,.32f),new(.81f,.72f,.48f),new(.83f,.74f,.56f),new(.04f,.53f,.69f), ..TerrenoContinental.Cores, ..Povoado.Cores];
     internal bool Historico { get; set; }
     internal TerrenoContinental? Continente { get; private set; }
     private readonly Camera3D camera = new() { Projection=Camera3D.ProjectionType.Orthogonal };
@@ -61,6 +61,7 @@ public partial class Terreno : Node3D
         PrepararInteracao();
         PrepararBolsa();
         PrepararMissao();
+        PrepararVila();
         camada.AddChild(ajuda);
         ajuda.Position = new Vector2(16,14);
         ajuda.AddThemeConstantOverride("outline_size",5);
@@ -72,6 +73,7 @@ public partial class Terreno : Node3D
         else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--gravar-23")>=0) ValidarAmizade();
         else if(Teste23) ValidarRetomada();
+        if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-24")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--retomar-24")>=0) ValidarVila(salva);
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-21")>=0) ValidarBrumelo();
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-19")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-20")>=0) ValidarInteracao();
         if(Continente!=null && Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-nado")>=0) ValidarNado();
@@ -115,8 +117,14 @@ public partial class Terreno : Node3D
         long inicioMapa=Stopwatch.GetTimestamp();
         if(!Mostruario && !Historico) Continente=new(Semente);
         double mapaMs=Stopwatch.GetElapsedTime(inicioMapa).TotalMilliseconds;
-        if(Continente!=null) vegetacao=new Floresta(Semente,continente:Continente);
-        Fluxo=Continente!=null ? new Fluxo(Semente,Cores,vegetacao){Fonte=Continente} : Mostruario ? new Fluxo(Semente,Cores,null,Arvore.Demonstracao(Semente))
+        if(Continente!=null)
+        {
+            var t=Stopwatch.GetTimestamp();
+            vila=new Povoado(Continente,Semente);
+            GD.Print($"Povoado {vila.Nome} praça={vila.Ponto(0,0)} direção={vila.Dx},{vila.Dy} planejamento={Stopwatch.GetElapsedTime(t).TotalMilliseconds:F2} ms");
+        }
+        if(Continente!=null) vegetacao=new Floresta(Semente,continente:Continente){Vila=vila};
+        Fluxo=Continente!=null ? new Fluxo(Semente,Cores,vegetacao){Fonte=vila} : Mostruario ? new Fluxo(Semente,Cores,null,Arvore.Demonstracao(Semente))
             : new Fluxo(Semente,Cores,new Floresta(Semente,true));
         var (x,y)=Continente?.Inicio ?? (75,40);
         Fluxo.Planejar(new V(x+.5f,y+.5f,0),Remover);
@@ -176,6 +184,7 @@ public partial class Terreno : Node3D
     {
         if (Fluxo.Pendentes>0) Fluxo.Processar(Instalar);
         FinalizarGravacao();
+        AtualizarVila((float)delta);
         AtualizarMissao((float)delta);
         AtualizarInteracao((float)delta);
     }
@@ -221,10 +230,11 @@ public partial class Terreno : Node3D
         Fluxo.Planejar(new V(x+.5f,y+.5f,0),Remover);
         Fluxo.Inicializar(Instalar);
         int z=Escalas.Altura-1;
-        if(Continente!=null) z=Continente.Amostrar(x,y).Topo;
+        if(vila!=null) z=vila.Amostrar(x,y).Topo;
         else while (z>0 && !Liquido.Solido(Mundo.Ler(x,y,z))) z--;
         rampa=0;
         Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,z+1));
+        if(vila!=null && !Automatico) Jogador.Morador=Casa;
         SituarBrumelo(x,y);
         yaw=angulo;
         pitch=-.42f;
@@ -321,7 +331,7 @@ public partial class Terreno : Node3D
         if (e is InputEventKey {Pressed:true,Echo:false} k)
         {
             if (k.Keycode==Key.Escape) { salto=false; Capturar(false); }
-            if (k.Keycode==Key.E) Examinar();
+            if (k.Keycode==Key.E && !Conversar()) Examinar();
             if (k.Keycode==Key.F) Coletar();
             if (k.Keycode==Key.G) Oferecer();
             if (k.Keycode==Key.Space) salto=true;

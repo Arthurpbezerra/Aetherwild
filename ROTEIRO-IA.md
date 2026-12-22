@@ -13,10 +13,27 @@ Cada identificador representa uma entrega independente. Abra a ficha da fase e e
 | [B.1 · Refinamento do personagem](docs/etapas/B.1.md) | 11a → 11a.1 → 11a.2 → 11b → 11c → 11d → 11d.1 → 11e → 11e.1 → 11e.2 → 11e.3 |
 | [C · Mundo procedural](docs/etapas/C.md) | 12a → 12b → 13a → 13b → 13c → 14 → 15 → 16a → 16b → 16b.1 → 16b.2 → 16b.3 → 16b.4 → 16c → 17 |
 | [D · Primeira experiência jogável](docs/etapas/D.md) | 18a → 18b → 18b.1 → 18b.2 → 18b.3 → 18c → 18c.1 → 18c.2 → 19 → 20 → 21 → 22 → 23 → 24 |
+| [D.1 · Assets voxel do mundo](docs/etapas/D.1.md) | 24a → 24b → 24c → 24d → 24e → 24f → 24g |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
-## Direção proposta após a fase D
+## Fase D.1 · Assets voxel do mundo
+
+Planejada entre o primeiro povoado e o combate. A [ficha D.1](docs/etapas/D.1.md) delimita os testes de cada entrega. A cama e o arbusto com frutas serão os primeiros exemplos de objetos detalhados em uma grade mais fina que o terreno.
+
+| Etapa | Entrega prevista |
+|---|---|
+| 24a | Direção artística, escala, pivôs, paleta e referências ao lado do Modelo D |
+| 24b | Importação de arquivos `.vox` originais do MagicaVoxel e laboratório permanente pelo F6 |
+| 24c | Móveis modulares para os interiores |
+| 24d | Vegetação, frutas e pedras com variações |
+| 24e | Componentes arquitetônicos, cercas e iluminação |
+| 24f | Integração procedural nas casas, no povoado e na natureza pelo F5 |
+| 24g | Otimização, regressões e validação visual e de desempenho |
+
+A referência inicial é uma biblioteca de 25 a 40 modelos originais. Ajustar a quantidade à utilidade e ao desempenho. A restrição de uso dos arquivos do clone permanece. O fluxo de criação do personagem continua independente.
+
+## Direção proposta após a fase D.1
 
 | Fase | Tema para planejamento |
 |---|---|
@@ -327,7 +344,7 @@ O [Brumelo](jogo/PROJETO.md#21--brumelo) é um quadrúpede original que passeia 
 
 Encontrar o Brumelo, descobrir seu alimento preferido, colher uma fruta em um arbusto com F e oferecê-la com G. O primeiro vínculo consome uma fruta e transforma o mesmo animal em companheiro. Mostrar instruções, conclusão e mudança visual. Permitir coleta anterior ao encontro. Verificar a jornada na cena principal sem teleporte nem criação artificial de itens. [Controles e teste](jogo/PROJETO.md#22--um-amigo-na-floresta).
 
-A etapa 23 mantém o vínculo e o progresso ao salvar. Na 24, propor um primeiro povoado acessível com um NPC ligado à aventura. A missão da 22 continua jogável sem depender do povoado.
+A etapa 23 mantém o vínculo e o progresso ao salvar. Na 24, a estrada liga o início à praça de um povoado gerado pela semente. Quatro moradias e a casa de Nara têm interiores acessíveis. Nara orienta a missão do Brumelo e reconhece o vínculo. A missão da 22 continua jogável sem depender do povoado.
 
 ## 23 — Persistência local
 

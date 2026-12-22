@@ -44,3 +44,11 @@ Brumelo testado na cena principal da semente 42 e em grade controlada. [Instruç
 ## Validação da 23
 
 Criar Lia da Serra com Mago editado e classe Ladino, completar a missão, salvar e reabrir na cena principal. Conferir cada mão, itens, recursos, fonte já colhida, posição, missão e pet. Recusar formato e gerador desconhecidos e JSON truncado, preservando os bytes. [Comandos](../../jogo/PROJETO.md#23--salvar-e-continuar).
+
+## Validação da 24
+
+Seguir a estrada a pé até a praça, cruzar as cinco portas nos dois sentidos e conversar com Nara usando E. Salvar dentro da casa azul e reiniciar. Conferir o reconhecimento do pet também com uma cópia da partida da 23. A conversa é opcional e não consome itens. [Execução e comandos](../../jogo/PROJETO.md#24--primeiro-povoado).
+
+## Continuidade após a 24
+
+A [fase D.1](D.1.md) prevê substituir gradualmente os objetos provisórios por modelos voxel originais. A cama e o arbusto da 24 servem de referência para tamanho, interação e compatibilidade. O autor aprovou a etapa 24 e a integração da fase D na main.

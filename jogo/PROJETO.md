@@ -738,7 +738,7 @@ dotnet build
 & $godot --resolution 1152x768 --log-file "$dir/carregar.log" -- --carregar-23
 $json=Get-Content "$dir/partida.json" -Raw -Encoding utf8
 foreach($caso in 'Gerador','Formato','Corrompido'){
-$alterado=if($caso -eq 'Corrompido'){'{'}else{$json.Replace(('"{0}": 1' -f $caso),('"{0}": 999' -f $caso))}
+$alterado=if($caso -eq 'Corrompido'){'{'}else{$json -replace ('"{0}": [0-9]+' -f $caso),('"{0}": 999' -f $caso)}
 [IO.File]::WriteAllText("$dir/incompativel.json",$alterado)
 & $godot --resolution 1152x768 --log-file "$dir/$caso.log" -- --incompativel-23
 if($LASTEXITCODE){exit 1}
@@ -746,3 +746,26 @@ if($LASTEXITCODE){exit 1}
 ~~~
 
 O primeiro processo completa a missão pelo fluxo de criação e acrescenta uma erva de controle para comparar quantidades. O segundo verifica a restauração na cena principal. Os demais comparam os bytes antes e depois de duas tentativas de gravar sobre o arquivo incompatível.
+
+## 24 · Primeiro povoado
+
+F5 abre a exploração ou retoma a partida. R retorna à clareira. Gire até a seta apontar para cima e siga a estrada até a praça. Na semente 42 são 35 blocos até a praça da Vila Cedro. Entre pela porta aberta sob o telhado azul e olhe para Nara junto ao balcão. E conversa, V facilita a visão interna, P salva. As quatro casas laterais também permitem entrar e sair. Nara orienta conforme a fruta e o vínculo do Brumelo. A conversa não concede nem consome itens.
+
+Gerador 2. Partidas do gerador 1 recebem o povoado ao carregar e uma cópia .v1.bak ao salvar. Posições antigas sobre a área reservada são transferidas para a praça. Para reproduzir os testes na pasta jogo, o modo legado requer a gravação original da etapa 23.
+
+~~~powershell
+$dir="$PWD\testes\etapa-24"
+New-Item -ItemType Directory -Force $dir | Out-Null
+dotnet build
+& $godot --resolution 1152x768 --log-file "$dir/vila.log" -- --validar-24
+& $godot --resolution 1152x768 --log-file "$dir/retorno.log" -- --retomar-24
+& $godot --resolution 1152x768 --log-file "$dir/legado.log" -- --validar-24 --legado-24
+& $godot --resolution 1152x768 --log-file "$dir/volta.log" -- --retomar-24 --legado-24
+& $godot --resolution 1152x768 --log-file "$dir/missao.log" -- --validar-22 --regressao-24
+& $godot --resolution 1152x768 --disable-vsync --log-file "$dir/inicio.log" res://TesteFluxo.tscn -- --continental --vila --inicio
+& $godot --resolution 1152x768 --disable-vsync --log-file "$dir/fluxo.log" res://TesteFluxo.tscn -- --continental --vila
+~~~
+
+## Próxima fase planejada · D.1
+
+A [ficha de assets](../docs/etapas/D.1.md) prevê autoria no MagicaVoxel, importação de arquivos `.vox` originais e laboratório pelo F6 na 24b. A integração na exploração está prevista para 24f. O projeto atual continua com os controles e requisitos da 24. Nenhuma instalação adicional é necessária nesta etapa.

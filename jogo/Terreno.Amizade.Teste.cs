@@ -29,7 +29,8 @@ public partial class Terreno
         }
         try
         {
-            string dir=ProjectSettings.GlobalizePath(Teste23?"res://testes/etapa-23/":"res://testes/etapa-22/");
+            string dir=ProjectSettings.GlobalizePath(Teste23?"res://testes/etapa-23/":
+                Array.IndexOf(OS.GetCmdlineUserArgs(),"--regressao-24")>=0?"res://testes/etapa-24/missao/":"res://testes/etapa-22/");
             System.IO.Directory.CreateDirectory(dir);
             async Task Foto(string nome)
             {

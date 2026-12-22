@@ -18,9 +18,20 @@ public partial class Terreno
     private Partida? AbrirPartida()
     {
         var args=OS.GetCmdlineUserArgs();
-        if(Automatico || Historico || Mostruario || (!Teste23 && args.Any(x=>x.StartsWith("--validar-") || x=="--teste")))
+        if(args.Contains("--validar-24") || args.Contains("--retomar-24"))
+        {
+            arquivoPartida=ProjectSettings.GlobalizePath("res://testes/etapa-24/partida.json");
+            if(args.Contains("--legado-24"))
+            {
+                arquivoPartida=ProjectSettings.GlobalizePath("res://testes/etapa-24/legado.json");
+                if(args.Contains("--validar-24"))
+                    File.Copy(ProjectSettings.GlobalizePath("res://testes/etapa-23/partida.json"),arquivoPartida,true);
+            }
+            else if(args.Contains("--validar-24")) return null;
+        }
+        else if(Automatico || Historico || Mostruario || (!Teste23 && args.Any(x=>x.StartsWith("--validar-") || x=="--teste")))
             return null;
-        arquivoPartida=ProjectSettings.GlobalizePath(Teste23?"res://testes/etapa-23/partida.json":"user://partida.json");
+        else arquivoPartida=ProjectSettings.GlobalizePath(Teste23?"res://testes/etapa-23/partida.json":"user://partida.json");
         if(args.Contains("--incompativel-23"))
             arquivoPartida=ProjectSettings.GlobalizePath("res://testes/etapa-23/incompativel.json");
         if(GetParent()!=GetTree().Root) return null;
@@ -46,16 +57,26 @@ public partial class Terreno
     private void RestaurarPartida(Partida dados)
     {
         var p=dados.Posicao;
+        falouComNara=dados.FalouComNara;
+        V Ajustar(V pos)
+        {
+            if(dados.Gerador!=1 || vila==null) return pos;
+            for(int x=(int)(pos.X-.34f);x<=pos.X+.34f;x++)
+            for(int y=(int)(pos.Y-.34f);y<=pos.Y+.34f;y++)
+                if(vila.Reservado(x,y)) return vila.Ponto(0,0);
+            return pos;
+        }
+        p=Ajustar(p);
         Fluxo.Planejar(p,Remover);
         Fluxo.Inicializar(Instalar);
         try
         {
-            Jogador=new Corpo(Mundo,p);
+            Jogador=new Corpo(Mundo,p){Morador=Casa};
             if(dados.Pet is {} pet)
             {
                 if(animal==null) throw new ArgumentException();
                 // Um pet deixado em região descarregada volta a se reagrupar com o jogador.
-                animal.RestaurarVinculo(V.DistanceSquared(pet,p)<32*32?pet:p);
+                animal.RestaurarVinculo(V.DistanceSquared(pet,p)<32*32?Ajustar(pet):p);
             }
         }
         catch(ArgumentException)
@@ -79,7 +100,7 @@ public partial class Terreno
     private Partida CapturarPartida()=>new(Partida.Versao,Partida.VersaoGerador,partidaId,
         Semente,Jogador.Posicao,yaw,pitch,terceira,NomeJogador,VisualInicial,ClasseInicial,Equipado,
         Bolsa.Quantidade(Recurso.Fruta),Bolsa.Quantidade(Recurso.Erva),Bolsa.Fontes,encontrou,
-        animal is {Amigo:true}?animal.Posicao:null);
+        animal is {Amigo:true}?animal.Posicao:null,falouComNara);
 
     private void AvisoPartida(string texto)
     {

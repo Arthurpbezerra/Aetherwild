@@ -1,0 +1,21 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=11,66 ms
+seed=42 sections=44 faces=67509 mapa=244.733 fill=30.499 vegetacao=55.073 mesh=258.829 upload=48.385 ms
+inicial hash=FB8C0C15994542F03D9F224CC34DF887EC4CBD92453F34C06F8F2506BD54DDED sections=44 faces=67509
+PASS obsoletos=2
+lento volta=1 tick=91 ms=21.516 simulacao=0.078 espera=21.437 forcar=0.000 gc=0.000 upload=0.000 novos=0 ativos=0
+lento volta=1 tick=1207 ms=24.462 simulacao=0.002 espera=24.460 forcar=0.000 gc=0.000 upload=0.000 novos=0 ativos=0
+lento volta=1 tick=1567 ms=23.448 simulacao=0.002 espera=23.446 forcar=0.000 gc=0.000 upload=0.000 novos=0 ativos=0
+lento volta=1 tick=1634 ms=32.157 simulacao=0.010 espera=0.249 forcar=31.898 gc=0.000 upload=0.000 novos=0 ativos=0
+desenhados=11292 forçados=4746
+volta=1 tempo=60005.18 frames=11292 fps=188.18 media=5.314 p95=7.111 p99=7.454 pior=32.157 acima16=4 rss=293482496 pico=338706432
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=59 sections=44 residentes=16 fila=0 fill=259.05 mesh=958.11 upload=117.82 maxUpload=4.91 movimento=298.17 finalX=397.5000 hash=FB8C0C15994542F03D9F224CC34DF887EC4CBD92453F34C06F8F2506BD54DDED
+desenhados=8698 forçados=8698
+volta=2 tempo=60003.03 frames=8698 fps=144.96 media=6.898 p95=7.243 p99=7.653 pior=11.044 acima16=0 rss=292265984 pico=338706432
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=59 sections=44 residentes=16 fila=0 fill=139.92 mesh=948.70 upload=113.29 maxUpload=5.12 movimento=296.19 finalX=397.5000 hash=FB8C0C15994542F03D9F224CC34DF887EC4CBD92453F34C06F8F2506BD54DDED
+desenhados=8698 forçados=8698
+volta=3 tempo=60006.33 frames=8698 fps=144.95 media=6.899 p95=7.290 p99=7.723 pior=10.441 acima16=0 rss=292012032 pico=338706432
+cruzamentos=10 instalados=48 picoFila=4 ativos=2 picoSec=59 sections=44 residentes=16 fila=0 fill=145.27 mesh=971.84 upload=120.75 maxUpload=7.04 movimento=309.69 finalX=397.5000 hash=FB8C0C15994542F03D9F224CC34DF887EC4CBD92453F34C06F8F2506BD54DDED
+PASS fluxo

@@ -2,10 +2,12 @@
 
 A primeira demonstração deve permitir criar uma figura voxel original, caminhar por uma floresta, acompanhar um rio e subir até um ponto de onde se reconhece a paisagem vista no mapa. A escala do personagem, a silhueta das árvores e o curso da água devem ajudar na orientação.
 
-## Dois marcos
+## Marcos
 
 - **Exploração técnica até 17.** Controlar uma figura predefinida e percorrer um recorte contínuo sem emendas ou pausas que prejudiquem o movimento.
 - **Demonstração jogável até 24.** Personalizar a figura, cumprir um objetivo curto no mundo e retomar o progresso após reiniciar.
+
+- **Detalhamento do mundo até 24g, planejado.** Na [fase D.1](etapas/D.1.md), reconhecer uma cama pela estrutura e pelo cobertor e identificar de longe um arbusto com frutas disponíveis. A grade de construção do mundo permanece a mesma.
 
 ## Personalização híbrida
 
@@ -37,3 +39,7 @@ Hoje o jogo gera um continente finito a partir de uma semente inteira. O F5 usa 
 | Quais habilidades e especializações cada classe terá? | Ao definir a mecânica central | Ataques, animações e progressão por classe |
 
 Até haver uma definição, o protótipo considera uma sessão local, mapa finito e terreno sem edição pelo jogador. A edição de blocos em testes serve para verificar a malha. Rede, economia simulada, combate completo e construção livre ficam fora da primeira demonstração.
+
+## Primeiro povoado da etapa 24
+
+Um povoado por mundo próximo à clareira. A semente define a implantação, o nome e variações das casas em torno de uma praça de desenho comum. O ponto de encontro é a casa de telhado azul, onde Nara ajuda a descobrir como conquistar o Brumelo. Outras cidades, comércio e rotinas dos habitantes continuam como possibilidades.

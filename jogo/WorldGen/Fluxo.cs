@@ -54,6 +54,7 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
             foreach(var ((gx,gy,z),id) in floresta.Recorte(a-1,b-1,a+N,b+N))
             {
                 int x=gx-a,y=gy-b;
+                if(fonte is Povoado vila && vila.Reservado(gx,gy)) continue;
                 if(colunas[x+1,y+1].Material(z)!=0 || (uint)z>=Escalas.Altura) continue;
                 recorte[(x,y,z)]=id;
                 if((uint)x<N && (uint)y<N) max=Math.Max(max,z);
@@ -69,6 +70,20 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
                 if(!recorte.TryGetValue((x,y,z),out var antigo) || (Arvore.EhFolha(antigo) && !Arvore.EhFolha(id)))
                     recorte[(x,y,z)]=id;
                 if((uint)x<N && (uint)y<N) max=Math.Max(max,z);
+            }
+        }
+        if(fonte is Povoado povoado)
+        {
+            for(int y=-1;y<=N;y++)
+            for(int x=-1;x<=N;x++)
+            {
+                var blocos=povoado.Blocos(chave.X*N+x,chave.Y*N+y);
+                if(blocos==null) continue;
+                foreach(var (z,id) in blocos)
+                {
+                    recorte[(x,y,z)]=id;
+                    if((uint)x<N && (uint)y<N) max=Math.Max(max,z);
+                }
             }
         }
         double vegetacaoMs=Stopwatch.GetElapsedTime(inicioVegetacao).TotalMilliseconds;

@@ -198,3 +198,15 @@ Terreno.Amizade apresenta a descoberta, oferta e conclusão. Brumelo.Alimentar v
 Exploracao/Partida.cs define o contrato JSON de formato 1 e gerador 1. Alterações incompatíveis no gerador exigem nova versão. A cena principal lê antes de construir o continente, restaura os equipamentos sem Iniciar e carrega a janela da posição salva. Fontes colhidas representam as diferenças persistentes da paisagem. Vetores seguem as coordenadas da simulação, com Z vertical. O pet vinculado retorna sem exigir nova fruta. Um pet distante da janela ativa é reunido ao jogador.
 
 Terreno.Partida.cs copia o estado na thread principal. Uma tarefa sem acesso a nós grava o temporário na mesma pasta, descarrega os dados, relê para validar e renomeia sobre o destino. A cena aguarda a tarefa ao sair normalmente. Não sincroniza processos simultâneos. O identificador da partida distingue retomada e troca de personagem.
+
+## Povoado da etapa 24
+
+WorldGen/Povoado.cs envolve TerrenoContinental como IFonteColunas. Avalia até 16 posições cardeais entre 35 e 47 blocos do início, penalizando água, desnível e distância. A planta em coordenadas locais é construída antes dos trabalhos em paralelo. Cada recorte consulta o mesmo piso e os mesmos blocos estruturais, inclusive no halo. Floresta exclui raízes reservadas e Fluxo preserva as construções ao decorar. O atlas continental não desenha edifícios. Terreno.Vila.cs mantém Nara na cena e verifica distância, direção e linha de visão. O salvamento guarda o encontro, sem serializar a geometria.
+
+## Fase D.1 · arquitetura proposta para assets
+
+O MagicaVoxel será ferramenta de autoria. Na 24b, definir e testar o subconjunto de `.vox` aceito, incluindo paleta, eixos, escala e tratamento de múltiplos volumes. Converter no editor para recursos que o jogo possa carregar sem instalar o modelador. Gerar uma malha compartilhada por variante com faces internas removidas e colisões simples por objeto. Evitar um nó por voxel.
+
+Na 24f, a geração em C# puro deve produzir descritores com identificador estável, variante, posição e orientação. A camada Godot resolverá recursos por catálogo. Determinar o chunk responsável pelo pivô e reservar o volume ocupado nas bordas. Instanciar e descarregar com o chunk. Avaliar MultiMesh por região para objetos repetidos e níveis de detalhe conforme as medições.
+
+Preservar a identidade das fontes de coleta da etapa 20, hoje associadas aos blocos do arbusto. Resolver o alvo de F e E pela mesma chave persistente mesmo ao trocar a malha. Reconstruir os frutos a partir das fontes já colhidas. Validar a colisão na lógica de movimento do jogo e manter os dados de ocupação separados da aparência.

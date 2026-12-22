@@ -1,0 +1,20 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=15,05 ms
+seed=42 sections=44 faces=67509 mapa=260.004 fill=30.772 vegetacao=57.911 mesh=277.224 upload=46.374 ms
+PASS A origem=Chunk { X = 10, Y = 21 } pés=<397,5. 737,5. 60> alturas=33..73 cores=12 molhadas=7969 facesAgua=8440 margens=1572 costa=616 canal2D=768 hash=FB8C0C15994542F03D9F224CC34DF887EC4CBD92453F34C06F8F2506BD54DDED
+caminhada <397,5. 715,5054. 57> alvo=<397,5. 715,5. 57>
+caminhada <397,5. 702,50854. 57> alvo=<397,5. 702,5. 57>
+porta 0,10 em <397,5. 692,5. 57>
+porta -8,-8 em <405,5. 710,5. 57>
+porta -8,8 em <405,5. 694,5. 57>
+porta 8,-8 em <389,5. 710,5. 57>
+porta 8,8 em <389,5. 694,5. 57>
+caminhada <397,5. 689,5117. 57> alvo=<397,5. 689,5. 57>
+seed 0 Vila Aurora <397,5. 702,5. 81>
+seed 1 Vila Cedro <452,5. 717,5. 65>
+seed 2 Pedra Clara <405,5. 788,5. 54>
+seed 42 Vila Cedro <397,5. 702,5. 57>
+seed 73 Vila Aurora <350,5. 737,5. 64>
+PASS cinco interiores, conversa e gravação. 720 passos mediana=0,029 p95=0,084 max=2,499 ms envio=1,71 ms

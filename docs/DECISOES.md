@@ -82,3 +82,11 @@ O autor aprovou a primeira missão e o Brumelo como pet. Para o protótipo, uma 
 ## 23 — Um espaço local
 
 Gravação manual com P ou pelo inventário. O F5 retoma a última partida e a criação F6 permanece independente. A troca de partida pede confirmação e arquivos incompatíveis ficam preservados. Regenerar o continente e aplicar as diferenças evita armazenar chunks e malhas. Não persistir estados transitórios de animação ou movimento.
+
+## Etapa 24 · compatibilidade de mundos
+
+Formato JSON 1 mantido. Gerador 2 inclui a vila e exige FalouComNara. O gerador 1 ainda é aceito com a conversa inicialmente pendente. Ao carregar o mundo anterior, posições na área reservada à nova vila ou estrada são transferidas para a praça para evitar colisões. A migração só grava no salvamento manual. Antes de substituir uma partida de gerador 1, copia o original ao lado do arquivo com sufixo .v1.bak. Geradores desconhecidos continuam protegidos. A missão não depende de conversar com Nara.
+
+## D.1 · planejamento de assets originais
+
+Adotar MagicaVoxel e fontes `.vox` próprias para objetos do ambiente. O terreno mantém sua resolução. A [ficha D.1](etapas/D.1.md) separa estudos, importação, produção, integração e medição. A escolha do importador fica para 24b. Preservar sementes, posições salvas e chaves de coleta na 24f. Se a integração exigir mudança incompatível, definir versão e migração antes da entrega. Este planejamento mantém o formato e o gerador atuais.

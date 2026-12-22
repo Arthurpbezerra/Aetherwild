@@ -23,7 +23,7 @@ public partial class Terreno
         for(int k=15;k>=0;k--)
         {
             var chave=new Chunk(origem.X+k%4,origem.Y+k/4);
-            var r=Fluxo.GerarFonte(chave,0,Semente,Cores,fonte,vegetacao);
+            var r=Fluxo.GerarFonte(chave,0,Semente,Cores,vila,vegetacao);
             foreach(var parte in r.Partes)
             {
                 inversa.Instalar(parte.Chave,parte.Grade);
@@ -34,7 +34,12 @@ public partial class Terreno
             {
                 int gx=chave.X*n+x,gy=chave.Y*n+y;
                 if(!Mundo.Residente(gx,gy)) continue;
-                var c=fonte.Amostrar(gx,gy);
+                var c=vila!.Amostrar(gx,gy);
+                if((uint)x<n && (uint)y<n && vila.Reservado(gx,gy))
+                {
+                    Verificar(Mundo.Ler(gx,gy,c.Topo)==c.Superficie,"Piso da vila");
+                    continue;
+                }
                 if((uint)x<n && (uint)y<n)
                 {
                     int original=(int)fonte.Altura(gx,gy);
