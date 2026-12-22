@@ -1,6 +1,6 @@
 # Fase D.1 — Assets voxel do mundo
 
-**Planejamento.** A etapa 24 foi aprovada. Aguardar pedido explícito para iniciar a 24a. Executar uma etapa por vez. Preservar a exploração da [fase D](D.md), o Modelo D, o mapa e as cenas de teste existentes.
+**24a aprovada com cama de 2 × 3 blocos.** [Pranchas e medidas](../DIRECAO-ARTISTICA.md#24a--escala-do-ambiente). Executar uma etapa por vez. Preservar a exploração da [fase D](D.md), o Modelo D, o mapa e as cenas de teste existentes.
 
 ## Entregas e critérios de aceitação
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | 24a | Definir a [direção artística](../DIRECAO-ARTISTICA.md) do ambiente. Documentar paleta, escala, eixos, pivôs, volumes de colisão e convenções de nomes. | Comparar estudos de cama e arbusto com o personagem de frente, perfil e à distância de jogo. Registrar medidas, espaços de circulação e a escolha visual antes de produzir a coleção. |
 | 24b | Preparar o fluxo MagicaVoxel → arquivo original `.vox` → recurso reutilizável no Godot 4 .NET. Criar um laboratório permanente pelo F6 com seleção, giro, zoom, régua e colisão visível. | Importar um modelo assimétrico de controle. Conferir cores, orientação, dimensões e apoio no piso. Editar, reimportar e reabrir sem duplicação. Rejeitar arquivo truncado ou recurso incompatível com diagnóstico claro. O laboratório permanece aberto até o usuário sair. |
-| 24c | Produzir cama, cadeira, mesa e estante modulares com variantes de acabamento. | No laboratório, conferir altura junto ao personagem, encaixe no piso, espaço ocupado e colisão. A cama precisa caber no espaço da atual. Dormir e sentar ficam fora desta entrega. |
+| 24c | Produzir cama, cadeira, mesa e estante modulares com variantes de acabamento. | No laboratório, conferir altura junto ao personagem, encaixe no piso, espaço ocupado e colisão. Reservar 2 × 3 blocos para a cama e conferir a passagem na casa menor. Dormir e sentar ficam fora desta entrega. |
 | 24d | Produzir arbustos com galhos, folhas e frutas removíveis, ervas, flores, cogumelos e pedras. | Alternar estados disponível e colhido no laboratório. Distinguir a fruta à distância de coleta. Conferir apoio, variações e identificação de cada recurso. |
 | 24e | Produzir portas, janelas, módulos de telhado, cercas, placas e luminárias. | Montar uma fachada de teste. Conferir encaixes, variações de largura das casas, iluminação e passagem do personagem. Preservar as aberturas acessíveis. |
 | 24f | Integrar os conjuntos pelo F5. Variar por semente e contexto, respeitando bioma, relevo, ruas e planta das casas. Retirar a representação provisória de cada objeto substituído. | Testar sementes 0, 1, 2, 42 e 73. Recarregar chunks em ordem diferente e comparar posições e variantes. Na 42, entrar e sair dos cinco interiores, conversar com Nara, colher uma fruta, salvar, reabrir e concluir a missão sem duplicar a coleta. Testar também partida da 24 com pet. |

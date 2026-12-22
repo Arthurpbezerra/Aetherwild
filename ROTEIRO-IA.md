@@ -19,7 +19,7 @@ O primeiro marco é caminhar por terreno provisório em chunks. O segundo é val
 
 ## Fase D.1 · Assets voxel do mundo
 
-Planejada entre o primeiro povoado e o combate. A [ficha D.1](docs/etapas/D.1.md) delimita os testes de cada entrega. A cama e o arbusto com frutas serão os primeiros exemplos de objetos detalhados em uma grade mais fina que o terreno.
+Entre o primeiro povoado e o combate. A [direção visual da 24a](docs/DIRECAO-ARTISTICA.md#24a--escala-do-ambiente) foi aprovada com a cama de 2 × 3 blocos. A [ficha D.1](docs/etapas/D.1.md) delimita os testes de cada entrega. A cama e o arbusto com frutas serão os primeiros exemplos de objetos detalhados em uma grade mais fina que o terreno.
 
 | Etapa | Entrega prevista |
 |---|---|

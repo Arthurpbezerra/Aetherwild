@@ -633,3 +633,7 @@ No pior quadro, 31,898 ms em desenho forçado, sem upload ou GC registrados. O [
 ## Fase D.1 · medições previstas para 24g
 
 Repetir o percurso da 24 com a mesma configuração e separar o custo do terreno do teste completo com personagens. Medir antes e depois na mesma rota pela mata, praça e interior, com três execuções de 60 segundos. Registrar média, p95, pior quadro, memória residente e de pico, tempo de carga, chamadas de desenho e instâncias ativas. Conferir descarregamento ao sair e voltar. Aplicar as metas do início deste protocolo. Comparar agrupamento por MultiMesh e níveis de detalhe somente onde o custo justificar.
+
+## 24a · custo geométrico dos estudos
+
+[Godot 4.6.1 .NET, Compatibility, 1152 × 768](../jogo/testes/etapa-24a/estudo.log). A cama de 2 × 3 a 8 voxels por bloco gerou 1.376 faces expostas e a 16 gerou 5.572 (4,05 vezes). A anterior de 1 × 3 a 16 gerou 3.332. O arbusto a 8 gerou 904 com frutas e 894 sem elas. Contagens do mesher atual nas maquetes, sem inferir FPS do mundo ou custo do importador. O F5 não carrega as maquetes. Regressões de [animação](../jogo/testes/etapa-24a/TesteAnimacao.log) e [exploração](../jogo/testes/etapa-24a/TesteExploracao.log) passaram. Validação de colisões e medições com instâncias no povoado ficam para a integração.

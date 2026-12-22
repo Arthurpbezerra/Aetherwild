@@ -153,3 +153,39 @@ Usar o Modelo D como referência de proporção. Na 24a, comparar 8 e 16 voxels 
 - **Cama** com pés, estrutura de madeira, cabeceira, colchão, travesseiro e cobertor de cor legível. Preservar o espaço de três blocos de comprimento e a passagem ao lado.
 - **Arbusto** com galhos, folhagem irregular em poucos tons e frutas contrastantes. Remover só os frutos após a coleta.
 - **Povoado** com materiais coerentes entre fachadas, móveis e detalhes. Manter a identificação da casa de Nara pelo telhado azul.
+
+## 24a — Escala do ambiente
+
+[Conjunto](../jogo/testes/etapa-24a/conjunto.png) · [Frente](../jogo/testes/etapa-24a/frente.png) · [Perfil](../jogo/testes/etapa-24a/perfil.png) · [Distância de jogo](../jogo/testes/etapa-24a/distancia.png)
+
+O Modelo D de referência tem 25 unidades a 1/11 de bloco, cerca de 2,27 blocos. Usar o mesmo chão e a mesma escala para os três elementos. A distância de observação é 4,6 blocos, alvo a 1,25 e campo vertical de 75°. O cenário isolado permite comparar formas sem alterar o F5.
+
+| Estudo | Grade local X × Y × Z | Voxels por bloco | Largura × profundidade × altura em blocos |
+|---|---|---:|---|
+| Cama simples | 16 × 24 × 10 | 8 | 2 × 3 × 1,25 |
+| Cama bordada | 32 × 48 × 20 | 16 | 2 × 3 × 1,25 |
+| Arbusto, nos dois estados | 16 × 14 × 13 | 8 | 2 × 1,75 × 1,625 |
+
+### Paleta de referência
+
+Cores sRGB antes da iluminação por face e da oclusão. Conservar áreas grandes de cor lisa e concentrar contraste nas partes interativas.
+
+| Material | Cores do escuro ao claro |
+|---|---|
+| Madeira | `#653D31` `#995739` `#C07A46` `#E3A45A` |
+| Lençol e travesseiro | `#DBC3AA` `#FFF0CB` |
+| Colcha e bordado | `#13727B` `#22A5A2` `#5AD1BB` · `#F5B449` `#FFD779` |
+| Folhas | `#215644` `#287349` `#489B51` `#76BD53` `#ABD85C` |
+| Frutas | `#B8314A` `#F75449` `#FF9670` |
+
+### Encaixe e circulação propostos para a produção
+
+- Coordenadas locais em blocos. +X aponta à direita, +Y vai dos pés à cabeceira e +Z sobe. Na vista frontal olha-se para +Y. A conversão para Godot é (X, Z, −Y). Girar em quartos de volta pelo eixo vertical.
+- Pivô no centro da base, no piso. Em coordenadas de borda de célula, usar (8, 12, 0) ou (16, 24, 0) na cama e (8, 7, 0) no arbusto. Ancorar a cama na divisa entre os dois blocos da fileira intermediária e o arbusto no centro da raiz.
+- Cama com colisão proposta de 2 × 3 × 1 blocos. Na menor casa (5 × 6 internos), ampliar para dentro a partir da parede. As duas colunas junto à parede ficam ocupadas e sobram três junto à cama, com o eixo central livre. Estimativa pela planta da 24, a validar no mundo na 24f. Reservar 1,25 de altura visual e deixar uma lateral longa com pelo menos 1 bloco livre. A largura física de 0,68 do jogador deixa 0,32 de folga total em linha reta. Preferir 1,5 para circulação com o pet.
+- Arbusto com núcleo proposto de 1 × 1 × 1,5 e seleção abrangendo a copa inteira. Reservar o volume visual fora de caminhos. Conferir a compatibilidade com os blocos laterais 72 e a fonte 73 antes de alterar colisões na 24f. A fruta compartilha o pivô da planta. Removê-la mantém a chave de coleta e o apoio.
+- Nomear por tipo, material ou espécie e variante de dois dígitos, por exemplo `Bed_Wood_01.vox` e `Bush_Berry_01.vox`. Usar `Fruit` para o grupo removível. Manter o identificador da variante ao trocar de estado. São convenções para a produção futura.
+
+### Recomendação da 24a para avaliação do autor
+
+A [comparação das larguras](../jogo/testes/etapa-24a/largura.png) apresenta a revisão de 1 para 2 blocos com dois travesseiros e o bordado centralizado. Na [comparação das camas](../jogo/testes/etapa-24a/camas.png), preferir 16 voxels por bloco para o móvel principal. O relevo do travesseiro, a barra e o losango dourado continuam visíveis na vista de exploração. A versão de 8 mantém a leitura geral e custa menos faces. Para o [arbusto](../jogo/testes/etapa-24a/coleta.png), manter 8. O vermelho destaca os cachos contra a folhagem em degraus, e retirar as frutas preserva a forma da planta. O autor aprovou a 24a com a cama de 2 × 3 blocos.

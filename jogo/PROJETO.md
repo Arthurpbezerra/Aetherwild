@@ -766,6 +766,12 @@ dotnet build
 & $godot --resolution 1152x768 --disable-vsync --log-file "$dir/fluxo.log" res://TesteFluxo.tscn -- --continental --vila
 ~~~
 
-## Próxima fase planejada · D.1
+## Fase D.1 · estudos de ambiente
 
 A [ficha de assets](../docs/etapas/D.1.md) prevê autoria no MagicaVoxel, importação de arquivos `.vox` originais e laboratório pelo F6 na 24b. A integração na exploração está prevista para 24f. O projeto atual continua com os controles e requisitos da 24. Nenhuma instalação adicional é necessária nesta etapa.
+
+### 24a · Comparação de escala
+
+Abrir [conjunto](testes/etapa-24a/conjunto.png), [frente](testes/etapa-24a/frente.png), [perfil](testes/etapa-24a/perfil.png), [distância](testes/etapa-24a/distancia.png), [larguras](testes/etapa-24a/largura.png), [resoluções](testes/etapa-24a/camas.png) e [coleta](testes/etapa-24a/coleta.png). Para reproduzir, na pasta jogo após compilar, executar `& $godot --resolution 1152x768 res://Estudo24a.tscn`. A cena gera sete PNGs e encerra. As imagens ficam disponíveis em testes/etapa-24a.
+
+As grades de 8 e 16 voxels por bloco pertencem somente ao estudo. F5 mantém o mundo da etapa 24. A [direção artística](../docs/DIRECAO-ARTISTICA.md#24a--escala-do-ambiente) registra dimensões, pivôs e folgas propostas.
