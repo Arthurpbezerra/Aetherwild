@@ -1,6 +1,7 @@
 [remap]
 
 importer="aetherwild.vox"
+importer_version=1
 type="ArrayMesh"
 uid="uid://c3sqgm3liv3pk"
 path="res://.godot/imported/Herb_Sprig_02_Picked.vox-0a3d3fcbdfe0b5df1302282fdf300e64.res"

@@ -241,7 +241,7 @@ public partial class Fachada : Node3D
         SetPhysicsProcess(false);
         try
         {
-            const string pasta="res://testes/etapa-24e/";
+            string pasta=LaboratorioVox.PastaTeste("res://testes/etapa-24e/");
             System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath(pasta));
             async Task<double> Foto(string nome)
             {

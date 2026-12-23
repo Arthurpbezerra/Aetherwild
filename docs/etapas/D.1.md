@@ -1,6 +1,6 @@
 # Fase D.1 — Assets voxel do mundo
 
-**24a aprovada com cama de 2 × 3 blocos. 24b aprovada. 24c aprovada. 24d aprovada. 24e aprovada.** [Pranchas e medidas](../DIRECAO-ARTISTICA.md#24a--escala-do-ambiente). Executar uma etapa por vez. Preservar a exploração da [fase D](D.md), o Modelo D, o mapa e as cenas de teste existentes.
+**24a aprovada com cama de 2 × 3 blocos. 24b aprovada. 24c aprovada. 24d aprovada. 24e aprovada. 24f aprovada.** [Pranchas e medidas](../DIRECAO-ARTISTICA.md#24a--escala-do-ambiente). Executar uma etapa por vez. Preservar a exploração da [fase D](D.md), o Modelo D, o mapa e as cenas de teste existentes.
 
 ## Entregas e critérios de aceitação
 
@@ -42,4 +42,10 @@ Na [cena principal](../../jogo/PROJETO.md#24f--mundo-procedural), regenerar 16 c
 
 Na 42, o teste atravessou as cinco entradas nos dois sentidos, conversou com Nara e recuperou a posição interior e o diálogo em outro processo. A porta de Nara abre para dentro para liberar a rua transversal. Em partida separada, a [coleta](../../jogo/testes/etapa-24f/coleta.log) persistiu com o visual colhido, a segunda tentativa foi bloqueada e a [missão](../../jogo/testes/etapa-24f/concluir.log) terminou com Brumelo seguindo o jogador. A cópia da partida da 24 manteve pet e inventário antes e depois da migração. Backup idêntico ao original por SHA-256.
 
-Capturas de interiores, fachada e missão inspecionadas. Regressões de animação, exploração, água e continentes passaram. A comparação de desempenho da 24g permanece pendente.
+Capturas de interiores, fachada e missão inspecionadas. Regressões de animação, exploração, água e continentes passaram. A comparação com a etapa 24 está na 24g.
+
+## Validação da 24g
+
+- F6 em LaboratorioVox.tscn. Conferidas as superfícies dos [38 arquivos](../../jogo/testes/etapa-24g/laboratorio.log) e as regressões de [importação](../../jogo/testes/etapa-24g/24b.log), [mobília e passagem](../../jogo/testes/etapa-24g/24c.log), [natureza e coleta](../../jogo/testes/etapa-24g/24d.log) e [fachadas](../../jogo/testes/etapa-24g/24e.log). As três larguras permitiram ida e volta.
+- F5 em Terreno.tscn. [Cinco sementes](../../jogo/testes/etapa-24g/vila.log), 16 chunks por semente gerados nas duas ordens, sem diferença de variante ou pivô. Na 42, entrada e saída das cinco casas, conversa, gravação, retomada, coleta única, missão e partida antiga com pet passaram. Mantida a grade simples de colisão. A física de 720 passos registrou mediana de 0,078 ms, p95 de 0,359 ms e máximo de 11,683 ms.
+- Capturas abertas para revisão da mata, da vila, do interior e do laboratório. Conferidas as instâncias por recurso e a propriedade dos pivôs nas emendas. [Resultados e limitações](../DESEMPENHO.md#24g--assets-no-mundo).

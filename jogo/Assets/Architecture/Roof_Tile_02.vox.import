@@ -1,6 +1,7 @@
 [remap]
 
 importer="aetherwild.vox"
+importer_version=1
 type="ArrayMesh"
 uid="uid://opet05gkmcvy"
 path="res://.godot/imported/Roof_Tile_02.vox-c81b0cff1fbc04e0f4dbe7d4e2f0870e.res"

@@ -1,6 +1,7 @@
 [remap]
 
 importer="aetherwild.vox"
+importer_version=1
 type="ArrayMesh"
 uid="uid://d05m5soatk0yp"
 path="res://.godot/imported/Fence_Oak_01.vox-841a618f1c93109694c3de18ee144655.res"

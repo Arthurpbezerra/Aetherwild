@@ -8,7 +8,7 @@ public partial class LaboratorioVox
     {
         try
         {
-            string dir=ProjectSettings.GlobalizePath("res://testes/etapa-24e/catalogo/");
+            string dir=ProjectSettings.GlobalizePath(PastaTeste("res://testes/etapa-24e/catalogo/"));
             System.IO.Directory.CreateDirectory(dir);
             int total=0;
             foreach(string nome in caminhos.Where(p=>p.StartsWith("res://Assets/Architecture/",StringComparison.Ordinal)))

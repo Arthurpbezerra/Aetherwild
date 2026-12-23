@@ -10,7 +10,8 @@ internal static class MalhaVox
     {
         if(escala is not (8 or 16)) throw new InvalidDataException("Escolha 8 ou 16 voxels por bloco.");
         var g=modelo.Grade;
-        var m=Mesher.Build(g,modelo.Cores);
+        var original=Mesher.Build(g,modelo.Cores);
+        var m=CompactadorVox.Compactar(original);
         var origem=new V(g.Width*.5f,g.Depth*.5f,0);
         float piso=float.MaxValue;
         foreach(var v in m.Vertices) piso=System.Math.Min(piso,v.Position.Z);
@@ -27,6 +28,7 @@ internal static class MalhaVox
         recurso.SetMeta("escala",escala);
         recurso.SetMeta("ocupados",modelo.Quantidade);
         recurso.SetMeta("faces",m.Faces);
+        recurso.SetMeta("faces_originais",original.Faces);
         return recurso;
     }
 }

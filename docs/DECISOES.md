@@ -100,3 +100,7 @@ A [D.2](etapas/D.2.md) fica entre 24g e E. O plano não altera o renderizador at
 ## 24f · Ocupação e compatibilidade
 
 O gerador passa a 3 porque a mobília e a arquitetura mudam o espaço acessível. O formato continua 1. Preservar as coordenadas lógicas das fontes de coleta e derivar a variante colhida da bolsa evita gravar instâncias visuais. Ao carregar o gerador 2, deslocar para a praça se a posição ficar obstruída. Manter a regra da área reservada para o gerador 1. No primeiro salvamento sobre uma versão anterior, copiar o original com identificador único e extensão .v1.bak ou .v2.bak.
+
+## 24g · Compactação na importação
+
+Processar os arquivos no editor e compartilhar as malhas resultantes entre MultiMesh por chunk. O formato de importação passa de 0 a 1 para invalidar o cache antigo. Preservar os volumes de colisão simplificados, as posições dos recursos coletáveis, o formato 1 da partida e o gerador 3. Manter o mesmo alcance de visão e iluminação durante a comparação.

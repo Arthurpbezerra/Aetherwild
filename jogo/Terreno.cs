@@ -69,6 +69,7 @@ public partial class Terreno : Node3D
         Reiniciar();
         if(salva!=null) RestaurarPartida(salva);
         Mostrar(-1);
+        if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-24g")>=0) PerfilVila();
         if(erroPartida!=null) AvisoPartida(erroPartida+" Arquivo preservado.");
         else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--gravar-23")>=0) ValidarAmizade();
@@ -148,6 +149,7 @@ public partial class Terreno : Node3D
         }
     }
 
+    private double envioObjetosMs,maiorEnvioObjetosMs;
     private void Instalar(Resultado resultado)
     {
         long t=Stopwatch.GetTimestamp();
@@ -172,7 +174,14 @@ public partial class Terreno : Node3D
             AddChild(node);
             Faces+=m.Faces+l.Faces;
         }
-        if(vila!=null) InstalarObjetos(resultado.Chave,resultado.Modelos);
+        if(vila!=null)
+        {
+            long inicioObjetos=Stopwatch.GetTimestamp();
+            InstalarObjetos(resultado.Chave,resultado.Modelos);
+            double custo=Stopwatch.GetElapsedTime(inicioObjetos).TotalMilliseconds;
+            envioObjetosMs+=custo;
+            maiorEnvioObjetosMs=Math.Max(maiorEnvioObjetosMs,custo);
+        }
         Instalados++;
         DadosMs+=resultado.DadosMs;
         VegetacaoMs+=resultado.VegetacaoMs;

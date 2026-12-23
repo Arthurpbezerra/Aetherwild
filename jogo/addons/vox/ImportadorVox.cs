@@ -11,6 +11,7 @@ public partial class ImportadorVox : EditorImportPlugin
     public override string[] _GetRecognizedExtensions()=>["vox"];
     public override string _GetSaveExtension()=>"res";
     public override string _GetResourceType()=>"ArrayMesh";
+    public override int _GetFormatVersion()=>1;
     public override float _GetPriority()=>1;
     public override int _GetImportOrder()=>0;
     public override int _GetPresetCount()=>1;

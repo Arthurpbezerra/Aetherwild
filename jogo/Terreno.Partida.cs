@@ -15,6 +15,8 @@ public partial class Terreno
     private ulong ate;
     private static bool Teste23=>OS.GetCmdlineUserArgs().Any(x=>x is "--gravar-23" or "--carregar-23" or "--incompativel-23");
 
+    private static string Pasta24f=>OS.GetCmdlineUserArgs().Contains("--24g")
+        ?"res://testes/etapa-24g/regressao/":"res://testes/etapa-24f/";
     private static bool Ensaio24f=>OS.GetCmdlineUserArgs().Contains("--24f");
     private static bool Continuar24f=>OS.GetCmdlineUserArgs().Contains("--continuar-24f");
 
@@ -23,7 +25,7 @@ public partial class Terreno
         var args=OS.GetCmdlineUserArgs();
         if(Ensaio24f)
         {
-            string pasta=ProjectSettings.GlobalizePath("res://testes/etapa-24f/");
+            string pasta=ProjectSettings.GlobalizePath(Pasta24f);
             Directory.CreateDirectory(pasta);
             bool pet=args.Contains("--legado-24");
             arquivoPartida=pasta+(pet?"pet":args.Contains("--validar-22")?"coleta":"vila")+".json";

@@ -1,6 +1,7 @@
 [remap]
 
 importer="aetherwild.vox"
+importer_version=1
 type="ArrayMesh"
 uid="uid://c41d1np8248ua"
 path="res://.godot/imported/Bush_Berry_01.vox-897efd6ea3ca1aece717476bf014d22c.res"

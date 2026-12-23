@@ -207,7 +207,7 @@ WorldGen/Povoado.cs envolve TerrenoContinental como IFonteColunas. Avalia até 1
 
 O MagicaVoxel será ferramenta de autoria. A 24b define o subconjunto de `.vox` aceito abaixo. Converter no editor para recursos que o jogo possa carregar sem instalar o modelador. Gerar uma malha compartilhada por variante com faces internas removidas e colisões simples por objeto. Evitar um nó por voxel.
 
-Na 24f, Povoado e Floresta produzem ObjetoVox em C# puro. O chunk do pivô recebe tipo, variante, posição, giro e escala. Fluxo separa a malha do terreno da grade lógica de colisão e seleção. Terreno.Modelos resolve os arquivos VOX e agrupa por modelo em MultiMesh por chunk. Descarregar o chunk libera o lote e suas luzes. A coleta reconstrói o lote afetado usando as fontes registradas na bolsa.
+Na 24f, Povoado e Floresta produzem ObjetoVox em C# puro. O chunk do pivô recebe tipo, variante, posição, giro e escala. Fluxo separa a malha do terreno da grade lógica de colisão e seleção. Terreno.Modelos resolve os arquivos VOX e agrupa por modelo em MultiMesh por chunk. Descarregar o chunk libera o lote e suas luzes. Na 24g, a coleta atualiza apenas os grupos da variante afetada no chunk da planta. O descarregamento libera os MultiMesh locais e mantém as malhas compartilhadas no catálogo da cena.
 
 Preservar a identidade das fontes de coleta da etapa 20, hoje associadas aos blocos do arbusto. Resolver o alvo de F e E pela mesma chave persistente mesmo ao trocar a malha. Reconstruir os frutos a partir das fontes já colhidas. Validar a colisão na lógica de movimento do jogo e manter os dados de ocupação separados da aparência.
 
@@ -233,3 +233,7 @@ Separar parâmetros gráficos por dispositivo da semente e do progresso da parti
 [Fachada.cs](../jogo/Fachada.cs) monta uma parede e piso de teste com Grade e Mesher. As peças usam recursos ArrayMesh reutilizados por caminho. Cada lado recebe uma série de telhas que sobe um bloco por passo, em duas fileiras de profundidade. O centro recebe a cumeeira. As folhas de porta abertas ficam fora dos três blocos centrais. A parede de teste alimenta Corpo numa grade local e o teste compara o vão com os limites transformados dos módulos. O catálogo exibe as caixas individuais. O movimento na fachada é restrito ao trajeto central.
 
 O material local recebe iluminação ambiente, direcional e três OmniLight3D. Ao acender, a lanterna recupera as cores de vértice originais e a luz pontual ilumina os objetos próximos. O material importado compartilhado permanece intacto. A cena não altera WorldGen, Terreno.tscn ou a partida.
+
+## 24g · Geometria importada
+
+O importador VOX v1 usa CompactadorVox depois do Mesher e antes de aplicar escala e pivô. Agrupa retângulos coplanares somente se a normal e a cor iluminada forem idênticas nos quatro vértices de cada face. Mantém a diagonal e os quatro tons em faces com oclusão variável. O recurso informa faces_originais e faces. A grade lógica permanece independente dos triângulos do modelo. A verificação no laboratório reexpande cada retângulo, compara a cobertura e as cores com a origem e confere o total de índices do recurso importado.

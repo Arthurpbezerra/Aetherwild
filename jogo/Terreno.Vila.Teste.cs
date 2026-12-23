@@ -22,7 +22,7 @@ public partial class Terreno
         void Tocar(Key k) {Tecla(k,true);Tecla(k,false);}
         try
         {
-            string dir=ProjectSettings.GlobalizePath(Ensaio24f?"res://testes/etapa-24f/":"res://testes/etapa-24/");
+            string dir=ProjectSettings.GlobalizePath(Ensaio24f?Pasta24f:"res://testes/etapa-24/");
             bool legado=Array.IndexOf(OS.GetCmdlineUserArgs(),"--legado-24")>=0;
             if(legado)
             {

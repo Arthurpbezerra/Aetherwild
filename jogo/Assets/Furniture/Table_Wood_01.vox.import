@@ -1,6 +1,7 @@
 [remap]
 
 importer="aetherwild.vox"
+importer_version=1
 type="ArrayMesh"
 uid="uid://cvf4hrjlmulgu"
 path="res://.godot/imported/Table_Wood_01.vox-0fd1ba434668660d5941bf59e35cdb3b.res"

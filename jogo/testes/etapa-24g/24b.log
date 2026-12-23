@@ -1,0 +1,10 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Barco: 28 × 12 × 25 voxels     /     16 por bloco     /     1387 ocupados     /     718 faces Volume visível    1,75 × 0,75 × 1,563 blocos     ·     largura × profundidade × altura
+Conversão em memória x30 mediana=17,659 ms p95=37,072 ms
+Recusado: MAIN inválido ou arquivo truncado.
+Recusado: Versão VOX 42 incompatível.
+Recusado: Voxel 1 fora do volume, duplicado ou de cor zero.
+Recusado: Esperado um único SIZE de 12 bytes.
+PASS importação, orientação, cor, apoio, seleção, zoom, giro, régua, colisão e atualização

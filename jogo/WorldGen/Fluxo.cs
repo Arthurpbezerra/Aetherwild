@@ -95,14 +95,14 @@ internal sealed class Fluxo(int seed,Vector3[] cores,Floresta? floresta=null,par
             modelos.AddRange(plantaVila.Modelos(chave));
             floresta?.Detalhar(chave,colunas,recorte,modelos);
             // Eliminar braços provisórios também no halo. Pedra ocupa só a base.
-            foreach(var (x,y,z) in new List<(int,int,int)>(recorte.Keys))
+            // No .NET 8, Remove não invalida o enumerador do Dictionary.
+            foreach(var ((x,y,z),id) in recorte)
             {
-                byte id=recorte[(x,y,z)];
                 if(id is 69 or 72 && recorte.GetValueOrDefault((x,y,z+1))!=(id==69?70:73))
                     recorte.Remove((x,y,z));
             }
-            foreach(var (x,y,z) in new List<(int,int,int)>(recorte.Keys))
-                if(recorte[(x,y,z)]==70)recorte.Remove((x,y,z));
+            foreach(var (pos,id) in recorte)
+                if(id==70)recorte.Remove(pos);
         }
         bool visual=fonte is Povoado;
         static bool Proxy(byte id)=>id is >=69 and <=73 or 112;

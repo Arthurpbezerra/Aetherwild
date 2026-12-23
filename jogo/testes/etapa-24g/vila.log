@@ -1,0 +1,25 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=70,58 ms
+seed=42 sections=44 faces=64329 mapa=733.090 fill=85.383 vegetacao=186.258 mesh=784.765 upload=235.593 ms
+PASS A origem=Chunk { X = 10, Y = 21 } pés=<397,5. 737,5. 60> alturas=33..73 cores=12 molhadas=7969 facesAgua=8444 margens=1572 costa=616 canal2D=768 hash=C4B6743E2DCC91D3ACC0483308E31AAC958F64675450841E72B5E5F9EC97E465
+caminhada <397,5. 715,5054. 57> alvo=<397,5. 715,5. 57>
+caminhada <397,5. 702,50854. 57> alvo=<397,5. 702,5. 57>
+porta 0,10 em <397,5. 692,5. 57>
+porta -8,-8 em <405,5. 710,5. 57>
+porta -8,8 em <405,5. 694,5. 57>
+porta 8,-8 em <389,5. 710,5. 57>
+porta 8,8 em <389,5. 694,5. 57>
+caminhada <397,5. 689,5032. 57> alvo=<397,5. 689,5. 57>
+PASS seed 0 16 chunks nas duas ordens, 657 objetos, 5 entradas
+seed 0 Vila Aurora <397,5. 702,5. 81>
+PASS seed 1 16 chunks nas duas ordens, 819 objetos, 5 entradas
+seed 1 Vila Cedro <452,5. 717,5. 65>
+PASS seed 2 16 chunks nas duas ordens, 702 objetos, 5 entradas
+seed 2 Pedra Clara <405,5. 788,5. 54>
+PASS seed 42 16 chunks nas duas ordens, 498 objetos, 5 entradas
+seed 42 Vila Cedro <397,5. 702,5. 57>
+PASS seed 73 16 chunks nas duas ordens, 735 objetos, 5 entradas
+seed 73 Vila Aurora <350,5. 737,5. 64>
+PASS cinco interiores, conversa e gravação. 720 passos mediana=0,078 p95=0,359 max=11,683 ms envio=11,10 ms

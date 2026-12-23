@@ -12,7 +12,7 @@ public partial class LaboratorioVox
     {
         try
         {
-            string dir=ProjectSettings.GlobalizePath("res://testes/etapa-24d/");
+            string dir=ProjectSettings.GlobalizePath(PastaTeste("res://testes/etapa-24d/"));
             System.IO.Directory.CreateDirectory(dir);
             void Tecla(Key k)
             {

@@ -7,8 +7,37 @@ using System.Linq;
 
 public partial class Terreno
 {
+    partial void MedirObjetos(ref double total,ref double maximo,bool reiniciar)
+    {
+        if(reiniciar)maiorEnvioObjetosMs=0;
+        total=envioObjetosMs;
+        maximo=maiorEnvioObjetosMs;
+    }
+
+    partial void ConferirLotes(ref int quantidade,ref int grupos)
+    {
+        var itens=lotes.Values.SelectMany(x=>x.Itens).ToArray();
+        quantidade=itens.Length;
+        grupos=0;
+        foreach(var lote in lotes.Values)
+        {
+            var esperados=lote.Itens.GroupBy(Arquivo).ToDictionary(g=>modelosVox[g.Key],g=>g.Count());
+            foreach(var grupo in lote.No.GetChildren().OfType<MultiMeshInstance3D>())
+            {
+                grupos++;
+                Verificar(esperados.Remove((ArrayMesh)grupo.Multimesh.Mesh,out int n) &&
+                    n==grupo.Multimesh.InstanceCount,"Instâncias duplicadas ou ausentes");
+            }
+            Verificar(esperados.Count==0,"Grupo ausente");
+        }
+        Verificar(lotes.Count==Fluxo.Residentes && itens.Distinct().Count()==quantidade &&
+            lotes.All(par=>par.Value.Itens.All(i=>i.Dono==par.Key)),"Lotes ou emendas");
+    }
+
     private void ConferirColheita()
     {
+        int n=0,grupos=0;
+        ConferirLotes(ref n,ref grupos);
         var fonte=Bolsa.Fontes.Single(x=>x.Tipo==Recurso.Fruta);
         var lote=lotes[new Chunk(fonte.X/Escalas.Secao,fonte.Y/Escalas.Secao)];
         var alvo=lote.Itens.Single(item=>OrigemColeta(item)==fonte);

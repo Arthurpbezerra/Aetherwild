@@ -836,3 +836,20 @@ Para repetir a validação, execute a cena principal em processos sucessivos com
 -- --24f --retomar-24 --legado-24
 -- --24f --retomar-24 --legado-24 --continuar-24f
 ```
+
+### 24g · Desempenho dos assets
+
+Compile a solução .NET e abra o projeto no editor para atualizar o cache do importador VOX v1. Se o laboratório indicar uma versão antiga, selecione os arquivos .vox em Assets e use Reimportar. No F5, siga a indicação até o povoado. Para inspecionar as peças, abra LaboratorioVox.tscn e use F6. A contagem de faces agora reflete a malha compactada.
+
+Para reproduzir na pasta jogo com $godot apontando para o executável .NET, execute uma linha de cada vez. O teste da cena principal usa a semente 42 sem ler a partida pessoal. As séries longas levam cerca de três minutos cada. O controle compara dez segundos normais com dez segundos de desenho forçado em repouso. O modo rápido gera capturas e serve somente para conferência funcional.
+
+```powershell
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --controle-24g
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --rapido
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g
+& $godot --resolution 1152x768 --disable-vsync res://TesteFluxo.tscn -- --continental --vila --24g --inicio
+& $godot --resolution 1152x768 --disable-vsync res://TesteFluxo.tscn -- --continental --vila --24g
+& $godot --resolution 1152x768 res://LaboratorioVox.tscn -- --validar-24g
+```
+
+Use também --24g junto dos argumentos das regressões 24b a 24f para manter as capturas e partidas em testes/etapa-24g. Para reproduzir a referência original, use uma cópia isolada do commit 17fe436 com Terreno.Perfil.cs e a chamada a PerfilVila em Terreno._Ready após Mostrar(-1). O método parcial de contagem é omitido quando o catálogo ainda não existe.

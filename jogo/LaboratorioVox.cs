@@ -35,7 +35,8 @@ public partial class LaboratorioVox : Node3D
         AddChild(figura.Raiz);
         Interface();
         AtualizarLista();
-        if(OS.GetCmdlineUserArgs().Contains("--validar-24b")) Testar();
+        if(OS.GetCmdlineUserArgs().Contains("--validar-24g")) TestarCompactacao();
+        else if(OS.GetCmdlineUserArgs().Contains("--validar-24b")) Testar();
         else if(OS.GetCmdlineUserArgs().Contains("--validar-24c")) TestarMoveis();
         else if(OS.GetCmdlineUserArgs().Contains("--validar-24d")) TestarNatureza();
         else if(OS.GetCmdlineUserArgs().Contains("--validar-24e")) TestarArquitetura();
