@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://cejkx76sfcpht"
+path="res://.godot/imported/Bookshelf_Wood_01.vox-e766e0f17a5c8c4851a45396b335d728.res"
+
+[deps]
+
+source_file="res://Assets/Furniture/Bookshelf_Wood_01.vox"
+dest_files=["res://.godot/imported/Bookshelf_Wood_01.vox-e766e0f17a5c8c4851a45396b335d728.res"]
+
+[params]
+
+voxels_por_bloco=16

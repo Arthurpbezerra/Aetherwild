@@ -751,7 +751,7 @@ O primeiro processo completa a missão pelo fluxo de criação e acrescenta uma 
 
 F5 abre a exploração ou retoma a partida. R retorna à clareira. Gire até a seta apontar para cima e siga a estrada até a praça. Na semente 42 são 35 blocos até a praça da Vila Cedro. Entre pela porta aberta sob o telhado azul e olhe para Nara junto ao balcão. E conversa, V facilita a visão interna, P salva. As quatro casas laterais também permitem entrar e sair. Nara orienta conforme a fruta e o vínculo do Brumelo. A conversa não concede nem consome itens.
 
-Gerador 2. Partidas do gerador 1 recebem o povoado ao carregar e uma cópia .v1.bak ao salvar. Posições antigas sobre a área reservada são transferidas para a praça. Para reproduzir os testes na pasta jogo, o modo legado requer a gravação original da etapa 23.
+Na etapa 24, gerador 2. Partidas do gerador 1 recebem o povoado ao carregar e uma cópia .v1.bak ao salvar. Posições antigas sobre a área reservada são transferidas para a praça. Para reproduzir os testes na pasta jogo, o modo legado requer a gravação original da etapa 23.
 
 ~~~powershell
 $dir="$PWD\testes\etapa-24"
@@ -766,6 +766,90 @@ dotnet build
 & $godot --resolution 1152x768 --disable-vsync --log-file "$dir/fluxo.log" res://TesteFluxo.tscn -- --continental --vila
 ~~~
 
-## Próxima fase planejada · D.1
+## Fase D.1 · estudos de ambiente
 
-A [ficha de assets](../docs/etapas/D.1.md) prevê autoria no MagicaVoxel, importação de arquivos `.vox` originais e laboratório pelo F6 na 24b. A integração na exploração está prevista para 24f. O projeto atual continua com os controles e requisitos da 24. Nenhuma instalação adicional é necessária nesta etapa.
+A [ficha de assets](../docs/etapas/D.1.md) inclui o importador de arquivos `.vox` originais e o laboratório da 24b. A integração pelo F5 está ativa desde a 24f. O projeto atual continua com os controles e requisitos da 24. Nenhuma instalação adicional é necessária nesta etapa.
+
+### 24a · Comparação de escala
+
+Abrir [conjunto](testes/etapa-24a/conjunto.png), [frente](testes/etapa-24a/frente.png), [perfil](testes/etapa-24a/perfil.png), [distância](testes/etapa-24a/distancia.png), [larguras](testes/etapa-24a/largura.png), [resoluções](testes/etapa-24a/camas.png) e [coleta](testes/etapa-24a/coleta.png). Para reproduzir, na pasta jogo após compilar, executar `& $godot --resolution 1152x768 res://Estudo24a.tscn`. A cena gera sete PNGs e encerra. As imagens ficam disponíveis em testes/etapa-24a.
+
+As grades de 8 e 16 voxels por bloco pertencem somente ao estudo. F5 mantém o mundo da etapa 24. A [direção artística](../docs/DIRECAO-ARTISTICA.md#24a--escala-do-ambiente) registra dimensões, pivôs e folgas propostas.
+
+### 24b · Laboratório voxel
+
+1. Compile o projeto .NET. Em uma cópia nova, execute `dotnet build` na pasta jogo antes de abrir o editor. Se já estava aberto sem a DLL, reabra e confira **Projeto → Configurações do projeto → Plugins → Aetherwild VOX**.
+2. Abra [LaboratorioVox.tscn](LaboratorioVox.tscn) e pressione **F6**. A cena fica aberta. F5 continua abrindo a exploração.
+3. Escolha o barco ou foguete na lista ou use ← →. Arraste com o botão esquerdo para girar, use a roda para zoom e Espaço para enquadrar. G alterna a grade de um bloco e a régua verde com oito divisões. C mostra a caixa de colisão dourada do laboratório.
+4. Para testar arte própria, salve um volume estático do MagicaVoxel em `res://Assets/` ou subpasta. Volte ao editor, selecione o arquivo, ajuste **Voxels por bloco** para 8 ou 16 no painel de importação e clique em **Reimportar**. Após a importação, pressione R no laboratório para reler o catálogo e o recurso. R não executa o importador. Em caso de erro, confira o painel Saída e a [lista de limites](../docs/ARQUITETURA.md#24b--importação-vox).
+5. Para reutilizar a malha, carregue o caminho original, por exemplo `GD.Load<ArrayMesh>("res://Assets/Controles/Barco.vox")`. Versione o arquivo .vox e seu .import. O cache .godot fica local.
+
+Os dois modelos de controle foram criados em código para verificar o formato. A execução normal não requer o MagicaVoxel. Para repetir a validação automática com os controles originais, use os comandos abaixo na pasta jogo. Somente o modo de teste encerra a cena após as verificações.
+
+~~~powershell
+dotnet build
+& $godot --headless --import
+& $godot --resolution 1152x768 res://LaboratorioVox.tscn -- --validar-24b
+~~~
+
+### 24c · Mobília
+
+Abra [LaboratorioVox.tscn](LaboratorioVox.tscn) com F6. Selecione Furniture/Bed_Wood_01.vox para ver a cama turquesa. Use ← → ou o menu para selecionar as peças de [Furniture](Assets/Furniture/). D mostra o Modelo D na mesma escala. C mostra a caixa de colisão proposta, G a régua. A altura indicada na tela é a da malha, incluindo a cabeceira.
+
+Os arquivos .vox são fontes editáveis originais. O código 01 corresponde ao conjunto de madeira clara e turquesa, 02 ao de madeira escura e vermelho. A cama de 2 × 3 usa a geometria aprovada na 24a. As medidas e referências estão na [direção artística](../docs/DIRECAO-ARTISTICA.md#24c--mobília). O F5 usa os modelos da 24c.
+
+Para repetir as verificações após compilar e importar, execute na pasta jogo `& $godot --resolution 1152x768 --log-file "$PWD/testes/etapa-24c/moveis.log" res://LaboratorioVox.tscn -- --validar-24c`. O modo de teste grava as capturas e encerra. Na execução normal a janela permanece aberta.
+
+### 24d · Natureza
+
+Abra [LaboratorioVox.tscn](LaboratorioVox.tscn) com F6. A seleção inicial é o arbusto vermelho. Escolha os [modelos naturais](Assets/Nature/) pelo menu ou com ← →. Use F para alternar o estado dos arbustos e ervas. V fixa a vista frontal a quatro blocos. Pressione V novamente para voltar ao giro, zoom e comparação com o Modelo D (D). Trocar de peça ou atualizar com R restaura a versão disponível. Os modelos _Picked não aparecem separadamente.
+
+O laboratório não dá itens e não acessa a partida. Na pasta jogo, após compilar e importar, o teste automatizado é `& $godot --resolution 1152x768 --log-file "$PWD/testes/etapa-24d/natureza.log" res://LaboratorioVox.tscn -- --validar-24d`. Para regressões do laboratório, use --validar-24b ou --validar-24c com --regressao-24d para separar as capturas.
+
+A [fase D.2](../docs/etapas/D.2.md) está planejada para depois da 24g. As configurações gráficas da exploração continuam inalteradas.
+
+### 24e · Fachada
+
+Após compilar e importar, abra [Fachada.tscn](Fachada.tscn) com F6. Também é possível abrir [LaboratorioVox.tscn](LaboratorioVox.tscn) e pressionar A. As duas cenas ficam abertas até sair ou alternar a vista.
+
+| Controle da fachada | Ação |
+|---|---|
+| 1, 2 ou 3 | Escolher largura de 7, 9 ou 11 blocos e voltar ao ponto inicial |
+| Espaço | Atravessar a entrada com o Modelo D ou inverter o sentido |
+| L | Alternar as três luminárias |
+| Arrastar, roda e R | Girar, aproximar e restaurar o enquadramento |
+| A | Voltar ao catálogo para inspecionar as peças em Architecture |
+
+As portas permanecem abertas. Gire a câmera para ver o outro lado depois de atravessar. O estudo não altera a vila do F5. Para reproduzir a validação automatizada, execute na pasta jogo após compilar e importar `& $godot --resolution 1152x768 --log-file "$PWD/testes/etapa-24e/fachada.log" res://LaboratorioVox.tscn -- --validar-24e`.
+
+### 24f · Mundo procedural
+
+Use F5 e siga a indicação do povoado. Entre pelas portas abertas e use E para conversar com Nara. Perto do início, mire nas frutas, use F para colher e P para salvar. Reabra pelo F5 e use G perto do Brumelo para oferecer a fruta. O gerador 3 lê os geradores 1 e 2 e guarda uma cópia da versão antiga ao atualizar o arquivo.
+
+Para repetir a validação, execute a cena principal em processos sucessivos com os argumentos abaixo após o executável do Godot .NET, na pasta jogo. Cada par usa uma partida isolada em `testes/etapa-24f`. O último requer `testes/etapa-24/legado.json`.
+
+```text
+-- --24f --validar-24
+-- --24f --retomar-24
+-- --24f --validar-22
+-- --24f --validar-22 --continuar-24f
+-- --24f --retomar-24 --legado-24
+-- --24f --retomar-24 --legado-24 --continuar-24f
+```
+
+### 24g · Desempenho dos assets
+
+Compile a solução .NET e abra o projeto no editor para atualizar o cache do importador VOX v1. Se o laboratório indicar uma versão antiga, selecione os arquivos .vox em Assets e use Reimportar. No F5, siga a indicação até o povoado. Para inspecionar as peças, abra LaboratorioVox.tscn e use F6. A contagem de faces agora reflete a malha compactada.
+
+Para reproduzir na pasta jogo com $godot apontando para o executável .NET, execute uma linha de cada vez. O teste da cena principal usa a semente 42 sem ler a partida pessoal. As séries longas levam cerca de três minutos cada. O controle compara dez segundos normais com dez segundos de desenho forçado em repouso. O modo rápido gera capturas e serve somente para conferência funcional.
+
+```powershell
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --controle-24g
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --rapido
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g
+& $godot --resolution 1152x768 --disable-vsync res://TesteFluxo.tscn -- --continental --vila --24g --inicio
+& $godot --resolution 1152x768 --disable-vsync res://TesteFluxo.tscn -- --continental --vila --24g
+& $godot --resolution 1152x768 res://LaboratorioVox.tscn -- --validar-24g
+```
+
+Use também --24g junto dos argumentos das regressões 24b a 24f para manter as capturas e partidas em testes/etapa-24g. Para reproduzir a referência original, use uma cópia isolada do commit 17fe436 com Terreno.Perfil.cs e a chamada a PerfilVila em Terreno._Ready após Mostrar(-1). O método parcial de contagem é omitido quando o catálogo ainda não existe.

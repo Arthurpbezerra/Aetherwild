@@ -1,0 +1,42 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+res://Assets/Architecture/Door_Oak_01.vox faces=4754 compactas=1098
+res://Assets/Architecture/Door_Oak_02.vox faces=4754 compactas=1054
+res://Assets/Architecture/Fence_Oak_01.vox faces=1632 compactas=484
+res://Assets/Architecture/Fence_Oak_02.vox faces=1860 compactas=740
+res://Assets/Architecture/Lantern_Amber_01.vox faces=1264 compactas=538
+res://Assets/Architecture/Lantern_Amber_02.vox faces=1344 compactas=722
+res://Assets/Architecture/Roof_Ridge_01.vox faces=1984 compactas=848
+res://Assets/Architecture/Roof_Ridge_02.vox faces=1984 compactas=848
+res://Assets/Architecture/Roof_Tile_01.vox faces=2768 compactas=1320
+res://Assets/Architecture/Roof_Tile_02.vox faces=2768 compactas=1320
+res://Assets/Architecture/Sign_Road_01.vox faces=1956 compactas=501
+res://Assets/Architecture/Sign_Road_02.vox faces=1962 compactas=488
+res://Assets/Architecture/Window_Oak_01.vox faces=1962 compactas=424
+res://Assets/Architecture/Window_Oak_02.vox faces=2174 compactas=550
+res://Assets/Controles/Barco.vox faces=1552 compactas=718
+res://Assets/Controles/Foguete.vox faces=1418 compactas=960
+res://Assets/Furniture/Bed_Wood_01.vox faces=5572 compactas=925
+res://Assets/Furniture/Bed_Wood_02.vox faces=5572 compactas=925
+res://Assets/Furniture/Bookshelf_Wood_01.vox faces=6136 compactas=1703
+res://Assets/Furniture/Bookshelf_Wood_02.vox faces=6030 compactas=1757
+res://Assets/Furniture/Chair_Wood_01.vox faces=1726 compactas=535
+res://Assets/Furniture/Chair_Wood_02.vox faces=1726 compactas=535
+res://Assets/Furniture/Table_Wood_01.vox faces=3440 compactas=878
+res://Assets/Furniture/Table_Wood_02.vox faces=3440 compactas=878
+res://Assets/Nature/Bush_Berry_01.vox faces=904 compactas=822
+res://Assets/Nature/Bush_Berry_02.vox faces=912 compactas=824
+res://Assets/Nature/Flower_Meadow_01.vox faces=470 compactas=425
+res://Assets/Nature/Flower_Meadow_02.vox faces=474 compactas=434
+res://Assets/Nature/Herb_Sprig_01.vox faces=396 compactas=363
+res://Assets/Nature/Herb_Sprig_02.vox faces=402 compactas=367
+res://Assets/Nature/Mushroom_Grove_01.vox faces=444 compactas=297
+res://Assets/Nature/Mushroom_Grove_02.vox faces=444 compactas=307
+res://Assets/Nature/Rock_Field_01.vox faces=564 compactas=443
+res://Assets/Nature/Rock_Field_02.vox faces=680 compactas=494
+res://Assets/Nature/Bush_Berry_01_Picked.vox faces=894 compactas=813
+res://Assets/Nature/Bush_Berry_02_Picked.vox faces=904 compactas=815
+res://Assets/Nature/Herb_Sprig_01_Picked.vox faces=262 compactas=232
+res://Assets/Nature/Herb_Sprig_02_Picked.vox faces=266 compactas=240
+PASS 38 modelos, faces=77794 compactas=27625

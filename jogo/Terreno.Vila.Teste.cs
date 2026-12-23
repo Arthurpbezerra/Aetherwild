@@ -22,7 +22,7 @@ public partial class Terreno
         void Tocar(Key k) {Tecla(k,true);Tecla(k,false);}
         try
         {
-            string dir=ProjectSettings.GlobalizePath("res://testes/etapa-24/");
+            string dir=ProjectSettings.GlobalizePath(Ensaio24f?Pasta24f:"res://testes/etapa-24/");
             bool legado=Array.IndexOf(OS.GetCmdlineUserArgs(),"--legado-24")>=0;
             if(legado)
             {
@@ -47,6 +47,17 @@ public partial class Terreno
                     PodeConversar(),"Retomada na casa");
                 Tocar(Key.E);
                 await Foto("retorno");
+                if(Ensaio24f && legado)
+                {
+                    Verificar(salva!.Gerador==(Continuar24f?3:2) && animal!.Amigo,"Pet da 24");
+                    if(!Continuar24f)
+                    {
+                        Tocar(Key.P);
+                        while(gravacao!=null)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                        Verificar(Partida.Ler(arquivoPartida)?.Gerador==3,"Atualização do gerador");
+                    }
+                    GD.Print("PASS pet, inventário e partida do gerador "+salva.Gerador);
+                }
                 GD.Print("PASS posição, conversa e casa na retomada");
                 GetTree().Quit();
                 return;
@@ -110,6 +121,23 @@ public partial class Terreno
                 for(int i=0;i<90;i++) corpo.Avancar(-eixo,false,1f/60);
                 Verificar(V.Distance(corpo.Posicao,porta-vetor*3)<.08f,"Saída");
             }
+            if(Ensaio24f)
+            {
+                var (x,y)=plano.Celula(0,-8);
+                Posicionar(x,y,rumo+Mathf.Pi/2);
+                if(terceira) Tocar(Key.V);
+                Girar(rumo+Mathf.Pi/2,0);
+                await Foto("casas");
+                var (cx,cy)=plano.Celula(-11,-8);
+                Posicionar(cx,cy,rumo+Mathf.Pi/2);
+                Girar(rumo+.72f,-.33f);
+                await Foto("quarto");
+                Girar(rumo+2.32f,-.3f);
+                await Foto("mesa");
+                var (px,py)=plano.Celula(0,0);
+                Posicionar(px,py,rumo);
+                Tocar(Key.V);
+            }
             Girar(rumo,-.12f);
             await Ir(13);
             if(terceira) Tocar(Key.V);
@@ -141,6 +169,7 @@ public partial class Terreno
                     Verificar(Math.Abs(h-(anterior??h))<=1 && a.Blocos(x,y)?.ContainsKey(h+1)!=true,"Acesso "+seed);
                     anterior=h;
                 }
+                if(Ensaio24f) ConferirObjetos(seed,mapa,a,b);
                 GD.Print($"seed {seed} {a.Nome} {a.Ponto(0,0)}");
             }
             amostras.Sort();

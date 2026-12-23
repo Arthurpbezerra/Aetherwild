@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://diio50ua7jf75"
+path="res://.godot/imported/Table_Wood_02.vox-a8b4a114e1e50ce7e92f659652ce91aa.res"
+
+[deps]
+
+source_file="res://Assets/Furniture/Table_Wood_02.vox"
+dest_files=["res://.godot/imported/Table_Wood_02.vox-a8b4a114e1e50ce7e92f659652ce91aa.res"]
+
+[params]
+
+voxels_por_bloco=16

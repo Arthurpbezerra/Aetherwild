@@ -38,7 +38,7 @@ public partial class TesteFluxo : Node
         using var img=GetViewport().GetTexture().GetImage();
         Exigir(img.GetWidth()==1152 && img.GetHeight()==768 &&
             img.GetPixel(0,0)!=img.GetPixel(576,700),"Imagem ausente ou uniforme");
-        string dir=ProjectSettings.GlobalizePath(OS.GetCmdlineUserArgs().Contains("--vila") ? "res://testes/etapa-24/fluxo/" : cena.Continente!=null ? "res://testes/etapa-18b.3/" : OS.GetCmdlineUserArgs().Contains("--agua") ? "res://testes/etapa-11/" : OS.GetCmdlineUserArgs().Contains("--floresta") ? "res://testes/etapa-10/" : "res://testes/etapa-5/");
+        string dir=ProjectSettings.GlobalizePath(OS.GetCmdlineUserArgs().Contains("--24g") ? "res://testes/etapa-24g/fluxo/" : OS.GetCmdlineUserArgs().Contains("--vila") ? "res://testes/etapa-24/fluxo/" : cena.Continente!=null ? "res://testes/etapa-18b.3/" : OS.GetCmdlineUserArgs().Contains("--agua") ? "res://testes/etapa-11/" : OS.GetCmdlineUserArgs().Contains("--floresta") ? "res://testes/etapa-10/" : "res://testes/etapa-5/");
         System.IO.Directory.CreateDirectory(dir);
         Exigir(img.SavePng(dir+nome+".png")==Error.Ok,"PNG");
     }
@@ -137,6 +137,7 @@ public partial class TesteFluxo : Node
             conectado=true;
             for (int r=1;r<=(rapido?1:3);r++)
             {
+                double chamadas=0;
                 var intervalos=new List<double>(16000);
                 // Desvio pelo norte da árvore em (557,737), sem abrir corredor no mapa.
                 D[] ida=cena.Historico ? [new(168,0)] : [new(153,0),new(153,5),new(168,5)];
@@ -171,6 +172,7 @@ public partial class TesteFluxo : Node
                     envioAnterior=cena.EnvioMs;
                     instalacao=cena.Instalados;
                     intervalos.Add(agora-anterior);
+                    chamadas+=Performance.GetMonitor(Performance.Monitor.RenderTotalDrawCallsInFrame);
                     anterior=agora;
                     int alvo=rapido?tick+6:Math.Min(3600,(int)(agora*60/1000));
                     long t=Stopwatch.GetTimestamp();
@@ -206,7 +208,7 @@ public partial class TesteFluxo : Node
                 intervalos.Sort();
                 double P(double q)=>intervalos[(int)Math.Ceiling(intervalos.Count*q)-1];
                 double media=intervalos.Average();
-                GD.Print(FormattableString.Invariant($"volta={r} tempo={anterior:F2} frames={intervalos.Count} fps={1000/media:F2} media={media:F3} p95={P(.95):F3} p99={P(.99):F3} pior={P(1):F3} acima16={intervalos.Count(v=>v>16.67)} rss={processo.WorkingSet64} pico={processo.PeakWorkingSet64}"));
+                GD.Print(FormattableString.Invariant($"volta={r} tempo={anterior:F2} chamadas={chamadas/intervalos.Count:F1} frames={intervalos.Count} fps={1000/media:F2} media={media:F3} p95={P(.95):F3} p99={P(.99):F3} pior={P(1):F3} acima16={intervalos.Count(v=>v>16.67)} rss={processo.WorkingSet64} pico={processo.PeakWorkingSet64}"));
                 GD.Print(FormattableString.Invariant($"cruzamentos={cruzamentos} instalados={cena.Instalados-instalados} picoFila={picoFila} ativos={picoAtivos} picoSec={picoSec} sections={cena.Mundo.Quantidade} residentes={f.Residentes} fila={f.Pendentes} fill={cena.DadosMs-dados:F2} mesh={cena.MalhaMs-malha:F2} upload={cena.EnvioMs-envio:F2} maxUpload={cena.MaiorEnvioMs:F2} movimento={colisao:F2} finalX={cena.Jogador.Posicao.X:F4} hash={volta}"));
             }
             if (!rapido) Captura("retorno");

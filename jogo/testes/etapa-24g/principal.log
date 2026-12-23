@@ -1,0 +1,125 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=37,94 ms
+seed=42 sections=44 faces=64329 mapa=725.843 fill=88.225 vegetacao=161.898 mesh=782.699 upload=195.399 ms
+tick=1199 pos=<527,50006. 737,5. 71> objetos=372 grupos=90 fila=0
+tick=2399 pos=<397,50003. 737,5. 60> objetos=564 grupos=93 fila=0
+tick=2790 pos=<397,50003. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=2999 pos=<397,50003. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=3599 pos=<397,50003. 737,5. 60> objetos=564 grupos=93 fila=0
+ciclos=13677 desenhos=13677 forcados=0
+tick=23 lento=19.130 gc=0.000 envio=0.000 fila=4
+tick=141 lento=16.675 gc=0.000 envio=0.000 fila=0
+tick=145 lento=16.675 gc=0.000 envio=0.000 fila=0
+tick=146 lento=16.671 gc=0.000 envio=0.000 fila=0
+tick=147 lento=16.699 gc=0.000 envio=0.000 fila=0
+tick=149 lento=16.702 gc=0.000 envio=0.000 fila=0
+tick=151 lento=16.735 gc=0.000 envio=0.000 fila=0
+tick=154 lento=16.716 gc=0.000 envio=0.000 fila=0
+tick=156 lento=16.684 gc=0.000 envio=0.000 fila=0
+tick=161 lento=16.732 gc=0.000 envio=0.000 fila=0
+tick=163 lento=16.710 gc=0.000 envio=0.000 fila=0
+tick=164 lento=16.672 gc=0.000 envio=0.000 fila=0
+tick=168 lento=16.680 gc=0.000 envio=0.000 fila=0
+tick=170 lento=16.717 gc=0.000 envio=0.000 fila=0
+tick=172 lento=16.675 gc=0.000 envio=0.000 fila=0
+tick=175 lento=16.746 gc=0.000 envio=0.000 fila=0
+tick=176 lento=17.497 gc=1.482 envio=0.000 fila=0
+tick=178 lento=16.726 gc=0.000 envio=0.000 fila=0
+tick=180 lento=16.999 gc=0.000 envio=0.000 fila=0
+tick=182 lento=17.019 gc=0.000 envio=0.000 fila=0
+tick=184 lento=16.742 gc=0.000 envio=0.000 fila=0
+tick=187 lento=16.732 gc=0.000 envio=0.000 fila=0
+tick=189 lento=16.726 gc=0.000 envio=0.000 fila=0
+tick=191 lento=16.753 gc=0.000 envio=0.000 fila=0
+tick=193 lento=16.734 gc=0.000 envio=0.000 fila=0
+tick=196 lento=16.735 gc=0.000 envio=0.000 fila=0
+tick=199 lento=16.682 gc=0.000 envio=0.000 fila=0
+tick=200 lento=16.681 gc=0.000 envio=0.000 fila=0
+tick=202 lento=16.711 gc=0.000 envio=0.000 fila=0
+tick=204 lento=16.675 gc=0.000 envio=0.000 fila=0
+tick=206 lento=16.708 gc=0.000 envio=0.000 fila=0
+tick=208 lento=16.676 gc=0.000 envio=0.000 fila=0
+tick=211 lento=16.713 gc=0.000 envio=0.000 fila=0
+tick=212 lento=16.676 gc=0.000 envio=0.000 fila=0
+tick=213 lento=16.687 gc=0.000 envio=0.000 fila=0
+tick=218 lento=16.701 gc=0.000 envio=0.000 fila=0
+tick=222 lento=16.740 gc=0.000 envio=0.000 fila=0
+tick=225 lento=16.707 gc=0.000 envio=0.000 fila=0
+tick=228 lento=16.758 gc=0.000 envio=0.000 fila=0
+tick=229 lento=16.810 gc=0.000 envio=0.000 fila=0
+tick=231 lento=16.709 gc=0.000 envio=0.000 fila=0
+tick=234 lento=16.720 gc=0.000 envio=0.000 fila=0
+tick=236 lento=16.705 gc=0.000 envio=0.000 fila=0
+tick=239 lento=16.675 gc=0.000 envio=0.000 fila=0
+tick=242 lento=16.686 gc=0.000 envio=0.000 fila=0
+tick=244 lento=16.781 gc=0.000 envio=0.000 fila=0
+tick=246 lento=16.739 gc=0.000 envio=0.000 fila=0
+tick=249 lento=16.718 gc=0.000 envio=0.000 fila=0
+tick=253 lento=16.694 gc=0.000 envio=0.000 fila=0
+tick=258 lento=16.834 gc=0.000 envio=0.000 fila=0
+tick=262 lento=16.690 gc=0.000 envio=0.000 fila=0
+tick=264 lento=16.678 gc=0.000 envio=0.000 fila=4
+tick=266 lento=16.676 gc=0.000 envio=2.378 fila=3
+tick=267 lento=16.700 gc=0.000 envio=3.532 fila=2
+tick=268 lento=16.678 gc=0.000 envio=1.252 fila=1
+tick=269 lento=16.682 gc=0.000 envio=1.212 fila=0
+tick=272 lento=16.682 gc=0.000 envio=0.000 fila=0
+tick=273 lento=16.670 gc=0.000 envio=0.000 fila=0
+tick=274 lento=16.719 gc=0.000 envio=0.000 fila=0
+tick=276 lento=16.705 gc=0.000 envio=0.000 fila=0
+tick=277 lento=16.703 gc=0.000 envio=0.000 fila=0
+tick=279 lento=16.684 gc=0.000 envio=0.000 fila=0
+tick=281 lento=16.709 gc=0.000 envio=0.000 fila=0
+tick=282 lento=16.670 gc=0.000 envio=0.000 fila=0
+tick=283 lento=16.707 gc=0.000 envio=0.000 fila=0
+tick=285 lento=17.044 gc=0.000 envio=0.000 fila=0
+tick=288 lento=16.677 gc=0.000 envio=0.000 fila=0
+tick=290 lento=16.670 gc=0.000 envio=0.000 fila=0
+tick=293 lento=16.713 gc=0.000 envio=0.000 fila=0
+tick=295 lento=16.720 gc=0.000 envio=0.000 fila=0
+tick=297 lento=16.718 gc=0.000 envio=0.000 fila=0
+tick=302 lento=16.723 gc=0.000 envio=0.000 fila=0
+tick=304 lento=16.859 gc=0.000 envio=0.000 fila=0
+tick=308 lento=16.699 gc=0.000 envio=0.000 fila=0
+tick=310 lento=16.682 gc=0.000 envio=0.000 fila=0
+tick=312 lento=18.342 gc=0.000 envio=0.000 fila=0
+tick=315 lento=16.670 gc=0.000 envio=0.000 fila=0
+tick=316 lento=16.814 gc=0.000 envio=0.000 fila=0
+tick=318 lento=17.274 gc=0.000 envio=0.000 fila=0
+tick=321 lento=16.745 gc=0.000 envio=0.000 fila=0
+tick=322 lento=20.266 gc=0.000 envio=0.000 fila=0
+tick=324 lento=18.167 gc=0.000 envio=0.000 fila=0
+tick=327 lento=16.712 gc=0.000 envio=0.000 fila=0
+tick=329 lento=16.744 gc=0.000 envio=0.000 fila=0
+tick=330 lento=17.261 gc=0.000 envio=0.000 fila=0
+tick=333 lento=20.746 gc=0.000 envio=0.000 fila=0
+tick=396 lento=19.087 gc=0.000 envio=0.000 fila=0
+tick=397 lento=18.917 gc=0.000 envio=0.000 fila=0
+volta=1 tempo=60000.5 media=4.387 p95=4.369 p99=16.651 max=20.746 lentos=88 chamadas=87.3 primitivas=433956 objetos=564 grupos=93 antes=350584832 rss=368500736 pico=385409024 filaMax=4 movimento=334.20 envioMax=12.41 objetosMs=7.81 objetosMax=3.15
+tick=1199 pos=<527,5. 737,5. 71> objetos=372 grupos=90 fila=0
+tick=2399 pos=<397,49997. 737,5. 60> objetos=564 grupos=93 fila=0
+tick=2790 pos=<397,49997. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=2999 pos=<397,49997. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=3599 pos=<397,49997. 737,5. 60> objetos=564 grupos=93 fila=0
+ciclos=14404 desenhos=14404 forcados=0
+tick=60 lento=33.978 gc=0.000 envio=0.000 fila=0
+tick=338 lento=17.054 gc=0.000 envio=0.000 fila=0
+tick=794 lento=25.320 gc=0.000 envio=0.000 fila=0
+tick=1480 lento=18.227 gc=0.000 envio=0.000 fila=0
+volta=2 tempo=60002.3 media=4.166 p95=4.277 p99=4.567 max=33.978 lentos=4 chamadas=87.4 primitivas=424939 objetos=564 grupos=93 antes=369483776 rss=363315200 pico=385409024 filaMax=4 movimento=294.76 envioMax=7.44 objetosMs=4.08 objetosMax=0.39
+tick=1199 pos=<527,49994. 737,5. 71> objetos=372 grupos=90 fila=0
+tick=2399 pos=<397,5. 737,5. 60> objetos=564 grupos=93 fila=0
+tick=2790 pos=<397,5. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=2999 pos=<397,5. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=3599 pos=<397,5. 737,5. 60> objetos=564 grupos=93 fila=0
+ciclos=14403 desenhos=14403 forcados=0
+tick=374 lento=18.942 gc=0.000 envio=0.000 fila=0
+tick=1358 lento=16.895 gc=0.000 envio=0.000 fila=0
+tick=2760 lento=19.688 gc=0.000 envio=0.000 fila=0
+tick=2812 lento=32.127 gc=0.000 envio=0.000 fila=0
+tick=3088 lento=27.248 gc=0.000 envio=0.000 fila=0
+tick=3469 lento=19.777 gc=0.000 envio=0.000 fila=0
+volta=3 tempo=60003.6 media=4.166 p95=4.281 p99=4.554 max=32.127 lentos=6 chamadas=87.5 primitivas=425640 objetos=564 grupos=93 antes=363315200 rss=350908416 pico=385409024 filaMax=4 movimento=292.43 envioMax=5.68 objetosMs=3.98 objetosMax=0.40
+PASS perfil vila

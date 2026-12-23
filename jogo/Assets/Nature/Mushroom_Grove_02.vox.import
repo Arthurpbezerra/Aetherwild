@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://c6tsj4ww2xwff"
+path="res://.godot/imported/Mushroom_Grove_02.vox-935da4e449f5c409bd68bf2961c1d7c0.res"
+
+[deps]
+
+source_file="res://Assets/Nature/Mushroom_Grove_02.vox"
+dest_files=["res://.godot/imported/Mushroom_Grove_02.vox-935da4e449f5c409bd68bf2961c1d7c0.res"]
+
+[params]
+
+voxels_por_bloco=8

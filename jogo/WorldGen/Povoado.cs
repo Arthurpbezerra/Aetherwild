@@ -5,7 +5,7 @@ using System.Numerics;
 namespace Cubetuzas.WorldGen;
 
 // Planta global imutável durante a geração dos chunks. +V segue a rua de entrada.
-internal sealed class Povoado : IFonteColunas
+internal sealed partial class Povoado : IFonteColunas
 {
     internal static readonly Vector3[] Cores=[
         new(.78f,.60f,.39f),new(.87f,.70f,.48f),new(.51f,.48f,.48f),new(.68f,.65f,.60f),
@@ -99,10 +99,10 @@ internal sealed class Povoado : IFonteColunas
         foreach(int v in new[]{-5,5})
         {
             for(int z=1;z<=4;z++) Por(u,v,z,z==1?98:100);
-            Por(u,v,5,108);Por(u,v,6,106);
+            Adicionar("Lantern_Amber",2,Ponto(u,v)+4*Vector3.UnitZ,0);
+            Por(u,v,5,112);
             Por(u-Math.Sign(u),v,1,101);
-            Por(u-Math.Sign(u),v,2,110);
-            Por(u-Math.Sign(u),v,3,111);
+            Adicionar("Flower_Meadow",u<0?1:2,Ponto(u-Math.Sign(u),v)+Vector3.UnitZ,0);
         }
     }
 
@@ -127,60 +127,10 @@ internal sealed class Povoado : IFonteColunas
             {
                 if(y==0 && Math.Abs(x)<=1 && h<=4) continue;
                 bool poste=Math.Abs(x)==raio && (y==0 || y==fundo) || y==0 && Math.Abs(x)==2;
-                if(!poste && h is 2 or 3 && (Math.Abs(x)==raio?y is 3 or 4:Math.Abs(x)==raio-1)) continue;
+                if(h is 2 or 3 && (Math.Abs(x)==raio?y is 3 or 4:Math.Abs(x)==raio-1)) continue;
                 Bloco(x,y,h,poste || h==5?100:h==1?98:103);
             }
         }
-        for(int x=-raio-1;x<=raio+1;x++)
-        {
-            int topo=6+raio+1-Math.Abs(x);
-            for(int y=-1;y<=fundo+1;y++)
-            {
-                if(y==0 || y==fundo)
-                    for(int h=6;h<topo;h++) Bloco(x,y,h,x==0 || h==7?100:103);
-                Bloco(x,y,topo-1,100);
-                Bloco(x,y,topo,Math.Abs(x)==raio+1?100:telha+(Math.Abs(x)%2));
-            }
-        }
-        // Marquises, peitoris e vigas dão profundidade ao módulo de fachada.
-        for(int x=-2;x<=2;x++) Bloco(x,-1,5,102);
-        foreach(int sinal in new[]{-1,1})
-        {
-            Bloco(sinal*(raio-1),-1,1,102);
-            Bloco(sinal*(raio-1),-1,4,100);
-            for(int y=2;y<=5;y++)
-            {
-                Bloco(sinal*(raio+1),y,1,98);
-                Bloco(sinal*(raio+1),y,4,100);
-            }
-            if(lado!=0)
-                for(int h=1;h<=4;h++) Bloco(sinal*2,-2,h,101);
-        }
-        if(lado!=0)
-        {
-            int tecido=v<0?104:106;
-            for(int x=-2;x<=2;x++)
-            for(int y=-2;y<=-1;y++) Bloco(x,y,5,x%2==0?tecido:109);
-        }
-        Bloco(0,-1,4,108);
-        for(int h=5;h<=10;h++) Bloco(raio-1,fundo-2,h,98);
-        if(lado==0)
-        {
-            for(int x=-3;x<=3;x++) Bloco(x,5,1,101);
-            foreach(int x in new[]{-3,3})
-            {
-                Bloco(x,5,2,108);
-                for(int h=1;h<=4;h++) Bloco(x,6,h,100);
-            }
-            for(int x=-2;x<=2;x++) Bloco(x,-1,6,106);
-            Bloco(0,-1,7,108);
-        }
-        else
-        {
-            for(int y=fundo-3;y<fundo;y++) Bloco(1-raio,y,1,y==fundo-1?109:111);
-        }
-        for(int x=raio-2;x<raio;x++) Bloco(x,2,1,101);
-        Bloco(raio-1,2,2,108);
-        Bloco(raio-1,3,1,100);
+        MontarCasa(u,v,lado,raio,fundo,telha==106?2:1,Bloco);
     }
 }

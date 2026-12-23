@@ -1,0 +1,31 @@
+{
+  "Formato": 1,
+  "Gerador": 3,
+  "Id": "1ab3ff79-6d3b-41ef-bd4a-ca9470f88db2",
+  "Semente": 42,
+  "Posicao": {
+    "X": 395.16724,
+    "Y": 737.46796,
+    "Z": 59.81259
+  },
+  "Yaw": 1.8907963,
+  "Pitch": -0.325,
+  "Terceira": false,
+  "Nome": "",
+  "Visual": null,
+  "Classe": null,
+  "Equipado": null,
+  "Frutas": 1,
+  "Ervas": 0,
+  "Colhidas": [
+    {
+      "X": 391,
+      "Y": 736,
+      "Z": 60,
+      "Tipo": "Fruta"
+    }
+  ],
+  "Encontrou": true,
+  "Pet": null,
+  "FalouComNara": false
+}

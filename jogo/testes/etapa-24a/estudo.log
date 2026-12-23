@@ -1,0 +1,10 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+grade=16x48x20 escala=16 faces=3332 tamanho Godot=(1, 1.25, 3)
+grade=16x24x10 escala=8 faces=1376 tamanho Godot=(2, 1.25, 3)
+grade=32x48x20 escala=16 faces=5572 tamanho Godot=(2, 1.25, 3)
+grade=16x14x13 escala=8 faces=904 tamanho Godot=(2, 1.625, 1.75)
+grade=16x14x13 escala=8 faces=894 tamanho Godot=(2, 1.625, 1.75)
+grade=24x18x1 escala=1 faces=948 tamanho Godot=(24, 1, 18)
+PASS sete pranchas

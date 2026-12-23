@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://850mgqqu3d8m"
+path="res://.godot/imported/Barco.vox-e51ab623f751a63bfd309a0c17befd5a.res"
+
+[deps]
+
+source_file="res://Assets/Controles/Barco.vox"
+dest_files=["res://.godot/imported/Barco.vox-e51ab623f751a63bfd309a0c17befd5a.res"]
+
+[params]
+
+voxels_por_bloco=16

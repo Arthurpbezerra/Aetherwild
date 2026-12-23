@@ -102,7 +102,10 @@ public partial class Terreno
         if(Selecionar() is not {} alvo || Fonte.Localizar(Mundo,alvo) is not {} fonte)
             leitura.Text="Mire em um arbusto ou tufo de grama próximo";
         else if(Bolsa.Colher(fonte))
+        {
+            AtualizarPlanta(fonte);
             leitura.Text=$"+1 {fonte.Tipo}    ·    Total {Bolsa.Quantidade(fonte.Tipo)}    ·    I  Inventário";
+        }
         else leitura.Text=Bolsa.Colhida(fonte)?"Planta já colhida":"Limite atingido    ·    I  Inventário";
         materialExibido=0;
         duracao=2.5f;

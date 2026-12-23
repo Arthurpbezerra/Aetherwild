@@ -633,3 +633,79 @@ No pior quadro, 31,898 ms em desenho forçado, sem upload ou GC registrados. O [
 ## Fase D.1 · medições previstas para 24g
 
 Repetir o percurso da 24 com a mesma configuração e separar o custo do terreno do teste completo com personagens. Medir antes e depois na mesma rota pela mata, praça e interior, com três execuções de 60 segundos. Registrar média, p95, pior quadro, memória residente e de pico, tempo de carga, chamadas de desenho e instâncias ativas. Conferir descarregamento ao sair e voltar. Aplicar as metas do início deste protocolo. Comparar agrupamento por MultiMesh e níveis de detalhe somente onde o custo justificar.
+
+## 24a · custo geométrico dos estudos
+
+[Godot 4.6.1 .NET, Compatibility, 1152 × 768](../jogo/testes/etapa-24a/estudo.log). A cama de 2 × 3 a 8 voxels por bloco gerou 1.376 faces expostas e a 16 gerou 5.572 (4,05 vezes). A anterior de 1 × 3 a 16 gerou 3.332. O arbusto a 8 gerou 904 com frutas e 894 sem elas. Contagens do mesher atual nas maquetes, sem inferir FPS do mundo ou custo do importador. O F5 não carrega as maquetes. Regressões de [animação](../jogo/testes/etapa-24a/TesteAnimacao.log) e [exploração](../jogo/testes/etapa-24a/TesteExploracao.log) passaram. Validação de colisões e medições com instâncias no povoado ficam para a integração.
+
+## 24b · laboratório voxel
+
+[Ensaio de 30 conversões em memória](../jogo/testes/etapa-24b/laboratorio.log) no Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. Barco com 1.387 voxels e 1.552 faces. Mediana de 3,636 ms e p95 de 8,557 ms para leitura dos bytes, construção e envio da malha. Exclui disco, serialização e início do editor. O laboratório carregou dois controles, cada um com um único recurso derivado. A abertura normal foi limitada externamente a 360 quadros no ensaio.
+
+A [reimportação](../jogo/testes/etapa-24b/importacao.log) registrou erro de consulta à configuração Android na saída do editor. A [nova verificação](../jogo/testes/etapa-24b/verificacao-editor.log) e a abertura do editor concluíram sem repetir o erro. Regressões de [animação](../jogo/testes/etapa-24b/TesteAnimacao.log) e [exploração](../jogo/testes/etapa-24b/TesteExploracao.log) passaram.
+
+## 24c · móveis no laboratório
+
+[Godot 4.6.1 .NET, Compatibility, 1152 × 768, RTX 3060 Laptop](../jogo/testes/etapa-24c/moveis.log). Seleção das oito variantes entre 3,40 e 5,44 ms, uma amostra por peça, incluindo leitura e configuração, sem aguardar desenho. A cama mantém 5.572 faces, a cadeira tem 1.726 e a mesa 3.440. Estantes com 6.136 e 6.030 faces. As oito caixas, o apoio no piso e a escala foram conferidos. Na reprodução de 5 × 6, o Corpo percorreu sete blocos em cada sentido pelo eixo da porta, com os pés no piso nos 210 passos. [Animação](../jogo/testes/etapa-24c/TesteAnimacao.log) e [exploração](../jogo/testes/etapa-24c/TesteExploracao.log) passaram. O impacto na exploração depende da distribuição em 24f e será medido na 24g.
+
+## 24d · natureza no laboratório
+
+[Testes a 1152 × 768](../jogo/testes/etapa-24d/natureza.log), Godot 4.6.1 .NET Debug, RTX 3060 Laptop. Selecionar cada um dos dez modelos uma vez levou em média 10,62 ms, incluindo a leitura do par quando disponível e sem esperar pelo desenho. Na região central, a quatro blocos, os dois arbustos passaram de 6.385 e 3.968 pixels de tons quentes a zero após F. A inspeção visual confirmou a diferença no fundo neutro. [Importador](../jogo/testes/etapa-24d/24b.log) e [móveis](../jogo/testes/etapa-24d/24c.log) passaram novamente. O custo e a legibilidade no mundo dependem da integração da 24f.
+
+## D.2 · protocolo proposto
+
+Repetir a referência da 24g em ambiente e resolução iguais. Medir três voltas de 60 segundos com cada alteração isolada e registrar tempo médio, p95, p99, pico, memória, chamadas de desenho e alcance em blocos. Comparar o AA durante giros de câmera e os níveis de detalhe em movimento. Na 24o registrar hardware, renderizador e custo de cada perfil, incluindo o menor que atenda à meta de 60 FPS. Restringir conclusões aos dispositivos testados.
+
+## 24e · fachada no F6
+
+[Godot 4.6.1 .NET, Compatibility, RTX 3060 Laptop, 1152 × 768](../jogo/testes/etapa-24e/fachada.log). Tempo de montagem síncrona da parede, piso, peças, iluminação e personagem em cena isolada após inicializar a primeira fachada. Uma amostra por largura, sem esperar o desenho. Os tempos não representam o custo por quadro.
+
+| Largura em blocos | Instâncias de peças | Montagem | Soma da diferença no canal vermelho |
+|---|---:|---:|---:|
+| 7 | 28 | 24,57 ms | 1.616,1 |
+| 9 | 32 | 36,27 ms | 1.556,8 |
+| 11 | 36 | 51,74 ms | 1.375,4 |
+
+O teste amostrou a região central da imagem a cada dois pixels, subtraindo a vista apagada da acesa. A inspeção visual confirmou a luz quente na fachada. Conferidos 14 volumes, ausência de interseção entre os limites das peças com margem de 0,001 bloco e vão livre de 3 × 4. Corpo caminhou oito blocos na ida e oito na volta em cada montagem. Regressões de [animação](../jogo/testes/etapa-24e/TesteAnimacao.log) e [exploração](../jogo/testes/etapa-24e/TesteExploracao.log) passaram. Medir novamente na integração antes de definir orçamento para múltiplas casas.
+
+## 24f · Verificação funcional
+
+Godot 4.6.1 .NET, cena principal renderizada a 1152 × 768, semente 42. Em [720 passos](../jogo/testes/etapa-24f/vila.log), mediana de 0,029 ms, p95 de 0,147 ms e máximo de 2,771 ms. Maior envio de 14,35 ms. São tempos parciais do percurso automatizado. A comparação com a etapa 24 e as séries completas pertencem à 24g.
+
+## 24g · Assets no mundo
+
+Windows x64, i7-12700H, 23,7 GiB, RTX 3060 Laptop, driver 621.47, Godot 4.6.1 .NET, SDK 8.0.206, Debug, Compatibility, 1152 × 768, VSync desativado. Semente 42. Testes sequenciais. Os resultados de sessões diferentes incluem variação no ritmo de exibição e na velocidade da máquina.
+
+### Terreno e carregamento
+
+[Seis cargas](../jogo/testes/etapa-24g/inicio.log) com mapa, grade lógica, malhas e assets. Primeira de 981,36 ms e mediana aquecida de 1.684,96 ms (627,36 ms na [24](../jogo/testes/etapa-24/inicio.log)). A pior carga de 1.760,44 ms ficou dentro da meta de 10 s. A variação também afetou mapa e terreno, portanto a diferença não isola o custo dos modelos.
+
+[TesteFluxo](../jogo/testes/etapa-24g/fluxo.log) manteve o percurso histórico sem simulação de Nara e do Brumelo. Dez cruzamentos, 48 instalações, quatro pedidos no pico da fila, 59 seções no máximo. Voltou às 44 seções, 64.329 faces do terreno, 16 chunks e fila vazia com o mesmo hash nas três voltas.
+
+| Volta | FPS | Média ms | p95 | p99 | Pior | Desenhos por quadro | RSS final MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 59,96 | 16,678 | 17,735 | 22,543 | 65,703 | 81,0 | 354 |
+| 2 | 59,90 | 16,695 | 16,894 | 17,500 | 49,104 | 81,4 | 344 |
+| 3 | 59,98 | 16,673 | 16,984 | 17,514 | 41,898 | 81,3 | 340 |
+
+Pico de 362 MiB contra 323 MiB na [24](../jogo/testes/etapa-24/fluxo.log). A meta estrita de 60 FPS ficou por pouco fora do alcance nesta série. Os três piores quadros incluíram a instalação de um chunk, com 46,356, 33,673 e 31,409 ms de envio respectivamente e sem pausa registrada de GC. O tempo abrange terreno, água e modelos. Na 24 o teste forçou desenhos e atingiu 144,95 a 188,18 FPS. Nesta sessão a janela desenhou espontaneamente. O histórico não permite atribuir a diferença de FPS apenas aos assets.
+
+### Custo dos modelos e controle de renderização
+
+O [laboratório](../jogo/testes/etapa-24g/laboratorio.log) contou cada malha uma vez, incluindo os controles e as quatro variantes colhidas. De 77.794 para 27.625 quadriláteros (−64,5%), ou 155.588 para 55.250 triângulos. A soma do catálogo não é o total visível em um quadro.
+
+O primeiro ensaio chamava ForceDraw a cada ciclo. Na [24](../jogo/testes/etapa-24g/referencia.log) as três médias foram 31,53, 33,37 e 33,52 ms. Na [24g](../jogo/testes/etapa-24g/depois.log) foram 30,80, 33,32 e 33,32 ms. O [controle](../jogo/testes/etapa-24g/controle.log) em repouso confirmou 904 desenhos para 904 ciclos normais em 10 s contra 602 para 301 ciclos forçados em outros 10 s. O percurso final conta FramePostDraw e só solicita desenho quando falta um quadro, como TesteFluxo.
+
+As medianas das três médias de primitivas por quadro na mesma rota foram 90.453 na 24, 750.111 [antes da compactação](../jogo/testes/etapa-24g/antes.log) e 421.828 depois. Redução observada de 43,8% sobre a 24f, ainda acima do cenário com blocos provisórios. Chamadas médias por quadro na volta central de cada série de 49,4, 79,1 e 78,7. A 24f foi medida antes da pausa, em outra sessão. Não usar a diferença de duração dessas séries como ganho de FPS.
+
+### Cena principal com personagens
+
+[Três voltas de 60 s](../jogo/testes/etapa-24g/principal.log) com Brumelo e Nara, do início ao bosque 130 blocos a leste, retorno, praça e interior 48 blocos ao norte, voltando ao início. Um desenho por ciclo, nenhum forçado. A janela atingiu outro ritmo de exibição nesta série. Os FPS de rotas diferentes não medem ganho causal de otimização.
+
+| Volta | Quadros | Média ms | p95 | p99 | Pior | Acima de 16,67 ms | Chamadas médias | RSS após retorno MiB | Instalação VOX total / máxima ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 13.677 | 4,387 | 4,369 | 16,651 | 20,746 | 88 | 87,3 | 351,4 | 7,81 / 3,15 |
+| 2 | 14.404 | 4,166 | 4,277 | 4,567 | 33,978 | 4 | 87,4 | 346,5 | 4,08 / 0,39 |
+| 3 | 14.403 | 4,166 | 4,281 | 4,554 | 32,127 | 6 | 87,5 | 334,7 | 3,98 / 0,40 |
+
+Meta média atendida no F5. Pico residente de 367,6 MiB. O processo iniciou a primeira volta com 334,3 MiB e terminou próximo desse valor. Até 564 instâncias em 93 grupos nos pontos conferidos. Fila máxima de quatro, vazia no retorno com 16 chunks e hash preservado. O quadro de 33,978 ms não apresentou envio, fila ou pausa de GC. Persistem picos isolados sem causa confirmada. Não foi aplicado LOD. A instalação isolada dos modelos ficou abaixo do orçamento de quadro e a redução de geometria preservou as superfícies.

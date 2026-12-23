@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://1aiqo1t4rkvu"
+path="res://.godot/imported/Door_Oak_02.vox-17f295e67c861d25d4dc61f8c3c1e4ef.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Door_Oak_02.vox"
+dest_files=["res://.godot/imported/Door_Oak_02.vox-17f295e67c861d25d4dc61f8c3c1e4ef.res"]
+
+[params]
+
+voxels_por_bloco=16

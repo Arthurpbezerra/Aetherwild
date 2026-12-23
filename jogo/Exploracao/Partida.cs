@@ -13,7 +13,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
     float Yaw,float Pitch,bool Terceira,string Nome,Aparencia? Visual,Classe? Classe,
     Equipamento? Equipado,int Frutas,int Ervas,Fonte[] Colhidas,bool Encontrou,Vector3? Pet,bool FalouComNara=false)
 {
-    internal const int Versao=1,VersaoGerador=2;
+    internal const int Versao=1,VersaoGerador=3;
     private const int Lado=Escalas.Mapa*Escalas.BlocosPorCelula;
     private static readonly JsonSerializerOptions Opcoes=new()
     {
@@ -34,7 +34,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
 
     private void Validar()
     {
-        if(Formato!=Versao || Gerador is not (1 or VersaoGerador))
+        if(Formato!=Versao || Gerador is not (1 or 2 or VersaoGerador))
             throw new InvalidDataException("Versão de partida ou gerador incompatível.");
         if(Id==Guid.Empty || Nome==null || !Dentro(Posicao) || !float.IsFinite(Yaw) || Math.Abs(Pitch)>1.56f ||
             Pet is {} pet && (!Encontrou || !Dentro(pet)) ||
@@ -64,8 +64,8 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
             if(raiz.ValueKind!=JsonValueKind.Object ||
                 !raiz.TryGetProperty("Formato",out var formato) || !raiz.TryGetProperty("Gerador",out var gerador) ||
                 formato.ValueKind!=JsonValueKind.Number || gerador.ValueKind!=JsonValueKind.Number ||
-                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f!=Versao || g is not (1 or VersaoGerador) ||
-                g==2 && !raiz.TryGetProperty(nameof(FalouComNara),out _))
+                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f!=Versao || g is not (1 or 2 or VersaoGerador) ||
+                g>=2 && !raiz.TryGetProperty(nameof(FalouComNara),out _))
                 throw new InvalidDataException("Versão de partida ou gerador incompatível.");
             var dados=raiz.Deserialize<Partida>(Opcoes)??throw new InvalidDataException("Partida vazia.");
             dados.Validar();
@@ -88,8 +88,8 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
                 arquivo.Flush(true);
             }
             if(Ler(temp)?.Id!=Id) throw new IOException("Falha ao verificar gravação.");
-            if(anterior.HasValue && Ler(caminho)?.Gerador==1)
-                File.Copy(caminho,caminho+"."+Guid.NewGuid().ToString("N")+".v1.bak",false);
+            if(anterior.HasValue && Ler(caminho) is {Gerador:<VersaoGerador} antiga)
+                File.Copy(caminho,caminho+"."+Guid.NewGuid().ToString("N")+$".v{antiga.Gerador}.bak",false);
             File.Move(temp,caminho,anterior.HasValue);
         }
         finally {File.Delete(temp);}

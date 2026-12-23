@@ -7,7 +7,9 @@ A primeira demonstração deve permitir criar uma figura voxel original, caminha
 - **Exploração técnica até 17.** Controlar uma figura predefinida e percorrer um recorte contínuo sem emendas ou pausas que prejudiquem o movimento.
 - **Demonstração jogável até 24.** Personalizar a figura, cumprir um objetivo curto no mundo e retomar o progresso após reiniciar.
 
-- **Detalhamento do mundo até 24g, planejado.** Na [fase D.1](etapas/D.1.md), reconhecer uma cama pela estrutura e pelo cobertor e identificar de longe um arbusto com frutas disponíveis. A grade de construção do mundo permanece a mesma.
+- **Detalhamento do mundo até 24g, em andamento.** Na [fase D.1](etapas/D.1.md), reconhecer uma cama pela estrutura e pelo cobertor e identificar de longe um arbusto com frutas disponíveis. A grade de construção do mundo permanece a mesma.
+
+- **Identidade gráfica até 24o, planejada.** Na [D.2](etapas/D.2.md), buscar uma fantasia voxel vibrante. Luz quente, sombras frias e água clara devem reforçar a orientação e a leitura dos recursos em movimento. Comparar o resultado em diferentes perfis de qualidade antes de iniciar o combate.
 
 ## Personalização híbrida
 

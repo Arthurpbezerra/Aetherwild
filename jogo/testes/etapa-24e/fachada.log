@@ -1,0 +1,22 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+res://Assets/Architecture/Door_Oak_01.vox 24 × 6 × 62 voxels     /     16 por bloco     /     6669 ocupados     /     4754 faces
+res://Assets/Architecture/Door_Oak_02.vox 24 × 6 × 62 voxels     /     16 por bloco     /     6669 ocupados     /     4754 faces
+res://Assets/Architecture/Fence_Oak_01.vox 32 × 6 × 22 voxels     /     16 por bloco     /     1404 ocupados     /     1632 faces
+res://Assets/Architecture/Fence_Oak_02.vox 32 × 6 × 22 voxels     /     16 por bloco     /     1616 ocupados     /     1860 faces
+res://Assets/Architecture/Lantern_Amber_01.vox 12 × 12 × 22 voxels     /     16 por bloco     /     2092 ocupados     /     1264 faces
+res://Assets/Architecture/Lantern_Amber_02.vox 12 × 12 × 22 voxels     /     16 por bloco     /     2172 ocupados     /     1344 faces
+res://Assets/Architecture/Roof_Ridge_01.vox 16 × 32 × 9 voxels     /     16 por bloco     /     3072 ocupados     /     1984 faces
+res://Assets/Architecture/Roof_Ridge_02.vox 16 × 32 × 9 voxels     /     16 por bloco     /     3072 ocupados     /     1984 faces
+res://Assets/Architecture/Roof_Tile_01.vox 16 × 32 × 22 voxels     /     16 por bloco     /     3744 ocupados     /     2768 faces
+res://Assets/Architecture/Roof_Tile_02.vox 16 × 32 × 22 voxels     /     16 por bloco     /     3744 ocupados     /     2768 faces
+res://Assets/Architecture/Sign_Road_01.vox 28 × 7 × 32 voxels     /     16 por bloco     /     2448 ocupados     /     1956 faces
+res://Assets/Architecture/Sign_Road_02.vox 28 × 7 × 32 voxels     /     16 por bloco     /     2473 ocupados     /     1962 faces
+res://Assets/Architecture/Window_Oak_01.vox 16 × 8 × 32 voxels     /     16 por bloco     /     1564 ocupados     /     1962 faces
+res://Assets/Architecture/Window_Oak_02.vox 16 × 8 × 32 voxels     /     16 por bloco     /     1850 ocupados     /     2174 faces
+PASS catálogo 14
+PASS largura=7 módulos=28 montar=24,57 ms diferença de luz=1616,1 ida e volta
+PASS largura=9 módulos=32 montar=36,27 ms diferença de luz=1556,8 ida e volta
+PASS largura=11 módulos=36 montar=51,74 ms diferença de luz=1375,4 ida e volta
+PASS 14 módulos

@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://bu3rthdpk2cgj"
+path="res://.godot/imported/Bush_Berry_01_Picked.vox-a447a09f1c1fd662deda69b08fda1823.res"
+
+[deps]
+
+source_file="res://Assets/Nature/Bush_Berry_01_Picked.vox"
+dest_files=["res://.godot/imported/Bush_Berry_01_Picked.vox-a447a09f1c1fd662deda69b08fda1823.res"]
+
+[params]
+
+voxels_por_bloco=8

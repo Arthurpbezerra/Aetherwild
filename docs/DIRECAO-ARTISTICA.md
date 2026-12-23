@@ -153,3 +153,84 @@ Usar o Modelo D como referência de proporção. Na 24a, comparar 8 e 16 voxels 
 - **Cama** com pés, estrutura de madeira, cabeceira, colchão, travesseiro e cobertor de cor legível. Preservar o espaço de três blocos de comprimento e a passagem ao lado.
 - **Arbusto** com galhos, folhagem irregular em poucos tons e frutas contrastantes. Remover só os frutos após a coleta.
 - **Povoado** com materiais coerentes entre fachadas, móveis e detalhes. Manter a identificação da casa de Nara pelo telhado azul.
+
+## 24a — Escala do ambiente
+
+[Conjunto](../jogo/testes/etapa-24a/conjunto.png) · [Frente](../jogo/testes/etapa-24a/frente.png) · [Perfil](../jogo/testes/etapa-24a/perfil.png) · [Distância de jogo](../jogo/testes/etapa-24a/distancia.png)
+
+O Modelo D de referência tem 25 unidades a 1/11 de bloco, cerca de 2,27 blocos. Usar o mesmo chão e a mesma escala para os três elementos. A distância de observação é 4,6 blocos, alvo a 1,25 e campo vertical de 75°. O cenário isolado permite comparar formas sem alterar o F5.
+
+| Estudo | Grade local X × Y × Z | Voxels por bloco | Largura × profundidade × altura em blocos |
+|---|---|---:|---|
+| Cama simples | 16 × 24 × 10 | 8 | 2 × 3 × 1,25 |
+| Cama bordada | 32 × 48 × 20 | 16 | 2 × 3 × 1,25 |
+| Arbusto, nos dois estados | 16 × 14 × 13 | 8 | 2 × 1,75 × 1,625 |
+
+### Paleta de referência
+
+Cores sRGB antes da iluminação por face e da oclusão. Conservar áreas grandes de cor lisa e concentrar contraste nas partes interativas.
+
+| Material | Cores do escuro ao claro |
+|---|---|
+| Madeira | `#653D31` `#995739` `#C07A46` `#E3A45A` |
+| Lençol e travesseiro | `#DBC3AA` `#FFF0CB` |
+| Colcha e bordado | `#13727B` `#22A5A2` `#5AD1BB` · `#F5B449` `#FFD779` |
+| Folhas | `#215644` `#287349` `#489B51` `#76BD53` `#ABD85C` |
+| Frutas | `#B8314A` `#F75449` `#FF9670` |
+
+### Encaixe e circulação propostos para a produção
+
+- Coordenadas locais em blocos. +X aponta à direita, +Y vai dos pés à cabeceira e +Z sobe. Na vista frontal olha-se para +Y. A conversão para Godot é (X, Z, −Y). Girar em quartos de volta pelo eixo vertical.
+- Pivô no centro da base, no piso. Em coordenadas de borda de célula, usar (8, 12, 0) ou (16, 24, 0) na cama e (8, 7, 0) no arbusto. Ancorar a cama na divisa entre os dois blocos da fileira intermediária e o arbusto no centro da raiz.
+- Cama com colisão proposta de 2 × 3 × 1 blocos. Na menor casa (5 × 6 internos), ampliar para dentro a partir da parede. As duas colunas junto à parede ficam ocupadas e sobram três junto à cama, com o eixo central livre. Estimativa pela planta da 24, a validar no mundo na 24f. Reservar 1,25 de altura visual e deixar uma lateral longa com pelo menos 1 bloco livre. A largura física de 0,68 do jogador deixa 0,32 de folga total em linha reta. Preferir 1,5 para circulação com o pet.
+- Arbusto com núcleo proposto de 1 × 1 × 1,5 e seleção abrangendo a copa inteira. Reservar o volume visual fora de caminhos. Conferir a compatibilidade com os blocos laterais 72 e a fonte 73 antes de alterar colisões na 24f. A fruta compartilha o pivô da planta. Removê-la mantém a chave de coleta e o apoio.
+- Nomear por tipo, material ou espécie e variante de dois dígitos, por exemplo `Bed_Wood_01.vox` e `Bush_Berry_01.vox`. Usar `Fruit` para o grupo removível. Manter o identificador da variante ao trocar de estado. São convenções para a produção futura.
+
+### Recomendação da 24a para avaliação do autor
+
+A [comparação das larguras](../jogo/testes/etapa-24a/largura.png) apresenta a revisão de 1 para 2 blocos com dois travesseiros e o bordado centralizado. Na [comparação das camas](../jogo/testes/etapa-24a/camas.png), preferir 16 voxels por bloco para o móvel principal. O relevo do travesseiro, a barra e o losango dourado continuam visíveis na vista de exploração. A versão de 8 mantém a leitura geral e custa menos faces. Para o [arbusto](../jogo/testes/etapa-24a/coleta.png), manter 8. O vermelho destaca os cachos contra a folhagem em degraus, e retirar as frutas preserva a forma da planta. O autor aprovou a 24a com a cama de 2 × 3 blocos.
+
+## 24c · Mobília
+
+Dois conjuntos de quatro volumes originais a 16 voxels por bloco. O acabamento 01 usa madeira cor de mel e tecido turquesa. O 02 usa madeira escura e tecido vermelho. As cores de destaque douradas, os pés com base escura e o bordado em losango unem as peças. A estante alterna cores, ordem e altura dos livros. Os links mostram as peças ao lado do Modelo D.
+
+| Peça | Grade XYZ | Tamanho em blocos, largura × profundidade × altura | Acabamentos |
+|---|---|---|---|
+| Cama | 32 × 48 × 20 | 2 × 3 × 1,25 | [01](../jogo/testes/etapa-24c/Bed_Wood_01.png) · [02](../jogo/testes/etapa-24c/Bed_Wood_02.png) |
+| Cadeira | 16 × 16 × 28 | 1 × 1 × 1,75 | [01](../jogo/testes/etapa-24c/Chair_Wood_01.png) · [02](../jogo/testes/etapa-24c/Chair_Wood_02.png) |
+| Mesa | 36 × 22 × 19 | 2,25 × 1,375 × 1,1875 | [01](../jogo/testes/etapa-24c/Table_Wood_01.png) · [02](../jogo/testes/etapa-24c/Table_Wood_02.png) |
+| Estante | 32 × 14 × 40 | 2 × 0,875 × 2,5 | [01](../jogo/testes/etapa-24c/Bookshelf_Wood_01.png) · [02](../jogo/testes/etapa-24c/Bookshelf_Wood_02.png) |
+
+Pivô central no piso. A caixa da cama tem 1 bloco de altura e a cabeceira sobe mais 0,25. Nas outras três peças a caixa acompanha os limites ocupados. Reservar 3 × 2 blocos para a mesa em grade inteira. O assento chega a 13/16 e o tampo de madeira a 18/16 de bloco. A passagem da casa menor foi testada com a cama ampliada e a mobília fixa da planta anterior. A distribuição da coleção completa pertence à 24f.
+
+## 24d · Natureza
+
+Modelos originais em [Assets/Nature](../jogo/Assets/Nature/) a 8 voxels por bloco. Cada par usa o mesmo pivô no centro da base. A vegetação conserva a silhueta em degraus. A variação 01 usa verdes mais quentes e a 02 usa verdes azulados.
+
+| Família | Variante 01 | Variante 02 | Leitura |
+|---|---|---|---|
+| Arbusto | [Frutas vermelhas](../jogo/testes/etapa-24d/Bush_Berry_01.png) | [Frutas alaranjadas](../jogo/testes/etapa-24d/Bush_Berry_02.png) | Copa de 2 × 1,75 × 1,625 blocos. Ao colher, só os frutos somem. |
+| Erva | [Broto lima](../jogo/testes/etapa-24d/Herb_Sprig_01.png) | [Broto turquesa](../jogo/testes/etapa-24d/Herb_Sprig_02.png) | Três hastes com pontas claras. Depois da coleta fica a base folhosa. |
+| Flores | [Marfim](../jogo/testes/etapa-24d/Flower_Meadow_01.png) | [Lilás](../jogo/testes/etapa-24d/Flower_Meadow_02.png) | Pétalas em cruz e miolos dourados. |
+| Cogumelos | [Vermelhos](../jogo/testes/etapa-24d/Mushroom_Grove_01.png) | [Violetas](../jogo/testes/etapa-24d/Mushroom_Grove_02.png) | Pares de alturas diferentes com pintas claras. |
+| Pedras | [Com musgo](../jogo/testes/etapa-24d/Rock_Field_01.png) | [Cinza](../jogo/testes/etapa-24d/Rock_Field_02.png) | Maciços escalonados com bases escuras. |
+
+## D.2 · intenção visual futura
+
+Na [24h](etapas/D.2.md), comparar a paleta atual sob luz de sol dourada e sombras azuladas com uma alternativa de contraste mais suave. Manter o recorte voxel, o rosto do Modelo D, o telhado azul e os cachos visíveis a quatro blocos. Reservar brilho para superfícies luminosas. Usar céu e névoa para separar planos distantes. A escolha de estilo ainda depende da comparação visual.
+
+## 24e · Kit de fachada
+
+Os [14 volumes editáveis](../jogo/Assets/Architecture/) usam 16 voxels por bloco. Cada família tem variantes 01 e 02. Madeira quente, ferragens escuras, tons de mel e detalhes turquesa ligam o kit à mobília. A cobertura azul distingue a referência da casa de Nara. Os dois acabamentos compartilham medidas.
+
+| Família | Grade XYZ | Variações e encaixe |
+|---|---|---|
+| Door_Oak | 24 × 6 × 62 | Uma folha de 1,5 bloco, losango ou cruz. Duas folhas abertas flanqueiam a entrada. |
+| Window_Oak | 16 × 8 × 32 | Caixilho aberto ou floreira. Ocupa a janela de 1 × 2 a um bloco do piso. |
+| Roof_Tile | 16 × 32 × 22 | Telha terracota ou azul. Avança um bloco e sobe um a cada módulo, com dois blocos de profundidade. |
+| Roof_Ridge | 16 × 32 × 9 | Cumeeira central nas mesmas cores. |
+| Fence_Oak | 32 × 6 × 22 | Cerca com diagonal ou ripas verticais. |
+| Sign_Road | 28 × 7 × 32 | Seta dourada ou símbolo de casa. |
+| Lantern_Amber | 12 × 12 × 22 | Lanterna com cantos de ferro ou grade cruzada. |
+
+Comparar [7 blocos](../jogo/testes/etapa-24e/fachada-7.png), [9 blocos](../jogo/testes/etapa-24e/fachada-9.png) e [11 blocos](../jogo/testes/etapa-24e/fachada-11.png). A iluminação é local ao estudo.
