@@ -215,9 +215,9 @@ Modelos originais em [Assets/Nature](../jogo/Assets/Nature/) a 8 voxels por bloc
 | Cogumelos | [Vermelhos](../jogo/testes/etapa-24d/Mushroom_Grove_01.png) | [Violetas](../jogo/testes/etapa-24d/Mushroom_Grove_02.png) | Pares de alturas diferentes com pintas claras. |
 | Pedras | [Com musgo](../jogo/testes/etapa-24d/Rock_Field_01.png) | [Cinza](../jogo/testes/etapa-24d/Rock_Field_02.png) | Maciços escalonados com bases escuras. |
 
-## D.2 · intenção visual futura
+## D.2 · direção visual escolhida
 
-Na [24h](etapas/D.2.md), comparar a paleta atual sob luz de sol dourada e sombras azuladas com uma alternativa de contraste mais suave. Manter o recorte voxel, o rosto do Modelo D, o telhado azul e os cachos visíveis a quatro blocos. Reservar brilho para superfícies luminosas. Usar céu e névoa para separar planos distantes. A escolha de estilo ainda depende da comparação visual.
+Na [24h](etapas/D.2.md), o autor escolheu **B · Vibrante**. Buscar luz dourada nas áreas claras, tons azulados nos planos escuros e contraste suficiente para destacar frutos, roupa e caminhos. Manter o recorte voxel, o rosto do Modelo D, o telhado azul e os cachos visíveis a quatro blocos. Reservar brilho para superfícies luminosas. Usar céu e névoa para separar planos distantes. Na [prancha](../jogo/testes/etapa-24h/comparacao.png), a coluna A reproduz a 24g, B mostra a proposta escolhida e C suaviza o contraste. A grama iluminada de B tende ao amarelo. Usar o tom de pele e o verde da coluna C como controle ao avaliar excessos. O estudo simula a separação entre luz e sombra pelas cores da imagem. Sombras projetadas permanecem na 24i.
 
 ## 24e · Kit de fachada
 

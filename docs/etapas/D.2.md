@@ -1,6 +1,6 @@
 # Fase D.2 — Identidade gráfica e renderização
 
-**Planejamento.** Começar após a [24g](D.1.md) e solicitação do autor. Executar uma linha por entrega. Antes de cada comparação, fixar semente, câmera, exposição inicial, percurso e resolução. Repetir as vistas com o efeito ligado e desligado. Consultar a [direção artística](../DIRECAO-ARTISTICA.md) e o [protocolo](../DESEMPENHO.md).
+**24h** após a [24g](D.1.md). O autor escolheu B · Vibrante. 24i não iniciada. Executar uma linha por entrega. Antes de cada comparação, fixar semente, câmera, exposição inicial, percurso e resolução. Repetir as vistas com o efeito ligado e desligado. Consultar a [direção artística](../DIRECAO-ARTISTICA.md) e o [protocolo](../DESEMPENHO.md).
 
 | Etapa | Escopo | Critérios de aceitação |
 |---|---|---|
@@ -14,3 +14,18 @@
 | 24o | Otimizar instâncias, transições de nível de detalhe e perfis Baixo, Médio, Alto e Ultra. | Documentar por perfil os efeitos, alcance e tempos de quadro. Repetir a rota da 24g e testar mudanças de perfil, regeneração, memória e salvamento. Registrar limites de hardware e parar antes da fase E. |
 
 Preservar a aparência do Modelo D, os controles F5, F6 e M, as colisões, a geração por semente e os arquivos de partida. Escolher técnicas com base nas medições. Uma troca de renderizador requer avaliação de compatibilidade e decisão registrada.
+
+## 24h · Escolha e orçamento
+
+**B · Vibrante** foi escolhida pelo autor. [Comparação](../../jogo/testes/etapa-24h/comparacao.png), [materiais](../ARQUITETURA.md#24h--inventário-gráfico) e [protocolo](../DESEMPENHO.md#24h--comparação-visual). Verificar o telhado de Nara, pele e roupa, contraste dentro da casa, margem, bosque e frutos a quatro blocos. Usar a opção A como controle. A água mantém sua animação durante as capturas, então as ondulações podem mudar entre imagens.
+
+Orçamento experimental por perfil para planejar a fase. Para todos, manter a meta de 60 FPS, média de até 16,67 ms e processo até 1 GiB no desktop de teste. O limite adicional para efeitos vale dentro do tempo total e depende da folga medida em A. Não ativar um efeito que exceda essa folga. São propostas de custo, sem mudança de configuração ou garantia em outras GPUs.
+
+| Perfil futuro | Tempo adicional máximo para efeitos | Prioridade de avaliação |
+|---|---:|---|
+| Baixo | 0,5 ms | Cor e leitura das silhuetas |
+| Médio | 1,5 ms | Luz e contato próximo |
+| Alto | 3 ms | Sombras, água e recorte |
+| Ultra | 5 ms | Alcance e refinamento se houver folga |
+
+A, B e C são estilos de comparação, independentes dos perfis de qualidade. Os perfis serão avaliados na 24o.

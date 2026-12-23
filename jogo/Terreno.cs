@@ -69,7 +69,14 @@ public partial class Terreno : Node3D
         Reiniciar();
         if(salva!=null) RestaurarPartida(salva);
         Mostrar(-1);
-        if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-24g")>=0) PerfilVila();
+        var opcoes=OS.GetCmdlineUserArgs();
+        if(Array.IndexOf(opcoes,"--validar-24h")>=0) CompararEstilos();
+        if(Array.IndexOf(opcoes,"--validar-24g")>=0)
+        {
+            if(Array.IndexOf(opcoes,"--vibrante")>=0)Previa(1);
+            if(Array.IndexOf(opcoes,"--suave")>=0)Previa(2);
+            PerfilVila();
+        }
         if(erroPartida!=null) AvisoPartida(erroPartida+" Arquivo preservado.");
         else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--gravar-23")>=0) ValidarAmizade();
@@ -417,6 +424,10 @@ public partial class Terreno : Node3D
         if(atlas!=null) return;
         switch (key.Keycode)
         {
+            case Key.J:
+                Previa((estilo+1)%3);
+                AvisoPartida("24h   ·   "+nomesEstilo[estilo]+"   ·   J para alternar");
+                break;
             case Key.Key1: Mostrar(0); break;
             case Key.Key2: Mostrar(1); break;
             case Key.Key3: Mostrar(2); break;

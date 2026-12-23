@@ -709,3 +709,21 @@ As medianas das três médias de primitivas por quadro na mesma rota foram 90.45
 | 3 | 14.403 | 4,166 | 4,281 | 4,554 | 32,127 | 6 | 87,5 | 334,7 | 3,98 / 0,40 |
 
 Meta média atendida no F5. Pico residente de 367,6 MiB. O processo iniciou a primeira volta com 334,3 MiB e terminou próximo desse valor. Até 564 instâncias em 93 grupos nos pontos conferidos. Fila máxima de quatro, vazia no retorno com 16 chunks e hash preservado. O quadro de 33,978 ms não apresentou envio, fila ou pausa de GC. Persistem picos isolados sem causa confirmada. Não foi aplicado LOD. A instalação isolada dos modelos ficou abaixo do orçamento de quadro e a redução de geometria preservou as superfícies.
+
+## 24h · Comparação visual
+
+Semente 42, mesma máquina da 24g (i7-12700H, 23,7 GiB, RTX 3060 Laptop, Windows x64, driver 621.47), Godot 4.6.1 .NET Debug, SDK 8.0.206, Compatibility, 1152 × 768, VSync desligado. [A atual](../jogo/testes/etapa-24h/A.log), [B vibrante](../jogo/testes/etapa-24h/B.log) e [C suave](../jogo/testes/etapa-24h/C.log) em processos sucessivos. Três voltas de 60 s por opção no percurso da 24g. Janela de 128 × 128 blocos, 16 chunks, sem ampliar alcance ou alterar câmera, exposição inicial e colisões.
+
+| Opção e volta | Média ms | p95 ms | p99 ms | Máx. ms | Chamadas/quadro | Pico do processo MiB | Acima de 16,67 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A 1 | 14,748 | 16,747 | 16,988 | 24,840 | 87,6 | 373,1 | 1409 |
+| A 2 | 16,662 | 17,021 | 17,343 | 24,089 | 83,5 | 374,5 | 1577 |
+| A 3 | 16,662 | 16,796 | 17,063 | 20,732 | 79,0 | 374,5 | 1504 |
+| B 1 | 10,969 | 16,883 | 17,238 | 35,691 | 85,8 | 388,6 | 1325 |
+| B 2 | 4,195 | 4,484 | 5,638 | 24,578 | 80,0 | 388,6 | 3 |
+| B 3 | 4,164 | 4,324 | 4,719 | 17,798 | 80,0 | 390,2 | 1 |
+| C 1 | 4,164 | 4,232 | 4,569 | 32,321 | 88,4 | 369,8 | 3 |
+| C 2 | 4,156 | 4,224 | 4,512 | 16,718 | 88,4 | 369,8 | 1 |
+| C 3 | 4,154 | 4,221 | 4,470 | 17,543 | 88,5 | 369,8 | 1 |
+
+As médias ficaram dentro da meta de 16,67 ms e a memória abaixo de 1 GiB. Todas as voltas retornaram à origem com hash preservado e fila vazia. O pior quadro de B ocorreu sem pausa medida de GC ou envio de chunk. O ritmo da janela variou muito entre séries e na própria B. A prévia de B e C acrescenta uma leitura de tela e um passe de cor. As diferenças entre médias não permitem isolar o custo desse passe ou afirmar ganho de FPS. Os orçamentos dos perfis na [ficha](etapas/D.2.md) ainda exigem testes por dispositivo.

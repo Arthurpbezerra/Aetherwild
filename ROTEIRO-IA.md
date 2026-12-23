@@ -36,11 +36,11 @@ A referência inicial é uma biblioteca de 25 a 40 modelos originais. Ajustar a 
 
 ## Fase D.2 · Identidade gráfica e renderização
 
-Planejada após 24g e antes do combate. Usar a vila mobiliada, o bosque e a água para comparar o mesmo mundo em condições controladas. A [ficha D.2](docs/etapas/D.2.md) define os limites de cada entrega.
+Em andamento na branch `fase-d.2` após a conclusão da D.1. Usar a vila mobiliada, o bosque e a água para comparar o mesmo mundo em condições controladas. A [ficha D.2](docs/etapas/D.2.md) define os limites de cada entrega.
 
 | Etapa | Entrega prevista |
 |---|---|
-| 24h | Comparação de estilos e escolha da direção gráfica |
+| 24h | [Comparação de estilos](docs/etapas/D.2.md) · B vibrante escolhida pelo autor |
 | 24i | Iluminação solar e sombras dinâmicas |
 | 24j | Oclusão ambiente e sombras de contato |
 | 24k | Shaders de água, vegetação e vento |

@@ -806,7 +806,7 @@ Abra [LaboratorioVox.tscn](LaboratorioVox.tscn) com F6. A seleção inicial é o
 
 O laboratório não dá itens e não acessa a partida. Na pasta jogo, após compilar e importar, o teste automatizado é `& $godot --resolution 1152x768 --log-file "$PWD/testes/etapa-24d/natureza.log" res://LaboratorioVox.tscn -- --validar-24d`. Para regressões do laboratório, use --validar-24b ou --validar-24c com --regressao-24d para separar as capturas.
 
-A [fase D.2](../docs/etapas/D.2.md) está planejada para depois da 24g. As configurações gráficas da exploração continuam inalteradas.
+A [fase D.2](../docs/etapas/D.2.md) começou pela comparação visual da 24h.
 
 ### 24e · Fachada
 
@@ -853,3 +853,16 @@ Para reproduzir na pasta jogo com $godot apontando para o executável .NET, exec
 ```
 
 Use também --24g junto dos argumentos das regressões 24b a 24f para manter as capturas e partidas em testes/etapa-24g. Para reproduzir a referência original, use uma cópia isolada do commit 17fe436 com Terreno.Perfil.cs e a chamada a PerfilVila em Terreno._Ready após Mostrar(-1). O método parcial de contagem é omitido quando o catálogo ainda não existe.
+
+### 24h · Comparação visual
+
+No F5, pressione **J** durante a exploração para alternar A (referência da 24g), B (vibrante, escolhida) e C (suave). A quarta visualização volta a A. A prévia é temporária e não entra no save. Use V para trocar a câmera e 6 para ver a margem. M e F6 mantêm suas funções. [Comparação lado a lado](testes/etapa-24h/comparacao.png).
+
+Para repetir os testes na pasta jogo com Godot .NET, use um processo de cada vez. O primeiro comando registra vistas com câmera fixa na semente 42 sem ler o save. As outras linhas repetem o percurso da 24g três vezes por opção.
+
+```powershell
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24h
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --vibrante
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --suave
+```

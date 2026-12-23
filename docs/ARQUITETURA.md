@@ -237,3 +237,10 @@ O material local recebe iluminação ambiente, direcional e três OmniLight3D. A
 ## 24g · Geometria importada
 
 O importador VOX v1 usa CompactadorVox depois do Mesher e antes de aplicar escala e pivô. Agrupa retângulos coplanares somente se a normal e a cor iluminada forem idênticas nos quatro vértices de cada face. Mantém a diagonal e os quatro tons em faces com oclusão variável. O recurso informa faces_originais e faces. A grade lógica permanece independente dos triângulos do modelo. A verificação no laboratório reexpande cada retângulo, compara a cobertura e as cores com a origem e confere o total de índices do recurso importado.
+
+## 24h · Inventário gráfico
+
+- Em Terreno.cs, a malha do terreno e os MultiMesh do povoado e da natureza usam StandardMaterial3D com cor por vértice, rugosidade 1 e reflexo especular desligado. O Mesher já incorpora orientação da face e oclusão nos vértices. O sol direcional e o ambiente azulado iluminam esse conjunto. Conferir o risco de escurecimento duplo ao planejar sombras.
+- O importador VOX usa Unshaded. Na exploração, Terreno.Modelos substitui o material, exceto nas luminárias. Estas mantêm a cor própria e uma OmniLight3D. Avatar, Modelo D, equipamentos e Brumelo usam materiais sem iluminação dinâmica. Nara reutiliza o avatar. A cor desses objetos também muda na prévia em tela.
+- Agua.gdshader mantém transparência e movimento. Na imersão, Terreno.VisaoAquatica modifica a névoa e a luz ambiente e sobrepõe VisaoAquatica.gdshader. A prévia em Terreno.Estilos.cs usa um ColorRect antes desse filtro e da interface. Lê a imagem 3D uma vez por pixel, sem vizinhos, sem reconstruir profundidade e sem alterar materiais. Em A o retângulo fica oculto ou nem é criado.
+- Compatibility no dispositivo testado executa a leitura da tela, luzes, céu procedural e névoa usados aqui. A cópia de tela pode custar largura de banda. Uma alternativa barata é ajustar as cores de origem e a luz ambiente, com cuidado nos objetos sem iluminação. Uma alternativa mais cara é separar a iluminação por material e avaliar sombras reais. O estudo não requer efeitos exclusivos de Forward+ nem testa troca de renderizador.

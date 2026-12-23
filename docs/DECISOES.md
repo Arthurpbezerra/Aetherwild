@@ -104,3 +104,7 @@ O gerador passa a 3 porque a mobília e a arquitetura mudam o espaço acessível
 ## 24g · Compactação na importação
 
 Processar os arquivos no editor e compartilhar as malhas resultantes entre MultiMesh por chunk. O formato de importação passa de 0 a 1 para invalidar o cache antigo. Preservar os volumes de colisão simplificados, as posições dos recursos coletáveis, o formato 1 da partida e o gerador 3. Manter o mesmo alcance de visão e iluminação durante a comparação.
+
+## 24h · Direção escolhida
+
+O autor escolheu B · Vibrante após a comparação A/B/C. A proposta orienta a fase D.2. O F5 continua abrindo em A e J permite comparar sem gravar preferências. A escolha artística não aprova automaticamente as próximas etapas. Manter Compatibility, exposição inicial, paletas, AO e alcance da 24g para isolar o estudo. Não houve alteração do gerador 3 nem do formato de partida 1.
