@@ -108,3 +108,7 @@ Processar os arquivos no editor e compartilhar as malhas resultantes entre Multi
 ## 24h · Direção escolhida
 
 O autor escolheu B · Vibrante após a comparação A/B/C. A proposta orienta a fase D.2. O F5 continua abrindo em A e J permite comparar sem gravar preferências. A escolha artística não aprova automaticamente as próximas etapas. Manter Compatibility, exposição inicial, paletas, AO e alcance da 24g para isolar o estudo. Não houve alteração do gerador 3 nem do formato de partida 1.
+
+## 24i · Sombras solares na exploração
+
+Adotar B na abertura do F5 e 24 blocos de alcance solar como padrão inicial. Mantém a definição próxima ao personagem e exige menos chamadas de desenho que 48 blocos. Disponibilizar K para conferir a projeção com 48 blocos, sem sombras e de volta a 24. J compara somente a cor. Ambas as escolhas são temporárias. Manter o renderizador Compatibility, o formato de partida 1 e o gerador 3. As luzes pontuais continuam sem sombras próprias. A oclusão adicional e os perfis gráficos permanecem nas etapas respectivas.

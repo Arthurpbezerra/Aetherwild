@@ -217,7 +217,7 @@ Modelos originais em [Assets/Nature](../jogo/Assets/Nature/) a 8 voxels por bloc
 
 ## D.2 · direção visual escolhida
 
-Na [24h](etapas/D.2.md), o autor escolheu **B · Vibrante**. Buscar luz dourada nas áreas claras, tons azulados nos planos escuros e contraste suficiente para destacar frutos, roupa e caminhos. Manter o recorte voxel, o rosto do Modelo D, o telhado azul e os cachos visíveis a quatro blocos. Reservar brilho para superfícies luminosas. Usar céu e névoa para separar planos distantes. Na [prancha](../jogo/testes/etapa-24h/comparacao.png), a coluna A reproduz a 24g, B mostra a proposta escolhida e C suaviza o contraste. A grama iluminada de B tende ao amarelo. Usar o tom de pele e o verde da coluna C como controle ao avaliar excessos. O estudo simula a separação entre luz e sombra pelas cores da imagem. Sombras projetadas permanecem na 24i.
+Na [24h](etapas/D.2.md), o autor escolheu **B · Vibrante**. Buscar luz dourada nas áreas claras, tons azulados nos planos escuros e contraste suficiente para destacar frutos, roupa e caminhos. Manter o recorte voxel, o rosto do Modelo D, o telhado azul e os cachos visíveis a quatro blocos. Reservar brilho para superfícies luminosas. Usar céu e névoa para separar planos distantes. Na [prancha](../jogo/testes/etapa-24h/comparacao.png), a coluna A reproduz a 24g, B mostra a proposta escolhida e C suaviza o contraste. A grama iluminada de B tende ao amarelo. Usar o tom de pele e o verde da coluna C como controle ao avaliar excessos. O estudo simula a separação entre luz e sombra pelas cores da imagem. Na 24i, o F5 passou a abrir em B com sombras solares.
 
 ## 24e · Kit de fachada
 
@@ -234,3 +234,7 @@ Os [14 volumes editáveis](../jogo/Assets/Architecture/) usam 16 voxels por bloc
 | Lantern_Amber | 12 × 12 × 22 | Lanterna com cantos de ferro ou grade cruzada. |
 
 Comparar [7 blocos](../jogo/testes/etapa-24e/fachada-7.png), [9 blocos](../jogo/testes/etapa-24e/fachada-9.png) e [11 blocos](../jogo/testes/etapa-24e/fachada-11.png). A iluminação é local ao estudo.
+
+## 24i · Sol e sombras
+
+O sol quente destaca superfícies expostas enquanto a luz azulada preserva detalhe sob árvores, nas fachadas e no rosto. No [estudo de alcance](../jogo/testes/etapa-24i/comparacao.png), todas as colunas usam a direção B. A primeira desliga a projeção solar, a segunda usa 24 blocos e a terceira usa 48. A sombra deve partir da base das botas e dos objetos ao sol. Dentro de casa, conferir os pés dos móveis, a cor da roupa e a leitura das paredes sob luz ambiente. O teto bloqueia a incidência direta. As luminárias locais continuam com a iluminação da 24f. A oclusão de contato adicional continua reservada à 24j.

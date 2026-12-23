@@ -18,9 +18,10 @@ public partial class Terreno
         var visual=new Aparencia(Especie.Vareli,CorpoVisual.Regular,Corte.Coque,BarbaVisual.Nenhuma,
             2,4,1,RoupaVisual.Faixa).Montar();
         visual.Mochila=false;
-        nara=new Avatar(visual:visual);
+        nara=new Avatar(visual:visual,iluminado:luzVibrante);
         nara.Raiz.Position=MalhaGodot.World(Casa);
         nara.Reiniciar(Mathf.Atan2(-vila.Dx,vila.Dy));
+        IluminarFigura(nara.Raiz);
         AddChild(nara.Raiz);
         guia=new Label{Position=new(16,177),MouseFilter=Control.MouseFilterEnum.Ignore};
         guia.AddThemeColorOverride("font_color",new Color("FFE195"));

@@ -55,21 +55,26 @@ public partial class Terreno
         SetProcessUnhandledInput(false);
         try
         {
-            const string pasta="res://testes/etapa-24h/";
+            string pasta=luzVibrante?"res://testes/etapa-24i/":"res://testes/etapa-24h/";
             System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath(pasta));
             await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
             var partida=Jogador.Posicao;
-            foreach(int esperado in new[]{1,2,0})
+            int inicial=luzVibrante?alcanceSol:estilo;
+            var atalho=luzVibrante?Key.K:Key.J;
+            for(int n=1;n<=3;n++)
             {
-                using var tecla=new InputEventKey{Keycode=Key.J,PhysicalKeycode=Key.J,Pressed=true};
+                int esperado=(inicial+n)%3;
+                using var tecla=new InputEventKey{Keycode=atalho,PhysicalKeycode=atalho,Pressed=true};
                 GetViewport().PushInput(tecla,true);
-                Verificar(estilo==esperado && Jogador.Posicao==partida && estudo!.Visible==(esperado!=0),
+                Verificar(Jogador.Posicao==partida && (luzVibrante?
+                    alcanceSol==esperado && sol.ShadowEnabled==(esperado!=0):
+                    estilo==esperado && estudo!.Visible==(esperado!=0)),
                     "Alternância pelo teclado");
                 tecla.Pressed=false;
                 GetViewport().PushInput(tecla,true);
             }
-            GD.Print("PASS tecla J, retorno a A sem deslocar o jogador");
-            foreach(var filho in camada.GetChildren())if(filho is CanvasItem ui)ui.Hide();
+            GD.Print($"PASS tecla {atalho}, retorno sem deslocar o jogador");
+            foreach(var filho in camada.GetChildren())if(filho is CanvasItem ui && filho!=estudo)ui.Hide();
             SetProcess(false);
             async Task Vista(string nome)
             {
@@ -77,13 +82,14 @@ public partial class Terreno
                 var original=camera.GlobalTransform;
                 for(int i=0;i<3;i++)
                 {
-                    Previa(i);
+                    if(luzVibrante)Sombras(i);else Previa(i);
                     for(int k=0;k<3;k++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
                     await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
                     using var foto=GetViewport().GetTexture().GetImage();
                     Verificar(camera.GlobalTransform==original && foto.GetWidth()==1152 && foto.GetHeight()==768 &&
                         foto.SavePng(pasta+nome+"-"+(char)('A'+i)+".png")==Error.Ok,"Vista "+nome);
                 }
+                if(luzVibrante){Sombras(inicial);return;}
                 Previa(0);
                 Verificar(estudo is {Visible:false},"Retorno à referência");
             }
@@ -101,6 +107,14 @@ public partial class Terreno
             camera.LookAtFromPosition(MalhaGodot.World(casa+new V(10,14,11)),
                 MalhaGodot.World(casa+V.UnitZ*5),Vector3.Up);
             await Vista("telhado");
+            if(luzVibrante)
+            {
+                var (x,y)=vila.Celula(-11,-8);
+                Fixar(x,y,Mathf.Pi+.72f,-.33f,false);
+                await Vista("quarto");
+                Fixar(x,y,Mathf.Pi+2.32f,-.3f,false);
+                await Vista("cama");
+            }
             Fixar(397,689,Mathf.Pi,-.16f,false);
             await Vista("interior");
             var rio=Continente!.MargemRio()!.Value;
@@ -112,6 +126,21 @@ public partial class Terreno
             yaw+=Mathf.Pi;
             AtualizarCamera();
             await Vista("rosto");
+            if(luzVibrante)
+            {
+                var inicio=camera.GlobalTransform;
+                for(int passo=0;passo<=12;passo++)
+                {
+                    camera.GlobalTransform=inicio.Translated(inicio.Basis.X*(Math.Min(passo,12-passo)*.015f));
+                    await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                    await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
+                    if(passo%3==0)
+                    {
+                        using var quadro=GetViewport().GetTexture().GetImage();
+                        Verificar(quadro.SavePng(pasta+$"movimento-{passo:D2}.png")==Error.Ok,"Movimento");
+                    }
+                }
+            }
             Fixar(397,737,Mathf.Pi/2,-.28f,false);
             var olho=Jogador.Posicao+V.UnitZ*1.4f;
             var fruta=lotes.Values.SelectMany(l=>l.Itens).Where(i=>i.Tipo=="Bush_Berry")
@@ -122,7 +151,7 @@ public partial class Terreno
             camera.LookAtFromPosition(MalhaGodot.World(pos),MalhaGodot.World(fruta),Vector3.Up);
             GD.Print($"Cacho a {V.Distance(pos,fruta):F2} blocos");
             await Vista("coleta");
-            GD.Print("PASS 24h · sete vistas, três propostas e restauração");
+            GD.Print(luzVibrante?"PASS 24i · nove vistas, três alcances":"PASS 24h · sete vistas");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

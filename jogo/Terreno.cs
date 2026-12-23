@@ -44,17 +44,17 @@ public partial class Terreno : Node3D
         AddChild(camera);
         camera.Environment=atmosfera;
         agua.Shader=GD.Load<Shader>("res://Agua.gdshader");
-        AddChild(new DirectionalLight3D { RotationDegrees=new(-54,-32,0),
-            LightColor=new Color("fff0ce"), LightEnergy=.7f });
+        PrepararSol();
         GetViewport().SizeChanged += Enquadrar;
         var salva=AbrirPartida();
         Construir();
-        Personagem=new Avatar(FiguraAnterior,VisualInicial?.Montar());
+        Personagem=new Avatar(FiguraAnterior,VisualInicial?.Montar(),luzVibrante);
         if(ClasseInicial is {} classe)
         {
             if(salva==null) Bolsa.Iniciar(classe);
             Bolsa.Equipado?.Vestir(Personagem);
         }
+        IluminarFigura(Personagem.Raiz);
         AddChild(Personagem.Raiz);
         AddChild(camada);
         PrepararVisao();
@@ -70,7 +70,8 @@ public partial class Terreno : Node3D
         if(salva!=null) RestaurarPartida(salva);
         Mostrar(-1);
         var opcoes=OS.GetCmdlineUserArgs();
-        if(Array.IndexOf(opcoes,"--validar-24h")>=0) CompararEstilos();
+        if(luzVibrante)Previa(1);
+        if(Array.IndexOf(opcoes,"--validar-24h")>=0 || Array.IndexOf(opcoes,"--validar-24i")>=0) CompararEstilos();
         if(Array.IndexOf(opcoes,"--validar-24g")>=0)
         {
             if(Array.IndexOf(opcoes,"--vibrante")>=0)Previa(1);
@@ -424,6 +425,10 @@ public partial class Terreno : Node3D
         if(atlas!=null) return;
         switch (key.Keycode)
         {
+            case Key.K when luzVibrante:
+                Sombras((alcanceSol+1)%alcances.Length);
+                AvisoPartida(sol.ShadowEnabled?$"Sombras · {alcances[alcanceSol]} blocos":"Sombras desligadas");
+                break;
             case Key.J:
                 Previa((estilo+1)%3);
                 AvisoPartida("24h   ·   "+nomesEstilo[estilo]+"   ·   J para alternar");

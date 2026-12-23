@@ -30,6 +30,6 @@ public partial class Terreno
         atmosfera.FogDensity=Mathf.Lerp(.0035f,.095f,valor);
         atmosfera.FogLightColor=new Color("bde2ed").Lerp(new Color("166982"),valor);
         atmosfera.FogSkyAffect=Mathf.Lerp(.16f,1,valor);
-        atmosfera.AmbientLightColor=new Color("d8ebff").Lerp(new Color("83d7ec"),valor);
+        atmosfera.AmbientLightColor=ambienteBase.Lerp(new Color("83d7ec"),valor);
     }
 }

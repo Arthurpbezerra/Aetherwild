@@ -1,6 +1,6 @@
 # Fase D.2 — Identidade gráfica e renderização
 
-**24h** após a [24g](D.1.md). O autor escolheu B · Vibrante. 24i não iniciada. Executar uma linha por entrega. Antes de cada comparação, fixar semente, câmera, exposição inicial, percurso e resolução. Repetir as vistas com o efeito ligado e desligado. Consultar a [direção artística](../DIRECAO-ARTISTICA.md) e o [protocolo](../DESEMPENHO.md).
+**24h aprovada** após a [24g](D.1.md). O autor escolheu B · Vibrante. A 24i aplica essa direção à exploração. Executar uma linha por entrega. Antes de cada comparação, fixar semente, câmera, exposição inicial, percurso e resolução. Repetir as vistas com o efeito ligado e desligado. Consultar a [direção artística](../DIRECAO-ARTISTICA.md) e o [protocolo](../DESEMPENHO.md).
 
 | Etapa | Escopo | Critérios de aceitação |
 |---|---|---|
@@ -29,3 +29,12 @@ Orçamento experimental por perfil para planejar a fase. Para todos, manter a me
 | Ultra | 5 ms | Alcance e refinamento se houver folga |
 
 A, B e C são estilos de comparação, independentes dos perfis de qualidade. Os perfis serão avaliados na 24o.
+
+## 24i · Validação
+
+[Exploração](../../jogo/PROJETO.md#24i--sol-e-sombras-no-f5) na semente 42. A cor B foi mantida em todas as [comparações](../../jogo/testes/etapa-24i/comparacao.png). A, B e C nos arquivos da 24i identificam **alcances** de sombra desligado, 24 e 48 blocos respectivamente. [Registro das câmeras](../../jogo/testes/etapa-24i/vistas.log). O teste enviou K três vezes e conferiu retorno à opção inicial sem deslocamento.
+
+- O terreno, a figura, o arbusto e o telhado projetam sombra. As botas tocam o piso e o recorte acompanha o personagem. O ajuste de viés reduziu listras no rosto. No bosque, o alcance maior cobre mais árvores distantes.
+- Nara, a cama, a cadeira e a estante ficaram legíveis. Os pés dos móveis estão no piso, sem faixa de sol atravessando o teto nas vistas verificadas. Móveis na sombra do telhado recebem luz ambiente e local, sem sombra solar redundante. As luzes locais não bloqueiam a luz em paredes. As capturas não excluem vazamentos em todos os ângulos.
+- Em sete posições de câmera no eixo lateral, ida de 0,09 bloco e retorno em passos de 0,015, não se observou cintilação ampla. Comparar [início](../../jogo/testes/etapa-24i/movimento-00.png), [extremo](../../jogo/testes/etapa-24i/movimento-06.png) e [retorno](../../jogo/testes/etapa-24i/movimento-12.png). Amostragem a cada cinco pixels em X e Y, 35.574 pontos. Nove diferiram em mais de 8 níveis de 255 em algum canal entre início e retorno. Há variação residual. A checagem abrange o enquadramento testado.
+- [Medições e limites](../DESEMPENHO.md#24i--sombras-solares). A etapa 24j não foi iniciada.

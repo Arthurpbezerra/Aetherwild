@@ -727,3 +727,23 @@ Semente 42, mesma máquina da 24g (i7-12700H, 23,7 GiB, RTX 3060 Laptop, Windows
 | C 3 | 4,154 | 4,221 | 4,470 | 17,543 | 88,5 | 369,8 | 1 |
 
 As médias ficaram dentro da meta de 16,67 ms e a memória abaixo de 1 GiB. Todas as voltas retornaram à origem com hash preservado e fila vazia. O pior quadro de B ocorreu sem pausa medida de GC ou envio de chunk. O ritmo da janela variou muito entre séries e na própria B. A prévia de B e C acrescenta uma leitura de tela e um passe de cor. As diferenças entre médias não permitem isolar o custo desse passe ou afirmar ganho de FPS. Os orçamentos dos perfis na [ficha](etapas/D.2.md) ainda exigem testes por dispositivo.
+
+## 24i · Sombras solares
+
+Godot 4.6.1 .NET, SDK 8.0.206, Debug, Compatibility, RTX 3060 Laptop 621.47, i7-12700H, Windows x64, 23,7 GiB, 1152 × 768 sem VSync. Semente 42. Três voltas de 60 s por configuração na cena principal com personagens, pelo percurso da 24g. Janela de 128 × 128 blocos. Mesma direção B nas três séries, [A sem sombras](../jogo/testes/etapa-24i/A.log), [B com 24 blocos](../jogo/testes/etapa-24i/B.log) e [C com 48](../jogo/testes/etapa-24i/C.log). Uma renderização por ciclo e nenhuma forçada. Todos os retornos preservaram o hash, com 16 chunks e fila vazia.
+
+| Série e volta | Média ms | p95 ms | p99 ms | Máx. ms | Chamadas/quadro | Pico MiB | Acima de 16,67 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A 1 | 15,418 | 17,070 | 17,493 | 39,269 | 88,1 | 374,9 | 1582 |
+| A 2 | 17,099 | 17,259 | 20,694 | 662,409 | 83,8 | 374,9 | 1624 |
+| A 3 | 16,680 | 16,888 | 17,307 | 33,068 | 79,5 | 374,9 | 1524 |
+| B 1 | 15,600 | 17,602 | 23,040 | 101,346 | 173,2 | 376,6 | 1717 |
+| B 2 | 16,689 | 16,872 | 17,201 | 40,624 | 172,7 | 376,6 | 1526 |
+| B 3 | 16,662 | 16,848 | 17,193 | 19,959 | 173,1 | 376,6 | 1585 |
+| C 1 | 16,128 | 17,262 | 19,301 | 44,048 | 206,2 | 372,1 | 1655 |
+| C 2 | 17,292 | 17,889 | 32,831 | 313,068 | 199,3 | 372,1 | 1680 |
+| C 3 | 16,670 | 16,928 | 17,366 | 36,736 | 196,9 | 372,1 | 1640 |
+
+O padrão de 24 blocos somou 11.045 quadros em 180,03 s, cerca de 61,4 FPS. A segunda volta excedeu por 0,019 ms o alvo de 16,67 ms. Os picos impedem afirmar 60 FPS constantes. A memória ficou abaixo de 1 GiB. Medianas de 83,8, 173,1 e 199,3 chamadas de desenho por quadro. Dobrar o alcance adicionou 15% sobre 24 blocos. As variações entre voltas não permitem deduzir o custo exato de GPU apenas pelas médias.
+
+Em B, o pico de 101,346 ms coincidiu com 12,969 ms de GC e 22,071 ms de envio, com três pedidos na fila. Em A, 662,409 e 365,740 ms consecutivos sem envio, GC ou fila. Em C, o pico de 313,068 ms também ocorreu sem esses eventos. A causa das pausas maiores permanece aberta. Evitar atribuí-las exclusivamente às sombras. Nenhuma amostra foi removida.

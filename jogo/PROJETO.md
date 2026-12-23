@@ -856,13 +856,26 @@ Use também --24g junto dos argumentos das regressões 24b a 24f para manter as 
 
 ### 24h · Comparação visual
 
-No F5, pressione **J** durante a exploração para alternar A (referência da 24g), B (vibrante, escolhida) e C (suave). A quarta visualização volta a A. A prévia é temporária e não entra no save. Use V para trocar a câmera e 6 para ver a margem. M e F6 mantêm suas funções. [Comparação lado a lado](testes/etapa-24h/comparacao.png).
+Na versão da 24h, J alternava A (referência da 24g), B (vibrante, escolhida) e C (suave). Na 24i, J continua alternando a cor, agora sobre a iluminação nova. Use V para trocar a câmera e 6 para ver a margem. M e F6 mantêm suas funções. [Comparação lado a lado](testes/etapa-24h/comparacao.png).
 
-Para repetir os testes na pasta jogo com Godot .NET, use um processo de cada vez. O primeiro comando registra vistas com câmera fixa na semente 42 sem ler o save. As outras linhas repetem o percurso da 24g três vezes por opção.
+Para repetir a série histórica, use o commit 4e849bf na pasta jogo com Godot .NET, um processo por vez. O primeiro comando registra vistas com câmera fixa na semente 42 sem ler o save. As outras linhas repetem o percurso da 24g três vezes por opção.
 
 ```powershell
 & $godot --resolution 1152x768 --disable-vsync -- --validar-24h
 & $godot --resolution 1152x768 --disable-vsync -- --validar-24g
 & $godot --resolution 1152x768 --disable-vsync -- --validar-24g --vibrante
 & $godot --resolution 1152x768 --disable-vsync -- --validar-24g --suave
+```
+
+### 24i · Sol e sombras no F5
+
+A exploração inicia em **B · Vibrante**. Pressione **K** para alternar o alcance das sombras solares entre 24, 48 e desligado. J mantém a comparação de cor B → C → A → B sem mudar as sombras. Para ver o contato com as botas, gire a câmera no início. Siga a indicação até o povoado, entre no quarto ou pressione 6 para observar a margem. As opções de teste duram até sair do jogo. Não alteram a partida.
+
+Para repetir a [validação](../docs/etapas/D.2.md#24i--validação), execute na pasta jogo em processos separados. O primeiro comando usa a cena principal com a semente 42 e testa K. Os demais usam o percurso da 24g com a iluminação atual.
+
+```powershell
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24i
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --sem-sombras
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --sol-48
 ```
