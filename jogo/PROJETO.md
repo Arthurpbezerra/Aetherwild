@@ -879,3 +879,21 @@ Para repetir a [validação](../docs/etapas/D.2.md#24i--validação), execute na
 & $godot --resolution 1152x768 --disable-vsync -- --validar-24g
 & $godot --resolution 1152x768 --disable-vsync -- --validar-24g --sol-48
 ```
+
+### 24j · Oclusão ambiente e sombras de contato
+
+No F5, pressione **O** para comparar o modo completo inicial com o modo leve. O modo leve preserva a oclusão nos vértices e as sombras solares. O completo acrescenta o contato junto ao piso. Observe as botas no início, as pedras e plantas na margem com 6 e os pés dos móveis no povoado. K controla o alcance solar e J continua alternando as cores. As escolhas duram até sair.
+
+Para reproduzir os [testes](../docs/etapas/D.2.md#24j--validação) na pasta jogo, execute cada linha em um processo separado. O teste visual usa a cena do F5 na semente 42 com a mesma câmera nos dois modos e no ensaio isolado do SSAO nativo. Os percursos de desempenho usam três voltas de 60 segundos por modo.
+
+```powershell
+& $godot --headless res://TesteGrade.tscn -- --teste
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24j
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --sem-contato
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --ssao-24j
+```
+
+### Triagem curta de rotina
+
+Na pasta jogo use `& $godot --resolution 1152x768 --max-fps 60 -- --validar-24g --triagem`. São 3.600 passos em 600 quadros sem capturas. Verifica o trajeto, as instâncias, a fila e o hash de retorno. Registra até cinco exemplos de pausas acima de 33,34 ms. O limite vale apenas para o teste. Reserve as séries longas acima para medições completas.

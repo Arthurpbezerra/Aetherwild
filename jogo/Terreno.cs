@@ -45,6 +45,7 @@ public partial class Terreno : Node3D
         camera.Environment=atmosfera;
         agua.Shader=GD.Load<Shader>("res://Agua.gdshader");
         PrepararSol();
+        PrepararContato();
         GetViewport().SizeChanged += Enquadrar;
         var salva=AbrirPartida();
         Construir();
@@ -71,7 +72,7 @@ public partial class Terreno : Node3D
         Mostrar(-1);
         var opcoes=OS.GetCmdlineUserArgs();
         if(luzVibrante)Previa(1);
-        if(Array.IndexOf(opcoes,"--validar-24h")>=0 || Array.IndexOf(opcoes,"--validar-24i")>=0) CompararEstilos();
+        if(Array.IndexOf(opcoes,"--validar-24j")>=0 || Array.IndexOf(opcoes,"--validar-24h")>=0 || Array.IndexOf(opcoes,"--validar-24i")>=0) CompararEstilos();
         if(Array.IndexOf(opcoes,"--validar-24g")>=0)
         {
             if(Array.IndexOf(opcoes,"--vibrante")>=0)Previa(1);
@@ -204,6 +205,7 @@ public partial class Terreno : Node3D
         if (Fluxo.Pendentes>0) Fluxo.Processar(Instalar);
         FinalizarGravacao();
         AtualizarVila((float)delta);
+        AtualizarContato();
         AtualizarMissao((float)delta);
         AtualizarInteracao((float)delta);
     }
@@ -425,6 +427,10 @@ public partial class Terreno : Node3D
         if(atlas!=null) return;
         switch (key.Keycode)
         {
+            case Key.O when luzVibrante:
+                AlternarContato();
+                AvisoPartida(contatoAtivo?"Contato · completo":"Contato · leve");
+                break;
             case Key.K when luzVibrante:
                 Sombras((alcanceSol+1)%alcances.Length);
                 AvisoPartida(sol.ShadowEnabled?$"Sombras · {alcances[alcanceSol]} blocos":"Sombras desligadas");

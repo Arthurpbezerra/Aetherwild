@@ -250,3 +250,11 @@ O importador VOX v1 usa CompactadorVox depois do Mesher e antes de aplicar escal
 Terreno.Luz.cs configura uma única DirectionalLight3D. Duas cascatas com transição, divisão a 32% do alcance e atenuação a partir de 82%. A rotação de −48° e −35° em X e Y mantém projeção lateral. Cor solar #FFE6BA e energia 0,39. Ambiente #CEDFFF com energia 0,78. A transição subaquática interpola a cor a partir do ambiente ativo e a recupera na saída. K troca a projeção sem recriar a luz nem alterar o mundo.
 
 Terreno aplica o material opaco fosco com cor de vértice às instâncias de personagem, equipamento, Nara e Brumelo. O disco antigo do pet fica oculto na exploração. A calça usa dois shaders que incluem a mesma deformação. O construtor de Avatar escolhe o recurso antes de configurar os parâmetros do modelo. Os laboratórios preservam o material anterior. As malhas do terreno e os lotes de modelos usam a projeção nativa. As lâmpadas mantêm o material emissivo aparente sem iluminação dinâmica e luzes locais sem mapas de sombra. Nenhum passe adicional de oclusão foi introduzido.
+
+## 24j · Oclusão e contato local
+
+Mesher mantém os quatro níveis e a escolha da diagonal. Nas superfícies sólidas das malhas com água separada, a atenuação por vértice usa os multiplicadores 1, 0,86, 0,71 e 0,57. Água, VOX importados e figuras mantêm a curva anterior. A mudança não afeta os identificadores da grade.
+
+Terreno.Contato.cs agrupa as manchas estáticas por chunk em um MultiMesh próprio, separado dos grupos de objetos coletáveis. A coleta preserva o apoio. Descarregar o chunk libera também o lote de contato. A cena reserva cinco apoios móveis para as botas do jogador e de Nara e a base do Brumelo. Confere suporte sólido, altura e limites laterais da célula. Oculta os apoios do jogador ao nadar, saltar ou esconder o avatar.
+
+Contato.gdshader desenha uma forma suave sobre o piso, com teste de profundidade e sem escrever profundidade ou projetar sombra. O efeito perde força de 12 a 23 blocos. As formas são aproximações do volume dos modelos. O modo leve oculta essas formas, mantendo os recursos disponíveis para a troca imediata com O. O custo de preparação e memória dos lotes permanece.

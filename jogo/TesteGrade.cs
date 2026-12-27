@@ -72,6 +72,12 @@ public partial class TesteGrade : Node3D
 		var top = Mesher.Build(corner,Palette).Vertices.Where(v => v.Normal == V.UnitZ && v.Position.Z == 1).ToArray();
 		Check(top.Length == 4 && top[0].Color.Y < top[1].Color.Y && top[1].Color.Y < top[2].Color.Y &&
 			  top[3].Color == top[1].Color, "oclusão localizada nos vértices da quina");
+		var terreno = Mesher.Build(corner,Palette,new Malha());
+		var piso = terreno.Vertices.Where(v => v.Normal == V.UnitZ && v.Position.Z == 1).ToArray();
+		Check(terreno.Indices.SequenceEqual(Mesher.Build(corner,Palette).Indices) &&
+			  Math.Abs(piso[0].Color.Y / Palette[1].Y - .57f) < .001f &&
+			  piso[0].Color.Y > top[0].Color.Y && piso[1].Color.Y > top[1].Color.Y &&
+			  piso[2].Color == top[2].Color, "24j preserva diagonais e áreas abertas, suaviza a quina");
 		var a = Mesher.Build(Sample(),Palette);
 		var b = Mesher.Build(Sample(),Palette);
 		Check(a.Vertices.SequenceEqual(b.Vertices) && a.Indices.SequenceEqual(b.Indices),

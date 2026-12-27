@@ -41,6 +41,7 @@ public partial class Terreno
         if(!lotes.Remove(chave,out var lote))return;
         foreach(var filho in lote.No.GetChildren())
             if(filho is MultiMeshInstance3D grupo)grupo.Multimesh.Dispose();
+        lote.No.GetNodeOrNull<MultiMeshInstance3D>("Apoios/Manchas")?.Multimesh.Dispose();
         lote.No.Free();
     }
 
@@ -68,6 +69,7 @@ public partial class Terreno
     {
         var raiz=new Node3D();
         Agrupar(raiz,itens,null);
+        ApoiarObjetos(raiz,itens);
         lotes.Add(chave,(raiz,itens));
         AddChild(raiz);
     }

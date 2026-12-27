@@ -55,10 +55,24 @@ public partial class Terreno
         SetProcessUnhandledInput(false);
         try
         {
-            string pasta=luzVibrante?"res://testes/etapa-24i/":"res://testes/etapa-24h/";
+            bool compararContato=OS.GetCmdlineUserArgs().Contains("--validar-24j");
+            string pasta=compararContato?"res://testes/etapa-24j/":luzVibrante?"res://testes/etapa-24i/":"res://testes/etapa-24h/";
             System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath(pasta));
             await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
             var partida=Jogador.Posicao;
+            if(compararContato)
+            {
+                Verificar(contatoAtivo,"Padrão");
+                for(int i=0;i<2;i++)
+                {
+                    using var teclaO=new InputEventKey{Keycode=Key.O,PhysicalKeycode=Key.O,Pressed=true};
+                    GetViewport().PushInput(teclaO,true);
+                    Verificar(contatoAtivo==(i==1),"Troca de contato");
+                    teclaO.Pressed=false;
+                    GetViewport().PushInput(teclaO,true);
+                }
+                GD.Print("PASS O · leve e completo");
+            }
             int inicial=luzVibrante?alcanceSol:estilo;
             var atalho=luzVibrante?Key.K:Key.J;
             for(int n=1;n<=3;n++)
@@ -82,12 +96,52 @@ public partial class Terreno
                 var original=camera.GlobalTransform;
                 for(int i=0;i<3;i++)
                 {
-                    if(luzVibrante)Sombras(i);else Previa(i);
+                    if(compararContato)
+                    {
+                        if(contatoAtivo!=(i==1))AlternarContato();
+                        atmosfera.SsaoEnabled=i==2;
+                        AtualizarContato();
+                        GD.Print($"contato={contatoAtivo} SSAO={atmosfera.SsaoEnabled} apoios={apoios.Count(a=>a.Visible)}");
+                    }
+                    else if(luzVibrante)Sombras(i);else Previa(i);
                     for(int k=0;k<3;k++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
                     await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
                     using var foto=GetViewport().GetTexture().GetImage();
                     Verificar(camera.GlobalTransform==original && foto.GetWidth()==1152 && foto.GetHeight()==768 &&
                         foto.SavePng(pasta+nome+"-"+(char)('A'+i)+".png")==Error.Ok,"Vista "+nome);
+                }
+                if(compararContato)
+                {
+                    atmosfera.SsaoEnabled=false;
+                    if(!contatoAtivo)AlternarContato();
+                    for(int k=0;k<3;k++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                    await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
+                }
+                if(compararContato && nome is "quarto" or "bosque" or "coleta")
+                {
+                    // Repetir a vista inicial depois do deslocamento para detectar cintilação.
+                    using var referencia=GetViewport().GetTexture().GetImage();
+                    for(int passo=1;passo<=8;passo++)
+                    {
+                        camera.GlobalTransform=original.Translated(original.Basis.X*(Math.Min(passo,8-passo)*.025f));
+                        await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                        await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
+                        if(passo==4)
+                        {
+                            using var meio=GetViewport().GetTexture().GetImage();
+                            Verificar(meio.SavePng(pasta+"giro-"+nome+".png")==Error.Ok,"Deslocamento");
+                        }
+                    }
+                    using var retorno=GetViewport().GetTexture().GetImage();
+                    int mudou=0,total=0;
+                    for(int y=0;y<retorno.GetHeight();y+=5)
+                    for(int x=0;x<retorno.GetWidth();x+=5)
+                    {
+                        var d=referencia.GetPixel(x,y)-retorno.GetPixel(x,y);
+                        if(Math.Max(Math.Abs(d.R),Math.Max(Math.Abs(d.G),Math.Abs(d.B)))>8f/255)mudou++;
+                        total++;
+                    }
+                    GD.Print($"retorno {nome} pontos={total} diferença acima de 8={mudou}");
                 }
                 if(luzVibrante){Sombras(inicial);return;}
                 Previa(0);
@@ -151,7 +205,7 @@ public partial class Terreno
             camera.LookAtFromPosition(MalhaGodot.World(pos),MalhaGodot.World(fruta),Vector3.Up);
             GD.Print($"Cacho a {V.Distance(pos,fruta):F2} blocos");
             await Vista("coleta");
-            GD.Print(luzVibrante?"PASS 24i · nove vistas, três alcances":"PASS 24h · sete vistas");
+            GD.Print(compararContato?"PASS 24j · nove vistas, leve, completo e ensaio SSAO":luzVibrante?"PASS 24i · nove vistas, três alcances":"PASS 24h · sete vistas");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

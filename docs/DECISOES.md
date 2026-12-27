@@ -112,3 +112,7 @@ O autor escolheu B · Vibrante após a comparação A/B/C. A proposta orienta a 
 ## 24i · Sombras solares na exploração
 
 Adotar B na abertura do F5 e 24 blocos de alcance solar como padrão inicial. Mantém a definição próxima ao personagem e exige menos chamadas de desenho que 48 blocos. Disponibilizar K para conferir a projeção com 48 blocos, sem sombras e de volta a 24. J compara somente a cor. Ambas as escolhas são temporárias. Manter o renderizador Compatibility, o formato de partida 1 e o gerador 3. As luzes pontuais continuam sem sombras próprias. A oclusão adicional e os perfis gráficos permanecem nas etapas respectivas.
+
+## 24j · Sombras de contato em Compatibility
+
+Manter Compatibility e a projeção solar da 24i a 24 blocos. O SDK local do Godot 4.6.1 indica suporte a SSAO em Compatibility. Avaliar essa opção isoladamente no ensaio C. Aproveitar a oclusão local da grade e acrescentar apoios geométricos no piso. Evitar amostras de profundidade em tela cheia que poderiam gerar halos nas bordas das folhas. O modo completo é inicial e O alterna o modo leve na sessão. Nenhuma preferência nova é serializada. Gerador 3 e formato de partida 1 preservados.

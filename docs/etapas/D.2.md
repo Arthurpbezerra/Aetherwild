@@ -37,4 +37,19 @@ A, B e C são estilos de comparação, independentes dos perfis de qualidade. Os
 - O terreno, a figura, o arbusto e o telhado projetam sombra. As botas tocam o piso e o recorte acompanha o personagem. O ajuste de viés reduziu listras no rosto. No bosque, o alcance maior cobre mais árvores distantes.
 - Nara, a cama, a cadeira e a estante ficaram legíveis. Os pés dos móveis estão no piso, sem faixa de sol atravessando o teto nas vistas verificadas. Móveis na sombra do telhado recebem luz ambiente e local, sem sombra solar redundante. As luzes locais não bloqueiam a luz em paredes. As capturas não excluem vazamentos em todos os ângulos.
 - Em sete posições de câmera no eixo lateral, ida de 0,09 bloco e retorno em passos de 0,015, não se observou cintilação ampla. Comparar [início](../../jogo/testes/etapa-24i/movimento-00.png), [extremo](../../jogo/testes/etapa-24i/movimento-06.png) e [retorno](../../jogo/testes/etapa-24i/movimento-12.png). Amostragem a cada cinco pixels em X e Y, 35.574 pontos. Nove diferiram em mais de 8 níveis de 255 em algum canal entre início e retorno. Há variação residual. A checagem abrange o enquadramento testado.
-- [Medições e limites](../DESEMPENHO.md#24i--sombras-solares). A etapa 24j não foi iniciada.
+- [Medições e limites](../DESEMPENHO.md#24i--sombras-solares). A etapa 24i foi aprovada no commit d0fcab6.
+
+## 24j · Validação
+
+A [cena do F5](../../jogo/PROJETO.md#24j--oclusão-ambiente-e-sombras-de-contato) alterna com O entre o modo completo e o leve. O [ensaio visual](../../jogo/testes/etapa-24j/vistas.log) manteve a cor B e o alcance solar de 24 blocos. Foram nove enquadramentos em cada uma das três condições. A é o modo leve, B é o completo e C é o teste isolado do SSAO nativo. A grade suavizada é comum a todas.
+
+- [Teste de quina](../../jogo/testes/etapa-24j/grade.log) confirmou a mudança na intensidade da oclusão, a manutenção das diagonais e a preservação da área iluminada.
+- [Quarto leve](../../jogo/testes/etapa-24j/quarto-A.png), [completo](../../jogo/testes/etapa-24j/quarto-B.png) e [SSAO](../../jogo/testes/etapa-24j/quarto-C.png). O apoio de móveis e botas ficou mais evidente no completo. O exame visual das frestas, folhas, pedras e frutos não mostrou halos largos nas vistas inspecionadas.
+- No modo completo, a câmera percorreu 0,10 bloco de lado e voltou em oito passos. A cada cinco pixels nos dois eixos, foram comparados 35.574 pontos antes e depois. Diferença acima de 8 níveis em qualquer canal ocorreu em zero pontos no [quarto](../../jogo/testes/etapa-24j/giro-quarto.png), zero no [bosque](../../jogo/testes/etapa-24j/giro-bosque.png) e 16 na [coleta](../../jogo/testes/etapa-24j/giro-coleta.png). O teste não exclui pequenas variações em outros ângulos ou terreno irregular.
+- Regressões de animação, exploração e água passaram. [Medições](../DESEMPENHO.md#24j--oclusão-e-contato). 24k não iniciada.
+
+## 24j · Validação
+
+[Ensaio na cena do F5](../../jogo/testes/etapa-24j/vistas.log) com nove vistas em três condições. [Leve](../../jogo/testes/etapa-24j/quarto-A.png), [completo](../../jogo/testes/etapa-24j/quarto-B.png) e [SSAO experimental](../../jogo/testes/etapa-24j/quarto-C.png). O contato local ficou mais evidente nos apoios da cadeira. Sem halos largos nas folhas, frestas ou objetos conferidos. Após deslocar a câmera 0,10 bloco e voltar, de 35.574 pontos por vista, zero no quarto, zero no bosque e 16 na coleta diferiram em mais de 8 níveis em algum canal. A avaliação cobre só os enquadramentos testados.
+
+Passaram grade, animação, exploração e água. [Custos e limitação da amostra C](../DESEMPENHO.md#24j--oclusão-e-contato). A [triagem curta](../../jogo/testes/etapa-24j/triagem.log) completou o percurso em 9,99 segundos. Na rotina, priorizar essa opção e testes específicos.

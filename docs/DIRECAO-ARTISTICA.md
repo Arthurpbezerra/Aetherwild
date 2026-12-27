@@ -237,4 +237,8 @@ Comparar [7 blocos](../jogo/testes/etapa-24e/fachada-7.png), [9 blocos](../jogo/
 
 ## 24i · Sol e sombras
 
-O sol quente destaca superfícies expostas enquanto a luz azulada preserva detalhe sob árvores, nas fachadas e no rosto. No [estudo de alcance](../jogo/testes/etapa-24i/comparacao.png), todas as colunas usam a direção B. A primeira desliga a projeção solar, a segunda usa 24 blocos e a terceira usa 48. A sombra deve partir da base das botas e dos objetos ao sol. Dentro de casa, conferir os pés dos móveis, a cor da roupa e a leitura das paredes sob luz ambiente. O teto bloqueia a incidência direta. As luminárias locais continuam com a iluminação da 24f. A oclusão de contato adicional continua reservada à 24j.
+O sol quente destaca superfícies expostas enquanto a luz azulada preserva detalhe sob árvores, nas fachadas e no rosto. No [estudo de alcance](../jogo/testes/etapa-24i/comparacao.png), todas as colunas usam a direção B. A primeira desliga a projeção solar, a segunda usa 24 blocos e a terceira usa 48. A sombra deve partir da base das botas e dos objetos ao sol. Dentro de casa, conferir os pés dos móveis, a cor da roupa e a leitura das paredes sob luz ambiente. O teto bloqueia a incidência direta. As luminárias locais continuam com a iluminação da 24f. Na 24j, o contato complementa a iluminação desses móveis.
+
+## 24j · Oclusão e apoio
+
+Abrir os meios-tons nas quinas para distinguir os degraus do terreno e os espaços entre as folhas sob o sol da 24i. Usar um escurecimento curto e difuso sob botas, pés de móveis, pedras e plantas. Preservar as cores iluminadas, a leitura dos frutos e os contornos contra o céu. Comparar [cadeira sem contato](../jogo/testes/etapa-24j/quarto-A.png) e [com contato](../jogo/testes/etapa-24j/quarto-B.png).
