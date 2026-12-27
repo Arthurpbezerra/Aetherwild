@@ -763,3 +763,9 @@ Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, Windows, 1152 × 768, VS
 | C 1 | 4,158 | 4,262 | 4,529 | 12,146 | 170,7 | 378,4 | 0 |
 
 Mediana das médias de 4,173 ms em A e 4,188 ms em B. A diferença de 0,015 ms é pequena frente à variação entre voltas. B chegou a 376,4 MiB, com 15 quadros acima do orçamento e pico de 27,122 ms. Ambos atenderam às metas médias. A triagem acelerada não substitui essas medições de FPS livre.
+
+## 24k · Água e vento
+
+[Triagem](../jogo/testes/etapa-24k/triagem.log) na cena principal, seed 42, Godot 4.6.1 Compatibility, RTX 3060 Laptop, 1152 × 768, sol de 24 blocos. Percurso acelerado 6× com limite de 60 FPS. Em 600 quadros (10,11 s), média 16,855 ms, p95 16,745 ms e p99 16,819 ms. Média de 180,2 chamadas, RSS final 416,8 MiB e pico 439,9 MiB.
+
+Dois quadros acima de 33,34 ms no retorno (ticks 1692 e 1704, 87,575 e 93,106 ms). Envio máximo de 5,85 ms. A amostra não isola a causa dos picos nem mede FPS livre. Reservar a comparação completa para o fechamento da fase.

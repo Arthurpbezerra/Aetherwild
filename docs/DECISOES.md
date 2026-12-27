@@ -116,3 +116,7 @@ Adotar B na abertura do F5 e 24 blocos de alcance solar como padrão inicial. Ma
 ## 24j · Sombras de contato em Compatibility
 
 Manter Compatibility e a projeção solar da 24i a 24 blocos. O SDK local do Godot 4.6.1 indica suporte a SSAO em Compatibility. Avaliar essa opção isoladamente no ensaio C. Aproveitar a oclusão local da grade e acrescentar apoios geométricos no piso. Evitar amostras de profundidade em tela cheia que poderiam gerar halos nas bordas das folhas. O modo completo é inicial e O alterna o modo leve na sessão. Nenhuma preferência nova é serializada. Gerador 3 e formato de partida 1 preservados.
+
+## 24k · Movimento visual
+
+Preservar o nível físico da água e modular cor, brilho e transparência no fragmento. Limitar o vento a menos de 0,07 bloco e reservar 0,08 de margem de descarte nos grupos animados. Sem alteração nas colisões, na geração por seed ou no formato da partida.

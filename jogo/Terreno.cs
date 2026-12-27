@@ -18,6 +18,7 @@ public partial class Terreno : Node3D
         new(.65f,.53f,.32f),new(.81f,.72f,.48f),new(.83f,.74f,.56f),new(.04f,.53f,.69f), ..TerrenoContinental.Cores, ..Povoado.Cores];
     internal bool Historico { get; set; }
     internal TerrenoContinental? Continente { get; private set; }
+    private readonly ShaderMaterial copas=new(), plantas=new();
     private readonly Camera3D camera = new() { Projection=Camera3D.ProjectionType.Orthogonal };
     private int vista;
     internal Secoes Mundo { get; private set; } = null!;
@@ -43,6 +44,8 @@ public partial class Terreno : Node3D
         RenderingServer.SetDefaultClearColor(new Color("152339"));
         AddChild(camera);
         camera.Environment=atmosfera;
+        copas.Shader=plantas.Shader=GD.Load<Shader>("res://Vento.gdshader");
+        plantas.SetShaderParameter("planta",true);
         agua.Shader=GD.Load<Shader>("res://Agua.gdshader");
         PrepararSol();
         PrepararContato();
@@ -162,22 +165,22 @@ public partial class Terreno : Node3D
     private void Instalar(Resultado resultado)
     {
         long t=Stopwatch.GetTimestamp();
-        foreach (var (s,g,m,l) in resultado.Partes)
+        foreach (var (s,g,m,l,vento) in resultado.Partes)
         {
             Mundo.Instalar(s,g);
             if (m.Faces+l.Faces==0) continue;
             var mesh=new ArrayMesh();
             if(m.Faces>0)
             {
-                MalhaGodot.Adicionar(mesh,m);
-                mesh.SurfaceSetMaterial(0,material);
+                MalhaGodot.Adicionar(mesh,m,vento);
+                mesh.SurfaceSetMaterial(0,vento==null?material:copas);
             }
             if(l.Faces>0)
             {
                 MalhaGodot.Adicionar(mesh,l);
                 mesh.SurfaceSetMaterial(mesh.GetSurfaceCount()-1,agua);
             }
-            var node=new MeshInstance3D { Mesh=mesh,
+            var node=new MeshInstance3D { Mesh=mesh,ExtraCullMargin=vento==null?0:.08f,
                 Position=MalhaGodot.World(new V(s.X,s.Y,s.Z)*Escalas.Secao) };
             nos.Add(s,node);
             AddChild(node);

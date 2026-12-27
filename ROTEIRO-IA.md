@@ -43,7 +43,7 @@ Em andamento na branch `fase-d.2` após a conclusão da D.1. Usar a vila mobilia
 | 24h | [Comparação de estilos](docs/etapas/D.2.md) · B vibrante escolhida pelo autor |
 | 24i | [Iluminação solar e sombras dinâmicas](docs/etapas/D.2.md#24i--validação) · B vibrante no F5 |
 | 24j | [Oclusão ambiente e sombras de contato](docs/etapas/D.2.md#24j--validação) |
-| 24k | Shaders de água, vegetação e vento |
+| 24k | [Shaders de água, vegetação e vento](docs/etapas/D.2.md#24k--validação) |
 | 24l | Céu, nuvens, atmosfera e distância de renderização |
 | 24m | Cor, brilho seletivo e pós-processamento |
 | 24n | Antisserrilhamento e opções gráficas |

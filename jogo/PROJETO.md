@@ -897,3 +897,9 @@ Para reproduzir os [testes](../docs/etapas/D.2.md#24j--validação) na pasta jog
 ### Triagem curta de rotina
 
 Na pasta jogo use `& $godot --resolution 1152x768 --max-fps 60 -- --validar-24g --triagem`. São 3.600 passos em 600 quadros sem capturas. Verifica o trajeto, as instâncias, a fila e o hash de retorno. Registra até cinco exemplos de pausas acima de 33,34 ms. O limite vale apenas para o teste. Reserve as séries longas acima para medições completas.
+
+## 24k · Água e vento
+
+No F5, tecla 6 na seed 42 para observar o rio e as copas. Entre na água, mergulhe com Ctrl e suba com Espaço. Confira o balanço dos arbustos antes e depois de colher com F.
+
+Na cena principal, passe após `--` os argumentos `--24k --validar-nado`, depois `--24k --24f --validar-22` e repita este último com `--continuar-24f` para verificar a partida isolada em `testes/etapa-24k/`. Para a triagem curta use `--validar-24g --triagem`.

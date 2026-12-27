@@ -146,7 +146,8 @@ public partial class Terreno
             await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
             await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
             using var img=GetViewport().GetTexture().GetImage();
-            Verificar(img.SavePng($"res://testes/etapa-18b.3/{nome}.png")==Error.Ok,"Foto");
+            string etapa=Array.IndexOf(OS.GetCmdlineUserArgs(),"--24k")>=0?"24k":"18b.3";
+            Verificar(img.SavePng($"res://testes/etapa-{etapa}/{nome}.png")==Error.Ok,"Foto");
         }
         try
         {

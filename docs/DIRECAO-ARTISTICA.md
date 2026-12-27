@@ -242,3 +242,7 @@ O sol quente destaca superfícies expostas enquanto a luz azulada preserva detal
 ## 24j · Oclusão e apoio
 
 Abrir os meios-tons nas quinas para distinguir os degraus do terreno e os espaços entre as folhas sob o sol da 24i. Usar um escurecimento curto e difuso sob botas, pés de móveis, pedras e plantas. Preservar as cores iluminadas, a leitura dos frutos e os contornos contra o céu. Comparar [cadeira sem contato](../jogo/testes/etapa-24j/quarto-A.png) e [com contato](../jogo/testes/etapa-24j/quarto-B.png).
+
+## 24k · Movimento ambiente
+
+Na direção B, manter o fundo visível na margem e reflexos curtos sobre o azul-turquesa. O vento atravessa as copas na mesma direção que flores, ervas e arbustos. A base deve permanecer sobre a sombra de contato e a fruta deve continuar fácil de mirar.

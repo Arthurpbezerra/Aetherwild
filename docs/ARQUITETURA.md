@@ -258,3 +258,7 @@ Mesher mantém os quatro níveis e a escolha da diagonal. Nas superfícies sóli
 Terreno.Contato.cs agrupa as manchas estáticas por chunk em um MultiMesh próprio, separado dos grupos de objetos coletáveis. A coleta preserva o apoio. Descarregar o chunk libera também o lote de contato. A cena reserva cinco apoios móveis para as botas do jogador e de Nara e a base do Brumelo. Confere suporte sólido, altura e limites laterais da célula. Oculta os apoios do jogador ao nadar, saltar ou esconder o avatar.
 
 Contato.gdshader desenha uma forma suave sobre o piso, com teste de profundidade e sem escrever profundidade ou projetar sombra. O efeito perde força de 12 a 23 blocos. As formas são aproximações do volume dos modelos. O modo leve oculta essas formas, mantendo os recursos disponíveis para a troca imediata com O. O custo de preparação e memória dos lotes permanece.
+
+## 24k · Máscara de vento
+
+Fluxo calcula a máscara por seção na tarefa de malha. Copa usa os quatro vértices de cada face e consulta as oito células em torno do canto, incluindo a borda vizinha. MalhaGodot envia o peso pelo alfa da cor nas seções com folhas. Vento.gdshader mantém a superfície opaca e usa coordenadas mundiais. Para MultiMesh de plantas, o peso depende da altura sobre o pivô da instância, inclusive nas variantes colhidas.

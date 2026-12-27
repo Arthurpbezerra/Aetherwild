@@ -99,7 +99,12 @@ public partial class Terreno
                 Mesh=malha,InstanceCount=transforms.Count};
             for(int i=0;i<transforms.Count;i++)instancias.SetInstanceTransform(i,transforms[i]);
             var no=new MultiMeshInstance3D{Multimesh=instancias};
-            if(!nome.Contains("Lantern_Amber",StringComparison.Ordinal))no.MaterialOverride=material;
+            if(nome.Contains("Bush_Berry") || nome.Contains("Flower_Meadow") || nome.Contains("Herb_Sprig"))
+            {
+                no.MaterialOverride=plantas;
+                no.ExtraCullMargin=.08f;
+            }
+            else if(!nome.Contains("Lantern_Amber",StringComparison.Ordinal))no.MaterialOverride=material;
             raiz.AddChild(no);
         }
     }
