@@ -26,8 +26,32 @@ public partial class Terreno
             System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath("res://testes/etapa-24g/"));
             var origem=Jogador.Posicao;
             var hash=Mundo.Hash();
-            bool curto=OS.GetCmdlineUserArgs().Contains("--rapido");
-            for(int i=0;i<90;i++)await Frame();
+            bool comparar=OS.GetCmdlineUserArgs().Contains("--validar-24o");
+            bool triagem=comparar || OS.GetCmdlineUserArgs().Contains("--triagem");
+            var rid=GetViewport().GetViewportRid();
+            if(comparar)
+            {
+                System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath("res://testes/etapa-24o/"));
+                RenderingServer.ViewportSetMeasureRenderTime(rid,true);
+                await Frame();
+                AbrirGraficos();
+                SelecionarGraficos([1,1,1,2,1,1]);
+                EscolherQualidade(3);
+                Verificar(seletores[3].Selected==2,"Cor independente");
+                SelecionarGraficos(padraoGrafico);
+                await Frame();
+                await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
+                using var foto=GetViewport().GetTexture().GetImage();
+                Verificar(foto.SavePng("res://testes/etapa-24o/menu.png")==Error.Ok,"Menu");
+                FecharGraficos();
+            }
+            bool curto=triagem || OS.GetCmdlineUserArgs().Contains("--rapido");
+            if(triagem)
+            {
+                Engine.MaxFps=60;
+                GD.Print("Triagem acelerada 6x, limite 60 FPS, sem capturas. Não mede FPS livre.");
+            }
+            for(int i=0;i<(triagem?20:90);i++)await Frame();
             if(OS.GetCmdlineUserArgs().Contains("--controle-24g"))
             {
                 // Distinguir custo do desenho forçado de um limite da janela.
@@ -47,8 +71,21 @@ public partial class Terreno
                 GetTree().Quit();
                 return;
             }
-            for(int volta=1;volta<=(curto?1:3);volta++)
+            for(int volta=1;volta<=(comparar?4:curto?1:3);volta++)
             {
+                double gpu=0;
+                if(comparar)
+                {
+                    int nivel=volta-1;
+                    AbrirGraficos();
+                    SelecionarGraficos(padraoGrafico);
+                    qualidade.EmitSignal(OptionButton.SignalName.ItemSelected,(long)nivel);
+                    aplicarGrafico.EmitSignal(BaseButton.SignalName.Pressed);
+                    Verificar(ValoresGraficos().SequenceEqual(niveisGraficos[nivel]) &&
+                        qualidade.Selected==nivel && Mundo.Hash()==hash,"Aplicar perfil");
+                    for(int i=0;i<20;i++)await Frame();
+                    GD.Print($"Perfil {nomesQualidade[nivel]} setores={setoresLod.Count(s=>s.No.Visible)}/{setoresLod.Count}");
+                }
                 processo.Refresh();
                 long antes=processo.WorkingSet64;
                 int desenhados=desenhosReais, forcados=0;
@@ -69,9 +106,10 @@ public partial class Terreno
                         RenderingServer.ForceDraw();
                         forcados++;
                     }
+                    if(comparar)gpu+=RenderingServer.ViewportGetMeasuredRenderTimeGpu(rid);
                     double agora=tempo.Elapsed.TotalMilliseconds;
                     double pausa=GC.GetTotalPauseDuration().TotalMilliseconds;
-                    if(agora-anterior>16.67)
+                    if(agora-anterior>(triagem?33.34:16.67))
                         lentos.Add(FormattableString.Invariant($"tick={tick} lento={agora-anterior:F3} gc={pausa-gc:F3} envio={EnvioMs-envio:F3} fila={Fluxo.Pendentes}"));
                     gc=pausa;
                     envio=EnvioMs;
@@ -80,7 +118,7 @@ public partial class Terreno
                     chamadas+=Performance.GetMonitor(Performance.Monitor.RenderTotalDrawCallsInFrame);
                     triangulos+=Performance.GetMonitor(Performance.Monitor.RenderTotalPrimitivesInFrame);
                     fila=Math.Max(fila,Fluxo.Pendentes);
-                    int alvo=curto?tick+4:Math.Min(3600,(int)(agora*.06));
+                    int alvo=triagem?tick+6:curto?tick+4:Math.Min(3600,(int)(agora*.06));
                     while(tick<alvo)
                     {
                         var destino=tick<1200?new D(130,0):tick<2400?D.Zero:tick<3000?new D(0,-48):D.Zero;
@@ -99,7 +137,7 @@ public partial class Terreno
                             pico=Math.Max(n,pico);
                             lotesAtivos=Math.Max(grupos,lotesAtivos);
                             GD.Print($"tick={tick} pos={Jogador.Posicao} objetos={n} grupos={grupos} fila={Fluxo.Pendentes}");
-                            if(curto)
+                            if(curto && !triagem)
                             {
                                 RenderingServer.ForceDraw();
                                 using var img=GetViewport().GetTexture().GetImage();
@@ -111,14 +149,24 @@ public partial class Terreno
                 }
                 GD.Print($"ciclos={tempos.Count} desenhos={desenhosReais-desenhados} forcados={forcados}");
                 Verificar(desenhosReais-desenhados>=tempos.Count,"Quadros ausentes");
-                for(int i=0;i<90;i++)await Frame();
+                for(int i=0;i<(triagem?20:90);i++)await Frame();
                 Verificar(Fluxo.Pendentes==0 && Fluxo.Residentes==16 && Mundo.Hash()==hash && V.Distance(origem,Jogador.Posicao)<.15f,"Retorno");
-                foreach(var linha in lentos)GD.Print(linha);
+                foreach(var linha in lentos.Take(triagem?5:int.MaxValue))GD.Print(linha);
                 processo.Refresh();
                 MedirObjetos(ref totalObjetos,ref maxObjetos,false);
+                if(comparar)GD.Print($"GPU média={gpu/tempos.Count:F3} ms");
                 tempos.Sort();
                 double P(double q)=>tempos[(int)Math.Ceiling(tempos.Count*q)-1];
-                GD.Print(FormattableString.Invariant($"volta={volta} tempo={anterior:F1} media={tempos.Average():F3} p95={P(.95):F3} p99={P(.99):F3} max={P(1):F3} lentos={tempos.Count(x=>x>16.67)} chamadas={chamadas/tempos.Count:F1} primitivas={triangulos/tempos.Count:F0} objetos={pico} grupos={lotesAtivos} antes={antes} rss={processo.WorkingSet64} pico={processo.PeakWorkingSet64} filaMax={fila} movimento={mover:F2} envioMax={MaiorEnvioMs:F2} objetosMs={totalObjetos-inicioObjetos:F2} objetosMax={maxObjetos:F2}"));
+                GD.Print(FormattableString.Invariant($"volta={volta} tempo={anterior:F1} media={tempos.Average():F3} p95={P(.95):F3} p99={P(.99):F3} max={P(1):F3} lentos={tempos.Count(x=>x>(triagem?33.34:16.67))} chamadas={chamadas/tempos.Count:F1} primitivas={triangulos/tempos.Count:F0} objetos={pico} grupos={lotesAtivos} antes={antes} rss={processo.WorkingSet64} pico={processo.PeakWorkingSet64} filaMax={fila} movimento={mover:F2} envioMax={MaiorEnvioMs:F2} objetosMs={totalObjetos-inicioObjetos:F2} objetosMax={maxObjetos:F2}"));
+            }
+            if(comparar)
+            {
+                RenderingServer.ViewportSetMeasureRenderTime(rid,false);
+                var alto=horizonte!.Mesh;
+                UsarGraficos(padraoGrafico);
+                UsarGraficos(niveisGraficos[3]);
+                Verificar(alto==horizonte.Mesh && Mundo.Hash()==hash,"Reuso do horizonte");
+                GD.Print("PASS perfis, simulação, regeneração e retorno");
             }
             GD.Print("PASS perfil vila");
             GetTree().Quit();

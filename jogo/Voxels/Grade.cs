@@ -61,6 +61,9 @@ public static class Mesher
     private static readonly Vector3[] Axes = [Vector3.UnitX, Vector3.UnitY, Vector3.UnitZ];
     private static readonly float[] Light = [1f, .81f, .62f, .43f];
 
+    // No terreno o sol já escurece os planos ocultos. Conservar a gradação nas quinas.
+    private static readonly float[] LuzTerreno = [1f,.86f,.71f,.57f];
+
     public static Malha Build(Grade grid, Vector3[] palette, Malha? agua=null)
         => BuildRegion(grid,palette,(0,0,0),(grid.Width,grid.Depth,grid.Height),agua);
 
@@ -104,6 +107,7 @@ public static class Mesher
         float tone = n.Z > 0 ? 1f : n.Z < 0 ? .48f : n.X != 0 ? .68f : .84f;
         var center = p + (Vector3.One + n) * .5f;
         var outside = p + n;
+        var luz=separar && grid[(int)p.X,(int)p.Y,(int)p.Z]!=Liquido.Id ? LuzTerreno : Light;
         int start = mesh.Vertices.Count;
         Span<int> ao = stackalloc int[4];
         for (int i = 0; i < 4; i++)
@@ -111,7 +115,7 @@ public static class Mesher
             var a = i is 1 or 2 ? u : -u;
             var b = i >= 2 ? v : -v;
             ao[i] = Occlusion(Full(grid, outside+a,separar), Full(grid, outside+b,separar), Full(grid, outside+a+b,separar));
-            mesh.Vertices.Add(new(center + (a+b)*.5f, n, color * (tone * Light[ao[i]])));
+            mesh.Vertices.Add(new(center + (a+b)*.5f, n, color * (tone * luz[ao[i]])));
         }
         // Escolhe a diagonal para suavizar a interpolação. Godot usa frente horária.
         int d = ao[0]+ao[2] > ao[1]+ao[3] ? 1 : 0;

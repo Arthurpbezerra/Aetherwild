@@ -34,8 +34,38 @@ public partial class Terreno
             lotes.All(par=>par.Value.Itens.All(i=>i.Dono==par.Key)),"Lotes ou emendas");
     }
 
+    private static void ConferirVento()
+    {
+        // Duas folhas adjacentes, com apoio rígido só na seção esquerda.
+        foreach(int origem in new[]{0,2})
+        {
+            byte Amostra(int x,int y,int z)
+            {
+                if(y!=0)return 0;
+                if(z==1 && x+origem is 1 or 2)return 15;
+                return (byte)(z==0 && x+origem==1?1:0);
+            }
+            var grade=new Grade(2,2,2,Amostra);
+            grade[origem==0?1:0,0,1]=15;
+            if(origem==0)grade[1,0,0]=1;
+            var malha=Mesher.Build(grade,Cores);
+            var pesos=Copa.Mascara(grade,malha)!;
+            int livres=0,fixos=0;
+            for(int i=0;i<malha.Vertices.Count;i++)
+            {
+                var p=malha.Vertices[i].Position;
+                if(p.X+origem!=2)continue;
+                Verificar((pesos[i]==255)==(p.Z==2),"Vento na fronteira");
+                if(pesos[i]==255)livres++;else fixos++;
+            }
+            Verificar(livres>0 && fixos>0,"Apoio e copa");
+        }
+        GD.Print("PASS vento em seções vizinhas e apoio fixo");
+    }
+
     private void ConferirColheita()
     {
+        ConferirVento();
         int n=0,grupos=0;
         ConferirLotes(ref n,ref grupos);
         var fonte=Bolsa.Fontes.Single(x=>x.Tipo==Recurso.Fruta);
@@ -43,7 +73,7 @@ public partial class Terreno
         var alvo=lote.Itens.Single(item=>OrigemColeta(item)==fonte);
         var caminho=Arquivo(alvo);
         Verificar(caminho.EndsWith("_Picked.vox") && lote.No.GetChildren().OfType<MultiMeshInstance3D>()
-            .Any(no=>no.Multimesh.Mesh==modelosVox[caminho]),"Visual colhido");
+            .Any(no=>no.Multimesh.Mesh==modelosVox[caminho] && no.MaterialOverride==plantas),"Visual colhido");
     }
 
     private static void ConferirObjetos(int seed,TerrenoContinental mapa,Povoado a,Povoado b)

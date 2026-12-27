@@ -39,6 +39,11 @@ public partial class Terreno
                 using var img=GetViewport().GetTexture().GetImage();
                 Verificar(img.SavePng(dir+nome+".png")==Error.Ok,"Foto");
             }
+            if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--24o")>=0)
+            {
+                Verificar(IdentificarQualidade(ValoresGraficos())==3,"Reabrir Ultra");
+                GD.Print("PASS perfil Ultra restaurado fora da partida");
+            }
             var b=animal??throw new InvalidOperationException("Brumelo ausente");
             await Foto("inicio");
             Capturar(true);

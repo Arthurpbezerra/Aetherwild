@@ -14,7 +14,9 @@ Cada identificador representa uma entrega independente. Abra a ficha da fase e e
 | [C · Mundo procedural](docs/etapas/C.md) | 12a → 12b → 13a → 13b → 13c → 14 → 15 → 16a → 16b → 16b.1 → 16b.2 → 16b.3 → 16b.4 → 16c → 17 |
 | [D · Primeira experiência jogável](docs/etapas/D.md) | 18a → 18b → 18b.1 → 18b.2 → 18b.3 → 18c → 18c.1 → 18c.2 → 19 → 20 → 21 → 22 → 23 → 24 |
 | [D.1 · Assets voxel do mundo](docs/etapas/D.1.md) | 24a → 24b → 24c → 24d → 24e → 24f → 24g |
-| [D.2 · Identidade gráfica e renderização](docs/etapas/D.2.md) | 24h → 24i → 24j → 24k → 24l → 24m → 24n → 24o |
+| [D.2 · Identidade gráfica e renderização](docs/etapas/D.2.md) | 24h → 24i → 24j → 24k → 24l → 24l.1 → 24m → 24n → 24o |
+| [D.3 · Continuidade da paisagem](docs/etapas/D.3.md) | 24p → 24q → 24r → 24s → 24t → 24u → 24v |
+| [D.4 · Movimentação e preparação para o combate](docs/etapas/D.4.md) | 24w → 24x → 24y → 24z → 24z.1 |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
@@ -36,20 +38,49 @@ A referência inicial é uma biblioteca de 25 a 40 modelos originais. Ajustar a 
 
 ## Fase D.2 · Identidade gráfica e renderização
 
-Planejada após 24g e antes do combate. Usar a vila mobiliada, o bosque e a água para comparar o mesmo mundo em condições controladas. A [ficha D.2](docs/etapas/D.2.md) define os limites de cada entrega.
+Aprovada até a 24o na branch `fase-d.2`. Usar a vila mobiliada, o bosque e a água para comparar o mesmo mundo em condições controladas. A [ficha D.2](docs/etapas/D.2.md) define os limites de cada entrega.
 
 | Etapa | Entrega prevista |
 |---|---|
-| 24h | Comparação de estilos e escolha da direção gráfica |
-| 24i | Iluminação solar e sombras dinâmicas |
-| 24j | Oclusão ambiente e sombras de contato |
-| 24k | Shaders de água, vegetação e vento |
-| 24l | Céu, nuvens, atmosfera e distância de renderização |
-| 24m | Cor, brilho seletivo e pós-processamento |
-| 24n | Antisserrilhamento e opções gráficas |
-| 24o | Otimização, níveis de detalhe e perfis de qualidade |
+| 24h | [Comparação de estilos](docs/etapas/D.2.md) · B vibrante escolhida pelo autor |
+| 24i | [Iluminação solar e sombras dinâmicas](docs/etapas/D.2.md#24i--validação) · B vibrante no F5 |
+| 24j | [Oclusão ambiente e sombras de contato](docs/etapas/D.2.md#24j--validação) |
+| 24k | [Shaders de água, vegetação e vento](docs/etapas/D.2.md#24k--validação) |
+| 24l | [Céu, nuvens, atmosfera e distância de renderização](docs/etapas/D.2.md#24l--validação) |
+| 24l.1 | [LOD e alcance da paisagem](docs/etapas/D.2.md#24l1--lod-e-alcance) |
+| 24m | [Cor, brilho seletivo e pós-processamento](docs/etapas/D.2.md#24m--validação) |
+| 24n | [Antisserrilhamento e opções gráficas](docs/etapas/D.2.md#24n--validação) |
+| 24o | [Otimização, níveis de detalhe e perfis de qualidade](docs/etapas/D.2.md#24o--validação) |
 
-## Direção proposta após a fase D.2
+## Fase D.3 · Continuidade da paisagem
+
+Planejada. A [ficha D.3](docs/etapas/D.3.md) parte das falhas observadas no Ultra. Corrigir a representação dos objetos antes de aumentar o alcance detalhado. Manter a simulação independente do perfil gráfico.
+
+| Etapa | Entrega |
+|---|---|
+| 24p | Restaurar paredes, fachadas e coberturas do povoado distante. |
+| 24q | Unificar aparência e transição da água próxima e distante. |
+| 24r | Preservar os degraus voxel no relevo, nas margens e nos caminhos. |
+| 24s | Refinar árvores, arbustos, pedras e sua ligação com o solo. |
+| 24t | Separar alcance da simulação, raio de detalhe e horizonte por perfil. |
+| 24u | Suavizar trocas de nível de detalhe e investigar picos durante a travessia. |
+| 24v | Validar em conjunto a paisagem, o desempenho e a compatibilidade. |
+
+## Fase D.4 · Movimentação e preparação para o combate
+
+Planejada após D.3. A [ficha D.4](docs/etapas/D.4.md) separa ensaios, escolhas do autor e integração. Preservar os controles atuais até a escolha de uma alternativa.
+
+| Etapa | Entrega |
+|---|---|
+| 24w | Medir velocidade, cadência e percepção de movimento no F5 e no laboratório F6. |
+| 24x | Comparar variantes de passada e ritmo. Registrar a escolha do autor. |
+| 24y | Integrar a opção escolhida e verificar salto, câmera, natação, equipamentos e pet. |
+| 24z | Revisar controles e decidir se haverá ensaio de rolamento ou dash. Ensaio opcional, mediante pedido. |
+| 24z.1 | Validar a locomoção e documentar a passagem para a fase E. |
+
+## Direção proposta após a fase D.4
+
+Para a E, planejar primeiro uma espada no laboratório, depois um alvo de treino no F5 e um inimigo simples. Reservar ataques, dano e esquiva de combate para essa fase. Ver [proposta de combate](docs/etapas/D.4.md#proposta-para-a-fase-e).
 
 | Fase | Tema para planejamento |
 |---|---|

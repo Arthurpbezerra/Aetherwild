@@ -8,7 +8,7 @@ internal sealed class Avatar
 	public readonly Node3D Raiz=new() { Name="Personagem" };
 	private readonly Node3D[] nos=new Node3D[9];
 	private readonly Vector3[] repouso=new Vector3[9];
-	private readonly ShaderMaterial calca=new() { Shader=GD.Load<Shader>("res://Figuras/Calca.gdshader") };
+	private readonly ShaderMaterial calca;
 	public Passada Movimento {get; private set;}=new();
 	public Node3D this[Osso id]=>nos[(int)id];
 
@@ -41,8 +41,9 @@ internal sealed class Avatar
 		return ponto;
 	}
 
-	public Avatar(bool anterior=false,ModeloD? visual=null)
+	public Avatar(bool anterior=false,ModeloD? visual=null,bool iluminado=false)
 	{
+		calca=new() { Shader=GD.Load<Shader>(iluminado?"res://Figuras/CalcaSol.gdshader":"res://Figuras/Calca.gdshader") };
 		legado=anterior;
 		if(!anterior)
 		{

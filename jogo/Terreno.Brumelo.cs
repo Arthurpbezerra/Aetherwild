@@ -18,6 +18,7 @@ public partial class Terreno
             if(animal!=null && figuraAnimal==null)
             {
                 figuraAnimal=new();
+                IluminarFigura(figuraAnimal.Raiz);
                 AddChild(figuraAnimal.Raiz);
             }
         }

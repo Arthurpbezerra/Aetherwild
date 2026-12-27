@@ -41,6 +41,7 @@ public partial class Terreno
         if(!lotes.Remove(chave,out var lote))return;
         foreach(var filho in lote.No.GetChildren())
             if(filho is MultiMeshInstance3D grupo)grupo.Multimesh.Dispose();
+        lote.No.GetNodeOrNull<MultiMeshInstance3D>("Apoios/Manchas")?.Multimesh.Dispose();
         lote.No.Free();
     }
 
@@ -68,6 +69,7 @@ public partial class Terreno
     {
         var raiz=new Node3D();
         Agrupar(raiz,itens,null);
+        ApoiarObjetos(raiz,itens);
         lotes.Add(chave,(raiz,itens));
         AddChild(raiz);
     }
@@ -84,7 +86,8 @@ public partial class Terreno
             lista.Add(new Transform3D(new Basis(Vector3.Up,item.Giro).Scaled(Vector3.One*item.Escala),pos));
             if(item.Tipo=="Lantern_Amber")
                 raiz.AddChild(new OmniLight3D{Position=pos+Vector3.Up*.57f,LightEnergy=1.55f,
-                    LightColor=new Color("FFB84E"),OmniRange=3.4f});
+                    LightColor=new Color("FFB84E"),OmniRange=3.4f,
+                    DistanceFadeEnabled=true,DistanceFadeBegin=26,DistanceFadeLength=14});
         }
         foreach(var (nome,transforms) in grupos)
         {
@@ -97,7 +100,12 @@ public partial class Terreno
                 Mesh=malha,InstanceCount=transforms.Count};
             for(int i=0;i<transforms.Count;i++)instancias.SetInstanceTransform(i,transforms[i]);
             var no=new MultiMeshInstance3D{Multimesh=instancias};
-            if(!nome.Contains("Lantern_Amber",StringComparison.Ordinal))no.MaterialOverride=material;
+            if(nome.Contains("Bush_Berry") || nome.Contains("Flower_Meadow") || nome.Contains("Herb_Sprig"))
+            {
+                no.MaterialOverride=plantas;
+                no.ExtraCullMargin=.08f;
+            }
+            else if(!nome.Contains("Lantern_Amber",StringComparison.Ordinal))no.MaterialOverride=material;
             raiz.AddChild(no);
         }
     }

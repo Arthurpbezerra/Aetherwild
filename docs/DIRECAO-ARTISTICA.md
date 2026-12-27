@@ -215,9 +215,9 @@ Modelos originais em [Assets/Nature](../jogo/Assets/Nature/) a 8 voxels por bloc
 | Cogumelos | [Vermelhos](../jogo/testes/etapa-24d/Mushroom_Grove_01.png) | [Violetas](../jogo/testes/etapa-24d/Mushroom_Grove_02.png) | Pares de alturas diferentes com pintas claras. |
 | Pedras | [Com musgo](../jogo/testes/etapa-24d/Rock_Field_01.png) | [Cinza](../jogo/testes/etapa-24d/Rock_Field_02.png) | Maciços escalonados com bases escuras. |
 
-## D.2 · intenção visual futura
+## D.2 · direção visual escolhida
 
-Na [24h](etapas/D.2.md), comparar a paleta atual sob luz de sol dourada e sombras azuladas com uma alternativa de contraste mais suave. Manter o recorte voxel, o rosto do Modelo D, o telhado azul e os cachos visíveis a quatro blocos. Reservar brilho para superfícies luminosas. Usar céu e névoa para separar planos distantes. A escolha de estilo ainda depende da comparação visual.
+Na [24h](etapas/D.2.md), o autor escolheu **B · Vibrante**. Buscar luz dourada nas áreas claras, tons azulados nos planos escuros e contraste suficiente para destacar frutos, roupa e caminhos. Manter o recorte voxel, o rosto do Modelo D, o telhado azul e os cachos visíveis a quatro blocos. Reservar brilho para superfícies luminosas. Usar céu e névoa para separar planos distantes. Na [prancha](../jogo/testes/etapa-24h/comparacao.png), a coluna A reproduz a 24g, B mostra a proposta escolhida e C suaviza o contraste. A grama iluminada de B tende ao amarelo. Usar o tom de pele e o verde da coluna C como controle ao avaliar excessos. O estudo simula a separação entre luz e sombra pelas cores da imagem. Na 24i, o F5 passou a abrir em B com sombras solares.
 
 ## 24e · Kit de fachada
 
@@ -234,3 +234,41 @@ Os [14 volumes editáveis](../jogo/Assets/Architecture/) usam 16 voxels por bloc
 | Lantern_Amber | 12 × 12 × 22 | Lanterna com cantos de ferro ou grade cruzada. |
 
 Comparar [7 blocos](../jogo/testes/etapa-24e/fachada-7.png), [9 blocos](../jogo/testes/etapa-24e/fachada-9.png) e [11 blocos](../jogo/testes/etapa-24e/fachada-11.png). A iluminação é local ao estudo.
+
+## 24i · Sol e sombras
+
+O sol quente destaca superfícies expostas enquanto a luz azulada preserva detalhe sob árvores, nas fachadas e no rosto. No [estudo de alcance](../jogo/testes/etapa-24i/comparacao.png), todas as colunas usam a direção B. A primeira desliga a projeção solar, a segunda usa 24 blocos e a terceira usa 48. A sombra deve partir da base das botas e dos objetos ao sol. Dentro de casa, conferir os pés dos móveis, a cor da roupa e a leitura das paredes sob luz ambiente. O teto bloqueia a incidência direta. As luminárias locais continuam com a iluminação da 24f. Na 24j, o contato complementa a iluminação desses móveis.
+
+## 24j · Oclusão e apoio
+
+Abrir os meios-tons nas quinas para distinguir os degraus do terreno e os espaços entre as folhas sob o sol da 24i. Usar um escurecimento curto e difuso sob botas, pés de móveis, pedras e plantas. Preservar as cores iluminadas, a leitura dos frutos e os contornos contra o céu. Comparar [cadeira sem contato](../jogo/testes/etapa-24j/quarto-A.png) e [com contato](../jogo/testes/etapa-24j/quarto-B.png).
+
+## 24k · Movimento ambiente
+
+Na direção B, manter o fundo visível na margem e reflexos curtos sobre o azul-turquesa. O vento atravessa as copas na mesma direção que flores, ervas e arbustos. A base deve permanecer sobre a sombra de contato e a fruta deve continuar fácil de mirar.
+
+## 24l · Céu e profundidade
+
+Céu azul com horizonte claro e nuvens estáticas em degraus, com base azulada. A névoa começa após 18 blocos e aproxima os tons do relevo distante da cor do horizonte. A paisagem simplificada mantém as cores dos biomas. Comparar o [mirante a 96 blocos](../jogo/testes/etapa-24l/mirante96.png) com [192 blocos](../jogo/testes/etapa-24l/mirante192.png).
+
+## 24l.1 · Silhuetas à distância
+
+Preservar a copa inteira no intervalo em que aparecia o pontilhado. Na paisagem distante, usar camadas afuniladas nos pinheiros, copas largas nos carvalhos e galhos expostos nas árvores secas. Reforçar os patamares do relevo com variação tonal. As formas simplificadas preservam a leitura geral da floresta e podem mudar de contorno na troca de seção.
+
+## 24m · Cor e brilho
+
+Na direção Vibrante, reduzir o ganho de saturação nos vermelhos e nas cores próximas do limite de exposição. Manter sombras azuladas com detalhe nas folhas e calor moderado nos meios-tons. O brilho acompanha reflexos e lanternas com alcance curto. Preservar o contraste da interface e reduzir a intensidade do tratamento durante a imersão.
+
+## 24n · Contornos
+
+Manter legíveis as mechas, os degraus da folhagem e os recortes das telhas durante giros de câmera. MSAA atua nas bordas geométricas. Conferir [telhado sem AA](../jogo/testes/etapa-24n/telhado0.png) e [com 2×](../jogo/testes/etapa-24n/telhado1.png).
+
+## 24o · Continuidade a distância
+
+As capturas do autor mostram telhados sem paredes e mudança abrupta de cor na água. Para uma revisão, observar a vila a 84 blocos e a aproximação pela margem. Conferir a sustentação dos telhados, a continuidade das fachadas e a transição da água em ângulos rasantes, inclusive no Ultra. Pendências registradas na [ficha D.2](etapas/D.2.md#24o--validação).
+
+## Referências para D.3 e D.4
+
+Na [D.3](etapas/D.3.md), preservar a leitura da casa de telhado azul entre as demais construções e o encontro da fachada com o solo. Manter a mesma identidade da água em ângulos rasantes. Variações por profundidade e iluminação são desejáveis. Uma linha reta de mudança de cor na fronteira de um chunk é uma falha.
+
+Na [D.4](etapas/D.4.md), comparar contato e passagem de perfil e por trás. Conferir o apoio das botas, a oposição das mãos e a estabilidade da mochila, sem alongar as pernas para ganhar velocidade. Em E, o alcance percebido deve acompanhar a trajetória da lâmina.

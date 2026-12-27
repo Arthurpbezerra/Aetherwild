@@ -18,6 +18,7 @@ public partial class Terreno : Node3D
         new(.65f,.53f,.32f),new(.81f,.72f,.48f),new(.83f,.74f,.56f),new(.04f,.53f,.69f), ..TerrenoContinental.Cores, ..Povoado.Cores];
     internal bool Historico { get; set; }
     internal TerrenoContinental? Continente { get; private set; }
+    private readonly ShaderMaterial copas=new(), plantas=new();
     private readonly Camera3D camera = new() { Projection=Camera3D.ProjectionType.Orthogonal };
     private int vista;
     internal Secoes Mundo { get; private set; } = null!;
@@ -43,18 +44,21 @@ public partial class Terreno : Node3D
         RenderingServer.SetDefaultClearColor(new Color("152339"));
         AddChild(camera);
         camera.Environment=atmosfera;
+        copas.Shader=plantas.Shader=GD.Load<Shader>("res://Vento.gdshader");
+        plantas.SetShaderParameter("planta",true);
         agua.Shader=GD.Load<Shader>("res://Agua.gdshader");
-        AddChild(new DirectionalLight3D { RotationDegrees=new(-54,-32,0),
-            LightColor=new Color("fff0ce"), LightEnergy=.7f });
+        PrepararSol();
+        PrepararContato();
         GetViewport().SizeChanged += Enquadrar;
         var salva=AbrirPartida();
         Construir();
-        Personagem=new Avatar(FiguraAnterior,VisualInicial?.Montar());
+        Personagem=new Avatar(FiguraAnterior,VisualInicial?.Montar(),luzVibrante);
         if(ClasseInicial is {} classe)
         {
             if(salva==null) Bolsa.Iniciar(classe);
             Bolsa.Equipado?.Vestir(Personagem);
         }
+        IluminarFigura(Personagem.Raiz);
         AddChild(Personagem.Raiz);
         AddChild(camada);
         PrepararVisao();
@@ -69,7 +73,19 @@ public partial class Terreno : Node3D
         Reiniciar();
         if(salva!=null) RestaurarPartida(salva);
         Mostrar(-1);
-        if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-24g")>=0) PerfilVila();
+        var opcoes=OS.GetCmdlineUserArgs();
+        if(luzVibrante)Previa(1);
+        PrepararGraficos(opcoes);
+        if(Array.IndexOf(opcoes,"--validar-24n")>=0)ValidarGraficos();
+        if(Array.IndexOf(opcoes,"--validar-24m")>=0) ValidarCor();
+        if(Array.IndexOf(opcoes,"--validar-24l")>=0) ValidarHorizonte();
+        if(Array.IndexOf(opcoes,"--validar-24j")>=0 || Array.IndexOf(opcoes,"--validar-24h")>=0 || Array.IndexOf(opcoes,"--validar-24i")>=0) CompararEstilos();
+        if(Array.IndexOf(opcoes,"--validar-24g")>=0 || Array.IndexOf(opcoes,"--validar-24o")>=0)
+        {
+            if(Array.IndexOf(opcoes,"--vibrante")>=0)Previa(1);
+            if(Array.IndexOf(opcoes,"--suave")>=0)Previa(2);
+            PerfilVila();
+        }
         if(erroPartida!=null) AvisoPartida(erroPartida+" Arquivo preservado.");
         else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--gravar-23")>=0) ValidarAmizade();
@@ -89,9 +105,7 @@ public partial class Terreno : Node3D
         Roughness=1, SpecularMode=BaseMaterial3D.SpecularModeEnum.Disabled };
     internal readonly ShaderMaterial agua=new();
     // O céu não muda entre câmeras. Evita recriar as texturas de radiância a cada carga.
-    private static readonly Sky Ceu=new() { SkyMaterial=new ProceduralSkyMaterial {
-        SkyTopColor=new Color("388bc7"),SkyHorizonColor=new Color("d1ede9"),
-        GroundHorizonColor=new Color("d1ede9"),GroundBottomColor=new Color("82b8c7") }};
+    private static readonly Sky Ceu=new() { SkyMaterial=new ShaderMaterial { Shader=GD.Load<Shader>("res://Ceu.gdshader") }};
     private readonly Godot.Environment atmosfera=new()
     {
         BackgroundMode=Godot.Environment.BGMode.Sky, Sky=Ceu,
@@ -101,6 +115,7 @@ public partial class Terreno : Node3D
     };
     public override void _ExitTree()
     {
+        if(arquivoGrafico!=null)GetViewport().Msaa3D=aaInicial;
         FinalizarGravacao(true);
         // Desvincula os recursos exclusivos antes que a próxima câmera ocupe a janela.
         camera.Environment=null;
@@ -127,6 +142,7 @@ public partial class Terreno : Node3D
         if(Continente!=null) vegetacao=new Floresta(Semente,continente:Continente){Vila=vila};
         Fluxo=Continente!=null ? new Fluxo(Semente,Cores,vegetacao){Fonte=vila} : Mostruario ? new Fluxo(Semente,Cores,null,Arvore.Demonstracao(Semente))
             : new Fluxo(Semente,Cores,new Floresta(Semente,true));
+        PrepararHorizonte();
         var (x,y)=Continente?.Inicio ?? (75,40);
         Fluxo.Planejar(new V(x+.5f,y+.5f,0),Remover);
         Fluxo.Inicializar(Instalar);
@@ -136,6 +152,7 @@ public partial class Terreno : Node3D
 
     private void Remover(Chunk c)
     {
+        MarcarJanela(c,false);
         RemoverObjetos(c);
         for (int z=0;z<Escalas.Altura/Escalas.Secao;z++)
         {
@@ -153,22 +170,23 @@ public partial class Terreno : Node3D
     private void Instalar(Resultado resultado)
     {
         long t=Stopwatch.GetTimestamp();
-        foreach (var (s,g,m,l) in resultado.Partes)
+        MarcarJanela(resultado.Chave,true);
+        foreach (var (s,g,m,l,vento) in resultado.Partes)
         {
             Mundo.Instalar(s,g);
             if (m.Faces+l.Faces==0) continue;
             var mesh=new ArrayMesh();
             if(m.Faces>0)
             {
-                MalhaGodot.Adicionar(mesh,m);
-                mesh.SurfaceSetMaterial(0,material);
+                MalhaGodot.Adicionar(mesh,m,vento);
+                mesh.SurfaceSetMaterial(0,vento==null?material:copas);
             }
             if(l.Faces>0)
             {
                 MalhaGodot.Adicionar(mesh,l);
                 mesh.SurfaceSetMaterial(mesh.GetSurfaceCount()-1,agua);
             }
-            var node=new MeshInstance3D { Mesh=mesh,
+            var node=new MeshInstance3D { Mesh=mesh,ExtraCullMargin=vento==null?0:.08f,
                 Position=MalhaGodot.World(new V(s.X,s.Y,s.Z)*Escalas.Secao) };
             nos.Add(s,node);
             AddChild(node);
@@ -196,6 +214,8 @@ public partial class Terreno : Node3D
         if (Fluxo.Pendentes>0) Fluxo.Processar(Instalar);
         FinalizarGravacao();
         AtualizarVila((float)delta);
+        AtualizarHorizonte();
+        AtualizarContato();
         AtualizarMissao((float)delta);
         AtualizarInteracao((float)delta);
     }
@@ -204,6 +224,12 @@ public partial class Terreno : Node3D
     {
         vista=index;
         atmosfera.FogEnabled=vista<0;
+        if(horizonte!=null)
+        {
+            horizonte.Visible=vista<0;
+            paisagem.Visible=vista<0;
+            camera.Far=vista<0?alcancesVista[vistaAtual]+8:4000;
+        }
         Personagem.Raiz.Visible=vista>=0 || terceira;
         salto=false;
         ajuda.Visible=!Automatico;
@@ -225,7 +251,7 @@ public partial class Terreno : Node3D
         bool ativo=Input.MouseMode==Input.MouseModeEnum.Captured;
         ajuda.Text=vista>=0 ? "1–3  Vistas     4  Explorar" :
             ativo && Jogador.Nadando ? "WASD  Nadar   Shift  Acelerar   Espaço  Subir / sair   Ctrl  Mergulhar   M  Mapa   R  Início" :
-            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Examinar   I  Inventário   P  Salvar   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   Esc  Cursor" :
+            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Examinar   I  Inventário   P  Salvar   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   F3  Gráficos   Esc  Cursor" :
             "Clique para explorar";
     }
 
@@ -312,7 +338,7 @@ public partial class Terreno : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (BolsaAberta || atlas!=null || Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
+        if (menuGrafico is {Visible:true} || BolsaAberta || atlas!=null || Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
         static int Tecla(Key k) => Input.IsPhysicalKeyPressed(k) ? 1 : 0;
         var frente=new D(-MathF.Sin(yaw),MathF.Cos(yaw));
         var direita=new D(frente.Y,-frente.X);
@@ -324,7 +350,7 @@ public partial class Terreno : Node3D
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (BolsaAberta || atlas!=null || Automatico || vista>=0) return;
+        if (menuGrafico is {Visible:true} || BolsaAberta || atlas!=null || Automatico || vista>=0) return;
         if (e is InputEventMouseButton {Pressed:true,ButtonIndex:MouseButton.Left}) Capturar(true);
         if (Input.MouseMode!=Input.MouseModeEnum.Captured) return;
         if(terceira && e is InputEventMouseButton {Pressed:true} roda)
@@ -376,6 +402,18 @@ public partial class Terreno : Node3D
     public override void _UnhandledKeyInput(InputEvent @event)
     {
         if (Automatico || @event is not InputEventKey {Pressed:true,Echo:false} key) return;
+        if(menuGrafico is {Visible:true})
+        {
+            if(key.Keycode is Key.Escape or Key.F3)FecharGraficos();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if(key.Keycode==Key.F3 && arquivoGrafico!=null && !BolsaAberta && atlas==null && vista<0)
+        {
+            AbrirGraficos();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if(key.Keycode==Key.P && (BolsaAberta || PodeExaminar))
         {
             GetViewport().SetInputAsHandled();
@@ -417,6 +455,28 @@ public partial class Terreno : Node3D
         if(atlas!=null) return;
         switch (key.Keycode)
         {
+            case Key.H when horizonte!=null && vista<0:
+                vistaAtual=(vistaAtual+1)%alcancesVista.Length;
+                ConfigurarVista();
+                AvisoPartida($"{perfis[vistaAtual]} · {alcancesVista[vistaAtual]} blocos");
+                break;
+            case Key.O when luzVibrante:
+                AlternarContato();
+                AvisoPartida(contatoAtivo?"Contato · completo":"Contato · leve");
+                break;
+            case Key.K when luzVibrante:
+                Sombras((alcanceSol+1)%alcances.Length);
+                AvisoPartida(sol.ShadowEnabled?$"Sombras · {alcances[alcanceSol]} blocos":"Sombras desligadas");
+                break;
+            case Key.B when estilo!=0:
+                brilhoAtivo=!brilhoAtivo;
+                AplicarBrilho();
+                AvisoPartida(brilhoAtivo?"Brilho seletivo ligado":"Brilho seletivo desligado");
+                break;
+            case Key.J:
+                Previa((estilo+1)%3);
+                AvisoPartida(nomesEstilo[estilo]+"   ·   J para alternar");
+                break;
             case Key.Key1: Mostrar(0); break;
             case Key.Key2: Mostrar(1); break;
             case Key.Key3: Mostrar(2); break;
@@ -430,5 +490,7 @@ public partial class Terreno : Node3D
             case Key.Key5: Reiniciar(true); Mostrar(-1); break;
             case Key.Key4: Mostrar(-1); break;
         }
+        if((key.Keycode is Key.H or Key.O or Key.K or Key.B or Key.J) && !GravarGraficos(ValoresGraficos()))
+            AvisoPartida("Não foi possível gravar as opções gráficas.");
     }
 }

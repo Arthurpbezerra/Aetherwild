@@ -1,0 +1,32 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=13,69 ms
+seed=42 sections=44 faces=64329 mapa=254.374 fill=32.575 vegetacao=61.914 mesh=281.903 upload=76.077 ms
+tick=1199 pos=<527,50006. 737,5. 71> objetos=372 grupos=90 fila=0
+tick=2399 pos=<397,50003. 737,5. 60> objetos=564 grupos=93 fila=0
+tick=2790 pos=<397,50003. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=2999 pos=<397,50003. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=3599 pos=<397,50003. 737,5. 60> objetos=564 grupos=93 fila=0
+ciclos=14410 desenhos=14410 forcados=0
+tick=1503 lento=27.434 gc=0.000 envio=0.000 fila=0
+tick=1505 lento=23.247 gc=0.000 envio=0.000 fila=0
+tick=1506 lento=32.321 gc=0.000 envio=0.000 fila=0
+volta=1 tempo=60001.4 media=4.164 p95=4.232 p99=4.569 max=32.321 lentos=3 chamadas=88.4 primitivas=424839 objetos=564 grupos=93 antes=346808320 rss=367575040 pico=387710976 filaMax=4 movimento=254.12 envioMax=6.11 objetosMs=5.26 objetosMax=1.28
+tick=1199 pos=<527,5. 737,5. 71> objetos=372 grupos=90 fila=0
+tick=2399 pos=<397,49997. 737,5. 60> objetos=564 grupos=93 fila=0
+tick=2790 pos=<397,49997. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=2999 pos=<397,49997. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=3599 pos=<397,49997. 737,5. 60> objetos=564 grupos=93 fila=0
+ciclos=14439 desenhos=14439 forcados=0
+tick=283 lento=16.718 gc=0.000 envio=0.000 fila=0
+volta=2 tempo=60001.8 media=4.156 p95=4.224 p99=4.512 max=16.718 lentos=1 chamadas=88.4 primitivas=424567 objetos=564 grupos=93 antes=367513600 rss=357658624 pico=387710976 filaMax=4 movimento=237.44 envioMax=9.00 objetosMs=4.14 objetosMax=0.45
+tick=1199 pos=<527,49994. 737,5. 71> objetos=372 grupos=90 fila=0
+tick=2399 pos=<397,5. 737,5. 60> objetos=564 grupos=93 fila=0
+tick=2790 pos=<397,5. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=2999 pos=<397,5. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=3599 pos=<397,5. 737,5. 60> objetos=564 grupos=93 fila=0
+ciclos=14444 desenhos=14444 forcados=0
+tick=271 lento=17.543 gc=0.000 envio=0.000 fila=0
+volta=3 tempo=60000.6 media=4.154 p95=4.221 p99=4.470 max=17.543 lentos=1 chamadas=88.5 primitivas=425912 objetos=564 grupos=93 antes=357658624 rss=352395264 pico=387710976 filaMax=4 movimento=227.12 envioMax=6.19 objetosMs=3.74 objetosMax=0.35
+PASS perfil vila

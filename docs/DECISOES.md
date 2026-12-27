@@ -104,3 +104,45 @@ O gerador passa a 3 porque a mobília e a arquitetura mudam o espaço acessível
 ## 24g · Compactação na importação
 
 Processar os arquivos no editor e compartilhar as malhas resultantes entre MultiMesh por chunk. O formato de importação passa de 0 a 1 para invalidar o cache antigo. Preservar os volumes de colisão simplificados, as posições dos recursos coletáveis, o formato 1 da partida e o gerador 3. Manter o mesmo alcance de visão e iluminação durante a comparação.
+
+## 24h · Direção escolhida
+
+O autor escolheu B · Vibrante após a comparação A/B/C. A proposta orienta a fase D.2. O F5 continua abrindo em A e J permite comparar sem gravar preferências. A escolha artística não aprova automaticamente as próximas etapas. Manter Compatibility, exposição inicial, paletas, AO e alcance da 24g para isolar o estudo. Não houve alteração do gerador 3 nem do formato de partida 1.
+
+## 24i · Sombras solares na exploração
+
+Adotar B na abertura do F5 e 24 blocos de alcance solar como padrão inicial. Mantém a definição próxima ao personagem e exige menos chamadas de desenho que 48 blocos. Disponibilizar K para conferir a projeção com 48 blocos, sem sombras e de volta a 24. J compara somente a cor. Ambas as escolhas são temporárias. Manter o renderizador Compatibility, o formato de partida 1 e o gerador 3. As luzes pontuais continuam sem sombras próprias. A oclusão adicional e os perfis gráficos permanecem nas etapas respectivas.
+
+## 24j · Sombras de contato em Compatibility
+
+Manter Compatibility e a projeção solar da 24i a 24 blocos. O SDK local do Godot 4.6.1 indica suporte a SSAO em Compatibility. Avaliar essa opção isoladamente no ensaio C. Aproveitar a oclusão local da grade e acrescentar apoios geométricos no piso. Evitar amostras de profundidade em tela cheia que poderiam gerar halos nas bordas das folhas. O modo completo é inicial e O alterna o modo leve na sessão. Nenhuma preferência nova é serializada. Gerador 3 e formato de partida 1 preservados.
+
+## 24k · Movimento visual
+
+Preservar o nível físico da água e modular cor, brilho e transparência no fragmento. Limitar o vento a menos de 0,07 bloco e reservar 0,08 de margem de descarte nos grupos animados. Sem alteração nas colisões, na geração por seed ou no formato da partida.
+
+## 24l · Alcance visual independente
+
+Adotar 144 blocos iniciais e permitir 96 ou 192 com H. A paisagem distante representa relevo e água sem objetos interativos, sombras próprias, colisão ou novos dados na partida. O limite de visão usa névoa por profundidade em terra e preserva a névoa exponencial na água. Persistência de opções permanece na 24n.
+
+## 24l.1 · Separação entre detalhe completo e alcance
+
+Eliminar a dissolução pontilhada de 35 a 46 blocos. Manter as malhas locais opacas. Construir uma vez por continente as formas distantes, sem física, itens interativos ou sombras próprias. Aceitar custo inicial adicional para evitar reconstruções ao trocar de perfil. A simulação e o formato do save permanecem iguais.
+
+## 24m · Seleção pela cor da tela
+
+Usar uma passagem em Compatibility e manter B independente de J. O brilho depende da imagem renderizada. Uma superfície clara pode acionar o efeito mesmo sem material emissivo. A cena já chega ao filtro com faixa limitada, portanto detalhes perdidos antes dessa etapa não podem ser recuperados. Sem mudança no formato da partida.
+
+## 24n · MSAA 3D e preferências
+
+O [teste do renderizador](../jogo/testes/etapa-24n/sonda.log) em Compatibility rejeitou AA em espaço de tela. Oferecer MSAA 3D sem alterar AA da interface. Adotar 2× como compromisso inicial entre suavização e custo. Manter configurações em arquivo local independente da seed, personagem e versão da partida. A distância continua com os alcances da 24l.1.
+
+## 24o · Qualidade e estilo
+
+Adotar Médio como padrão e preservar ajustes existentes no arquivo da 24n. A escolha de qualidade mantém a preferência de cor. A filtragem de instâncias atua somente na apresentação e preserva os 16 chunks de simulação. A triagem acelerada foi usada a pedido do autor. A série longa de certificação permanece sem medição nesta etapa.
+
+## Após 24o · Ordem de planejamento
+
+Priorizar [D.3](etapas/D.3.md) pelas falhas observadas na vila e na água. Corrigir o modelo distante antes de ampliar a área detalhada. Os raios propostos são hipóteses para comparar custo e qualidade. Os perfis aprovados continuam válidos até haver novas medições.
+
+Na [D.4](etapas/D.4.md), aproveitar a análise de Claude sobre cadência e efeitos indiretos do deslocamento. O documento de sugestões antecede a aprovação da 24o. A ordem vigente é D.3, D.4 e planejamento de E. Não há decisão de alterar Shift, incluir stamina ou adotar um tipo de esquiva. A proposta de validar a espada primeiro fica reservada para E.

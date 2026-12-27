@@ -806,7 +806,7 @@ Abra [LaboratorioVox.tscn](LaboratorioVox.tscn) com F6. A seleção inicial é o
 
 O laboratório não dá itens e não acessa a partida. Na pasta jogo, após compilar e importar, o teste automatizado é `& $godot --resolution 1152x768 --log-file "$PWD/testes/etapa-24d/natureza.log" res://LaboratorioVox.tscn -- --validar-24d`. Para regressões do laboratório, use --validar-24b ou --validar-24c com --regressao-24d para separar as capturas.
 
-A [fase D.2](../docs/etapas/D.2.md) está planejada para depois da 24g. As configurações gráficas da exploração continuam inalteradas.
+A [fase D.2](../docs/etapas/D.2.md) começou pela comparação visual da 24h.
 
 ### 24e · Fachada
 
@@ -853,3 +853,101 @@ Para reproduzir na pasta jogo com $godot apontando para o executável .NET, exec
 ```
 
 Use também --24g junto dos argumentos das regressões 24b a 24f para manter as capturas e partidas em testes/etapa-24g. Para reproduzir a referência original, use uma cópia isolada do commit 17fe436 com Terreno.Perfil.cs e a chamada a PerfilVila em Terreno._Ready após Mostrar(-1). O método parcial de contagem é omitido quando o catálogo ainda não existe.
+
+### 24h · Comparação visual
+
+Na versão da 24h, J alternava A (referência da 24g), B (vibrante, escolhida) e C (suave). Na 24i, J continua alternando a cor, agora sobre a iluminação nova. Use V para trocar a câmera e 6 para ver a margem. M e F6 mantêm suas funções. [Comparação lado a lado](testes/etapa-24h/comparacao.png).
+
+Para repetir a série histórica, use o commit 4e849bf na pasta jogo com Godot .NET, um processo por vez. O primeiro comando registra vistas com câmera fixa na semente 42 sem ler o save. As outras linhas repetem o percurso da 24g três vezes por opção.
+
+```powershell
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24h
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --vibrante
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --suave
+```
+
+### 24i · Sol e sombras no F5
+
+A exploração inicia em **B · Vibrante**. Pressione **K** para alternar o alcance das sombras solares entre 24, 48 e desligado. J mantém a comparação de cor B → C → A → B sem mudar as sombras. Para ver o contato com as botas, gire a câmera no início. Siga a indicação até o povoado, entre no quarto ou pressione 6 para observar a margem. As opções de teste duram até sair do jogo. Não alteram a partida.
+
+Para repetir a [validação](../docs/etapas/D.2.md#24i--validação), execute na pasta jogo em processos separados. O primeiro comando usa a cena principal com a semente 42 e testa K. Os demais usam o percurso da 24g com a iluminação atual.
+
+```powershell
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24i
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --sem-sombras
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --sol-48
+```
+
+### 24j · Oclusão ambiente e sombras de contato
+
+No F5, pressione **O** para comparar o modo completo inicial com o modo leve. O modo leve preserva a oclusão nos vértices e as sombras solares. O completo acrescenta o contato junto ao piso. Observe as botas no início, as pedras e plantas na margem com 6 e os pés dos móveis no povoado. K controla o alcance solar e J continua alternando as cores. As escolhas duram até sair.
+
+Para reproduzir os [testes](../docs/etapas/D.2.md#24j--validação) na pasta jogo, execute cada linha em um processo separado. O teste visual usa a cena do F5 na semente 42 com a mesma câmera nos dois modos e no ensaio isolado do SSAO nativo. Os percursos de desempenho usam três voltas de 60 segundos por modo.
+
+```powershell
+& $godot --headless res://TesteGrade.tscn -- --teste
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24j
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --sem-contato
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g
+& $godot --resolution 1152x768 --disable-vsync -- --validar-24g --ssao-24j
+```
+
+### Triagem curta de rotina
+
+Na pasta jogo use `& $godot --resolution 1152x768 --max-fps 60 -- --validar-24g --triagem`. São 3.600 passos em 600 quadros sem capturas. Verifica o trajeto, as instâncias, a fila e o hash de retorno. Registra até cinco exemplos de pausas acima de 33,34 ms. O limite vale apenas para o teste. Reserve as séries longas acima para medições completas.
+
+## 24k · Água e vento
+
+No F5, tecla 6 na seed 42 para observar o rio e as copas. Entre na água, mergulhe com Ctrl e suba com Espaço. Confira o balanço dos arbustos antes e depois de colher com F.
+
+Na cena principal, passe após `--` os argumentos `--24k --validar-nado`, depois `--24k --24f --validar-22` e repita este último com `--continuar-24f` para verificar a partida isolada em `testes/etapa-24k/`. Para a triagem curta use `--validar-24g --triagem`.
+
+## 24l · Céu e horizonte
+
+Os alcances da 24l foram substituídos pelos perfis da 24l.1. Use **5** para visitar a costa, **6** para o rio e **R** para retornar. Olhe acima da linha do horizonte para ver as nuvens. O alcance vale durante a sessão. A simulação mantém 16 chunks.
+
+Na cena principal, use `-- --validar-24l` para comparar as vistas, `-- --24l --validar-nado` para conferir a névoa subaquática e `-- --validar-24g --triagem` para o percurso curto.
+
+## 24l.1 · Níveis de detalhe
+
+**F5** inicia em Equilibrada. **H** alterna para Alta, Ultra, Econômica e volta à Equilibrada. A partir da 24n, H salva a preferência. Distâncias em blocos para a paisagem simplificada, limitadas pela borda do mapa.
+
+| Perfil | Terreno | Árvores | Construções | Vegetação baixa |
+|---|---:|---:|---:|---:|
+| Econômica | 192 | 96 | 128 | 48 |
+| Equilibrada | 320 | 160 | 224 | 64 |
+| Alta | 512 | 256 | 384 | 96 |
+| Ultra | 768 | 384 | 512 | 128 |
+
+Os 16 chunks instalados continuam com vegetação completa. O comando `-- --validar-24l` agora grava as vistas da 24l.1. A triagem curta continua em `-- --validar-24g --triagem`.
+
+## 24m · Cor e brilho
+
+F5 abre com a direção Vibrante e brilho seletivo ligado. **B** alterna só o brilho nos estilos Vibrante e Suave. **J** percorre Suave, Original e Vibrante a partir do padrão. Original exibe a cena sem o filtro de cor e brilho. O brilho diminui durante o mergulho e retorna ao sair da água. A partir da 24n, os atalhos salvam as preferências.
+
+Na cena principal, use `-- --validar-24m` para as vistas comparativas e `-- --validar-24g --triagem` para o percurso curto.
+
+## 24n · Configurações gráficas
+
+Na exploração pelo F5, abra **F3**. Ajuste antisserrilhamento 3D (desligado, MSAA 2×, 4× ou 8×), sombras solares, distância, cor, brilho e contato. **Aplicar** grava e fecha. **Padrões** seleciona MSAA 2×, sombras de 24 blocos, horizonte Equilibrada, Vibrante, brilho ligado e contato completo. Confirme com Aplicar. **Cancelar**, Esc ou F3 descartam as edições. O estilo Original desativa o controle de brilho.
+
+H, K, J, B e O continuam disponíveis e gravam imediatamente. As opções ficam em `user://graficos.cfg`, compartilhadas pelas partidas. O teste isolado usa `-- --validar-24n` e depois `-- --validar-24n --retomar-24n` em outro processo. Para comparar os giros, use `--disable-vsync` antes de `--` na primeira execução.
+
+## 24o · Perfis gráficos
+
+No F5, abra **F3 → Qualidade**. Escolha um perfil e clique em **Aplicar**. O estilo de cor é independente. Ajustes individuais fora das combinações abaixo aparecem como Personalizado. Padrões restaura Médio e Vibrante. O alcance é o limite do terreno simplificado. A área com todos os detalhes continua em 128 × 128 blocos.
+
+| Perfil | MSAA | Sol | Terreno | Brilho | Contato |
+|---|---|---|---|---|---|
+| Baixo | Desligado | Sem sombras | 192 | Desligado | Leve |
+| Médio | 2× | 24 | 320 | Ligado | Completo |
+| Alto | 4× | 48 | 512 | Ligado | Completo |
+| Ultra | 8× | 48 | 768 | Ligado | Completo |
+
+`-- --validar-24o` percorre a rota curta da 24g uma vez por perfil. A repetição isolada do Baixo usa `-- --validar-24g --triagem --baixo-24o`. Depois da comparação, usar `-- --validar-22 --24f --24o` e repetir com `--continuar-24f` para testar a partida com o Ultra salvo na pasta de ensaio.
+
+## Planejamento após a 24o
+
+A versão jogável continua na 24o. A [D.3](../docs/etapas/D.3.md) usará F5, a margem da Vila Cedro e os perfis do F3 como referência. A [D.4](../docs/etapas/D.4.md) comparará a exploração com [Laboratorio.tscn](Laboratorio.tscn) aberto pelo F6. O planejamento não acrescenta comandos, ações, perfis nem campos à partida.

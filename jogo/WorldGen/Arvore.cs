@@ -72,12 +72,18 @@ internal sealed class Arvore
     private float Local(int x,int y,int z,uint sal)=>
         (Misturar(chave^sal^unchecked((uint)x*73856093u^(uint)y*19349663u^(uint)z*83492791u))>>8)/16777216f;
 
+    private static uint Chave(int seed,int x,int y)=>
+        Misturar((uint)seed^Misturar((uint)x)^Misturar((uint)y+1247u)^0x4F414B31u);
+
+    internal static float EscalaEm(int seed,int x,int y)=>
+        .90f+.22f*((Misturar(Chave(seed,x,y)^0x9e3779bau)>>8)/16777216f);
+
     public Arvore(int seed,int x,int y,int solo,ConfigArvore config)
     {
         cfg=config;
-        chave=Misturar((uint)seed^Misturar((uint)x)^Misturar((uint)y+1247u)^0x4F414B31u);
+        chave=Chave(seed,x,y);
         PorNivel=new int[cfg.Niveis+1];
-        Escala=.90f+.22f*Sorte(1,1);
+        Escala=EscalaEm(seed,x,y);
         Tom=.05f+.90f*Sorte(1,2);
         var origem=new Vector3(x+.5f,y+.5f,solo);
         float raio=cfg.Raio*Escala;

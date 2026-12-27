@@ -16,7 +16,7 @@ Os limites de tempo e memória são hipóteses. Se excedidos, registrar desvio e
 
 1. Registrar CPU, GPU, RAM, sistema, versão do Godot .NET e SDK, modo de compilação, resolução, renderizador e sincronização vertical. Comparar execuções equivalentes, preferindo exportação Release para desempenho.
 2. Medir separadamente mapa, preenchimento, árvores, malha, envio ao motor e colisão. Registrar primeira execução fria e mediana de cinco repetições aquecidas. Coletar pico de memória, seções residentes, faces, triângulos e filas pendentes.
-3. Para exploração, fixar câmera, semente e percurso de 60 s cruzando ao menos quatro fronteiras e retornando à origem. Repetir três vezes. Relatar média, percentis 95 e 99 e pior quadro em ms. Observar memória após retorno e pausas ao carregar.
+3. Na rotina, executar os testes funcionais afetados e uma triagem curta da exploração quando relevante. Usar 60 FPS como limite de teste e evitar repetir capturas já verificadas. Para investigar regressão reproduzível, decidir entre configurações de desempenho, atender pedido explícito ou fechar uma fase, usar a série completa apenas nas opções necessárias. Fixar câmera, semente e percurso de 60 s cruzando ao menos quatro fronteiras e retornando à origem. Repetir três vezes na série completa. Relatar média, percentis 95 e 99 e pior quadro em ms. Observar memória após retorno e pausas ao carregar.
 4. Para 15, usar sementes 0, 1 e 2 como referência. Em 17, usar 0 a 29 inclusive, duas vezes em processos separados. Comparar hashes de dados em ordem canônica, também invertendo a ordem dos chunks de teste. Excluir metadados temporais e capturas da comparação.
 5. Por semente, registrar frações de água e terra, proporções de biomas terrestres, altitudes média e máxima, rios, comprimentos, lagos, áreas, ciclos e tempo. Investigar dominância acima de 50% e ausência de biomas. Distinguir falhas de drenagem de desvios de composição. Exigir variedade visual nas referências e relatar exceções no lote.
 6. Em toda etapa, executar testes funcionais, abrir PNGs renderizados e repetir testes anteriores afetados. Em etapas sem cenário, gerar uma prancha de diagnóstico a partir dos resultados reais. Registrar a métrica relevante mesmo antes de existir uma meta.
@@ -654,7 +654,7 @@ A [reimportação](../jogo/testes/etapa-24b/importacao.log) registrou erro de co
 
 ## D.2 · protocolo proposto
 
-Repetir a referência da 24g em ambiente e resolução iguais. Medir três voltas de 60 segundos com cada alteração isolada e registrar tempo médio, p95, p99, pico, memória, chamadas de desenho e alcance em blocos. Comparar o AA durante giros de câmera e os níveis de detalhe em movimento. Na 24o registrar hardware, renderizador e custo de cada perfil, incluindo o menor que atenda à meta de 60 FPS. Restringir conclusões aos dispositivos testados.
+Começar pela triagem do percurso da 24g. Comparar apenas as vistas afetadas. Para a série completa, medir três voltas de 60 segundos por finalista em ambiente e resolução iguais e registrar tempo médio, p95, p99, pico, memória, chamadas de desenho e alcance em blocos. Comparar o AA durante giros de câmera e os níveis de detalhe em movimento. Na 24o registrar hardware, renderizador e custo de cada perfil, incluindo o menor que atenda à meta de 60 FPS. Restringir conclusões aos dispositivos testados.
 
 ## 24e · fachada no F6
 
@@ -709,3 +709,116 @@ As medianas das três médias de primitivas por quadro na mesma rota foram 90.45
 | 3 | 14.403 | 4,166 | 4,281 | 4,554 | 32,127 | 6 | 87,5 | 334,7 | 3,98 / 0,40 |
 
 Meta média atendida no F5. Pico residente de 367,6 MiB. O processo iniciou a primeira volta com 334,3 MiB e terminou próximo desse valor. Até 564 instâncias em 93 grupos nos pontos conferidos. Fila máxima de quatro, vazia no retorno com 16 chunks e hash preservado. O quadro de 33,978 ms não apresentou envio, fila ou pausa de GC. Persistem picos isolados sem causa confirmada. Não foi aplicado LOD. A instalação isolada dos modelos ficou abaixo do orçamento de quadro e a redução de geometria preservou as superfícies.
+
+## 24h · Comparação visual
+
+Semente 42, mesma máquina da 24g (i7-12700H, 23,7 GiB, RTX 3060 Laptop, Windows x64, driver 621.47), Godot 4.6.1 .NET Debug, SDK 8.0.206, Compatibility, 1152 × 768, VSync desligado. [A atual](../jogo/testes/etapa-24h/A.log), [B vibrante](../jogo/testes/etapa-24h/B.log) e [C suave](../jogo/testes/etapa-24h/C.log) em processos sucessivos. Três voltas de 60 s por opção no percurso da 24g. Janela de 128 × 128 blocos, 16 chunks, sem ampliar alcance ou alterar câmera, exposição inicial e colisões.
+
+| Opção e volta | Média ms | p95 ms | p99 ms | Máx. ms | Chamadas/quadro | Pico do processo MiB | Acima de 16,67 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A 1 | 14,748 | 16,747 | 16,988 | 24,840 | 87,6 | 373,1 | 1409 |
+| A 2 | 16,662 | 17,021 | 17,343 | 24,089 | 83,5 | 374,5 | 1577 |
+| A 3 | 16,662 | 16,796 | 17,063 | 20,732 | 79,0 | 374,5 | 1504 |
+| B 1 | 10,969 | 16,883 | 17,238 | 35,691 | 85,8 | 388,6 | 1325 |
+| B 2 | 4,195 | 4,484 | 5,638 | 24,578 | 80,0 | 388,6 | 3 |
+| B 3 | 4,164 | 4,324 | 4,719 | 17,798 | 80,0 | 390,2 | 1 |
+| C 1 | 4,164 | 4,232 | 4,569 | 32,321 | 88,4 | 369,8 | 3 |
+| C 2 | 4,156 | 4,224 | 4,512 | 16,718 | 88,4 | 369,8 | 1 |
+| C 3 | 4,154 | 4,221 | 4,470 | 17,543 | 88,5 | 369,8 | 1 |
+
+As médias ficaram dentro da meta de 16,67 ms e a memória abaixo de 1 GiB. Todas as voltas retornaram à origem com hash preservado e fila vazia. O pior quadro de B ocorreu sem pausa medida de GC ou envio de chunk. O ritmo da janela variou muito entre séries e na própria B. A prévia de B e C acrescenta uma leitura de tela e um passe de cor. As diferenças entre médias não permitem isolar o custo desse passe ou afirmar ganho de FPS. Os orçamentos dos perfis na [ficha](etapas/D.2.md) ainda exigem testes por dispositivo.
+
+## 24i · Sombras solares
+
+Godot 4.6.1 .NET, SDK 8.0.206, Debug, Compatibility, RTX 3060 Laptop 621.47, i7-12700H, Windows x64, 23,7 GiB, 1152 × 768 sem VSync. Semente 42. Três voltas de 60 s por configuração na cena principal com personagens, pelo percurso da 24g. Janela de 128 × 128 blocos. Mesma direção B nas três séries, [A sem sombras](../jogo/testes/etapa-24i/A.log), [B com 24 blocos](../jogo/testes/etapa-24i/B.log) e [C com 48](../jogo/testes/etapa-24i/C.log). Uma renderização por ciclo e nenhuma forçada. Todos os retornos preservaram o hash, com 16 chunks e fila vazia.
+
+| Série e volta | Média ms | p95 ms | p99 ms | Máx. ms | Chamadas/quadro | Pico MiB | Acima de 16,67 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A 1 | 15,418 | 17,070 | 17,493 | 39,269 | 88,1 | 374,9 | 1582 |
+| A 2 | 17,099 | 17,259 | 20,694 | 662,409 | 83,8 | 374,9 | 1624 |
+| A 3 | 16,680 | 16,888 | 17,307 | 33,068 | 79,5 | 374,9 | 1524 |
+| B 1 | 15,600 | 17,602 | 23,040 | 101,346 | 173,2 | 376,6 | 1717 |
+| B 2 | 16,689 | 16,872 | 17,201 | 40,624 | 172,7 | 376,6 | 1526 |
+| B 3 | 16,662 | 16,848 | 17,193 | 19,959 | 173,1 | 376,6 | 1585 |
+| C 1 | 16,128 | 17,262 | 19,301 | 44,048 | 206,2 | 372,1 | 1655 |
+| C 2 | 17,292 | 17,889 | 32,831 | 313,068 | 199,3 | 372,1 | 1680 |
+| C 3 | 16,670 | 16,928 | 17,366 | 36,736 | 196,9 | 372,1 | 1640 |
+
+O padrão de 24 blocos somou 11.045 quadros em 180,03 s, cerca de 61,4 FPS. A segunda volta excedeu por 0,019 ms o alvo de 16,67 ms. Os picos impedem afirmar 60 FPS constantes. A memória ficou abaixo de 1 GiB. Medianas de 83,8, 173,1 e 199,3 chamadas de desenho por quadro. Dobrar o alcance adicionou 15% sobre 24 blocos. As variações entre voltas não permitem deduzir o custo exato de GPU apenas pelas médias.
+
+Em B, o pico de 101,346 ms coincidiu com 12,969 ms de GC e 22,071 ms de envio, com três pedidos na fila. Em A, 662,409 e 365,740 ms consecutivos sem envio, GC ou fila. Em C, o pico de 313,068 ms também ocorreu sem esses eventos. A causa das pausas maiores permanece aberta. Evitar atribuí-las exclusivamente às sombras. Nenhuma amostra foi removida.
+
+## 24j · Oclusão e contato
+
+Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, Windows, 1152 × 768, VSync desativado, semente 42, estilo vibrante e sombras solares a 24 blocos. [A leve](../jogo/testes/etapa-24j/A.log) e [B completo](../jogo/testes/etapa-24j/B.log) fizeram três voltas de 60 segundos cada. O [ensaio C com SSAO](../jogo/testes/etapa-24j/C.log) foi interrompido após uma volta completa para reduzir o consumo. A comparação de custo de C é preliminar.
+
+| Série e volta | Média ms | p95 | p99 | Máx. ms | Chamadas/quadro | Pico MiB | Acima de 16,67 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A 1 | 4,164 | 4,210 | 4,452 | 23,296 | 173,1 | 371,4 | 10 |
+| A 2 | 4,223 | 4,379 | 6,019 | 28,032 | 173,1 | 371,4 | 16 |
+| A 3 | 4,173 | 4,350 | 5,015 | 15,107 | 173,1 | 380 | 0 |
+| B 1 | 4,201 | 4,377 | 5,747 | 25,922 | 182,2 | 376,4 | 4 |
+| B 2 | 4,188 | 4,406 | 5,607 | 13,157 | 182,4 | 376,4 | 0 |
+| B 3 | 4,177 | 4,305 | 4,708 | 27,122 | 179,0 | 376,4 | 11 |
+| C 1 | 4,158 | 4,262 | 4,529 | 12,146 | 170,7 | 378,4 | 0 |
+
+Mediana das médias de 4,173 ms em A e 4,188 ms em B. A diferença de 0,015 ms é pequena frente à variação entre voltas. B chegou a 376,4 MiB, com 15 quadros acima do orçamento e pico de 27,122 ms. Ambos atenderam às metas médias. A triagem acelerada não substitui essas medições de FPS livre.
+
+## 24k · Água e vento
+
+[Triagem](../jogo/testes/etapa-24k/triagem.log) na cena principal, seed 42, Godot 4.6.1 Compatibility, RTX 3060 Laptop, 1152 × 768, sol de 24 blocos. Percurso acelerado 6× com limite de 60 FPS. Em 600 quadros (10,11 s), média 16,855 ms, p95 16,745 ms e p99 16,819 ms. Média de 180,2 chamadas, RSS final 416,8 MiB e pico 439,9 MiB.
+
+Dois quadros acima de 33,34 ms no retorno (ticks 1692 e 1704, 87,575 e 93,106 ms). Envio máximo de 5,85 ms. A amostra não isola a causa dos picos nem mede FPS livre. Reservar a comparação completa para o fechamento da fase.
+
+## 24l · Horizonte
+
+Cena principal, seed 42, Godot 4.6.1 .NET Debug Compatibility, RTX 3060 Laptop, 1152 × 768, horizonte padrão de 144 blocos. Mapas com 265.220 bytes de dados brutos e preparação entre 52,40 e 61,00 ms. Duas triagens de 600 quadros, percurso 6× limitado a 60 FPS.
+
+| Execução | Média ms | p95 ms | p99 ms | Máximo ms | RSS final MiB | Pico MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| [Inicial](../jogo/testes/etapa-24l/triagem.log) | 17,591 | 16,773 | 16,903 | 410,099 | 431,9 | 450,9 |
+| [Repetição](../jogo/testes/etapa-24l/retorno.log) | 16,644 | 16,832 | 16,923 | 17,221 | 373,5 | 393,3 |
+
+Na primeira passagem os ticks 1692 e 1704 tiveram 410,099 e 213,755 ms. Os mesmos pontos tiveram picos menores na 24k. Na repetição nenhum quadro passou de 33,34 ms. Causa não isolada. O ensaio verifica a travessia e o retorno sem medir FPS livre.
+
+## 24l.1 · LOD
+
+[Triagem Equilibrada](../jogo/testes/etapa-24l.1/triagem.log) na seed 42, Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. Em 600 quadros limitados a 60 FPS e percurso acelerado 6×, média 16,977 ms, p95 16,692 ms e p99 16,744 ms. Um pico de 226,804 ms no tick 1692, mesmo trecho da 24l, causa ainda não isolada. RSS final 436,7 MiB, pico 466,8 MiB, 202,4 chamadas por quadro. Horizonte incluindo LOD em 164,52 a 179,73 ms contra 52,40 a 61,00 ms na 24l.
+
+[Mirante](../jogo/testes/etapa-24l.1/vistas.log) com 952 árvores no mapa, 103 grupos e 25.069 peças. Amostra curta de 20 sinais de fim de desenho por perfil, câmera parada e limitador ativo. Os intervalos médios de 15,07 a 15,08 ms incluem o primeiro quadro parcial. Esse teste confirma a apresentação nos quatro perfis e não estima FPS livre ou custo da travessia no Ultra.
+
+## 24m · Cor e brilho
+
+[Triagem no F5](../jogo/testes/etapa-24m/triagem.log) com seed 42, perfil Equilibrada, Vibrante e brilho ligado. Godot 4.6.1 .NET Debug Compatibility, RTX 3060 Laptop, 1152 × 768. Percurso acelerado 6× a 60 FPS limitados. Em 600 quadros e 9,99 s, média 16,656 ms, p95 16,687 ms, p99 16,774 ms e máximo 17,383 ms. Nenhum quadro acima de 33,34 ms. RSS final 368,4 MiB, pico 401,0 MiB. Uma passagem não isola o custo do efeito nem confirma resolução dos picos anteriores.
+
+## 24n · MSAA
+
+[Giros curtos](../jogo/testes/etapa-24n/vistas.log) em 1152 × 768, seed 42, Godot 4.6.1 .NET Debug Compatibility, RTX 3060 Laptop. Doze quadros por vista e modo sem VSync, fora da leitura de imagens. [Nitidez local](../jogo/testes/etapa-24n/nitidez.log) pela raiz da média quadrática das diferenças de cinza entre pixels adjacentes nos dois eixos (0–255). Menor valor indica transições mais suaves, sem medir isoladamente qualidade visual. As folhas continuam em movimento.
+
+| AA | Giro cabelo e folhas (ms) | Giro telhado (ms) | Cabelo RMS | Folhas RMS | Telhado RMS |
+|---|---:|---:|---:|---:|---:|
+| Desligado | 4,143 | 5,526 | 17,97 | 9,67 | 18,11 |
+| 2× | 4,145 | 6,069 | 17,36 | 8,74 | 15,82 |
+| 4× | 4,760 | 6,412 | 16,08 | 7,77 | 15,10 |
+| 8× | 5,108 | 6,816 | 15,93 | 7,50 | 14,96 |
+
+[Triagem padrão 2×](../jogo/testes/etapa-24n/triagem.log) com limite de 60 FPS e percurso acelerado 6×. Em 600 quadros (9,99 s), média 16,656 ms, p95 16,685 ms, p99 16,718 ms, máximo 16,874 ms, zero acima de 33,34 ms. RSS final 382,0 MiB e pico 406,3 MiB. Os giros curtos não permitem extrapolar o custo de uma exploração prolongada.
+
+## 24o · Perfis
+
+[Percurso da 24g](../jogo/testes/etapa-24o/perfis.log), seed 42, Windows x64, i7-12700H, 23,7 GiB, RTX 3060 Laptop 621.47, Godot 4.6.1 .NET Debug Compatibility, 1152 × 768. [Efeitos e alcance](../jogo/PROJETO.md#24o--perfis-gráficos). Uma triagem de 600 quadros por perfil, 6×, teto de 60 FPS, mesmo processo na ordem da tabela. Tempos em ms. RSS após retorno em MiB. GPU é o tempo médio informado pelo viewport.
+
+| Perfil | Média | p95 | p99 | Pico | GPU | Chamadas | RSS | Acima de 33,34 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Baixo | 17,248 | 16,709 | 17,103 | 313,819 | 2,322 | 93,1 | 453,0 | 4 |
+| Médio | 16,665 | 16,698 | 16,860 | 37,432 | 3,740 | 188,5 | 454,4 | 1 |
+| Alto | 16,659 | 16,692 | 16,787 | 17,012 | 3,990 | 224,8 | 455,6 | 0 |
+| Ultra | 16,657 | 16,709 | 16,972 | 17,302 | 4,023 | 229,9 | 469,0 | 0 |
+
+Pico do processo de 483,0 MiB. No Médio as chamadas médias passaram de 202,6 na 24n para 188,5. A comparação não isola cada mudança. O Médio foi o primeiro perfil com média até 16,67 ms. A ordem e o aquecimento limitam comparações. O Baixo teve o menor custo de GPU. [Repetição isolada](../jogo/testes/etapa-24o/baixo.log) com média 16,734 ms e pico 82,957 ms no mesmo tick 1938. Na primeira passagem, o pico nesse ponto coincidiu com 1,893 ms de envio e zero de pausa de GC medida. A causa não foi isolada. Sem série longa ou conclusão de FPS livre, estabilidade prolongada ou desempenho em 1440p.
+
+## Plano de validação de D.3 e D.4
+
+Na D.3, usar a [24o](#24o--perfis) como referência. Priorizar pares de vistas afetadas e triagem da rota curta. Para picos, registrar o quadro e os vizinhos, tempo de CPU e GPU quando disponível, espera, instalação, fila e pausas de memória. O pico de 313,819 ms no tick 1938 coincidiu com 1,893 ms de envio. Outros picos ocorreram sem envio. A coincidência não comprova a causa. Comparar passagens frias e aquecidas sob o mesmo limite de FPS. Separar triagem de certificação sustentada.
+
+Na D.4, repetir o trajeto com a mesma entrada, câmera, aparência e equipamento. Registrar tempo e distância em velocidade estável, ciclos completos, contato dos pés e deslizamento. Separar variação de cadência de perda de quadros. Ver [ficha D.4](etapas/D.4.md). Nenhuma nova medição foi feita no planejamento.

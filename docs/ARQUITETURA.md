@@ -237,3 +237,56 @@ O material local recebe iluminação ambiente, direcional e três OmniLight3D. A
 ## 24g · Geometria importada
 
 O importador VOX v1 usa CompactadorVox depois do Mesher e antes de aplicar escala e pivô. Agrupa retângulos coplanares somente se a normal e a cor iluminada forem idênticas nos quatro vértices de cada face. Mantém a diagonal e os quatro tons em faces com oclusão variável. O recurso informa faces_originais e faces. A grade lógica permanece independente dos triângulos do modelo. A verificação no laboratório reexpande cada retângulo, compara a cobertura e as cores com a origem e confere o total de índices do recurso importado.
+
+## 24h · Inventário gráfico
+
+- Em Terreno.cs, a malha do terreno e os MultiMesh do povoado e da natureza usam StandardMaterial3D com cor por vértice, rugosidade 1 e reflexo especular desligado. O Mesher já incorpora orientação da face e oclusão nos vértices. O sol direcional e o ambiente azulado iluminam esse conjunto. Conferir o risco de escurecimento duplo ao planejar sombras.
+- O importador VOX usa Unshaded. Na exploração, Terreno.Modelos substitui o material, exceto nas luminárias. Estas mantêm a cor própria e uma OmniLight3D. Avatar, Modelo D, equipamentos e Brumelo usam materiais sem iluminação dinâmica. Nara reutiliza o avatar. A cor desses objetos também muda na prévia em tela.
+- Agua.gdshader mantém transparência e movimento. Na imersão, Terreno.VisaoAquatica modifica a névoa e a luz ambiente e sobrepõe VisaoAquatica.gdshader. A prévia em Terreno.Estilos.cs usa um ColorRect antes desse filtro e da interface. Lê a imagem 3D uma vez por pixel, sem vizinhos, sem reconstruir profundidade e sem alterar materiais. Em A o retângulo fica oculto ou nem é criado.
+- Compatibility no dispositivo testado executa a leitura da tela, luzes, céu procedural e névoa usados aqui. A cópia de tela pode custar largura de banda. Uma alternativa barata é ajustar as cores de origem e a luz ambiente, com cuidado nos objetos sem iluminação. Uma alternativa mais cara é separar a iluminação por material e avaliar sombras reais. O estudo não requer efeitos exclusivos de Forward+ nem testa troca de renderizador.
+
+## 24i · Iluminação na exploração
+
+Terreno.Luz.cs configura uma única DirectionalLight3D. Duas cascatas com transição, divisão a 32% do alcance e atenuação a partir de 82%. A rotação de −48° e −35° em X e Y mantém projeção lateral. Cor solar #FFE6BA e energia 0,39. Ambiente #CEDFFF com energia 0,78. A transição subaquática interpola a cor a partir do ambiente ativo e a recupera na saída. K troca a projeção sem recriar a luz nem alterar o mundo.
+
+Terreno aplica o material opaco fosco com cor de vértice às instâncias de personagem, equipamento, Nara e Brumelo. O disco antigo do pet fica oculto na exploração. A calça usa dois shaders que incluem a mesma deformação. O construtor de Avatar escolhe o recurso antes de configurar os parâmetros do modelo. Os laboratórios preservam o material anterior. As malhas do terreno e os lotes de modelos usam a projeção nativa. As lâmpadas mantêm o material emissivo aparente sem iluminação dinâmica e luzes locais sem mapas de sombra. Nenhum passe adicional de oclusão foi introduzido.
+
+## 24j · Oclusão e contato local
+
+Mesher mantém os quatro níveis e a escolha da diagonal. Nas superfícies sólidas das malhas com água separada, a atenuação por vértice usa os multiplicadores 1, 0,86, 0,71 e 0,57. Água, VOX importados e figuras mantêm a curva anterior. A mudança não afeta os identificadores da grade.
+
+Terreno.Contato.cs agrupa as manchas estáticas por chunk em um MultiMesh próprio, separado dos grupos de objetos coletáveis. A coleta preserva o apoio. Descarregar o chunk libera também o lote de contato. A cena reserva cinco apoios móveis para as botas do jogador e de Nara e a base do Brumelo. Confere suporte sólido, altura e limites laterais da célula. Oculta os apoios do jogador ao nadar, saltar ou esconder o avatar.
+
+Contato.gdshader desenha uma forma suave sobre o piso, com teste de profundidade e sem escrever profundidade ou projetar sombra. O efeito perde força de 12 a 23 blocos. As formas são aproximações do volume dos modelos. O modo leve oculta essas formas, mantendo os recursos disponíveis para a troca imediata com O. O custo de preparação e memória dos lotes permanece.
+
+## 24k · Máscara de vento
+
+Fluxo calcula a máscara por seção na tarefa de malha. Copa usa os quatro vértices de cada face e consulta as oito células em torno do canto, incluindo a borda vizinha. MalhaGodot envia o peso pelo alfa da cor nas seções com folhas. Vento.gdshader mantém a superfície opaca e usa coordenadas mundiais. Para MultiMesh de plantas, o peso depende da altura sobre o pivô da instância, inclusive nas variantes colhidas.
+
+## 24l · Paisagem distante
+
+[Terreno.Horizonte.cs](../jogo/Terreno.Horizonte.cs) amostra a superfície do povoado e do continente a cada quatro blocos. A textura RGBA8 de 257 × 257 guarda cor e altura, incluindo a lâmina de água. A máscara R8 de 32 × 32 acompanha instalação e remoção de chunks. [Horizonte.gdshader](../jogo/Horizonte.gdshader) rebaixa os vértices cobertos pela janela detalhada e conserva os compartilhados com áreas pendentes. O plano acompanha a câmera em múltiplos de quatro. As dimensões do shader dependem do mundo de 1024 blocos.
+
+A máscara de vento usa 0 para solo, 128 para madeira e apoios e 255 para folhas livres. A dissolução de árvores e plantas entre 35 e 46 blocos usa a posição da câmera principal. As vistas ortográficas desligam a dissolução e o plano.
+
+## 24l.1 · Paisagem por nível de detalhe
+
+[Terreno.Paisagem.cs](../jogo/Terreno.Paisagem.cs) agrupa caixas por setores de 128 blocos e categoria em MultiMesh. As raízes, espécies e escalas procedem da floresta da seed. As paredes e coberturas vêm das colunas e dos módulos do povoado. A vegetação baixa reutiliza a seleção de detalhes do gerador. A máscara de seções instaladas recorta somente as representações simplificadas. O shader reduz volumes secundários das copas de 86 a 119 blocos e usa um limite por categoria. O vento local deixa de descartar fragmentos por distância.
+
+## 24m · Pós-processamento
+
+[Cor.gdshader](../jogo/Cor.gdshader) aplica o ajuste em um ColorRect abaixo da sobreposição aquática e da interface. A cor base vem do pixel central. Com brilho ativo, oito amostras próximas selecionam fontes claras, reflexos e tons quentes. A contribuição depende da margem de cada canal até o branco. O filtro recebe a fração de imersão da câmera e omite as amostras extras sob imersão completa.
+
+## 24n · Preferências locais
+
+[Terreno.Graficos.cs](../jogo/Terreno.Graficos.cs) centraliza leitura e escrita por ConfigFile. A seção video guarda os índices msaa, sombras, distancia, cor, brilho e contato. Chaves ausentes, tipos inválidos e valores fora dos limites usam o padrão por campo. O painel mantém edições locais até aplicar. Bloqueia movimento e atalhos da exploração durante a edição e restaura o cursor ao fechar. A cena devolve o MSAA anterior ao viewport na saída.
+
+## 24o · Perfis e descarte de setores
+
+Os perfis reutilizam os campos do arquivo da 24n. A interface deduz a combinação ativa sem duplicar estado. A região de cada lote distante é o retângulo das raízes em XZ. Reavaliar após oito blocos de deslocamento da câmera ou troca de alcance, com oito blocos de folga e limite próprio da categoria. O shader mantém o recorte fino. Os quatro planos são criados sob demanda e reutilizados durante a vida da cena. Luzes de lanternas perdem intensidade entre 26 e 40 blocos.
+
+## Contratos planejados após a 24o
+
+- [D.3](etapas/D.3.md) deve distinguir simulação, detalhe visual e horizonte. Usar os mesmos dados da seed para as representações. Uma troca visual não pode duplicar NPCs, colisores, recompensas ou estados de coleta. Preservar a representação anterior até a substituta estar disponível.
+- [D.4](etapas/D.4.md) deve medir deslocamento físico e fase da passada separadamente. Manter a caixa de colisão comum às aparências e os marcadores das armas.
+- Para E, estudar regras de ação em C# testáveis fora da cena. Terreno coordena entrada e mundo. Avatar aplica a pose composta. Antes de gravar novos campos, considerar a validação estrita do JSON em [Partida.cs](../jogo/Exploracao/Partida.cs).
