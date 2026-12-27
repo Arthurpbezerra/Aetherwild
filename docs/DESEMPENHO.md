@@ -769,3 +769,14 @@ Mediana das médias de 4,173 ms em A e 4,188 ms em B. A diferença de 0,015 ms �
 [Triagem](../jogo/testes/etapa-24k/triagem.log) na cena principal, seed 42, Godot 4.6.1 Compatibility, RTX 3060 Laptop, 1152 × 768, sol de 24 blocos. Percurso acelerado 6× com limite de 60 FPS. Em 600 quadros (10,11 s), média 16,855 ms, p95 16,745 ms e p99 16,819 ms. Média de 180,2 chamadas, RSS final 416,8 MiB e pico 439,9 MiB.
 
 Dois quadros acima de 33,34 ms no retorno (ticks 1692 e 1704, 87,575 e 93,106 ms). Envio máximo de 5,85 ms. A amostra não isola a causa dos picos nem mede FPS livre. Reservar a comparação completa para o fechamento da fase.
+
+## 24l · Horizonte
+
+Cena principal, seed 42, Godot 4.6.1 .NET Debug Compatibility, RTX 3060 Laptop, 1152 × 768, horizonte padrão de 144 blocos. Mapas com 265.220 bytes de dados brutos e preparação entre 52,40 e 61,00 ms. Duas triagens de 600 quadros, percurso 6× limitado a 60 FPS.
+
+| Execução | Média ms | p95 ms | p99 ms | Máximo ms | RSS final MiB | Pico MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| [Inicial](../jogo/testes/etapa-24l/triagem.log) | 17,591 | 16,773 | 16,903 | 410,099 | 431,9 | 450,9 |
+| [Repetição](../jogo/testes/etapa-24l/retorno.log) | 16,644 | 16,832 | 16,923 | 17,221 | 373,5 | 393,3 |
+
+Na primeira passagem os ticks 1692 e 1704 tiveram 410,099 e 213,755 ms. Os mesmos pontos tiveram picos menores na 24k. Na repetição nenhum quadro passou de 33,34 ms. Causa não isolada. O ensaio verifica a travessia e o retorno sem medir FPS livre.

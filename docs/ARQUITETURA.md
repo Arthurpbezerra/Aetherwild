@@ -262,3 +262,9 @@ Contato.gdshader desenha uma forma suave sobre o piso, com teste de profundidade
 ## 24k · Máscara de vento
 
 Fluxo calcula a máscara por seção na tarefa de malha. Copa usa os quatro vértices de cada face e consulta as oito células em torno do canto, incluindo a borda vizinha. MalhaGodot envia o peso pelo alfa da cor nas seções com folhas. Vento.gdshader mantém a superfície opaca e usa coordenadas mundiais. Para MultiMesh de plantas, o peso depende da altura sobre o pivô da instância, inclusive nas variantes colhidas.
+
+## 24l · Paisagem distante
+
+[Terreno.Horizonte.cs](../jogo/Terreno.Horizonte.cs) amostra a superfície do povoado e do continente a cada quatro blocos. A textura RGBA8 de 257 × 257 guarda cor e altura, incluindo a lâmina de água. A máscara R8 de 32 × 32 acompanha instalação e remoção de chunks. [Horizonte.gdshader](../jogo/Horizonte.gdshader) rebaixa os vértices cobertos pela janela detalhada e conserva os compartilhados com áreas pendentes. O plano acompanha a câmera em múltiplos de quatro. As dimensões do shader dependem do mundo de 1024 blocos.
+
+A máscara de vento usa 0 para solo, 128 para madeira e apoios e 255 para folhas livres. A dissolução de árvores e plantas entre 35 e 46 blocos usa a posição da câmera principal. As vistas ortográficas desligam a dissolução e o plano.

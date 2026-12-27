@@ -75,6 +75,7 @@ public partial class Terreno : Node3D
         Mostrar(-1);
         var opcoes=OS.GetCmdlineUserArgs();
         if(luzVibrante)Previa(1);
+        if(Array.IndexOf(opcoes,"--validar-24l")>=0) ValidarHorizonte();
         if(Array.IndexOf(opcoes,"--validar-24j")>=0 || Array.IndexOf(opcoes,"--validar-24h")>=0 || Array.IndexOf(opcoes,"--validar-24i")>=0) CompararEstilos();
         if(Array.IndexOf(opcoes,"--validar-24g")>=0)
         {
@@ -101,9 +102,7 @@ public partial class Terreno : Node3D
         Roughness=1, SpecularMode=BaseMaterial3D.SpecularModeEnum.Disabled };
     internal readonly ShaderMaterial agua=new();
     // O céu não muda entre câmeras. Evita recriar as texturas de radiância a cada carga.
-    private static readonly Sky Ceu=new() { SkyMaterial=new ProceduralSkyMaterial {
-        SkyTopColor=new Color("388bc7"),SkyHorizonColor=new Color("d1ede9"),
-        GroundHorizonColor=new Color("d1ede9"),GroundBottomColor=new Color("82b8c7") }};
+    private static readonly Sky Ceu=new() { SkyMaterial=new ShaderMaterial { Shader=GD.Load<Shader>("res://Ceu.gdshader") }};
     private readonly Godot.Environment atmosfera=new()
     {
         BackgroundMode=Godot.Environment.BGMode.Sky, Sky=Ceu,
@@ -139,6 +138,7 @@ public partial class Terreno : Node3D
         if(Continente!=null) vegetacao=new Floresta(Semente,continente:Continente){Vila=vila};
         Fluxo=Continente!=null ? new Fluxo(Semente,Cores,vegetacao){Fonte=vila} : Mostruario ? new Fluxo(Semente,Cores,null,Arvore.Demonstracao(Semente))
             : new Fluxo(Semente,Cores,new Floresta(Semente,true));
+        PrepararHorizonte();
         var (x,y)=Continente?.Inicio ?? (75,40);
         Fluxo.Planejar(new V(x+.5f,y+.5f,0),Remover);
         Fluxo.Inicializar(Instalar);
@@ -148,6 +148,7 @@ public partial class Terreno : Node3D
 
     private void Remover(Chunk c)
     {
+        MarcarJanela(c,false);
         RemoverObjetos(c);
         for (int z=0;z<Escalas.Altura/Escalas.Secao;z++)
         {
@@ -165,6 +166,7 @@ public partial class Terreno : Node3D
     private void Instalar(Resultado resultado)
     {
         long t=Stopwatch.GetTimestamp();
+        MarcarJanela(resultado.Chave,true);
         foreach (var (s,g,m,l,vento) in resultado.Partes)
         {
             Mundo.Instalar(s,g);
@@ -208,6 +210,7 @@ public partial class Terreno : Node3D
         if (Fluxo.Pendentes>0) Fluxo.Processar(Instalar);
         FinalizarGravacao();
         AtualizarVila((float)delta);
+        AtualizarHorizonte();
         AtualizarContato();
         AtualizarMissao((float)delta);
         AtualizarInteracao((float)delta);
@@ -217,6 +220,13 @@ public partial class Terreno : Node3D
     {
         vista=index;
         atmosfera.FogEnabled=vista<0;
+        if(horizonte!=null)
+        {
+            horizonte.Visible=vista<0;
+            copas.SetShaderParameter("horizonte",vista<0);
+            plantas.SetShaderParameter("horizonte",vista<0);
+            camera.Far=vista<0?alcancesVista[vistaAtual]+8:4000;
+        }
         Personagem.Raiz.Visible=vista>=0 || terceira;
         salto=false;
         ajuda.Visible=!Automatico;
@@ -430,6 +440,11 @@ public partial class Terreno : Node3D
         if(atlas!=null) return;
         switch (key.Keycode)
         {
+            case Key.H when horizonte!=null && vista<0:
+                vistaAtual=(vistaAtual+1)%alcancesVista.Length;
+                ConfigurarVista();
+                AvisoPartida($"Horizonte · {alcancesVista[vistaAtual]} blocos");
+                break;
             case Key.O when luzVibrante:
                 AlternarContato();
                 AvisoPartida(contatoAtivo?"Contato · completo":"Contato · leve");

@@ -55,8 +55,8 @@ public partial class Terreno
             {
                 var p=malha.Vertices[i].Position;
                 if(p.X+origem!=2)continue;
-                Verificar(pesos[i]==(p.Z==2),"Vento na fronteira");
-                if(pesos[i])livres++;else fixos++;
+                Verificar((pesos[i]==255)==(p.Z==2),"Vento na fronteira");
+                if(pesos[i]==255)livres++;else fixos++;
             }
             Verificar(livres>0 && fixos>0,"Apoio e copa");
         }

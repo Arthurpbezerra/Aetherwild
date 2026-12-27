@@ -120,3 +120,7 @@ Manter Compatibility e a projeção solar da 24i a 24 blocos. O SDK local do God
 ## 24k · Movimento visual
 
 Preservar o nível físico da água e modular cor, brilho e transparência no fragmento. Limitar o vento a menos de 0,07 bloco e reservar 0,08 de margem de descarte nos grupos animados. Sem alteração nas colisões, na geração por seed ou no formato da partida.
+
+## 24l · Alcance visual independente
+
+Adotar 144 blocos iniciais e permitir 96 ou 192 com H. A paisagem distante representa relevo e água sem objetos interativos, sombras próprias, colisão ou novos dados na partida. O limite de visão usa névoa por profundidade em terra e preserva a névoa exponencial na água. Persistência de opções permanece na 24n.

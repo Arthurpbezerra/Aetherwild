@@ -8,7 +8,7 @@ using Cubetuzas.Voxels;
 namespace Cubetuzas.WorldGen;
 
 internal readonly record struct Chunk(int X,int Y);
-internal record Parte(Secao Chave,Grade Grade,Malha Malha,Malha Agua,bool[]? Vento);
+internal record Parte(Secao Chave,Grade Grade,Malha Malha,Malha Agua,byte[]? Vento);
 
 internal static class Copa
 {
@@ -26,17 +26,20 @@ internal static class Copa
         return true;
     }
 
-    internal static bool[]? Mascara(Grade grade,Malha malha)
+    internal static byte[]? Mascara(Grade grade,Malha malha)
     {
-        bool[]? pesos=null;
+        byte[]? pesos=null;
         var vertices=malha.Vertices;
         for(int i=0;i<vertices.Count;i+=4)
         {
             var a=vertices[i];
             var centro=(a.Position+vertices[i+2].Position-a.Normal)*.5f;
-            if(!Arvore.EhFolha(grade[(int)centro.X,(int)centro.Y,(int)centro.Z]))continue;
-            pesos??=new bool[vertices.Count];
-            for(int j=i;j<i+4;j++)pesos[j]=Livre(grade,vertices[j].Position);
+            byte id=grade[(int)centro.X,(int)centro.Y,(int)centro.Z];
+            if(id is <Arvore.Madeira or >=66)continue;
+            // 0 terreno, 128 madeira ou apoio, 255 folha livre.
+            pesos??=new byte[vertices.Count];
+            for(int j=i;j<i+4;j++)
+                pesos[j]=(byte)(Arvore.EhFolha(id) && Livre(grade,vertices[j].Position)?255:128);
         }
         return pesos;
     }

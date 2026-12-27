@@ -13,7 +13,7 @@ internal static class MalhaGodot
         return result;
     }
 
-    internal static void Adicionar(ArrayMesh result,Malha mesh,bool[]? vento=null)
+    internal static void Adicionar(ArrayMesh result,Malha mesh,byte[]? vento=null)
     {
 		var positions = new Vector3[mesh.Vertices.Count];
 		var normals = new Vector3[positions.Length];
@@ -23,7 +23,7 @@ internal static class MalhaGodot
 			var v = mesh.Vertices[i];
 			positions[i] = World(v.Position);
 			normals[i] = World(v.Normal);
-			colors[i] = new Color(v.Color.X,v.Color.Y,v.Color.Z,vento==null || vento[i]?1f:0f);
+			colors[i] = new Color(v.Color.X,v.Color.Y,v.Color.Z,vento==null?1f:vento[i]/255f);
 		}
 		using var arrays = new Godot.Collections.Array();
 		arrays.Resize((int)Mesh.ArrayType.Max);

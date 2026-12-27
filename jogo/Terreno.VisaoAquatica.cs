@@ -27,7 +27,7 @@ public partial class Terreno
         misturaAgua=valor;
         filtroAgua.Visible=valor>0;
         filtroAgua.Color=new Color(1,1,1,valor);
-        atmosfera.FogDensity=Mathf.Lerp(.0035f,.095f,valor);
+        Nevoa(valor);
         atmosfera.FogLightColor=new Color("bde2ed").Lerp(new Color("166982"),valor);
         atmosfera.FogSkyAffect=Mathf.Lerp(.16f,1,valor);
         atmosfera.AmbientLightColor=ambienteBase.Lerp(new Color("83d7ec"),valor);

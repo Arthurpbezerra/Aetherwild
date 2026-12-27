@@ -57,3 +57,9 @@ Passaram grade, animação, exploração e água. [Custos e limitação da amost
 ## 24k · Validação
 
 Cena principal com seed 42. [Nado](../../jogo/testes/etapa-24k/nado.log) conferiu flutuação, mergulho, retorno e saída pela margem. O fundo permanece legível na [superfície](../../jogo/testes/etapa-24k/superficie.png) e na [visão submersa](../../jogo/testes/etapa-24k/submersa.png). [Coleta](../../jogo/testes/etapa-24k/coleta.log) e [retomada](../../jogo/testes/etapa-24k/retomada.log) confirmaram mira, troca do arbusto, bloqueio da segunda coleta e oferta ao Brumelo. O teste de duas seções adjacentes confirmou pesos iguais na junção, livres no topo e fixos junto ao apoio. [Triagem](../DESEMPENHO.md#24k--água-e-vento).
+
+## 24l · Validação
+
+[Ensaio na cena do F5](../../jogo/testes/etapa-24l/vistas.log) com seed 42. H alternou 144, 192 e 96 blocos, com os mesmos 16 chunks e hash do mundo. Comparação do [mirante sem fundo](../../jogo/testes/etapa-24l/mirante-sem-fundo.png) com [144 blocos](../../jogo/testes/etapa-24l/mirante144.png), [costa curta](../../jogo/testes/etapa-24l/costa96.png) e [longa](../../jogo/testes/etapa-24l/costa192.png). Sem buracos visíveis nas amostras [antes](../../jogo/testes/etapa-24l/antes.png) e [depois](../../jogo/testes/etapa-24l/depois.png) da troca de janela em X=496. Capturas pontuais não garantem ausência de mudanças bruscas em todos os trajetos.
+
+[Natação](../../jogo/testes/etapa-24l/nado.log) confirmou mergulho, saída pela margem e retorno à névoa terrestre. [Triagem e repetição](../DESEMPENHO.md#24l--horizonte).

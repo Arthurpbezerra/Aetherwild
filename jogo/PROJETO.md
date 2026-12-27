@@ -903,3 +903,9 @@ Na pasta jogo use `& $godot --resolution 1152x768 --max-fps 60 -- --validar-24g 
 No F5, tecla 6 na seed 42 para observar o rio e as copas. Entre na água, mergulhe com Ctrl e suba com Espaço. Confira o balanço dos arbustos antes e depois de colher com F.
 
 Na cena principal, passe após `--` os argumentos `--24k --validar-nado`, depois `--24k --24f --validar-22` e repita este último com `--continuar-24f` para verificar a partida isolada em `testes/etapa-24k/`. Para a triagem curta use `--validar-24g --triagem`.
+
+## 24l · Céu e horizonte
+
+No F5, **H** alterna o horizonte entre 144 (inicial), 192 e 96 blocos. Use **5** para visitar a costa, **6** para o rio e **R** para retornar. Olhe acima da linha do horizonte para ver as nuvens. O alcance vale durante a sessão. A simulação mantém 16 chunks.
+
+Na cena principal, use `-- --validar-24l` para comparar as vistas, `-- --24l --validar-nado` para conferir a névoa subaquática e `-- --validar-24g --triagem` para o percurso curto.

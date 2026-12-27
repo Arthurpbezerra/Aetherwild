@@ -246,3 +246,7 @@ Abrir os meios-tons nas quinas para distinguir os degraus do terreno e os espaç
 ## 24k · Movimento ambiente
 
 Na direção B, manter o fundo visível na margem e reflexos curtos sobre o azul-turquesa. O vento atravessa as copas na mesma direção que flores, ervas e arbustos. A base deve permanecer sobre a sombra de contato e a fruta deve continuar fácil de mirar.
+
+## 24l · Céu e profundidade
+
+Céu azul com horizonte claro e nuvens estáticas em degraus, com base azulada. A névoa começa após 18 blocos e aproxima os tons do relevo distante da cor do horizonte. A paisagem simplificada mantém as cores dos biomas. Comparar o [mirante a 96 blocos](../jogo/testes/etapa-24l/mirante96.png) com [192 blocos](../jogo/testes/etapa-24l/mirante192.png).

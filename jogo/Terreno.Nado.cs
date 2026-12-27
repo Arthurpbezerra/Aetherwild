@@ -146,7 +146,7 @@ public partial class Terreno
             await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
             await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
             using var img=GetViewport().GetTexture().GetImage();
-            string etapa=Array.IndexOf(OS.GetCmdlineUserArgs(),"--24k")>=0?"24k":"18b.3";
+            string etapa=Array.IndexOf(OS.GetCmdlineUserArgs(),"--24l")>=0?"24l":Array.IndexOf(OS.GetCmdlineUserArgs(),"--24k")>=0?"24k":"18b.3";
             Verificar(img.SavePng($"res://testes/etapa-{etapa}/{nome}.png")==Error.Ok,"Foto");
         }
         try
@@ -222,7 +222,7 @@ public partial class Terreno
             Verificar(!Jogador.Nadando && Jogador.NoChao && Jogador.Imersao==0,"Saída real");
             GD.Print($"PASS Ctrl, retorno, Espaço, Shift e margem a {n} blocos. Pés={Jogador.Posicao}");
             Verificar(Personagem.Natacao.Peso==0 && Personagem.Natacao.Angulo==0 &&
-                misturaAgua==0 && Mathf.IsEqualApprox(atmosfera.FogDensity,.0035f),"Resíduo na margem");
+                misturaAgua==0 && atmosfera.FogMode==Godot.Environment.FogModeEnum.Depth && atmosfera.FogDensity==1,"Resíduo na margem");
             await Foto("margem");
             GetTree().Quit();
         }
