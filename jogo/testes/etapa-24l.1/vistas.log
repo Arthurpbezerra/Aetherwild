@@ -1,0 +1,19 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Sol B · sombras 24 blocos
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=13,71 ms
+LOD árvores=952 grupos=103 peças=25069
+Horizonte 265220 bytes de mapas, carga=164,52 ms
+seed=42 sections=44 faces=64329 mapa=248.224 fill=27.944 vegetacao=57.110 mesh=286.180 upload=70.324 ms
+Amostra parada 320 blocos, 20 quadros, média=15,07 ms
+PASS alcance=320 residentes=16 hash=D42E6FC94F9C6E75F3456D6751BAE798EF172753FB18BB0F3D6ABF94D1D48AA0
+Amostra parada 512 blocos, 20 quadros, média=15,08 ms
+PASS alcance=512 residentes=16 hash=D42E6FC94F9C6E75F3456D6751BAE798EF172753FB18BB0F3D6ABF94D1D48AA0
+Amostra parada 768 blocos, 20 quadros, média=15,08 ms
+PASS alcance=768 residentes=16 hash=D42E6FC94F9C6E75F3456D6751BAE798EF172753FB18BB0F3D6ABF94D1D48AA0
+Amostra parada 192 blocos, 20 quadros, média=15,08 ms
+PASS alcance=192 residentes=16 hash=D42E6FC94F9C6E75F3456D6751BAE798EF172753FB18BB0F3D6ABF94D1D48AA0
+PASS fronteira Chunk { X = 13, Y = 21 } -> Chunk { X = 14, Y = 21 }
+Pinheiro 477,722 a 41 blocos
+PASS costa

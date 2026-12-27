@@ -14,7 +14,7 @@ Cada identificador representa uma entrega independente. Abra a ficha da fase e e
 | [C · Mundo procedural](docs/etapas/C.md) | 12a → 12b → 13a → 13b → 13c → 14 → 15 → 16a → 16b → 16b.1 → 16b.2 → 16b.3 → 16b.4 → 16c → 17 |
 | [D · Primeira experiência jogável](docs/etapas/D.md) | 18a → 18b → 18b.1 → 18b.2 → 18b.3 → 18c → 18c.1 → 18c.2 → 19 → 20 → 21 → 22 → 23 → 24 |
 | [D.1 · Assets voxel do mundo](docs/etapas/D.1.md) | 24a → 24b → 24c → 24d → 24e → 24f → 24g |
-| [D.2 · Identidade gráfica e renderização](docs/etapas/D.2.md) | 24h → 24i → 24j → 24k → 24l → 24m → 24n → 24o |
+| [D.2 · Identidade gráfica e renderização](docs/etapas/D.2.md) | 24h → 24i → 24j → 24k → 24l → 24l.1 → 24m → 24n → 24o |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
@@ -45,6 +45,7 @@ Em andamento na branch `fase-d.2` após a conclusão da D.1. Usar a vila mobilia
 | 24j | [Oclusão ambiente e sombras de contato](docs/etapas/D.2.md#24j--validação) |
 | 24k | [Shaders de água, vegetação e vento](docs/etapas/D.2.md#24k--validação) |
 | 24l | [Céu, nuvens, atmosfera e distância de renderização](docs/etapas/D.2.md#24l--validação) |
+| 24l.1 | [LOD e alcance da paisagem](docs/etapas/D.2.md#24l1--lod-e-alcance) |
 | 24m | Cor, brilho seletivo e pós-processamento |
 | 24n | Antisserrilhamento e opções gráficas |
 | 24o | Otimização, níveis de detalhe e perfis de qualidade |

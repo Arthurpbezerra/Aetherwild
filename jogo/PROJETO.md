@@ -906,6 +906,19 @@ Na cena principal, passe após `--` os argumentos `--24k --validar-nado`, depois
 
 ## 24l · Céu e horizonte
 
-No F5, **H** alterna o horizonte entre 144 (inicial), 192 e 96 blocos. Use **5** para visitar a costa, **6** para o rio e **R** para retornar. Olhe acima da linha do horizonte para ver as nuvens. O alcance vale durante a sessão. A simulação mantém 16 chunks.
+Os alcances da 24l foram substituídos pelos perfis da 24l.1. Use **5** para visitar a costa, **6** para o rio e **R** para retornar. Olhe acima da linha do horizonte para ver as nuvens. O alcance vale durante a sessão. A simulação mantém 16 chunks.
 
 Na cena principal, use `-- --validar-24l` para comparar as vistas, `-- --24l --validar-nado` para conferir a névoa subaquática e `-- --validar-24g --triagem` para o percurso curto.
+
+## 24l.1 · Níveis de detalhe
+
+**F5** inicia em Equilibrada. **H** alterna para Alta, Ultra, Econômica e volta à Equilibrada. A escolha vale durante a sessão. Distâncias em blocos para a paisagem simplificada, limitadas pela borda do mapa.
+
+| Perfil | Terreno | Árvores | Construções | Vegetação baixa |
+|---|---:|---:|---:|---:|
+| Econômica | 192 | 96 | 128 | 48 |
+| Equilibrada | 320 | 160 | 224 | 64 |
+| Alta | 512 | 256 | 384 | 96 |
+| Ultra | 768 | 384 | 512 | 128 |
+
+Os 16 chunks instalados continuam com vegetação completa. O comando `-- --validar-24l` agora grava as vistas da 24l.1. A triagem curta continua em `-- --validar-24g --triagem`.

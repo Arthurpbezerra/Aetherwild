@@ -268,3 +268,7 @@ Fluxo calcula a máscara por seção na tarefa de malha. Copa usa os quatro vér
 [Terreno.Horizonte.cs](../jogo/Terreno.Horizonte.cs) amostra a superfície do povoado e do continente a cada quatro blocos. A textura RGBA8 de 257 × 257 guarda cor e altura, incluindo a lâmina de água. A máscara R8 de 32 × 32 acompanha instalação e remoção de chunks. [Horizonte.gdshader](../jogo/Horizonte.gdshader) rebaixa os vértices cobertos pela janela detalhada e conserva os compartilhados com áreas pendentes. O plano acompanha a câmera em múltiplos de quatro. As dimensões do shader dependem do mundo de 1024 blocos.
 
 A máscara de vento usa 0 para solo, 128 para madeira e apoios e 255 para folhas livres. A dissolução de árvores e plantas entre 35 e 46 blocos usa a posição da câmera principal. As vistas ortográficas desligam a dissolução e o plano.
+
+## 24l.1 · Paisagem por nível de detalhe
+
+[Terreno.Paisagem.cs](../jogo/Terreno.Paisagem.cs) agrupa caixas por setores de 128 blocos e categoria em MultiMesh. As raízes, espécies e escalas procedem da floresta da seed. As paredes e coberturas vêm das colunas e dos módulos do povoado. A vegetação baixa reutiliza a seleção de detalhes do gerador. A máscara de seções instaladas recorta somente as representações simplificadas. O shader reduz volumes secundários das copas de 86 a 119 blocos e usa um limite por categoria. O vento local deixa de descartar fragmentos por distância.

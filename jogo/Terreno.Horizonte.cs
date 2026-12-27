@@ -6,7 +6,7 @@ using Cubetuzas.Voxels;
 
 public partial class Terreno
 {
-    private static readonly int[] alcancesVista=[96,144,192];
+    private static readonly int[] alcancesVista=[192,320,512,768];
     private int vistaAtual=1;
     private MeshInstance3D? horizonte;
     private Image? residentes;
@@ -36,6 +36,7 @@ public partial class Terreno
         horizonte=new MeshInstance3D{MaterialOverride=fundo,CastShadow=GeometryInstance3D.ShadowCastingSetting.Off,
             ExtraCullMargin=Escalas.Altura};
         AddChild(horizonte);
+        MontarPaisagem();
         ConfigurarVista();
         GD.Print($"Horizonte {mapa.GetDataSize()+residentes.GetDataSize()} bytes de mapas, carga={Stopwatch.GetElapsedTime(t).TotalMilliseconds:F2} ms");
     }
@@ -43,10 +44,11 @@ public partial class Terreno
     private void ConfigurarVista()
     {
         int alcance=alcancesVista[vistaAtual];
+        materialLod.SetShaderParameter("limites",limitesLod[vistaAtual]);
         int largura=2*(alcance+12);
         horizonte!.Mesh=new PlaneMesh{Size=new Vector2(largura,largura),
             SubdivideWidth=largura/4-1,SubdivideDepth=largura/4-1};
-        atmosfera.FogDepthBegin=18;
+        atmosfera.FogDepthBegin=32;
         atmosfera.FogDepthEnd=alcance;
         atmosfera.FogDepthCurve=.72f;
         Nevoa(misturaAgua);

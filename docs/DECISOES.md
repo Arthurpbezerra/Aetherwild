@@ -124,3 +124,7 @@ Preservar o nível físico da água e modular cor, brilho e transparência no fr
 ## 24l · Alcance visual independente
 
 Adotar 144 blocos iniciais e permitir 96 ou 192 com H. A paisagem distante representa relevo e água sem objetos interativos, sombras próprias, colisão ou novos dados na partida. O limite de visão usa névoa por profundidade em terra e preserva a névoa exponencial na água. Persistência de opções permanece na 24n.
+
+## 24l.1 · Separação entre detalhe completo e alcance
+
+Eliminar a dissolução pontilhada de 35 a 46 blocos. Manter as malhas locais opacas. Construir uma vez por continente as formas distantes, sem física, itens interativos ou sombras próprias. Aceitar custo inicial adicional para evitar reconstruções ao trocar de perfil. A simulação e o formato do save permanecem iguais.

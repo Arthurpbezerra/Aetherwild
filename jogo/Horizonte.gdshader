@@ -22,5 +22,8 @@ void vertex() {
 }
 
 void fragment() {
-    ALBEDO = tom;
+    // Patamares tonais nas encostas sem abrir fendas entre células.
+    float h = (INV_VIEW_MATRIX * vec4(VERTEX,1.0)).y;
+    float inclina = min(1.0, length(vec2(dFdx(h), dFdy(h)))*8.0);
+    ALBEDO = tom * (1.0 - inclina * 0.15 * (1.0 - smoothstep(0.0,0.24,fract(h))));
 }

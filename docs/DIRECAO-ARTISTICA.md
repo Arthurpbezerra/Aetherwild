@@ -250,3 +250,7 @@ Na direção B, manter o fundo visível na margem e reflexos curtos sobre o azul
 ## 24l · Céu e profundidade
 
 Céu azul com horizonte claro e nuvens estáticas em degraus, com base azulada. A névoa começa após 18 blocos e aproxima os tons do relevo distante da cor do horizonte. A paisagem simplificada mantém as cores dos biomas. Comparar o [mirante a 96 blocos](../jogo/testes/etapa-24l/mirante96.png) com [192 blocos](../jogo/testes/etapa-24l/mirante192.png).
+
+## 24l.1 · Silhuetas à distância
+
+Preservar a copa inteira no intervalo em que aparecia o pontilhado. Na paisagem distante, usar camadas afuniladas nos pinheiros, copas largas nos carvalhos e galhos expostos nas árvores secas. Reforçar os patamares do relevo com variação tonal. As formas simplificadas preservam a leitura geral da floresta e podem mudar de contorno na troca de seção.

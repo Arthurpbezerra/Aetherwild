@@ -136,6 +136,29 @@ internal sealed class Floresta(int seed,bool lago=false,TerrenoContinental? cont
 
     internal Arvore Criar(Raiz r)=>new(seed,r.X,r.Y,r.Z,r.Tipo);
 
+    internal bool Detalhe(int x,int y,out int z,out bool pedra,out bool tufo)
+    {
+        z=0;
+        pedra=tufo=false;
+        if(lago && Lago.Distancia(x,y)<11) return false;
+        double chance=campo.Value(x,y,210);
+        if(continente==null ? chance>.024 || Caminho(x,y)<4 : chance>.065 || Clareira(x,y,2)) return false;
+        var solo=Fonte.Amostrar(x,y);
+        z=solo.Topo+1;
+        double t=campo.Value(x,y,211);
+        pedra=t<.21; tufo=t>=.21 && t<.84;
+        if(continente!=null)
+        {
+            if(solo.Agua>=0 || z>=Escalas.Altura-1) return false;
+            var a=AmbienteEm(x,y);
+            bool seco=solo.Superficie<86 || a.Tipo is Bioma.Neve or Bioma.Deserto or Bioma.Montanha;
+            if(chance>(seco ? .008 : .022+.043*a.Densidade)) return false;
+            pedra=seco || t<.11;
+            tufo=!pedra && (t<.86 || a.Densidade<.2);
+        }
+        return true;
+    }
+
     // Retângulo inclusivo, com a margem de oclusão já incluída pelo chamador.
     internal Dictionary<(int x,int y,int z),byte> Recorte(int x0,int y0,int x1,int y1)
     {
@@ -156,22 +179,7 @@ internal sealed class Floresta(int seed,bool lago=false,TerrenoContinental? cont
         for(int x=Math.Max(0,x0-1);x<=Math.Min(M-1,x1+1);x++)
         for(int y=Math.Max(0,y0-1);y<=Math.Min(M-1,y1+1);y++)
         {
-            if(lago && Lago.Distancia(x,y)<11) continue;
-            double chance=campo.Value(x,y,210);
-            if(continente==null ? chance>.024 || Caminho(x,y)<4 : chance>.065 || Clareira(x,y,2)) continue;
-            var solo=Fonte.Amostrar(x,y);
-            int z=solo.Topo+1;
-            double t=campo.Value(x,y,211);
-            bool pedra=t<.21, tufo=t>=.21 && t<.84;
-            if(continente!=null)
-            {
-                if(solo.Agua>=0 || z>=Escalas.Altura-1) continue;
-                var a=AmbienteEm(x,y);
-                bool seco=solo.Superficie<86 || a.Tipo is Bioma.Neve or Bioma.Deserto or Bioma.Montanha;
-                if(chance>(seco ? .008 : .022+.043*a.Densidade)) continue;
-                pedra=seco || t<.11;
-                tufo=!pedra && (t<.86 || a.Densidade<.2);
-            }
+            if(!Detalhe(x,y,out int z,out bool pedra,out bool tufo))continue;
             void Por(int i,int j,int k,byte id)
             {
                 if(!Dentro(i,j)) return;

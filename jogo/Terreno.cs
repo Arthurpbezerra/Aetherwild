@@ -223,8 +223,7 @@ public partial class Terreno : Node3D
         if(horizonte!=null)
         {
             horizonte.Visible=vista<0;
-            copas.SetShaderParameter("horizonte",vista<0);
-            plantas.SetShaderParameter("horizonte",vista<0);
+            paisagem.Visible=vista<0;
             camera.Far=vista<0?alcancesVista[vistaAtual]+8:4000;
         }
         Personagem.Raiz.Visible=vista>=0 || terceira;
@@ -443,7 +442,7 @@ public partial class Terreno : Node3D
             case Key.H when horizonte!=null && vista<0:
                 vistaAtual=(vistaAtual+1)%alcancesVista.Length;
                 ConfigurarVista();
-                AvisoPartida($"Horizonte · {alcancesVista[vistaAtual]} blocos");
+                AvisoPartida($"{perfis[vistaAtual]} · {alcancesVista[vistaAtual]} blocos");
                 break;
             case Key.O when luzVibrante:
                 AlternarContato();

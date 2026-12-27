@@ -78,4 +78,5 @@ Ao encerrar uma etapa, atualizar o resumo acima e acrescentar uma linha. Incluir
 | 24i | Sol, ambiente e sombras no F5 | [Validação](etapas/D.2.md#24i--validação) e [desempenho](DESEMPENHO.md#24i--sombras-solares) | B vibrante com alcance de 24 blocos. Nove voltas, 61,4 FPS agregados no padrão, picos pendentes. Regressões de animação, exploração e água passaram. | Aprovada pelo autor. Commit d0fcab6. |
 | 24j | [Oclusão e contato](etapas/D.2.md#24j--validação) | [Resultados](DESEMPENHO.md#24j--oclusão-e-contato) | O alterna completo e leve. Triagem de 10 s para a rotina. | Aprovada pelo autor (`64f9a1f`). |
 | 24k | [Água e vento](etapas/D.2.md#24k--validação) | [Triagem](DESEMPENHO.md#24k--água-e-vento) | Ondulações e vegetação animada no F5. Dois picos na triagem. | Aprovada pelo autor (`a9c250b`). |
-| 24l | [Céu e horizonte](etapas/D.2.md#24l--validação) | [Triagem](DESEMPENHO.md#24l--horizonte) | H alterna 144, 192 e 96 blocos no F5. | Aprovada pelo autor. |
+| 24l | [Céu e horizonte](etapas/D.2.md#24l--validação) | [Triagem](DESEMPENHO.md#24l--horizonte) | Primeira versão do horizonte. | Aprovada pelo autor (`8ba30f3`). |
+| 24l.1 | [LOD e alcance](etapas/D.2.md#24l1--lod-e-alcance) | [Triagem](DESEMPENHO.md#24l1--lod) | H alterna 320, 512, 768 e 192 blocos no F5. | Aprovada pelo autor. |

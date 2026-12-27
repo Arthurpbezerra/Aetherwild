@@ -15,6 +15,18 @@ internal sealed partial class Povoado
     private readonly Dictionary<Chunk,List<ObjetoVox>> modelos=new();
     internal IReadOnlyList<ObjetoVox> Modelos(Chunk c)=>modelos.TryGetValue(c,out var lista)?lista:Array.Empty<ObjetoVox>();
 
+    internal IEnumerable<(int X,int Y,Dictionary<int,byte> Blocos)> ColunasLod()
+    {
+        foreach(var (p,coluna) in estruturas)yield return (p.Item1,p.Item2,coluna);
+    }
+
+    internal IEnumerable<ObjetoVox> TelhadosLod()
+    {
+        foreach(var lista in modelos.Values)
+        foreach(var item in lista)
+            if(item.Tipo is "Roof_Tile" or "Roof_Ridge")yield return item;
+    }
+
     private void Adicionar(string nome,int variante,Vector3 p,float angulo)
     {
         var item=new ObjetoVox(nome,variante,p,angulo);
