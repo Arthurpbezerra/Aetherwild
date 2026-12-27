@@ -48,7 +48,7 @@ Em andamento na branch `fase-d.2` após a conclusão da D.1. Usar a vila mobilia
 | 24l.1 | [LOD e alcance da paisagem](docs/etapas/D.2.md#24l1--lod-e-alcance) |
 | 24m | [Cor, brilho seletivo e pós-processamento](docs/etapas/D.2.md#24m--validação) |
 | 24n | [Antisserrilhamento e opções gráficas](docs/etapas/D.2.md#24n--validação) |
-| 24o | Otimização, níveis de detalhe e perfis de qualidade |
+| 24o | [Otimização, níveis de detalhe e perfis de qualidade](docs/etapas/D.2.md#24o--validação) |
 
 ## Direção proposta após a fase D.2
 

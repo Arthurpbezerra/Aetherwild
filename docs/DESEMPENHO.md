@@ -803,3 +803,16 @@ Na primeira passagem os ticks 1692 e 1704 tiveram 410,099 e 213,755 ms. Os mesmo
 | 8× | 5,108 | 6,816 | 15,93 | 7,50 | 14,96 |
 
 [Triagem padrão 2×](../jogo/testes/etapa-24n/triagem.log) com limite de 60 FPS e percurso acelerado 6×. Em 600 quadros (9,99 s), média 16,656 ms, p95 16,685 ms, p99 16,718 ms, máximo 16,874 ms, zero acima de 33,34 ms. RSS final 382,0 MiB e pico 406,3 MiB. Os giros curtos não permitem extrapolar o custo de uma exploração prolongada.
+
+## 24o · Perfis
+
+[Percurso da 24g](../jogo/testes/etapa-24o/perfis.log), seed 42, Windows x64, i7-12700H, 23,7 GiB, RTX 3060 Laptop 621.47, Godot 4.6.1 .NET Debug Compatibility, 1152 × 768. [Efeitos e alcance](../jogo/PROJETO.md#24o--perfis-gráficos). Uma triagem de 600 quadros por perfil, 6×, teto de 60 FPS, mesmo processo na ordem da tabela. Tempos em ms. RSS após retorno em MiB. GPU é o tempo médio informado pelo viewport.
+
+| Perfil | Média | p95 | p99 | Pico | GPU | Chamadas | RSS | Acima de 33,34 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Baixo | 17,248 | 16,709 | 17,103 | 313,819 | 2,322 | 93,1 | 453,0 | 4 |
+| Médio | 16,665 | 16,698 | 16,860 | 37,432 | 3,740 | 188,5 | 454,4 | 1 |
+| Alto | 16,659 | 16,692 | 16,787 | 17,012 | 3,990 | 224,8 | 455,6 | 0 |
+| Ultra | 16,657 | 16,709 | 16,972 | 17,302 | 4,023 | 229,9 | 469,0 | 0 |
+
+Pico do processo de 483,0 MiB. No Médio as chamadas médias passaram de 202,6 na 24n para 188,5. A comparação não isola cada mudança. O Médio foi o primeiro perfil com média até 16,67 ms. A ordem e o aquecimento limitam comparações. O Baixo teve o menor custo de GPU. [Repetição isolada](../jogo/testes/etapa-24o/baixo.log) com média 16,734 ms e pico 82,957 ms no mesmo tick 1938. Na primeira passagem, o pico nesse ponto coincidiu com 1,893 ms de envio e zero de pausa de GC medida. A causa não foi isolada. Sem série longa ou conclusão de FPS livre, estabilidade prolongada ou desempenho em 1440p.

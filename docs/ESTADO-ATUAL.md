@@ -81,4 +81,5 @@ Ao encerrar uma etapa, atualizar o resumo acima e acrescentar uma linha. Incluir
 | 24l | [Céu e horizonte](etapas/D.2.md#24l--validação) | [Triagem](DESEMPENHO.md#24l--horizonte) | Primeira versão do horizonte. | Aprovada pelo autor (`8ba30f3`). |
 | 24l.1 | [LOD e alcance](etapas/D.2.md#24l1--lod-e-alcance) | [Triagem](DESEMPENHO.md#24l1--lod) | H alterna 320, 512, 768 e 192 blocos no F5. | Aprovada pelo autor (`9138636`). |
 | 24m | [Cor e brilho seletivo](etapas/D.2.md#24m--validação) | [Triagem](DESEMPENHO.md#24m--cor-e-brilho) | B alterna brilho, J compara as cores. | Aprovada pelo autor (`e917ee8`). |
-| 24n | [Opções gráficas](etapas/D.2.md#24n--validação) | [Medições](DESEMPENHO.md#24n--msaa) | F3 abre as opções persistentes. MSAA 2× por padrão. | Aprovada pelo autor. |
+| 24n | [Opções gráficas](etapas/D.2.md#24n--validação) | [Medições](DESEMPENHO.md#24n--msaa) | F3 abre as opções persistentes. MSAA 2× por padrão. | Aprovada pelo autor (`ab836dd`). |
+| 24o | [Perfis gráficos](etapas/D.2.md#24o--validação) | [Medições](DESEMPENHO.md#24o--perfis) | F3, quatro perfis e personalização. Pendências visuais na vila e na água distante. | Aprovada pelo autor. Fase E não iniciada. |

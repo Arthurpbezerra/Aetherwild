@@ -12,6 +12,22 @@ public partial class Terreno
     // Árvores, arquitetura e vegetação baixa.
     private static readonly Vector3[] limitesLod=[new(96,128,48),new(160,224,64),new(256,384,96),new(384,512,128)];
 
+    private readonly List<(MultiMeshInstance3D No,int Tipo,Vector2 Min,Vector2 Max)> setoresLod=new();
+    private Vector2 centroLod=Vector2.Inf;
+
+    private void FiltrarSetores(Vector2 centro)
+    {
+        // A distância usa a raiz, igual ao shader. A folga cobre o intervalo entre revisões.
+        if(centro.DistanceSquaredTo(centroLod)<64)return;
+        centroLod=centro;
+        foreach(var (no,tipo,min,max) in setoresLod)
+        {
+            float raio=limitesLod[vistaAtual][tipo]+8;
+            bool visivel=centro.DistanceSquaredTo(centro.Clamp(min,max))<=raio*raio;
+            if(no.Visible!=visivel)no.Visible=visivel;
+        }
+    }
+
     private void MontarPaisagem()
     {
         materialLod.Shader=GD.Load<Shader>("res://Paisagem.gdshader");
@@ -92,17 +108,21 @@ public partial class Terreno
         {
             var lote=new MultiMesh{Mesh=cubo,TransformFormat=MultiMesh.TransformFormatEnum.Transform3D,
                 UseColors=true,UseCustomData=true,InstanceCount=lista.Count};
+            var min=Vector2.Inf;
+            var max=-Vector2.Inf;
             for(int i=0;i<lista.Count;i++)
             {
+                var raiz=new Vector2(lista[i].Dados.R,lista[i].Dados.G);
+                min=min.Min(raiz);
+                max=max.Max(raiz);
                 lote.SetInstanceTransform(i,lista[i].Transformacao);
                 lote.SetInstanceColor(i,lista[i].Cor);
                 lote.SetInstanceCustomData(i,lista[i].Dados);
             }
-            // O raio do lote cobre a diagonal de meio setor mais a altura das copas.
-            float limite=limitesLod[^1][(int)lista[0].Dados.B];
-            paisagem.AddChild(new MultiMeshInstance3D{Multimesh=lote,MaterialOverride=materialLod,
-                VisibilityRangeEnd=limite+180,
-                CastShadow=GeometryInstance3D.ShadowCastingSetting.Off});
+            var grupo=new MultiMeshInstance3D{Multimesh=lote,MaterialOverride=materialLod,
+                CastShadow=GeometryInstance3D.ShadowCastingSetting.Off};
+            setoresLod.Add((grupo,(int)lista[0].Dados.B,min,max));
+            paisagem.AddChild(grupo);
         }
         GD.Print($"LOD árvores={arvores} grupos={grupos.Count} peças={grupos.Values.Sum(l=>l.Count)}");
     }

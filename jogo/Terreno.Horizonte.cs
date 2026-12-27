@@ -41,12 +41,14 @@ public partial class Terreno
         GD.Print($"Horizonte {mapa.GetDataSize()+residentes.GetDataSize()} bytes de mapas, carga={Stopwatch.GetElapsedTime(t).TotalMilliseconds:F2} ms");
     }
 
+    private readonly PlaneMesh?[] planosVista=new PlaneMesh?[4];
     private void ConfigurarVista()
     {
         int alcance=alcancesVista[vistaAtual];
         materialLod.SetShaderParameter("limites",limitesLod[vistaAtual]);
         int largura=2*(alcance+12);
-        horizonte!.Mesh=new PlaneMesh{Size=new Vector2(largura,largura),
+        centroLod=Vector2.Inf;
+        horizonte!.Mesh=planosVista[vistaAtual]??=new PlaneMesh{Size=new Vector2(largura,largura),
             SubdivideWidth=largura/4-1,SubdivideDepth=largura/4-1};
         atmosfera.FogDepthBegin=32;
         atmosfera.FogDepthEnd=alcance;
@@ -77,6 +79,10 @@ public partial class Terreno
             texturaResidentes!.Update(residentes!);
             mudouJanela=false;
         }
-        horizonte.Position=new Vector3(Mathf.Round(camera.Position.X/4)*4,0,Mathf.Round(camera.Position.Z/4)*4);
+        if(!horizonte.Visible)return;
+        var p=camera.Position;
+        FiltrarSetores(new Vector2(p.X,p.Z));
+        var centro=new Vector3(Mathf.Round(p.X/4)*4,0,Mathf.Round(p.Z/4)*4);
+        if(horizonte.Position!=centro)horizonte.Position=centro;
     }
 }

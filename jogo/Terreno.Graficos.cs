@@ -11,7 +11,24 @@ public partial class Terreno
         ["Desligadas","24 blocos","48 blocos"],
         ["Econômica · 192","Equilibrada · 320","Alta · 512","Ultra · 768"],
         nomesEstilo,["Desligado","Ligado"],["Leve","Completo"]];
-    private static readonly int[] padraoGrafico=[1,1,1,1,1,1];
+    // A cor é uma preferência artística, independente do orçamento gráfico.
+    private static readonly int[][] niveisGraficos=[
+        [0,0,0,1,0,0], [1,1,1,1,1,1], [2,2,2,1,1,1], [3,2,3,1,1,1]];
+    private static readonly string[] nomesQualidade=["Baixo","Médio","Alto","Ultra"];
+    private static int[] padraoGrafico=>niveisGraficos[1];
+    private OptionButton qualidade=null!;
+
+    private static int IdentificarQualidade(int[] dados)=>
+        Array.FindIndex(niveisGraficos,p=>p[0]==dados[0] && p[1]==dados[1] &&
+            p[2]==dados[2] && p[4]==dados[4] && p[5]==dados[5]);
+
+    private void EscolherQualidade(int indice)
+    {
+        int cor=seletores[3].Selected;
+        SelecionarGraficos(niveisGraficos[indice]);
+        seletores[3].Select(cor);
+        AtualizarCampos();
+    }
     private string? arquivoGrafico;
     private Viewport.Msaa aaInicial;
     private ColorRect? menuGrafico;
@@ -27,13 +44,18 @@ public partial class Terreno
     {
         if(!luzVibrante || Automatico || horizonte==null)return;
         aaInicial=GetViewport().Msaa3D;
-        if(args.Contains("--validar-24n"))
+        if(args.Contains("--validar-24o") || args.Contains("--24o"))arquivoGrafico="res://testes/etapa-24o/graficos.cfg";
+        else if(args.Contains("--validar-24n"))
             arquivoGrafico="res://testes/etapa-24n/graficos.cfg";
         else if(!args.Any(a=>a.StartsWith("--validar-") || a=="--teste") && !Teste23)
             arquivoGrafico="user://graficos.cfg";
         if(arquivoGrafico==null)
         {
-            if(args.Contains("--validar-24g"))GetViewport().Msaa3D=(Viewport.Msaa)padraoGrafico[0];
+            if(args.Contains("--validar-24g"))
+            {
+                if(args.Contains("--baixo-24o"))UsarGraficos(niveisGraficos[0]);
+                else GetViewport().Msaa3D=(Viewport.Msaa)padraoGrafico[0];
+            }
             return;
         }
         using var cfg=new ConfigFile();
@@ -76,6 +98,8 @@ public partial class Terreno
 
     private void AtualizarCampos()
     {
+        int nivel=IdentificarQualidade(seletores.Select(s=>s.Selected).ToArray());
+        qualidade.Select(nivel<0?4:nivel);
         seletores[4].Disabled=seletores[3].Selected==0;
         mensagemGrafica.Text=seletores[4].Disabled?"O estilo Original não usa brilho seletivo.":"Aplicar salva as opções para as próximas sessões.";
     }
@@ -105,6 +129,13 @@ public partial class Terreno
         grade.AddThemeConstantOverride("h_separation",36);
         grade.AddThemeConstantOverride("v_separation",8);
         coluna.AddChild(grade);
+        grade.AddChild(new Label{Text="Qualidade"});
+        qualidade=new OptionButton{CustomMinimumSize=new Vector2(224,36)};
+        foreach(string nivel in nomesQualidade)qualidade.AddItem(nivel);
+        qualidade.AddItem("Personalizado");
+        qualidade.SetItemDisabled(4,true);
+        qualidade.ItemSelected+=i=>EscolherQualidade((int)i);
+        grade.AddChild(qualidade);
         string[] nomes=["Antisserrilhamento","Sombras solares","Distância de visão","Estilo de cor","Brilho seletivo","Sombras de contato"];
         for(int i=0;i<nomes.Length;i++)
         {
@@ -114,7 +145,7 @@ public partial class Terreno
             grade.AddChild(campo);
             seletores[i]=campo;
         }
-        seletores[3].ItemSelected+=_=>AtualizarCampos();
+        foreach(var campo in seletores)campo.ItemSelected+=_=>AtualizarCampos();
         mensagemGrafica=new Label();
         mensagemGrafica.AddThemeColorOverride("font_color",new Color("aadad9"));
         coluna.AddChild(mensagemGrafica);

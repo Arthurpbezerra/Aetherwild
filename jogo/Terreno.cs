@@ -80,7 +80,7 @@ public partial class Terreno : Node3D
         if(Array.IndexOf(opcoes,"--validar-24m")>=0) ValidarCor();
         if(Array.IndexOf(opcoes,"--validar-24l")>=0) ValidarHorizonte();
         if(Array.IndexOf(opcoes,"--validar-24j")>=0 || Array.IndexOf(opcoes,"--validar-24h")>=0 || Array.IndexOf(opcoes,"--validar-24i")>=0) CompararEstilos();
-        if(Array.IndexOf(opcoes,"--validar-24g")>=0)
+        if(Array.IndexOf(opcoes,"--validar-24g")>=0 || Array.IndexOf(opcoes,"--validar-24o")>=0)
         {
             if(Array.IndexOf(opcoes,"--vibrante")>=0)Previa(1);
             if(Array.IndexOf(opcoes,"--suave")>=0)Previa(2);

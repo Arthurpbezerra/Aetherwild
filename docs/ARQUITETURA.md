@@ -280,3 +280,7 @@ A máscara de vento usa 0 para solo, 128 para madeira e apoios e 255 para folhas
 ## 24n · Preferências locais
 
 [Terreno.Graficos.cs](../jogo/Terreno.Graficos.cs) centraliza leitura e escrita por ConfigFile. A seção video guarda os índices msaa, sombras, distancia, cor, brilho e contato. Chaves ausentes, tipos inválidos e valores fora dos limites usam o padrão por campo. O painel mantém edições locais até aplicar. Bloqueia movimento e atalhos da exploração durante a edição e restaura o cursor ao fechar. A cena devolve o MSAA anterior ao viewport na saída.
+
+## 24o · Perfis e descarte de setores
+
+Os perfis reutilizam os campos do arquivo da 24n. A interface deduz a combinação ativa sem duplicar estado. A região de cada lote distante é o retângulo das raízes em XZ. Reavaliar após oito blocos de deslocamento da câmera ou troca de alcance, com oito blocos de folga e limite próprio da categoria. O shader mantém o recorte fino. Os quatro planos são criados sob demanda e reutilizados durante a vida da cena. Luzes de lanternas perdem intensidade entre 26 e 40 blocos.

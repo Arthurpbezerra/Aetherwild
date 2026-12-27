@@ -934,3 +934,16 @@ Na cena principal, use `-- --validar-24m` para as vistas comparativas e `-- --va
 Na exploração pelo F5, abra **F3**. Ajuste antisserrilhamento 3D (desligado, MSAA 2×, 4× ou 8×), sombras solares, distância, cor, brilho e contato. **Aplicar** grava e fecha. **Padrões** seleciona MSAA 2×, sombras de 24 blocos, horizonte Equilibrada, Vibrante, brilho ligado e contato completo. Confirme com Aplicar. **Cancelar**, Esc ou F3 descartam as edições. O estilo Original desativa o controle de brilho.
 
 H, K, J, B e O continuam disponíveis e gravam imediatamente. As opções ficam em `user://graficos.cfg`, compartilhadas pelas partidas. O teste isolado usa `-- --validar-24n` e depois `-- --validar-24n --retomar-24n` em outro processo. Para comparar os giros, use `--disable-vsync` antes de `--` na primeira execução.
+
+## 24o · Perfis gráficos
+
+No F5, abra **F3 → Qualidade**. Escolha um perfil e clique em **Aplicar**. O estilo de cor é independente. Ajustes individuais fora das combinações abaixo aparecem como Personalizado. Padrões restaura Médio e Vibrante. O alcance é o limite do terreno simplificado. A área com todos os detalhes continua em 128 × 128 blocos.
+
+| Perfil | MSAA | Sol | Terreno | Brilho | Contato |
+|---|---|---|---|---|---|
+| Baixo | Desligado | Sem sombras | 192 | Desligado | Leve |
+| Médio | 2× | 24 | 320 | Ligado | Completo |
+| Alto | 4× | 48 | 512 | Ligado | Completo |
+| Ultra | 8× | 48 | 768 | Ligado | Completo |
+
+`-- --validar-24o` percorre a rota curta da 24g uma vez por perfil. A repetição isolada do Baixo usa `-- --validar-24g --triagem --baixo-24o`. Depois da comparação, usar `-- --validar-22 --24f --24o` e repetir com `--continuar-24f` para testar a partida com o Ultra salvo na pasta de ensaio.

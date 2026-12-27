@@ -136,3 +136,7 @@ Usar uma passagem em Compatibility e manter B independente de J. O brilho depend
 ## 24n · MSAA 3D e preferências
 
 O [teste do renderizador](../jogo/testes/etapa-24n/sonda.log) em Compatibility rejeitou AA em espaço de tela. Oferecer MSAA 3D sem alterar AA da interface. Adotar 2× como compromisso inicial entre suavização e custo. Manter configurações em arquivo local independente da seed, personagem e versão da partida. A distância continua com os alcances da 24l.1.
+
+## 24o · Qualidade e estilo
+
+Adotar Médio como padrão e preservar ajustes existentes no arquivo da 24n. A escolha de qualidade mantém a preferência de cor. A filtragem de instâncias atua somente na apresentação e preserva os 16 chunks de simulação. A triagem acelerada foi usada a pedido do autor. A série longa de certificação permanece sem medição nesta etapa.

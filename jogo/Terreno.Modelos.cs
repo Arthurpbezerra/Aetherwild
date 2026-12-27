@@ -86,7 +86,8 @@ public partial class Terreno
             lista.Add(new Transform3D(new Basis(Vector3.Up,item.Giro).Scaled(Vector3.One*item.Escala),pos));
             if(item.Tipo=="Lantern_Amber")
                 raiz.AddChild(new OmniLight3D{Position=pos+Vector3.Up*.57f,LightEnergy=1.55f,
-                    LightColor=new Color("FFB84E"),OmniRange=3.4f});
+                    LightColor=new Color("FFB84E"),OmniRange=3.4f,
+                    DistanceFadeEnabled=true,DistanceFadeBegin=26,DistanceFadeLength=14});
         }
         foreach(var (nome,transforms) in grupos)
         {

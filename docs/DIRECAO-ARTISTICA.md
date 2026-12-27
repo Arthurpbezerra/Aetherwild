@@ -262,3 +262,7 @@ Na direção Vibrante, reduzir o ganho de saturação nos vermelhos e nas cores 
 ## 24n · Contornos
 
 Manter legíveis as mechas, os degraus da folhagem e os recortes das telhas durante giros de câmera. MSAA atua nas bordas geométricas. Conferir [telhado sem AA](../jogo/testes/etapa-24n/telhado0.png) e [com 2×](../jogo/testes/etapa-24n/telhado1.png).
+
+## 24o · Continuidade a distância
+
+As capturas do autor mostram telhados sem paredes e mudança abrupta de cor na água. Para uma revisão, observar a vila a 84 blocos e a aproximação pela margem. Conferir a sustentação dos telhados, a continuidade das fachadas e a transição da água em ângulos rasantes, inclusive no Ultra. Pendências registradas na [ficha D.2](etapas/D.2.md#24o--validação).

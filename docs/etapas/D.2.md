@@ -78,3 +78,13 @@ Cena principal com seed 42. [Nado](../../jogo/testes/etapa-24k/nado.log) conferi
 ## 24n · Validação
 
 [Cena principal](../../jogo/testes/etapa-24n/vistas.log) com [menu F3](../../jogo/testes/etapa-24n/menu.png). Cancelar preservou os valores, aplicar gravou seis opções sem deslocar o jogador e um [segundo processo](../../jogo/testes/etapa-24n/retomada.log) confirmou a leitura e restaurou os padrões. Arquivo de teste separado da partida e das preferências pessoais. Comparadas quatro opções nos giros sobre telhado, cabelo e folhas. [Nitidez e desempenho](../DESEMPENHO.md#24n--msaa).
+
+## 24o · Validação
+
+[Menu](../../jogo/testes/etapa-24o/menu.png) e [quatro perfis](../../jogo/testes/etapa-24o/perfis.log) na cena principal. Conferidos troca de perfil, preservação do estilo, reutilização dos planos, retorno com 16 chunks, fila vazia, hash do terreno e integridade dos lotes regenerados. [Salvar](../../jogo/testes/etapa-24o/salvar.log) e [reabrir](../../jogo/testes/etapa-24o/carregar.log) em processos separados confirmaram Ultra persistido, fruta colhida, bloqueio de coleta repetida e missão do Brumelo. [Limites da triagem](../DESEMPENHO.md#24o--perfis).
+
+### Pendências das imagens do autor
+
+- O [gerador](../../jogo/WorldGen/Povoado.Modelos.cs) marca a cobertura com 112. [Terreno.Paisagem.cs](../../jogo/Terreno.Paisagem.cs) escolhe o maior Z e ignora a coluna inteira quando o topo é 112. Telhas são desenhadas separadamente a cada dois blocos com substitutos de 1,04 bloco. Revisar paredes por faixa visível e cobertura contínua.
+- [Horizonte](../../jogo/Horizonte.gdshader) recebe cor opaca amostrada a cada quatro blocos. A [água local](../../jogo/Agua.gdshader) tem reflexo, transparência e ondas. A fronteira acompanha os chunks. Recomenda-se uma máscara de água distante com cor e reflexos compartilhados e uma faixa de transição.
+- Diagnóstico registrado sem implementar essas correções. Fase E não iniciada.
