@@ -68,3 +68,9 @@ Cena principal com seed 42. [Nado](../../jogo/testes/etapa-24k/nado.log) conferi
 ## 24l.1 · LOD e alcance
 
 [Validação na cena principal](../../jogo/testes/etapa-24l.1/vistas.log) com a seed 42. O pinheiro em (477,722) aparece inteiro a [41 blocos](../../jogo/testes/etapa-24l.1/pinheiro41.png) e simplificado a [105 blocos](../../jogo/testes/etapa-24l.1/pinheiro105.png). As vistas do mirante com H mantiveram 16 chunks e o mesmo hash. Comparadas a fronteira em X=496 e a costa em 192 e 768 blocos. As capturas não mostraram pontilhado. O LOD distante aproxima volumes e pode produzir mudanças de forma nas bordas da janela. [Medições e pico na travessia](../DESEMPENHO.md#24l1--lod).
+
+## 24m · Validação
+
+[Ensaio no F5](../../jogo/testes/etapa-24m/vistas.log) com câmera fixa por par, seed 42 e 1152 × 768. Comparação do original e Vibrante em seis vistas. O rosto manteve os tons de pele, o cacho vermelho ficou legível a quatro blocos e o bosque conservou detalhe na sombra. Conferidos também o quarto, a lanterna da praça e o mergulho. A interface permanece acima do filtro. A tecla B manteve a correção de cor.
+
+[Lanterna com brilho](../../jogo/testes/etapa-24m/lanterna-B.png) e [sem brilho](../../jogo/testes/etapa-24m/lanterna-sem-brilho.png). Efeito discreto. Na área central de 308 × 308, 147 pixels variaram mais de 0,01 no canal vermelho. [Triagem de desempenho](../DESEMPENHO.md#24m--cor-e-brilho).

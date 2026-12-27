@@ -922,3 +922,9 @@ Na cena principal, use `-- --validar-24l` para comparar as vistas, `-- --24l --v
 | Ultra | 768 | 384 | 512 | 128 |
 
 Os 16 chunks instalados continuam com vegetação completa. O comando `-- --validar-24l` agora grava as vistas da 24l.1. A triagem curta continua em `-- --validar-24g --triagem`.
+
+## 24m · Cor e brilho
+
+F5 abre com a direção Vibrante e brilho seletivo ligado. **B** alterna só o brilho nos estilos Vibrante e Suave. **J** percorre Suave, Original e Vibrante a partir do padrão. Original exibe a cena sem o filtro de cor e brilho. O brilho diminui durante o mergulho e retorna ao sair da água. A escolha vale para a sessão.
+
+Na cena principal, use `-- --validar-24m` para as vistas comparativas e `-- --validar-24g --triagem` para o percurso curto.

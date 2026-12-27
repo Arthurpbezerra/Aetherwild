@@ -786,3 +786,7 @@ Na primeira passagem os ticks 1692 e 1704 tiveram 410,099 e 213,755 ms. Os mesmo
 [Triagem Equilibrada](../jogo/testes/etapa-24l.1/triagem.log) na seed 42, Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768. Em 600 quadros limitados a 60 FPS e percurso acelerado 6×, média 16,977 ms, p95 16,692 ms e p99 16,744 ms. Um pico de 226,804 ms no tick 1692, mesmo trecho da 24l, causa ainda não isolada. RSS final 436,7 MiB, pico 466,8 MiB, 202,4 chamadas por quadro. Horizonte incluindo LOD em 164,52 a 179,73 ms contra 52,40 a 61,00 ms na 24l.
 
 [Mirante](../jogo/testes/etapa-24l.1/vistas.log) com 952 árvores no mapa, 103 grupos e 25.069 peças. Amostra curta de 20 sinais de fim de desenho por perfil, câmera parada e limitador ativo. Os intervalos médios de 15,07 a 15,08 ms incluem o primeiro quadro parcial. Esse teste confirma a apresentação nos quatro perfis e não estima FPS livre ou custo da travessia no Ultra.
+
+## 24m · Cor e brilho
+
+[Triagem no F5](../jogo/testes/etapa-24m/triagem.log) com seed 42, perfil Equilibrada, Vibrante e brilho ligado. Godot 4.6.1 .NET Debug Compatibility, RTX 3060 Laptop, 1152 × 768. Percurso acelerado 6× a 60 FPS limitados. Em 600 quadros e 9,99 s, média 16,656 ms, p95 16,687 ms, p99 16,774 ms e máximo 17,383 ms. Nenhum quadro acima de 33,34 ms. RSS final 368,4 MiB, pico 401,0 MiB. Uma passagem não isola o custo do efeito nem confirma resolução dos picos anteriores.

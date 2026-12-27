@@ -128,3 +128,7 @@ Adotar 144 blocos iniciais e permitir 96 ou 192 com H. A paisagem distante repre
 ## 24l.1 · Separação entre detalhe completo e alcance
 
 Eliminar a dissolução pontilhada de 35 a 46 blocos. Manter as malhas locais opacas. Construir uma vez por continente as formas distantes, sem física, itens interativos ou sombras próprias. Aceitar custo inicial adicional para evitar reconstruções ao trocar de perfil. A simulação e o formato do save permanecem iguais.
+
+## 24m · Seleção pela cor da tela
+
+Usar uma passagem em Compatibility e manter B independente de J. O brilho depende da imagem renderizada. Uma superfície clara pode acionar o efeito mesmo sem material emissivo. A cena já chega ao filtro com faixa limitada, portanto detalhes perdidos antes dessa etapa não podem ser recuperados. Sem mudança no formato da partida.

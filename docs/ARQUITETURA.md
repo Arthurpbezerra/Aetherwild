@@ -272,3 +272,7 @@ A máscara de vento usa 0 para solo, 128 para madeira e apoios e 255 para folhas
 ## 24l.1 · Paisagem por nível de detalhe
 
 [Terreno.Paisagem.cs](../jogo/Terreno.Paisagem.cs) agrupa caixas por setores de 128 blocos e categoria em MultiMesh. As raízes, espécies e escalas procedem da floresta da seed. As paredes e coberturas vêm das colunas e dos módulos do povoado. A vegetação baixa reutiliza a seleção de detalhes do gerador. A máscara de seções instaladas recorta somente as representações simplificadas. O shader reduz volumes secundários das copas de 86 a 119 blocos e usa um limite por categoria. O vento local deixa de descartar fragmentos por distância.
+
+## 24m · Pós-processamento
+
+[Cor.gdshader](../jogo/Cor.gdshader) aplica o ajuste em um ColorRect abaixo da sobreposição aquática e da interface. A cor base vem do pixel central. Com brilho ativo, oito amostras próximas selecionam fontes claras, reflexos e tons quentes. A contribuição depende da margem de cada canal até o branco. O filtro recebe a fração de imersão da câmera e omite as amostras extras sob imersão completa.

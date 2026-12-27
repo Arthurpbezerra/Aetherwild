@@ -25,6 +25,7 @@ public partial class Terreno
         float valor=imediato?alvo:Mathf.MoveToward(misturaAgua,alvo,dt*6);
         if(valor==misturaAgua) return;
         misturaAgua=valor;
+        AplicarBrilho();
         filtroAgua.Visible=valor>0;
         filtroAgua.Color=new Color(1,1,1,valor);
         Nevoa(valor);

@@ -8,10 +8,18 @@ using System.Threading.Tasks;
 public partial class Terreno
 {
     private int estilo;
-    private ColorRect? estudo;
-    private static readonly string[] nomesEstilo=["A · Atual","B · Vibrante","C · Suave"];
+    private bool brilhoAtivo=true;
 
-    // Estudo temporário em tela. Não altera materiais, mapas de sombra ou a partida.
+    private void AplicarBrilho()
+    {
+        if(estudo?.Material is not ShaderMaterial filtro)return;
+        filtro.SetShaderParameter("brilho",brilhoAtivo);
+        filtro.SetShaderParameter("imersao",misturaAgua);
+    }
+    private ColorRect? estudo;
+    private static readonly string[] nomesEstilo=["A · Original","B · Vibrante","C · Suave"];
+
+    // Primeira camada da tela, abaixo do filtro aquático e da interface.
     private void Previa(int opcao)
     {
         estilo=opcao;
@@ -22,30 +30,14 @@ public partial class Terreno
         }
         if(estudo==null)
         {
-            var shader=new Shader{Code="""
-                shader_type canvas_item;
-                render_mode unshaded, blend_disabled;
-                uniform sampler2D cena : hint_screen_texture, repeat_disable, filter_nearest;
-                uniform bool suave;
-                void fragment() {
-                    vec3 cor=textureLod(cena,SCREEN_UV,0.0).rgb;
-                    float l=dot(cor,vec3(.2126,.7152,.0722));
-                    float sombra=1.0-smoothstep(.16,.58,l);
-                    float sol=smoothstep(.31,.77,l);
-                    float calor=1.0-smoothstep(.02,.22,cor.b-cor.r);
-                    vec3 paleta=mix(vec3(l),cor,suave?1.06:1.16);
-                    paleta=(paleta-.44)*(suave?.96:1.075)+.44;
-                    paleta+=sombra*vec3(.012,.043,.115)*(suave?.55:1.0);
-                    paleta+=sol*mix(vec3(.008,.028,.042),vec3(.073,.043,-.016),calor)*(suave?.57:1.0);
-                    COLOR=vec4(clamp(paleta,0.0,1.0),1.0);
-                }
-                """};
+            var shader=GD.Load<Shader>("res://Cor.gdshader");
             estudo=new ColorRect{Material=new ShaderMaterial{Shader=shader},MouseFilter=Control.MouseFilterEnum.Ignore};
             camada.AddChild(estudo);
             camada.MoveChild(estudo,0);
             estudo.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         }
         ((ShaderMaterial)estudo.Material).SetShaderParameter("suave",opcao==2);
+        AplicarBrilho();
         estudo.Show();
     }
 

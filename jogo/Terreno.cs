@@ -75,6 +75,7 @@ public partial class Terreno : Node3D
         Mostrar(-1);
         var opcoes=OS.GetCmdlineUserArgs();
         if(luzVibrante)Previa(1);
+        if(Array.IndexOf(opcoes,"--validar-24m")>=0) ValidarCor();
         if(Array.IndexOf(opcoes,"--validar-24l")>=0) ValidarHorizonte();
         if(Array.IndexOf(opcoes,"--validar-24j")>=0 || Array.IndexOf(opcoes,"--validar-24h")>=0 || Array.IndexOf(opcoes,"--validar-24i")>=0) CompararEstilos();
         if(Array.IndexOf(opcoes,"--validar-24g")>=0)
@@ -452,9 +453,14 @@ public partial class Terreno : Node3D
                 Sombras((alcanceSol+1)%alcances.Length);
                 AvisoPartida(sol.ShadowEnabled?$"Sombras · {alcances[alcanceSol]} blocos":"Sombras desligadas");
                 break;
+            case Key.B when estilo!=0:
+                brilhoAtivo=!brilhoAtivo;
+                AplicarBrilho();
+                AvisoPartida(brilhoAtivo?"Brilho seletivo ligado":"Brilho seletivo desligado");
+                break;
             case Key.J:
                 Previa((estilo+1)%3);
-                AvisoPartida("24h   ·   "+nomesEstilo[estilo]+"   ·   J para alternar");
+                AvisoPartida(nomesEstilo[estilo]+"   ·   J para alternar");
                 break;
             case Key.Key1: Mostrar(0); break;
             case Key.Key2: Mostrar(1); break;
