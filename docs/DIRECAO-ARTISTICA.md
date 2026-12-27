@@ -258,3 +258,7 @@ Preservar a copa inteira no intervalo em que aparecia o pontilhado. Na paisagem 
 ## 24m · Cor e brilho
 
 Na direção Vibrante, reduzir o ganho de saturação nos vermelhos e nas cores próximas do limite de exposição. Manter sombras azuladas com detalhe nas folhas e calor moderado nos meios-tons. O brilho acompanha reflexos e lanternas com alcance curto. Preservar o contraste da interface e reduzir a intensidade do tratamento durante a imersão.
+
+## 24n · Contornos
+
+Manter legíveis as mechas, os degraus da folhagem e os recortes das telhas durante giros de câmera. MSAA atua nas bordas geométricas. Conferir [telhado sem AA](../jogo/testes/etapa-24n/telhado0.png) e [com 2×](../jogo/testes/etapa-24n/telhado1.png).

@@ -790,3 +790,16 @@ Na primeira passagem os ticks 1692 e 1704 tiveram 410,099 e 213,755 ms. Os mesmo
 ## 24m · Cor e brilho
 
 [Triagem no F5](../jogo/testes/etapa-24m/triagem.log) com seed 42, perfil Equilibrada, Vibrante e brilho ligado. Godot 4.6.1 .NET Debug Compatibility, RTX 3060 Laptop, 1152 × 768. Percurso acelerado 6× a 60 FPS limitados. Em 600 quadros e 9,99 s, média 16,656 ms, p95 16,687 ms, p99 16,774 ms e máximo 17,383 ms. Nenhum quadro acima de 33,34 ms. RSS final 368,4 MiB, pico 401,0 MiB. Uma passagem não isola o custo do efeito nem confirma resolução dos picos anteriores.
+
+## 24n · MSAA
+
+[Giros curtos](../jogo/testes/etapa-24n/vistas.log) em 1152 × 768, seed 42, Godot 4.6.1 .NET Debug Compatibility, RTX 3060 Laptop. Doze quadros por vista e modo sem VSync, fora da leitura de imagens. [Nitidez local](../jogo/testes/etapa-24n/nitidez.log) pela raiz da média quadrática das diferenças de cinza entre pixels adjacentes nos dois eixos (0–255). Menor valor indica transições mais suaves, sem medir isoladamente qualidade visual. As folhas continuam em movimento.
+
+| AA | Giro cabelo e folhas (ms) | Giro telhado (ms) | Cabelo RMS | Folhas RMS | Telhado RMS |
+|---|---:|---:|---:|---:|---:|
+| Desligado | 4,143 | 5,526 | 17,97 | 9,67 | 18,11 |
+| 2× | 4,145 | 6,069 | 17,36 | 8,74 | 15,82 |
+| 4× | 4,760 | 6,412 | 16,08 | 7,77 | 15,10 |
+| 8× | 5,108 | 6,816 | 15,93 | 7,50 | 14,96 |
+
+[Triagem padrão 2×](../jogo/testes/etapa-24n/triagem.log) com limite de 60 FPS e percurso acelerado 6×. Em 600 quadros (9,99 s), média 16,656 ms, p95 16,685 ms, p99 16,718 ms, máximo 16,874 ms, zero acima de 33,34 ms. RSS final 382,0 MiB e pico 406,3 MiB. Os giros curtos não permitem extrapolar o custo de uma exploração prolongada.

@@ -912,7 +912,7 @@ Na cena principal, use `-- --validar-24l` para comparar as vistas, `-- --24l --v
 
 ## 24l.1 · Níveis de detalhe
 
-**F5** inicia em Equilibrada. **H** alterna para Alta, Ultra, Econômica e volta à Equilibrada. A escolha vale durante a sessão. Distâncias em blocos para a paisagem simplificada, limitadas pela borda do mapa.
+**F5** inicia em Equilibrada. **H** alterna para Alta, Ultra, Econômica e volta à Equilibrada. A partir da 24n, H salva a preferência. Distâncias em blocos para a paisagem simplificada, limitadas pela borda do mapa.
 
 | Perfil | Terreno | Árvores | Construções | Vegetação baixa |
 |---|---:|---:|---:|---:|
@@ -925,6 +925,12 @@ Os 16 chunks instalados continuam com vegetação completa. O comando `-- --vali
 
 ## 24m · Cor e brilho
 
-F5 abre com a direção Vibrante e brilho seletivo ligado. **B** alterna só o brilho nos estilos Vibrante e Suave. **J** percorre Suave, Original e Vibrante a partir do padrão. Original exibe a cena sem o filtro de cor e brilho. O brilho diminui durante o mergulho e retorna ao sair da água. A escolha vale para a sessão.
+F5 abre com a direção Vibrante e brilho seletivo ligado. **B** alterna só o brilho nos estilos Vibrante e Suave. **J** percorre Suave, Original e Vibrante a partir do padrão. Original exibe a cena sem o filtro de cor e brilho. O brilho diminui durante o mergulho e retorna ao sair da água. A partir da 24n, os atalhos salvam as preferências.
 
 Na cena principal, use `-- --validar-24m` para as vistas comparativas e `-- --validar-24g --triagem` para o percurso curto.
+
+## 24n · Configurações gráficas
+
+Na exploração pelo F5, abra **F3**. Ajuste antisserrilhamento 3D (desligado, MSAA 2×, 4× ou 8×), sombras solares, distância, cor, brilho e contato. **Aplicar** grava e fecha. **Padrões** seleciona MSAA 2×, sombras de 24 blocos, horizonte Equilibrada, Vibrante, brilho ligado e contato completo. Confirme com Aplicar. **Cancelar**, Esc ou F3 descartam as edições. O estilo Original desativa o controle de brilho.
+
+H, K, J, B e O continuam disponíveis e gravam imediatamente. As opções ficam em `user://graficos.cfg`, compartilhadas pelas partidas. O teste isolado usa `-- --validar-24n` e depois `-- --validar-24n --retomar-24n` em outro processo. Para comparar os giros, use `--disable-vsync` antes de `--` na primeira execução.

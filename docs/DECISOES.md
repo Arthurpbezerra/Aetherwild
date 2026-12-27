@@ -132,3 +132,7 @@ Eliminar a dissolução pontilhada de 35 a 46 blocos. Manter as malhas locais op
 ## 24m · Seleção pela cor da tela
 
 Usar uma passagem em Compatibility e manter B independente de J. O brilho depende da imagem renderizada. Uma superfície clara pode acionar o efeito mesmo sem material emissivo. A cena já chega ao filtro com faixa limitada, portanto detalhes perdidos antes dessa etapa não podem ser recuperados. Sem mudança no formato da partida.
+
+## 24n · MSAA 3D e preferências
+
+O [teste do renderizador](../jogo/testes/etapa-24n/sonda.log) em Compatibility rejeitou AA em espaço de tela. Oferecer MSAA 3D sem alterar AA da interface. Adotar 2× como compromisso inicial entre suavização e custo. Manter configurações em arquivo local independente da seed, personagem e versão da partida. A distância continua com os alcances da 24l.1.

@@ -276,3 +276,7 @@ A máscara de vento usa 0 para solo, 128 para madeira e apoios e 255 para folhas
 ## 24m · Pós-processamento
 
 [Cor.gdshader](../jogo/Cor.gdshader) aplica o ajuste em um ColorRect abaixo da sobreposição aquática e da interface. A cor base vem do pixel central. Com brilho ativo, oito amostras próximas selecionam fontes claras, reflexos e tons quentes. A contribuição depende da margem de cada canal até o branco. O filtro recebe a fração de imersão da câmera e omite as amostras extras sob imersão completa.
+
+## 24n · Preferências locais
+
+[Terreno.Graficos.cs](../jogo/Terreno.Graficos.cs) centraliza leitura e escrita por ConfigFile. A seção video guarda os índices msaa, sombras, distancia, cor, brilho e contato. Chaves ausentes, tipos inválidos e valores fora dos limites usam o padrão por campo. O painel mantém edições locais até aplicar. Bloqueia movimento e atalhos da exploração durante a edição e restaura o cursor ao fechar. A cena devolve o MSAA anterior ao viewport na saída.

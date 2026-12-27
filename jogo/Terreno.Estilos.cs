@@ -17,7 +17,7 @@ public partial class Terreno
         filtro.SetShaderParameter("imersao",misturaAgua);
     }
     private ColorRect? estudo;
-    private static readonly string[] nomesEstilo=["A · Original","B · Vibrante","C · Suave"];
+
 
     // Primeira camada da tela, abaixo do filtro aquático e da interface.
     private void Previa(int opcao)

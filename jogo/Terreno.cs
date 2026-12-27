@@ -75,6 +75,8 @@ public partial class Terreno : Node3D
         Mostrar(-1);
         var opcoes=OS.GetCmdlineUserArgs();
         if(luzVibrante)Previa(1);
+        PrepararGraficos(opcoes);
+        if(Array.IndexOf(opcoes,"--validar-24n")>=0)ValidarGraficos();
         if(Array.IndexOf(opcoes,"--validar-24m")>=0) ValidarCor();
         if(Array.IndexOf(opcoes,"--validar-24l")>=0) ValidarHorizonte();
         if(Array.IndexOf(opcoes,"--validar-24j")>=0 || Array.IndexOf(opcoes,"--validar-24h")>=0 || Array.IndexOf(opcoes,"--validar-24i")>=0) CompararEstilos();
@@ -113,6 +115,7 @@ public partial class Terreno : Node3D
     };
     public override void _ExitTree()
     {
+        if(arquivoGrafico!=null)GetViewport().Msaa3D=aaInicial;
         FinalizarGravacao(true);
         // Desvincula os recursos exclusivos antes que a próxima câmera ocupe a janela.
         camera.Environment=null;
@@ -248,7 +251,7 @@ public partial class Terreno : Node3D
         bool ativo=Input.MouseMode==Input.MouseModeEnum.Captured;
         ajuda.Text=vista>=0 ? "1–3  Vistas     4  Explorar" :
             ativo && Jogador.Nadando ? "WASD  Nadar   Shift  Acelerar   Espaço  Subir / sair   Ctrl  Mergulhar   M  Mapa   R  Início" :
-            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Examinar   I  Inventário   P  Salvar   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   Esc  Cursor" :
+            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Examinar   I  Inventário   P  Salvar   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   F3  Gráficos   Esc  Cursor" :
             "Clique para explorar";
     }
 
@@ -335,7 +338,7 @@ public partial class Terreno : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (BolsaAberta || atlas!=null || Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
+        if (menuGrafico is {Visible:true} || BolsaAberta || atlas!=null || Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
         static int Tecla(Key k) => Input.IsPhysicalKeyPressed(k) ? 1 : 0;
         var frente=new D(-MathF.Sin(yaw),MathF.Cos(yaw));
         var direita=new D(frente.Y,-frente.X);
@@ -347,7 +350,7 @@ public partial class Terreno : Node3D
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (BolsaAberta || atlas!=null || Automatico || vista>=0) return;
+        if (menuGrafico is {Visible:true} || BolsaAberta || atlas!=null || Automatico || vista>=0) return;
         if (e is InputEventMouseButton {Pressed:true,ButtonIndex:MouseButton.Left}) Capturar(true);
         if (Input.MouseMode!=Input.MouseModeEnum.Captured) return;
         if(terceira && e is InputEventMouseButton {Pressed:true} roda)
@@ -399,6 +402,18 @@ public partial class Terreno : Node3D
     public override void _UnhandledKeyInput(InputEvent @event)
     {
         if (Automatico || @event is not InputEventKey {Pressed:true,Echo:false} key) return;
+        if(menuGrafico is {Visible:true})
+        {
+            if(key.Keycode is Key.Escape or Key.F3)FecharGraficos();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if(key.Keycode==Key.F3 && arquivoGrafico!=null && !BolsaAberta && atlas==null && vista<0)
+        {
+            AbrirGraficos();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if(key.Keycode==Key.P && (BolsaAberta || PodeExaminar))
         {
             GetViewport().SetInputAsHandled();
@@ -475,5 +490,7 @@ public partial class Terreno : Node3D
             case Key.Key5: Reiniciar(true); Mostrar(-1); break;
             case Key.Key4: Mostrar(-1); break;
         }
+        if((key.Keycode is Key.H or Key.O or Key.K or Key.B or Key.J) && !GravarGraficos(ValoresGraficos()))
+            AvisoPartida("Não foi possível gravar as opções gráficas.");
     }
 }

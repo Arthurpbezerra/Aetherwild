@@ -74,3 +74,7 @@ Cena principal com seed 42. [Nado](../../jogo/testes/etapa-24k/nado.log) conferi
 [Ensaio no F5](../../jogo/testes/etapa-24m/vistas.log) com câmera fixa por par, seed 42 e 1152 × 768. Comparação do original e Vibrante em seis vistas. O rosto manteve os tons de pele, o cacho vermelho ficou legível a quatro blocos e o bosque conservou detalhe na sombra. Conferidos também o quarto, a lanterna da praça e o mergulho. A interface permanece acima do filtro. A tecla B manteve a correção de cor.
 
 [Lanterna com brilho](../../jogo/testes/etapa-24m/lanterna-B.png) e [sem brilho](../../jogo/testes/etapa-24m/lanterna-sem-brilho.png). Efeito discreto. Na área central de 308 × 308, 147 pixels variaram mais de 0,01 no canal vermelho. [Triagem de desempenho](../DESEMPENHO.md#24m--cor-e-brilho).
+
+## 24n · Validação
+
+[Cena principal](../../jogo/testes/etapa-24n/vistas.log) com [menu F3](../../jogo/testes/etapa-24n/menu.png). Cancelar preservou os valores, aplicar gravou seis opções sem deslocar o jogador e um [segundo processo](../../jogo/testes/etapa-24n/retomada.log) confirmou a leitura e restaurou os padrões. Arquivo de teste separado da partida e das preferências pessoais. Comparadas quatro opções nos giros sobre telhado, cabelo e folhas. [Nitidez e desempenho](../DESEMPENHO.md#24n--msaa).
