@@ -140,3 +140,9 @@ O [teste do renderizador](../jogo/testes/etapa-24n/sonda.log) em Compatibility r
 ## 24o · Qualidade e estilo
 
 Adotar Médio como padrão e preservar ajustes existentes no arquivo da 24n. A escolha de qualidade mantém a preferência de cor. A filtragem de instâncias atua somente na apresentação e preserva os 16 chunks de simulação. A triagem acelerada foi usada a pedido do autor. A série longa de certificação permanece sem medição nesta etapa.
+
+## Após 24o · Ordem de planejamento
+
+Priorizar [D.3](etapas/D.3.md) pelas falhas observadas na vila e na água. Corrigir o modelo distante antes de ampliar a área detalhada. Os raios propostos são hipóteses para comparar custo e qualidade. Os perfis aprovados continuam válidos até haver novas medições.
+
+Na [D.4](etapas/D.4.md), aproveitar a análise de Claude sobre cadência e efeitos indiretos do deslocamento. O documento de sugestões antecede a aprovação da 24o. A ordem vigente é D.3, D.4 e planejamento de E. Não há decisão de alterar Shift, incluir stamina ou adotar um tipo de esquiva. A proposta de validar a espada primeiro fica reservada para E.

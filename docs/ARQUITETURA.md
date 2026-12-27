@@ -284,3 +284,9 @@ A máscara de vento usa 0 para solo, 128 para madeira e apoios e 255 para folhas
 ## 24o · Perfis e descarte de setores
 
 Os perfis reutilizam os campos do arquivo da 24n. A interface deduz a combinação ativa sem duplicar estado. A região de cada lote distante é o retângulo das raízes em XZ. Reavaliar após oito blocos de deslocamento da câmera ou troca de alcance, com oito blocos de folga e limite próprio da categoria. O shader mantém o recorte fino. Os quatro planos são criados sob demanda e reutilizados durante a vida da cena. Luzes de lanternas perdem intensidade entre 26 e 40 blocos.
+
+## Contratos planejados após a 24o
+
+- [D.3](etapas/D.3.md) deve distinguir simulação, detalhe visual e horizonte. Usar os mesmos dados da seed para as representações. Uma troca visual não pode duplicar NPCs, colisores, recompensas ou estados de coleta. Preservar a representação anterior até a substituta estar disponível.
+- [D.4](etapas/D.4.md) deve medir deslocamento físico e fase da passada separadamente. Manter a caixa de colisão comum às aparências e os marcadores das armas.
+- Para E, estudar regras de ação em C# testáveis fora da cena. Terreno coordena entrada e mundo. Avatar aplica a pose composta. Antes de gravar novos campos, considerar a validação estrita do JSON em [Partida.cs](../jogo/Exploracao/Partida.cs).

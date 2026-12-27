@@ -816,3 +816,9 @@ Na primeira passagem os ticks 1692 e 1704 tiveram 410,099 e 213,755 ms. Os mesmo
 | Ultra | 16,657 | 16,709 | 16,972 | 17,302 | 4,023 | 229,9 | 469,0 | 0 |
 
 Pico do processo de 483,0 MiB. No Médio as chamadas médias passaram de 202,6 na 24n para 188,5. A comparação não isola cada mudança. O Médio foi o primeiro perfil com média até 16,67 ms. A ordem e o aquecimento limitam comparações. O Baixo teve o menor custo de GPU. [Repetição isolada](../jogo/testes/etapa-24o/baixo.log) com média 16,734 ms e pico 82,957 ms no mesmo tick 1938. Na primeira passagem, o pico nesse ponto coincidiu com 1,893 ms de envio e zero de pausa de GC medida. A causa não foi isolada. Sem série longa ou conclusão de FPS livre, estabilidade prolongada ou desempenho em 1440p.
+
+## Plano de validação de D.3 e D.4
+
+Na D.3, usar a [24o](#24o--perfis) como referência. Priorizar pares de vistas afetadas e triagem da rota curta. Para picos, registrar o quadro e os vizinhos, tempo de CPU e GPU quando disponível, espera, instalação, fila e pausas de memória. O pico de 313,819 ms no tick 1938 coincidiu com 1,893 ms de envio. Outros picos ocorreram sem envio. A coincidência não comprova a causa. Comparar passagens frias e aquecidas sob o mesmo limite de FPS. Separar triagem de certificação sustentada.
+
+Na D.4, repetir o trajeto com a mesma entrada, câmera, aparência e equipamento. Registrar tempo e distância em velocidade estável, ciclos completos, contato dos pés e deslizamento. Separar variação de cadência de perda de quadros. Ver [ficha D.4](etapas/D.4.md). Nenhuma nova medição foi feita no planejamento.

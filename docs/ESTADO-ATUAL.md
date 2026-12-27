@@ -1,5 +1,7 @@
 # Estado atual
 
+**Próxima entrega planejada · 24p da [D.3](etapas/D.3.md).** A D.2 foi aprovada até a 24o (`ab836dd` na 24n e `e8fba88` na 24o). D.3 e [D.4](etapas/D.4.md) foram incluídas no [roteiro](../ROTEIRO-IA.md) e ainda não começaram. A prioridade é corrigir as casas distantes e, na 24q, a descontinuidade da água. Controles, perfis, simulação e partida permanecem como na 24o.
+
 **Fases A, B e B.1 concluídas. Etapas 0 a 11e.3 aprovadas.** [Projeto e comandos](../jogo/PROJETO.md). Godot 4.6.1 .NET e SDK .NET 8.0.206.
 
 F5 abre o continente com o Modelo D. WASD caminha, Shift + WASD corre e Espaço pula preservando o impulso. M abre e fecha o mapa e suspende o movimento. A roda ajusta o zoom em terceira pessoa. V alterna a câmera, 1 a 3 inspecionam o terreno, 4 volta à exploração, 5 vai à costa, 6 leva à margem do rio destacado quando disponível e R volta ao início. Oceano, lagos e rios têm água translúcida. No raso o personagem anda mais devagar. Em água profunda, WASD nada, Shift acelera, Ctrl mergulha e Espaço sobe ou ajuda a sair. Soltar Ctrl permite flutuar. A figura alterna braçadas e pernadas. A visão subaquática acompanha a câmera. A vegetação acompanha os biomas. A tecla 6 permite ver o bosque junto ao rio na semente 42. Para o mapa independente, abra [TesteContinentes.tscn](../jogo/TesteContinentes.tscn) e pressione F6. Use ← e → sem limite de tempo. C alterna os campos climáticos, R destaca o percurso em rios e S alterna as saídas em lagos.

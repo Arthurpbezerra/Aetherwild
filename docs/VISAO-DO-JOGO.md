@@ -7,9 +7,13 @@ A primeira demonstração deve permitir criar uma figura voxel original, caminha
 - **Exploração técnica até 17.** Controlar uma figura predefinida e percorrer um recorte contínuo sem emendas ou pausas que prejudiquem o movimento.
 - **Demonstração jogável até 24.** Personalizar a figura, cumprir um objetivo curto no mundo e retomar o progresso após reiniciar.
 
-- **Detalhamento do mundo até 24g, em andamento.** Na [fase D.1](etapas/D.1.md), reconhecer uma cama pela estrutura e pelo cobertor e identificar de longe um arbusto com frutas disponíveis. A grade de construção do mundo permanece a mesma.
+- **Detalhamento do mundo até 24g, aprovado.** Na [fase D.1](etapas/D.1.md), reconhecer uma cama pela estrutura e pelo cobertor e identificar de longe um arbusto com frutas disponíveis. A grade de construção do mundo permanece a mesma.
 
-- **Identidade gráfica até 24o, planejada.** Na [D.2](etapas/D.2.md), buscar uma fantasia voxel vibrante. Luz quente, sombras frias e água clara devem reforçar a orientação e a leitura dos recursos em movimento. Comparar o resultado em diferentes perfis de qualidade antes de iniciar o combate.
+- **Identidade gráfica até 24o, aprovada.** Na [D.2](etapas/D.2.md), buscar uma fantasia voxel vibrante. Luz quente, sombras frias e água clara devem reforçar a orientação e a leitura dos recursos em movimento. Comparar o resultado em diferentes perfis de qualidade antes de iniciar o combate.
+
+- **Continuidade da paisagem, planejada.** Na [D.3](etapas/D.3.md), reconhecer o destino pela silhueta da vila e seguir a água sem perceber divisões entre regiões. O perfil gráfico controla a apresentação, mantendo os mesmos encontros e recursos.
+- **Movimentação, planejada.** Na [D.4](etapas/D.4.md), avaliar se o ritmo visual combina com o deslocamento e a intenção do jogador. Preservar a exploração enquanto se avaliam alternativas de locomoção.
+- **Combate, em proposta.** Para E, partir de uma espada, um alvo de treino e um inimigo. Adiar escolhas sobre stamina, mira, esquiva e habilidades até os ensaios correspondentes.
 
 ## Personalização híbrida
 
@@ -37,6 +41,7 @@ Hoje o jogo gera um continente finito a partir de uma semente inteira. O F5 usa 
 | Haverá multiplayer ou outros alvos além de desktop? | Antes de 0 | Autoridade da simulação, exportação e controles |
 | Mundo finito ou geração sem limites? | Antes de 12a | Drenagem global e limites do mapa |
 | Será possível construir, minerar ou derrubar árvores? | Antes de 19 | Identidade de estruturas, invalidação e salvamento |
+| Como ajustar ritmo e controles sem prejudicar a exploração? | D.4 | Cadência, corrida, controles e eventual ensaio de esquiva |
 | Como integrar combate e exploração ao ciclo de RPG? | Planejamento da fase E | Inimigos, habilidades e progressão |
 | Quais habilidades e especializações cada classe terá? | Ao definir a mecânica central | Ataques, animações e progressão por classe |
 

@@ -947,3 +947,7 @@ No F5, abra **F3 → Qualidade**. Escolha um perfil e clique em **Aplicar**. O e
 | Ultra | 8× | 48 | 768 | Ligado | Completo |
 
 `-- --validar-24o` percorre a rota curta da 24g uma vez por perfil. A repetição isolada do Baixo usa `-- --validar-24g --triagem --baixo-24o`. Depois da comparação, usar `-- --validar-22 --24f --24o` e repetir com `--continuar-24f` para testar a partida com o Ultra salvo na pasta de ensaio.
+
+## Planejamento após a 24o
+
+A versão jogável continua na 24o. A [D.3](../docs/etapas/D.3.md) usará F5, a margem da Vila Cedro e os perfis do F3 como referência. A [D.4](../docs/etapas/D.4.md) comparará a exploração com [Laboratorio.tscn](Laboratorio.tscn) aberto pelo F6. O planejamento não acrescenta comandos, ações, perfis nem campos à partida.

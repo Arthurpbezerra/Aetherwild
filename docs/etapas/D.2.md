@@ -1,6 +1,6 @@
 # Fase D.2 — Identidade gráfica e renderização
 
-**24h aprovada** após a [24g](D.1.md). O autor escolheu B · Vibrante. A 24i aplica essa direção à exploração. Executar uma linha por entrega. Antes de cada comparação, fixar semente, câmera, exposição inicial, percurso e resolução. Repetir as vistas com o efeito ligado e desligado. Consultar a [direção artística](../DIRECAO-ARTISTICA.md) e o [protocolo](../DESEMPENHO.md).
+**Aprovada até a 24o.** A [D.3](D.3.md) planeja o trabalho sobre as pendências de paisagem. O autor escolheu B · Vibrante. A 24i aplica essa direção à exploração. Executar uma linha por entrega. Antes de cada comparação, fixar semente, câmera, exposição inicial, percurso e resolução. Repetir as vistas com o efeito ligado e desligado. Consultar a [direção artística](../DIRECAO-ARTISTICA.md) e o [protocolo](../DESEMPENHO.md).
 
 | Etapa | Escopo | Critérios de aceitação |
 |---|---|---|
@@ -29,7 +29,7 @@ Orçamento experimental por perfil para planejar a fase. Para todos, manter a me
 | Alto | 3 ms | Sombras, água e recorte |
 | Ultra | 5 ms | Alcance e refinamento se houver folga |
 
-A, B e C são estilos de comparação, independentes dos perfis de qualidade. Os perfis serão avaliados na 24o.
+A, B e C são estilos de comparação, independentes dos perfis de qualidade. Os perfis foram avaliados na 24o.
 
 ## 24i · Validação
 

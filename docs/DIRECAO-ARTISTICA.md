@@ -266,3 +266,9 @@ Manter legíveis as mechas, os degraus da folhagem e os recortes das telhas dura
 ## 24o · Continuidade a distância
 
 As capturas do autor mostram telhados sem paredes e mudança abrupta de cor na água. Para uma revisão, observar a vila a 84 blocos e a aproximação pela margem. Conferir a sustentação dos telhados, a continuidade das fachadas e a transição da água em ângulos rasantes, inclusive no Ultra. Pendências registradas na [ficha D.2](etapas/D.2.md#24o--validação).
+
+## Referências para D.3 e D.4
+
+Na [D.3](etapas/D.3.md), preservar a leitura da casa de telhado azul entre as demais construções e o encontro da fachada com o solo. Manter a mesma identidade da água em ângulos rasantes. Variações por profundidade e iluminação são desejáveis. Uma linha reta de mudança de cor na fronteira de um chunk é uma falha.
+
+Na [D.4](etapas/D.4.md), comparar contato e passagem de perfil e por trás. Conferir o apoio das botas, a oposição das mãos e a estabilidade da mochila, sem alongar as pernas para ganhar velocidade. Em E, o alcance percebido deve acompanhar a trajetória da lâmina.
