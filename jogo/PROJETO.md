@@ -995,3 +995,18 @@ Executar a cena do F5 com os argumentos abaixo, uma linha por processo e na orde
 Para observar a referência, use F5 e percorra a rua central da Vila Cedro com W e depois W + Shift. Abra Laboratorio.tscn pelo F6, selecione a classe Paladino e compare mãos livres com espada e escudo em Perfil e Costas. Pause em 0%, 25% e 50%.
 
 Para reproduzir os testes, passe `-- --validar-24w` separadamente à cena principal e a Laboratorio.tscn. Use 1152 × 768. [Relatório e limites](../docs/etapas/D.4.md#24w).
+
+## 24x · Comparação de passadas
+
+- F5 começa em A. Use T durante a exploração para alternar A (atual), B (moderada) e C (longa). Caminhe com W e corra com Shift. A escolha é temporária e não altera a partida.
+- F6 com Laboratorio.tscn começa em A à esquerda e B à direita. Selecione Caminhada ou Corrida, Perfil ou Costas, e use T ou o botão para alternar. Em B e C, a referência usa a mesma aparência e o mesmo equipamento. Ao voltar para A, o laboratório recupera a comparação anterior com mãos livres ou caminhada antiga.
+- Em reprodução, as fases avançam no mesmo intervalo de tempo. Os botões de porcentagem e a barra alinham as fases para comparar poses. Use Espaço para pausar e as setas para avançar ou retroceder. A velocidade do laboratório é a da reprodução. As métricas indicam o ritmo real a 1×.
+- Para repetir os testes em 1152 × 768, passe `-- --validar-24x` à cena principal e depois ao laboratório. [Resultados](../docs/etapas/D.4.md#24x).
+
+## 24x.1 · Corrida A e D
+
+A comparação ativa substitui o seletor da 24x. No F5, use W e Shift em piso seco e T para alternar entre A (8 blocos/s) e D (11 blocos/s). A sessão começa em A. A caminhada permanece em 4 blocos/s. Nenhuma escolha é gravada.
+
+Abra Laboratorio.tscn com F6. Em Corrida, use Perfil e reprodução 1× para comparar A à esquerda e D à direita. Pause e examine a passagem e a suspensão. A câmera do laboratório é fixa, então a velocidade de deslocamento deve ser avaliada no F5. Em Caminhada as duas poses coincidem. T alterna entre a comparação e a vista original do laboratório.
+
+Para reproduzir, passe `-- --validar-24x.1` à cena principal e ao laboratório em processos separados, a 1152 × 768. [Critérios e medições](../docs/etapas/D.4.md#24x1).

@@ -67,7 +67,7 @@ public partial class Laboratorio
                 erro=Math.Max(erro,Math.Abs(z-ponta-(m.Apoio/2-local)*m.Comprimento));
             }
         }
-        Exigir(corrida?suspenso is >0 and <90:suspenso==0,"Suspensão");
+        Exigir(corrida?suspenso>0 && suspenso<(atual.Movimento.Agil?130:90):suspenso==0,"Suspensão");
         GD.Print($"{modelo.Text} corrida={corrida} ciclo={atual.Movimento.Comprimento:F2} altura={altura:F2} suspenso={suspenso} folga={minimo:F4} erroApoio={erro:F6}");
         Exigir(erro<.001f,"Contato");
         return (minimo,faseMinima,esquerda);

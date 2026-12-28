@@ -1,6 +1,6 @@
 # Fase D.4 — Movimentação e preparação para o combate
 
-**24w executada após a [D.3](D.3.md).** Aguardando avaliação antes da 24x. Usar as contribuições da análise de Claude e das ressalvas sobre cadência, animação, controles e compatibilidade como hipóteses. O escopo termina antes de ataques, dano ou inimigos. Executar uma entrega por pedido.
+**24w aprovada após a [D.3](D.3.md).** [24x.1](#24x1) aprovada com caminhada A e corrida D. 24y não iniciada. Usar as contribuições da análise de Claude e das ressalvas sobre cadência, animação, controles e compatibilidade como hipóteses. O escopo termina antes de ataques, dano ou inimigos. Executar uma entrega por pedido.
 
 ## Referência de movimento
 
@@ -14,6 +14,7 @@ A sensação de lentidão pode vir do deslocamento, da frequência dos passos ou
 |---|---|---|
 | 24w | Estabelecer a referência sem alterar o controle. Usar F5 e [Laboratorio.tscn](../../jogo/Laboratorio.tscn) pelo F6. | Em piso plano, cronometrar um trecho conhecido em velocidade estabilizada. Registrar passos/s, distância por ciclo, arranque e parada. Inspecionar contato, passagem, deslizamento dos pés e mãos de perfil e por trás. Repetir com e sem equipamento. |
 | 24x | Ensaiar primeiro cadências diferentes a 8 blocos/s. Só depois comparar outra velocidade se desejada. Manter câmera e percurso iguais. | Apresentar referência e variantes com métricas e controles de comparação. Registrar a preferência do autor, inclusive se mantiver o original. Deixar decisão sobre Shift, terceiro ritmo ou variação de campo de visão em aberto até a escolha. |
+| 24x.1 | Comparar A e D, mantendo caminhada A, com corrida D a 11 blocos/s e tronco a 25°. | Usar o mesmo trecho no F5 e medir no F6 a inclinação, alcance dos pés, cadência e contato. Não integrar uma escolha definitiva. |
 | 24y | Integrar apenas o ajuste escolhido. Preservar o Modelo D, as proporções e a independência entre aparência e classe. | Verificar os seis modelos, extremos de perna, mãos livres, armas e escudo no laboratório. No F5 testar curvas, rampas, degraus, salto, câmera, pet, natação, mergulho e recuperação dos itens. Comparar com 24w. |
 | 24z | Inventariar teclas e decidir se cabe ensaio de deslocamento evasivo. Rolamento e dash são opcionais e dependem de pedido explícito. | Registrar teclas, prioridade e cancelamento. Se não houver esquiva escolhida, encerrar com o mapeamento e as decisões. Se autorizada, testar a ação escolhida junto a paredes, desníveis e água, sem atravessar sólidos, deslocar a câmera abruptamente ou prender a pose. |
 | 24z.1 | Consolidar as regressões e registrar o que está decidido e pendente para E. | Validar exploração, laboratório, retorno à locomoção, troca de câmera, equipamento, pet e partida reaberta. Documentar diferenças de ritmo, custos e controles livres. Parar antes da E. |
@@ -58,3 +59,35 @@ Caminhada já na velocidade alvo no primeiro quadro. Corrida plena no 15º (250 
 Sem equipamento a folga mínima foi positiva. Com escudo, o teste de folga das caixas do punho e da manga esquerda falhou nos seis modelos a 50% do ciclo. Margens de −0,53 a −0,30 voxel andando e −1,18 a −1,13 correndo. O ensaio inicial parou no primeiro alerta. A leitura diagnóstica foi separada para medir todos os casos, mantendo a exigência original de folga nos testes anteriores. As caixas não confirmam interseção dos voxels. Sem correções de pose nesta etapa.
 
 A mesma velocidade produz até 23% mais passos por segundo no Guerreiro que no Patrulheiro. A percepção de conforto depende de avaliação do autor. Nenhuma variante ensaiada.
+
+## 24x
+
+**Aguardando preferência do autor.** [Como comparar](../../jogo/PROJETO.md#24x--comparação-de-passadas). A é a referência da 24w. Em B os ciclos aumentam 10% andando e 12% correndo. Em C aumentam 18% e 22%. Uma alteração por ritmo determina comprimento e cadência, mantendo velocidade, câmera e proporção de cada modelo. Para isolar o ritmo visual, começar sem equipamentos. Em B e C também se abaixam os punhos da espada e do escudo durante a passada, sobretudo na aproximação das mangas.
+
+| Aventureiro | Andar em passos/s | Blocos/ciclo | Correr em passos/s | Blocos/ciclo |
+|---|---:|---:|---:|---:|
+| A · Atual | 5,50 | 1,45 | 7,72 | 2,07 |
+| B · Moderada | 5,00 | 1,60 | 6,89 | 2,32 |
+| C · Longa | 4,66 | 1,72 | 6,33 | 2,53 |
+
+- **F5 passou.** [72 trechos](../../jogo/testes/etapa-24x/mundo.log) na rua da 24w. Seis modelos, com e sem o conjunto do Paladino, dois ritmos, três opções. T alternou as opções. Tempos de 2 s e 1 s para 7,998 blocos. Arranque, parada e distância preservados.
+- **F6 passou para B e C.** [Laboratório](../../jogo/testes/etapa-24x/lab.log) com 240 posições por ciclo. Sem perda de apoio ou alerta de folga em B e C. O menor afastamento medido com espada e escudo foi de 0,1681 voxel. A mantém os alertas da 24w como controle. São medidas entre caixas das peças. Inspeção de perfil e costas no Aventureiro, incluindo a passagem e o contato. Em C a abertura das pernas é mais pronunciada. B é a opção intermediária para experimentar primeiro.
+
+Sem escolha salva, novo ritmo físico, alteração de Shift ou mudança de campo de visão. 24y não iniciada.
+
+## 24x.1
+
+A pedido do autor, manter a caminhada A e experimentar uma corrida mais rápida com pernas compactas. C foi rejeitada pela extensão das pernas. B e C saíram do seletor normal. [Como testar](../../jogo/PROJETO.md#24x1--corrida-a-e-d).
+
+| Aventureiro em piso seco | A | D · Ágil |
+|---|---:|---:|
+| Velocidade nominal em blocos/s | 8 | 11 |
+| Tronco em corrida plena | 15° | 25° |
+| Passos/s medidos no F5 | 7,717 | 7,717 |
+| Distância da raiz por ciclo em blocos | 2,073 | 2,850 |
+| Alcance máximo do pé em relação à raiz, em voxels de figura | 4,949 | 4,534 |
+| Apoio por pé | 36% | 24% |
+
+- **F5 passou.** [48 percursos](../../jogo/testes/etapa-24x.1/mundo.log) no mesmo piso da 24w com e sem espada e escudo. T alternou a corrida mantendo a caminhada. Em um segundo estabilizado, A percorreu 7,998 blocos e D percorreu 10,997. A rampa continua em 250 ms.
+- **F6 passou.** [48 ciclos](../../jogo/testes/etapa-24x.1/lab.log). As transformações dos ossos na caminhada coincidiram nas 240 posições de cada modelo e conjunto. Na corrida D, o tronco atingiu 25° e o alcance máximo frente/trás dos pés diminuiu nos seis modelos. A guarda foi ajustada só na corrida D para afastar os punhos das mangas. Menor folga com espada e escudo de 0,4661 voxel. A caminhada mantém o alerta de caixas da 24w por preservar A.
+- **Limites.** A suspensão mais longa diferencia a [pose de perfil](../../jogo/testes/etapa-24x.1/Agil-lab-1-1-90.png). O teste de pernas mede a excursão longitudinal do pé, sem afirmar rigidez de cada segmento. Avaliação subjetiva pendente. O ensaio mantém o ritmo de referência no comando de salto e na água. Integração de salto, câmera, natação e acompanhamento do pet reservada para 24y. O autor aprovou a caminhada A e a corrida D nas etapas 24x e 24x.1.

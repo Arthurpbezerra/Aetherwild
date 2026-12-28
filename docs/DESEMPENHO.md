@@ -875,3 +875,11 @@ Pico de RSS do processo dos quatro perfis de 690,3 MiB, abaixo de 1 GiB. Na medi
 ## 24w · Referência de movimento
 
 Godot 4.6.1 .NET Debug Compatibility, 1152 × 768, limite de 60 FPS. [Tempos e cadências](etapas/D.4.md#24w) em tempo simulado, com 24 trechos planos e 24 ciclos de laboratório. A medição exclui o tempo de captura e não estima latência de entrada, FPS livre ou estabilidade gráfica. A pendência de desempenho da 24v permanece aberta.
+
+## 24x · Ensaio de cadência
+
+[Referência e variantes](etapas/D.4.md#24x) em Godot 4.6.1 .NET Debug Compatibility, 1152 × 768. Dois processos, F5 com 72 trechos de tempo simulado a 60 Hz e F6 com 17.280 posições amostradas. Velocidades medidas de 3,999 e 7,998 blocos/s. Erro máximo de apoio registrado de 0,000002 voxel de figura. O objetivo foi comparar animações, sem medir FPS livre.
+
+## 24x.1 · Corrida experimental
+
+[Ensaio A/D](etapas/D.4.md#24x1) em Godot 4.6.1 .NET Debug Compatibility, 1152 × 768. 48 percursos a 60 Hz simulados e 11.520 posições de laboratório. Suspensão em 124/240 amostras de corrida D contra 66/240 em A. A cadência foi preservada pelo aumento do deslocamento da raiz por ciclo e pela redução da fração de apoio. Medição de locomoção, sem avaliação de FPS livre.

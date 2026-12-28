@@ -1,0 +1,83 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Sol B · sombras 24 blocos
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=13,74 ms
+Água distante 18012 faces
+LOD árvores=952 grupos=103 peças=48806
+Horizonte 296085 faces, carga=463,14 ms
+seed=42 sections=44 faces=64329 mapa=235.939 fill=28.822 vegetacao=54.169 mesh=262.786 upload=71.288 ms
+Pista (397, 715) direção=<0. -1> 60 Hz, trecho estabilizado de 8 blocos
+Atual Aventureiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Atual Aventureiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Moderada Aventureiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.999 ciclo=1.6000 arranque=1 pose=11 repouso=11
+Moderada Aventureiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.891 ciclo=2.3215 arranque=15 pose=11 repouso=11
+Longa Aventureiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.660 ciclo=1.7164 arranque=1 pose=11 repouso=11
+Longa Aventureiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.326 ciclo=2.5287 arranque=15 pose=11 repouso=11
+Atual Patrulheiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.091 ciclo=1.5709 arranque=1 pose=11 repouso=11
+Atual Patrulheiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.146 ciclo=2.2385 arranque=15 pose=11 repouso=11
+Moderada Patrulheiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.629 ciclo=1.7280 arranque=1 pose=11 repouso=11
+Moderada Patrulheiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.380 ciclo=2.5072 arranque=15 pose=11 repouso=11
+Longa Patrulheiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.315 ciclo=1.8537 arranque=1 pose=11 repouso=11
+Longa Patrulheiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=5.857 ciclo=2.7310 arranque=15 pose=11 repouso=11
+Atual Ladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Atual Ladino kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Moderada Ladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.999 ciclo=1.6000 arranque=1 pose=11 repouso=11
+Moderada Ladino kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.891 ciclo=2.3215 arranque=15 pose=11 repouso=11
+Longa Ladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.660 ciclo=1.7164 arranque=1 pose=11 repouso=11
+Longa Ladino kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.326 ciclo=2.5287 arranque=15 pose=11 repouso=11
+Atual Mago kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.287 ciclo=1.5127 arranque=1 pose=11 repouso=11
+Atual Mago kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.421 ciclo=2.1556 arranque=15 pose=11 repouso=11
+Moderada Mago kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.807 ciclo=1.6640 arranque=1 pose=11 repouso=11
+Moderada Mago kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.626 ciclo=2.4143 arranque=15 pose=11 repouso=11
+Longa Mago kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.481 ciclo=1.7850 arranque=1 pose=11 repouso=11
+Longa Mago kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.082 ciclo=2.6299 arranque=15 pose=11 repouso=11
+Atual Guerreiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=6.248 ciclo=1.2800 arranque=1 pose=11 repouso=11
+Atual Guerreiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.770 ciclo=1.8240 arranque=15 pose=11 repouso=11
+Moderada Guerreiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.680 ciclo=1.4080 arranque=1 pose=11 repouso=11
+Moderada Guerreiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.830 ciclo=2.0429 arranque=15 pose=11 repouso=11
+Longa Guerreiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.295 ciclo=1.5104 arranque=1 pose=11 repouso=11
+Longa Guerreiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.188 ciclo=2.2253 arranque=15 pose=11 repouso=11
+Atual Paladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.977 ciclo=1.3382 arranque=1 pose=11 repouso=11
+Atual Paladino kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.388 ciclo=1.9069 arranque=15 pose=11 repouso=11
+Moderada Paladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.433 ciclo=1.4720 arranque=1 pose=11 repouso=11
+Moderada Paladino kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.490 ciclo=2.1357 arranque=15 pose=11 repouso=11
+Longa Paladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.065 ciclo=1.5791 arranque=1 pose=11 repouso=11
+Longa Paladino kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.876 ciclo=2.3264 arranque=15 pose=11 repouso=11
+Atual Aventureiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Atual Aventureiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Moderada Aventureiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.999 ciclo=1.6000 arranque=1 pose=11 repouso=11
+Moderada Aventureiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.891 ciclo=2.3215 arranque=15 pose=11 repouso=11
+Longa Aventureiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.660 ciclo=1.7164 arranque=1 pose=11 repouso=11
+Longa Aventureiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.326 ciclo=2.5287 arranque=15 pose=11 repouso=11
+Atual Patrulheiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.091 ciclo=1.5709 arranque=1 pose=11 repouso=11
+Atual Patrulheiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.146 ciclo=2.2385 arranque=15 pose=11 repouso=11
+Moderada Patrulheiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.629 ciclo=1.7280 arranque=1 pose=11 repouso=11
+Moderada Patrulheiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.380 ciclo=2.5072 arranque=15 pose=11 repouso=11
+Longa Patrulheiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.315 ciclo=1.8537 arranque=1 pose=11 repouso=11
+Longa Patrulheiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=5.857 ciclo=2.7310 arranque=15 pose=11 repouso=11
+Atual Ladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Atual Ladino kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Moderada Ladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.999 ciclo=1.6000 arranque=1 pose=11 repouso=11
+Moderada Ladino kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.891 ciclo=2.3215 arranque=15 pose=11 repouso=11
+Longa Ladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.660 ciclo=1.7164 arranque=1 pose=11 repouso=11
+Longa Ladino kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.326 ciclo=2.5287 arranque=15 pose=11 repouso=11
+Atual Mago kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.287 ciclo=1.5127 arranque=1 pose=11 repouso=11
+Atual Mago kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.421 ciclo=2.1556 arranque=15 pose=11 repouso=11
+Moderada Mago kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.807 ciclo=1.6640 arranque=1 pose=11 repouso=11
+Moderada Mago kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.626 ciclo=2.4143 arranque=15 pose=11 repouso=11
+Longa Mago kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=4.481 ciclo=1.7850 arranque=1 pose=11 repouso=11
+Longa Mago kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.082 ciclo=2.6299 arranque=15 pose=11 repouso=11
+Atual Guerreiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=6.248 ciclo=1.2800 arranque=1 pose=11 repouso=11
+Atual Guerreiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.770 ciclo=1.8240 arranque=15 pose=11 repouso=11
+Moderada Guerreiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.680 ciclo=1.4080 arranque=1 pose=11 repouso=11
+Moderada Guerreiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.830 ciclo=2.0429 arranque=15 pose=11 repouso=11
+Longa Guerreiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.295 ciclo=1.5104 arranque=1 pose=11 repouso=11
+Longa Guerreiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.188 ciclo=2.2253 arranque=15 pose=11 repouso=11
+Atual Paladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.977 ciclo=1.3382 arranque=1 pose=11 repouso=11
+Atual Paladino kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.388 ciclo=1.9069 arranque=15 pose=11 repouso=11
+Moderada Paladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.433 ciclo=1.4720 arranque=1 pose=11 repouso=11
+Moderada Paladino kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.490 ciclo=2.1357 arranque=15 pose=11 repouso=11
+Longa Paladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.065 ciclo=1.5791 arranque=1 pose=11 repouso=11
+Longa Paladino kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=6.876 ciclo=2.3264 arranque=15 pose=11 repouso=11
+PASS 72 percursos planos e parada sem deslocamento
