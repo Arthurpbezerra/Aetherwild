@@ -36,6 +36,13 @@ public partial class Laboratorio
 
     private void ConferirCiclo(bool corrida)
     {
+        Exigir(MedirCiclo(corrida).folga>0,"Contato ou folga");
+    }
+
+    private (float folga,float faseMinima,bool esquerda) MedirCiclo(bool corrida)
+    {
+        float faseMinima=0;
+        bool esquerda=false;
         float minimo=100,erro=0,altura=0;
         int suspenso=0;
         for(int i=0;i<240;i++)
@@ -47,7 +54,8 @@ public partial class Laboratorio
             altura=Math.Max(altura,m.Pe(false).Y);
             foreach(bool esq in new[]{false,true})
             {
-                minimo=Math.Min(minimo,Folga(atual,esq));
+                float margem=Folga(atual,esq);
+                if(margem<minimo){minimo=margem;faseMinima=f;esquerda=esq;}
                 var (t,caixa)=Peca(atual,esq?Osso.PeE:Osso.PeD);
                 float piso=(t*caixa).Position.Y;
                 float local=(f+(esq?.5f:0))%1;
@@ -61,7 +69,8 @@ public partial class Laboratorio
         }
         Exigir(corrida?suspenso is >0 and <90:suspenso==0,"Suspensão");
         GD.Print($"{modelo.Text} corrida={corrida} ciclo={atual.Movimento.Comprimento:F2} altura={altura:F2} suspenso={suspenso} folga={minimo:F4} erroApoio={erro:F6}");
-        Exigir(minimo>0 && erro<.001f,"Contato ou folga");
+        Exigir(erro<.001f,"Contato");
+        return (minimo,faseMinima,esquerda);
     }
 
     private async void Validar()

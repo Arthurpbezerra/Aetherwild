@@ -1,6 +1,6 @@
 # Fase D.4 — Movimentação e preparação para o combate
 
-**Planejada após a [D.3](D.3.md).** Usar as contribuições da análise de Claude e das ressalvas sobre cadência, animação, controles e compatibilidade como hipóteses. O escopo termina antes de ataques, dano ou inimigos. Executar uma entrega por pedido.
+**24w executada após a [D.3](D.3.md).** Aguardando avaliação antes da 24x. Usar as contribuições da análise de Claude e das ressalvas sobre cadência, animação, controles e compatibilidade como hipóteses. O escopo termina antes de ataques, dano ou inimigos. Executar uma entrega por pedido.
 
 ## Referência de movimento
 
@@ -35,3 +35,26 @@ A planejar e aprovar separadamente. Primeiro validar um golpe legível antes de 
 4. **Compatibilidade.** Antes de persistir vida, habilidades ou recargas, definir valores padrão ou migração, testar um save anterior e impedir perda silenciosa de progresso. Manter as opções gráficas separadas da partida.
 
 Tempos de impacto, alcance por classe, combos e habilidades sugeridos no estudo não são requisitos. O planejamento futuro deve respeitar a [visão do jogo](../VISAO-DO-JOGO.md).
+
+## 24w
+
+Referência em `fase-d.4`, a partir de `7c62ede`. Somente instrumentação de teste e documentação. [Reprodução](../../jogo/PROJETO.md#24w).
+
+**F5 · passou.** [24 percursos](../../jogo/testes/etapa-24w/mundo.log) na rua plana de Vila Cedro, seed 42, origem (397,5 / 715,5), sentido −Y. Seis aparências, mãos livres ou espada e escudo do Paladino, dois ritmos. O teste chama Mover a 60 Hz simulados. Após 24 quadros de estabilização, percorreu 7,998 blocos em 2 s andando ou 1 s correndo. O desvio de 0,002 bloco ficou dentro da tolerância de 0,005. Equipar não mudou o deslocamento nem a cadência medida. Cada ciclo equivale a dois passos.
+
+| Aparência | Passos/s andando | Blocos/ciclo | Passos/s correndo | Blocos/ciclo |
+|---|---:|---:|---:|---:|
+| Aventureiro | 5,499 | 1,455 | 7,717 | 2,073 |
+| Patrulheiro | 5,091 | 1,571 | 7,146 | 2,239 |
+| Ladino | 5,499 | 1,455 | 7,717 | 2,073 |
+| Mago | 5,287 | 1,513 | 7,421 | 2,156 |
+| Guerreiro | 6,248 | 1,280 | 8,770 | 1,824 |
+| Paladino | 5,977 | 1,338 | 8,388 | 1,907 |
+
+Caminhada já na velocidade alvo no primeiro quadro. Corrida plena no 15º (250 ms). Ao soltar a direção não houve avanço residual. O peso da passada levou 11 quadros (183 ms) tanto para atingir 1 quanto para retornar a zero. Isso explica por que a pose ainda muda depois da parada física.
+
+**F6 · apoio passou, folga com escudo requer atenção.** [Laboratório](../../jogo/testes/etapa-24w/lab.log), 240 posições por ciclo, 5.760 amostras. Erro máximo registrado de 0,000002 voxel de figura no apoio estabilizado. Na caminhada sempre há um pé apoiado. Na corrida há suspensão em 66 de 240 posições. A passagem mostra o pé livre recuado. Nas vistas de [perfil](../../jogo/testes/etapa-24w/lab-1-1-60.png) e [costas](../../jogo/testes/etapa-24w/lab-1-2-120.png) o escudo reduz o balanço aparente do lado esquerdo. Inspeção visual no Aventureiro, medições nos seis.
+
+Sem equipamento a folga mínima foi positiva. Com escudo, o teste de folga das caixas do punho e da manga esquerda falhou nos seis modelos a 50% do ciclo. Margens de −0,53 a −0,30 voxel andando e −1,18 a −1,13 correndo. O ensaio inicial parou no primeiro alerta. A leitura diagnóstica foi separada para medir todos os casos, mantendo a exigência original de folga nos testes anteriores. As caixas não confirmam interseção dos voxels. Sem correções de pose nesta etapa.
+
+A mesma velocidade produz até 23% mais passos por segundo no Guerreiro que no Patrulheiro. A percepção de conforto depende de avaliação do autor. Nenhuma variante ensaiada.

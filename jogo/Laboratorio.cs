@@ -230,6 +230,7 @@ public partial class Laboratorio : Node3D
         Ajustar();
         if(OS.GetCmdlineUserArgs().Contains("--validar-18b3")) classe.Select(0);
         Montar();
+        if(OS.GetCmdlineUserArgs().Contains("--validar-24w"))MedirPassada();
         if(OS.GetCmdlineUserArgs().Contains("--validar-18c2")) ValidarPorte();
         if(OS.GetCmdlineUserArgs().Contains("--validar-18b3")) Validar();
     }

@@ -54,7 +54,7 @@ Aprovada até a 24o na branch `fase-d.2`. Usar a vila mobiliada, o bosque e a á
 
 ## Fase D.3 · Continuidade da paisagem
 
-Em `fase-d.3`, 24p a [24v](docs/etapas/D.3.md#24v) aprovadas. D.3 concluída com pendência de desempenho no Baixo. D.4 não iniciada. A [ficha D.3](docs/etapas/D.3.md) parte das falhas observadas no Ultra. Corrigir a representação dos objetos antes de aumentar o alcance detalhado. Manter a simulação independente do perfil gráfico.
+Em `fase-d.3`, 24p a [24v](docs/etapas/D.3.md#24v) aprovadas. D.3 concluída com pendência de desempenho no Baixo. Merge na main em `7c62ede`. A [ficha D.3](docs/etapas/D.3.md) parte das falhas observadas no Ultra. Corrigir a representação dos objetos antes de aumentar o alcance detalhado. Manter a simulação independente do perfil gráfico.
 
 | Etapa | Entrega |
 |---|---|
@@ -68,7 +68,7 @@ Em `fase-d.3`, 24p a [24v](docs/etapas/D.3.md#24v) aprovadas. D.3 concluída com
 
 ## Fase D.4 · Movimentação e preparação para o combate
 
-Planejada após D.3. A [ficha D.4](docs/etapas/D.4.md) separa ensaios, escolhas do autor e integração. Preservar os controles atuais até a escolha de uma alternativa.
+Em andamento em `fase-d.4`. [24w](docs/etapas/D.4.md#24w) medida e aguardando avaliação. 24x não iniciada. A [ficha D.4](docs/etapas/D.4.md) separa ensaios, escolhas do autor e integração. Preservar os controles atuais até a escolha de uma alternativa.
 
 | Etapa | Entrega |
 |---|---|

@@ -871,3 +871,7 @@ Windows x64, i7-12700H, 23,7 GiB, RTX 3060 Laptop, driver 621.47. Godot 4.6.1 .N
 A meta de média até 16,67 ms falhou no primeiro Baixo. No tick 1938, mesmo ponto do pico da 24rs, havia duas tarefas locais, envio local de 0,258 ms, nenhum envio visual, GPU reportada de 2,948 ms e pausa de GC zero. Causa indeterminada. O pico não reapareceu no processo isolado. Não há evidência suficiente para atribuir o evento ao perfil.
 
 Pico de RSS do processo dos quatro perfis de 690,3 MiB, abaixo de 1 GiB. Na medição separada de alcance, reduzir de Ultra para Baixo liberou 164 seções extras em 652 ms, com RSS imediato de 625 MiB antes e depois. A triagem otimizada não mede FPS livre, estabilidade sustentada de três voltas de 60 s ou desempenho em outras GPUs.
+
+## 24w · Referência de movimento
+
+Godot 4.6.1 .NET Debug Compatibility, 1152 × 768, limite de 60 FPS. [Tempos e cadências](etapas/D.4.md#24w) em tempo simulado, com 24 trechos planos e 24 ciclos de laboratório. A medição exclui o tempo de captura e não estima latência de entrada, FPS livre ou estabilidade gráfica. A pendência de desempenho da 24v permanece aberta.

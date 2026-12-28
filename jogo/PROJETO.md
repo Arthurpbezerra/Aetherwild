@@ -989,3 +989,9 @@ Executar a cena do F5 com os argumentos abaixo, uma linha por processo e na orde
 ```
 
 [Critérios e resultados](../docs/etapas/D.3.md#24v) e [medições](../docs/DESEMPENHO.md#24v).
+
+## 24w
+
+Para observar a referência, use F5 e percorra a rua central da Vila Cedro com W e depois W + Shift. Abra Laboratorio.tscn pelo F6, selecione a classe Paladino e compare mãos livres com espada e escudo em Perfil e Costas. Pause em 0%, 25% e 50%.
+
+Para reproduzir os testes, passe `-- --validar-24w` separadamente à cena principal e a Laboratorio.tscn. Use 1152 × 768. [Relatório e limites](../docs/etapas/D.4.md#24w).
