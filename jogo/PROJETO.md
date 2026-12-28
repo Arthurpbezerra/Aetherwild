@@ -989,3 +989,46 @@ Executar a cena do F5 com os argumentos abaixo, uma linha por processo e na orde
 ```
 
 [Critérios e resultados](../docs/etapas/D.3.md#24v) e [medições](../docs/DESEMPENHO.md#24v).
+
+## 24w
+
+Para observar a referência, use F5 e percorra a rua central da Vila Cedro com W e depois W + Shift. Abra Laboratorio.tscn pelo F6, selecione a classe Paladino e compare mãos livres com espada e escudo em Perfil e Costas. Pause em 0%, 25% e 50%.
+
+Para reproduzir os testes, passe `-- --validar-24w` separadamente à cena principal e a Laboratorio.tscn. Use 1152 × 768. [Relatório e limites](../docs/etapas/D.4.md#24w).
+
+## 24x · Comparação de passadas
+
+- F5 começa em A. Use T durante a exploração para alternar A (atual), B (moderada) e C (longa). Caminhe com W e corra com Shift. A escolha é temporária e não altera a partida.
+- F6 com Laboratorio.tscn começa em A à esquerda e B à direita. Selecione Caminhada ou Corrida, Perfil ou Costas, e use T ou o botão para alternar. Em B e C, a referência usa a mesma aparência e o mesmo equipamento. Ao voltar para A, o laboratório recupera a comparação anterior com mãos livres ou caminhada antiga.
+- Em reprodução, as fases avançam no mesmo intervalo de tempo. Os botões de porcentagem e a barra alinham as fases para comparar poses. Use Espaço para pausar e as setas para avançar ou retroceder. A velocidade do laboratório é a da reprodução. As métricas indicam o ritmo real a 1×.
+- Para repetir os testes em 1152 × 768, passe `-- --validar-24x` à cena principal e depois ao laboratório. [Resultados](../docs/etapas/D.4.md#24x).
+
+## 24x.1 · Corrida A e D
+
+Registro histórico da comparação, substituída pela 24y. No F5, use W e Shift em piso seco e T para alternar entre A (8 blocos/s) e D (11 blocos/s). A sessão começa em A. A caminhada permanece em 4 blocos/s. Nenhuma escolha é gravada.
+
+Abra Laboratorio.tscn com F6. Em Corrida, use Perfil e reprodução 1× para comparar A à esquerda e D à direita. Pause e examine a passagem e a suspensão. A câmera do laboratório é fixa, então a velocidade de deslocamento deve ser avaliada no F5. Em Caminhada as duas poses coincidem. T alterna entre a comparação e a vista original do laboratório.
+
+Para reproduzir, passe `-- --validar-24x.1` à cena principal e ao laboratório em processos separados, a 1152 × 768. [Critérios e medições](../docs/etapas/D.4.md#24x1).
+
+## 24y
+
+No F5, use WASD para a caminhada A e segure Shift para a corrida D. O seletor de passadas T foi retirado da exploração. Abra Laboratorio.tscn com F6 para ver o movimento e comparar mãos livres e equipamento. A escolha não depende da classe.
+
+Para reproduzir os [testes](../docs/etapas/D.4.md#24y), crie a pasta `res://testes/etapa-24y/` se ausente e passe separadamente à cena principal `-- --validar-locomocao --24y`, `-- --validar-camera --24y` e `-- --validar-nado --24y`. No laboratório use `-- --validar-24y`.
+
+## 24z
+
+[Controles e prioridades](../docs/etapas/D.4.md#24z). Para repetir a verificação com a exploração ativa no F5, use I → M → Esc, F3 → I → Esc e M → Espaço → M. O cursor deve voltar ao jogo ao fim de cada sequência. Esc libera o cursor. Abra `Laboratorio.tscn` com F6 e pressione Espaço, Espaço, → e ←. O botão deve indicar Continuar, Pausar, Continuar e Continuar.
+
+## 24z.1
+
+[Resultados da revisão](../docs/etapas/D.4.md#24z1). Para repetir sem substituir evidências, use uma cópia compilada e importada do projeto com pastas vazias em `testes/etapa-23` e `testes/etapa-24y`. Execute cada caso em processo separado a 1152 × 768 com `--max-fps 60`. Passe os argumentos da tabela depois de `--`.
+
+| Cena | Argumentos |
+|---|---|
+| Criacao.tscn | `--gravar-23` |
+| Terreno.tscn | `--carregar-23` |
+| Terreno.tscn | `--validar-locomocao --24y` |
+| Terreno.tscn | `--validar-camera --24y` |
+| Laboratorio.tscn | `--validar-24y` |

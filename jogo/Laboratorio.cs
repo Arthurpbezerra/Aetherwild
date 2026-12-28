@@ -14,7 +14,17 @@ public partial class Laboratorio : Node3D
     private readonly Label etapa=new(),estado=new();
     private Button pausa=null!;
     private Avatar anterior=null!,atual=null!;
-    private float fase;
+    private float fase,faseReferencia;
+    private VariantePassada variante=VariantePassada.Agil;
+    private bool ensaioAnterior;
+    private Button trocar=null!;
+    private bool Comparando=>ensaioAnterior && !Transicao && variante!=VariantePassada.Atual;
+    private void AlternarPassada()
+    {
+        if(Transicao || !ensaioAnterior)return;
+        variante=atual.Movimento.Alternativa(OS.GetCmdlineUserArgs().Contains("--validar-24x"));
+        Montar();
+    }
     private bool parado,sincronizando;
     private readonly float[] velocidades=[.1f,.25f,.5f,1,1.5f];
     private bool Corrida=>modo.Selected==1;
@@ -34,12 +44,12 @@ public partial class Laboratorio : Node3D
         }
         a.ExibirPassada(pose,agua);
     }
-    private float Frequencia=>modo.Selected==5?1f/3:Transicao?.25f:(Corrida?8f:4f)/(U*atual.Movimento.Comprimento);
+    private float Frequencia=>modo.Selected==5?1f/3:Transicao?.25f:(Corrida?atual.Movimento.VelocidadeCorrida:4f)/(U*atual.Movimento.Comprimento);
 
     // Reproduzir os mesmos comandos a 60 Hz, inclusive ao arrastar a barra para trás.
     private static Passada Sequencia(Avatar a,int quadro)
     {
-        var pose=new Passada{Original=a.CaminhadaAnterior,Proporcao=a.Movimento.Proporcao};
+        var pose=new Passada{Original=a.CaminhadaAnterior,Proporcao=a.Movimento.Proporcao,Variante=a.Movimento.Variante};
         float rampa=0;
         const float dt=1f/60;
         for(int i=0;i<=quadro;i++)
@@ -48,7 +58,7 @@ public partial class Laboratorio : Node3D
             bool shift=i>=75 && i<150;
             rampa=a.CaminhadaAnterior?Mathf.MoveToward(rampa,shift?1:0,6*dt):Passada.Rampa(rampa,shift,dt);
             float fator=a.CaminhadaAnterior?rampa:Passada.Suave(rampa);
-            pose.Avancar(andando?(4+4*fator)*dt:0,true,dt,0,fator);
+            pose.Avancar(andando?(4+((a.CaminhadaAnterior?8:pose.VelocidadeCorrida)-4)*fator)*dt:0,true,dt,0,fator);
         }
         return pose;
     }
@@ -58,9 +68,18 @@ public partial class Laboratorio : Node3D
         anterior?.Raiz.Free();
         atual?.Raiz.Free();
         var visual=Aparencia.Modelos[modelo.Selected].Visual;
-        anterior=new Avatar(visual:visual.Montar()){CaminhadaAnterior=classe.Selected==0 && modo.Selected<3};
+        anterior=new Avatar(visual:visual.Montar()){CaminhadaAnterior=!Comparando && classe.Selected==0 && modo.Selected<3};
         atual=new Avatar(visual:visual.Montar());
-        if(classe.Selected>0) Equipamento.Inicial((Classe)(classe.Selected-1)).Vestir(atual);
+        if(ensaioAnterior)anterior.Movimento.Variante=VariantePassada.Atual;
+        if(!Transicao)atual.Movimento.Variante=variante;
+        if(classe.Selected>0)
+        {
+            var kit=Equipamento.Inicial((Classe)(classe.Selected-1));
+            kit.Vestir(atual);
+            if(Comparando)kit.Vestir(anterior);
+        }
+        trocar.Visible=ensaioAnterior && !Transicao;
+        trocar.Text="T   ·   Alternar passada";
         referencia.Text=anterior.CaminhadaAnterior?"ANTERIOR":"MÃOS LIVRES";
         AddChild(anterior.Raiz);
         AddChild(atual.Raiz);
@@ -69,14 +88,22 @@ public partial class Laboratorio : Node3D
         Mostrar(fase);
     }
 
-    private void Mostrar(float ponto)
+    private void AvancarTempo(float segundos)
+    {
+        if(Comparando)
+            faseReferencia=Mathf.PosMod(faseReferencia+segundos*(Corrida?8:4)/(U*anterior.Movimento.Comprimento),1);
+        Mostrar(fase+segundos*Frequencia,true);
+    }
+
+    private void Mostrar(float ponto,bool continuo=false)
     {
         fase=Mathf.PosMod(ponto,1);
+        if(!continuo)faseReferencia=fase;
         foreach(var a in new[]{anterior,atual})
         {
             if(modo.Selected>=3) Especial(a,modo.Selected,(int)(fase*(modo.Selected==5?180:240)+.0001f));
             else if(Transicao) a.ExibirPassada(Sequencia(a,(int)(fase*240+.0001f)));
-            else a.Amostrar(fase,Corrida);
+            else a.Amostrar(Comparando && a==anterior?faseReferencia:fase,Corrida);
             float salto=modo.Selected==3?Math.Clamp((fase*240-65)/45,0,1):0;
             var pos=(a==atual?Vector3.Right:Vector3.Left)*19*U;
             pos.Y=4*U*Mathf.Sin(Mathf.Pi*salto);
@@ -96,14 +123,27 @@ public partial class Laboratorio : Node3D
         string pose=Transicao?((int)(fase*240) switch {
             <30=>"Repouso", <75=>"Caminhada", <90=>"Acelerando", <150=>"Corrida",
             <165=>"Desacelerando", <210=>"Caminhada", _=>"Parada"
-        }):Corrida?(fase%.5f>=.36f?"Suspensão":"Apoio"):((int)(fase*4)) switch {
+        }):Corrida?(fase%.5f>=atual.Movimento.Apoio?"Suspensão":"Apoio"):((int)(fase*4)) switch {
             0=>"Apoio direito",1=>"Passagem esquerda",2=>"Apoio esquerdo",_=>"Passagem direita"};
         int quadro=(int)(fase*240+.0001f);
         if(modo.Selected==3) pose=quadro switch {<30=>"Repouso",<65=>"Impulso",<88=>"Subida",<110=>"Queda",<180=>"Pouso e caminhada",_=>"Repouso"};
         if(modo.Selected==4) pose=quadro switch {<36=>"Margem",<51=>"Recolhendo",<105=>"Natação",<135=>"Mergulho",<180=>"Natação",<195=>"Retomando",_=>"Margem"};
         if(modo.Selected==5) pose="Respiração";
+        if(Comparando)
+        {
+            string Medida(Avatar a)
+            {
+                float ciclo=U*a.Movimento.Comprimento;
+                float v=Corrida?a.Movimento.VelocidadeCorrida:4;
+                return $"{a.Movimento.Nome}   ·   {v} bl/s   ·   {2*v/ciclo:F2} passos/s";
+            }
+            referencia.Text=Medida(anterior);
+            estado.Text=Medida(atual);
+            etapa.Text=$"A   {faseReferencia:P0}      /      {atual.Movimento.Nome}   {fase:P0}    ·    {pose}    ·    {(Corrida && atual.Movimento.Agil?"8 vs 11 blocos/s":Corrida?"8 blocos/s":"4 blocos/s")}";
+            return;
+        }
         etapa.Text=$"{pose}    ·    {fase*100:0.0}%";
-        estado.Text=modo.Text.ToUpperInvariant()+"   /   "+(classe.Selected>0?classe.Text:"ATUAL");
+        estado.Text=modo.Text.ToUpperInvariant()+"   /   "+(classe.Selected>0?classe.Text:"ATUAL")+(!Transicao?(Corrida?$"   ·   {atual.Movimento.VelocidadeCorrida} bl/s":"   ·   4 bl/s"):"");
     }
 
     private void Pausar(bool valor)
@@ -115,12 +155,12 @@ public partial class Laboratorio : Node3D
     private void Quadro(int sentido)
     {
         Pausar(true);
-        Mostrar(fase+sentido*Frequencia/60);
+        AvancarTempo(sentido/60f);
     }
 
     public override void _Process(double delta)
     {
-        if(!parado) Mostrar(fase+(float)delta*velocidades[ritmo.Selected]*Frequencia);
+        if(!parado) AvancarTempo((float)delta*velocidades[ritmo.Selected]);
     }
 
     public override void _UnhandledKeyInput(InputEvent e)
@@ -128,6 +168,7 @@ public partial class Laboratorio : Node3D
         if(e is not InputEventKey {Pressed:true} k) return;
         switch(k.Keycode)
         {
+            case Key.T when !k.Echo: AlternarPassada(); break;
             case Key.Space when !k.Echo: Pausar(!parado); break;
             case Key.Left: Quadro(-1); break;
             case Key.Right: Quadro(1); break;
@@ -215,6 +256,7 @@ public partial class Laboratorio : Node3D
         Item(new ColorRect{Color=new("30485D")},575,139,2,437);
         Item(new ColorRect{Color=new("647C8B")},72,576,1008,2);
         Legenda(etapa,"",0,591,1152,17,"FFCF83");
+        trocar=Botao("T   ·   Alternar passada",466,165,220,AlternarPassada);
         Item(tempo,100,622,952,26);
         tempo.ValueChanged+=v=>{if(!sincronizando){Pausar(true);Mostrar((float)v/1000);}};
         Botao("←  Quadro",110,670,148,()=>Quadro(-1));
@@ -228,9 +270,14 @@ public partial class Laboratorio : Node3D
         Legenda(new(),"Espaço para pausar   ·   Setas para avançar ou voltar um quadro   ·   Arraste a barra para examinar a passada",0,724,1152,15,"AEC1D1");
         GetViewport().SizeChanged+=Ajustar;
         Ajustar();
+
+        ensaioAnterior=OS.GetCmdlineUserArgs().Any(s=>s is "--validar-24w" or "--validar-24x" or "--validar-24x.1");
+        if(ensaioAnterior)variante=VariantePassada.Atual;
         if(OS.GetCmdlineUserArgs().Contains("--validar-18b3")) classe.Select(0);
         Montar();
-        if(OS.GetCmdlineUserArgs().Contains("--validar-18c2")) ValidarPorte();
+        if(OS.GetCmdlineUserArgs().Any(s=>s is "--validar-24w" or "--validar-24x" or "--validar-24x.1"))MedirPassada();
+        if(OS.GetCmdlineUserArgs().Any(s=>s is "--validar-18c2" or "--validar-24y")) ValidarPorte();
+
         if(OS.GetCmdlineUserArgs().Contains("--validar-18b3")) Validar();
     }
 }

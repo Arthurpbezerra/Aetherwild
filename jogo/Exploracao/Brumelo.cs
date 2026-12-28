@@ -97,7 +97,7 @@ internal sealed class Brumelo
         bool andar=d>1.85f;
         var anterior=Posicao;
         var rumo=andar?new Vector2(Frente.X,Frente.Y):Vector2.Zero;
-        seguidor!.Avancar(rumo,false,dt,Math.Clamp((d-1.7f)*3,1.6f,8));
+        seguidor!.Avancar(rumo,false,dt,Math.Clamp((d-1.7f)*3,1.6f,Corpo.Corrida+1));
         Posicao=seguidor.Posicao;
         float passo=Vector3.Distance(anterior,Posicao);
         Percurso+=passo;

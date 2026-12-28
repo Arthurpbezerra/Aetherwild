@@ -1,0 +1,35 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Sol B · sombras 24 blocos
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=14,15 ms
+Água distante 18012 faces
+LOD árvores=952 grupos=103 peças=48806
+Horizonte 296085 faces, carga=513,26 ms
+seed=42 sections=44 faces=64329 mapa=246.265 fill=28.654 vegetacao=55.049 mesh=261.175 upload=62.106 ms
+Pista (397, 715) direção=<0. -1> 60 Hz, trecho estabilizado de 8 blocos
+Aventureiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Aventureiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Patrulheiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.091 ciclo=1.5709 arranque=1 pose=11 repouso=11
+Patrulheiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.146 ciclo=2.2385 arranque=15 pose=11 repouso=11
+Ladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Ladino kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Mago kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.287 ciclo=1.5127 arranque=1 pose=11 repouso=11
+Mago kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.421 ciclo=2.1556 arranque=15 pose=11 repouso=11
+Guerreiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=6.248 ciclo=1.2800 arranque=1 pose=11 repouso=11
+Guerreiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.770 ciclo=1.8240 arranque=15 pose=11 repouso=11
+Paladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.977 ciclo=1.3382 arranque=1 pose=11 repouso=11
+Paladino kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.388 ciclo=1.9069 arranque=15 pose=11 repouso=11
+Aventureiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Aventureiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Patrulheiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.091 ciclo=1.5709 arranque=1 pose=11 repouso=11
+Patrulheiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.146 ciclo=2.2385 arranque=15 pose=11 repouso=11
+Ladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Ladino kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Mago kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.287 ciclo=1.5127 arranque=1 pose=11 repouso=11
+Mago kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.421 ciclo=2.1556 arranque=15 pose=11 repouso=11
+Guerreiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=6.248 ciclo=1.2800 arranque=1 pose=11 repouso=11
+Guerreiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.770 ciclo=1.8240 arranque=15 pose=11 repouso=11
+Paladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.977 ciclo=1.3382 arranque=1 pose=11 repouso=11
+Paladino kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.388 ciclo=1.9069 arranque=15 pose=11 repouso=11
+PASS 24 percursos planos e parada sem deslocamento

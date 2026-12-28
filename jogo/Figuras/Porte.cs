@@ -17,7 +17,7 @@ internal sealed class Porte(ItemInicial tipo,Marker3D mao,Node3D suporte,bool es
         a.PosarPunho(esquerda,agua==1?null:agua==0?pegada:pegada.InterpolateWith(livre,Passada.Suave(agua)));
     }
 
-    internal void Animar(ref Basis giro,ref Vector3 trajeto,float respirar,float andar,float correr,float passo,float agua)
+    internal void Animar(ref Basis giro,ref Vector3 trajeto,float respirar,float andar,float correr,float passo,float agua,VariantePassada variante)
     {
         // Amortecer o arco do braço sem apagar o gesto de impulsão e pouso da passada.
         float peso=tipo switch {
@@ -29,6 +29,29 @@ internal sealed class Porte(ItemInicial tipo,Marker3D mao,Node3D suporte,bool es
         alvo.Z=(alvo.Z+2.05f*andar+1.48f*correr)*peso;
         alvo.Y=alvo.Y*.55f+.22f*andar+.55f*correr;
         alvo.X+=(esquerda?1:-1)*(.32f*andar+.65f*correr);
+        // D mantém a postura de caminhada da referência A.
+        float guarda=variante==VariantePassada.Agil?0:andar;
+        // Ensaio B/C: abrir a guarda no ponto em que o punho se aproxima da manga.
+        if(tipo==ItemInicial.Escudo && variante!=VariantePassada.Atual)
+        {
+            float abertura=(.5f-.5f*passo);
+            alvo.Y-=abertura*(1.05f*guarda+2.15f*correr);
+        }
+        if(tipo==ItemInicial.Espada && variante!=VariantePassada.Atual)
+            alvo.Y-=(.65f-.35f*passo)*(.65f*guarda+1.3f*correr);
+        // A inclinação de 25° aproxima a manga da guarda. Compensar
+        // conforme a empunhadura, sem deslocar o cabo em relação à mão.
+        if(variante==VariantePassada.Agil)
+        {
+            float baixar=tipo switch {
+                ItemInicial.Adaga=>1.65f,
+                ItemInicial.Arco=>1.4f,
+                ItemInicial.Cajado=>1.8f,
+                ItemInicial.Escudo or ItemInicial.Espada=>.95f,
+                _=>1.35f
+            };
+            alvo+=new Vector3(esquerda?.45f:-.45f,-baixar,-.3f)*correr;
+        }
         // Elevar a ponta ao acelerar. O cajado e o escudo ficam mais verticais.
         float levantar=tipo is ItemInicial.Adaga or ItemInicial.Machado or ItemInicial.Espada
             ? .13f*andar+.31f*correr : 0;

@@ -1,0 +1,160 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+opcao=Atual kit=0 modelo=Aventureiro passos/s=5,500
+Aventureiro corrida=False ciclo=16,00 altura=1,45 suspenso=0 folga=1,8183 erroApoio=0,000002
+opcao=Atual kit=0 modelo=Patrulheiro passos/s=5,093
+Patrulheiro corrida=False ciclo=17,28 altura=1,57 suspenso=0 folga=1,8183 erroApoio=0,000002
+opcao=Atual kit=0 modelo=Ladino passos/s=5,500
+Ladino corrida=False ciclo=16,00 altura=1,45 suspenso=0 folga=1,8183 erroApoio=0,000002
+opcao=Atual kit=0 modelo=Mago passos/s=5,288
+Mago corrida=False ciclo=16,64 altura=1,51 suspenso=0 folga=1,8218 erroApoio=0,000001
+opcao=Atual kit=0 modelo=Guerreiro passos/s=6,250
+Guerreiro corrida=False ciclo=14,08 altura=1,28 suspenso=0 folga=1,8213 erroApoio=0,000002
+opcao=Atual kit=0 modelo=Paladino passos/s=5,978
+Paladino corrida=False ciclo=14,72 altura=1,33 suspenso=0 folga=1,8183 erroApoio=0,000002
+opcao=Atual kit=0 modelo=Aventureiro passos/s=7,719
+Aventureiro corrida=True ciclo=22,80 altura=2,83 suspenso=66 folga=1,1660 erroApoio=0,000001
+opcao=Atual kit=0 modelo=Patrulheiro passos/s=7,147
+Patrulheiro corrida=True ciclo=24,62 altura=3,06 suspenso=66 folga=1,1660 erroApoio=0,000002
+opcao=Atual kit=0 modelo=Ladino passos/s=7,719
+Ladino corrida=True ciclo=22,80 altura=2,83 suspenso=66 folga=1,1660 erroApoio=0,000001
+opcao=Atual kit=0 modelo=Mago passos/s=7,422
+Mago corrida=True ciclo=23,71 altura=2,94 suspenso=66 folga=1,1660 erroApoio=0,000002
+opcao=Atual kit=0 modelo=Guerreiro passos/s=8,772
+Guerreiro corrida=True ciclo=20,06 altura=2,49 suspenso=66 folga=1,0068 erroApoio=0,000002
+opcao=Atual kit=0 modelo=Paladino passos/s=8,391
+Paladino corrida=True ciclo=20,98 altura=2,60 suspenso=66 folga=1,0009 erroApoio=0,000002
+opcao=Atual kit=6 modelo=Aventureiro passos/s=5,500
+Aventureiro corrida=False ciclo=16,00 altura=1,45 suspenso=0 folga=-0,3044 erroApoio=0,000002
+ALERTA manga/punho Aventureiro esquerda=True fase=0,5000
+opcao=Atual kit=6 modelo=Patrulheiro passos/s=5,093
+Patrulheiro corrida=False ciclo=17,28 altura=1,57 suspenso=0 folga=-0,3044 erroApoio=0,000002
+ALERTA manga/punho Patrulheiro esquerda=True fase=0,5000
+opcao=Atual kit=6 modelo=Ladino passos/s=5,500
+Ladino corrida=False ciclo=16,00 altura=1,45 suspenso=0 folga=-0,3044 erroApoio=0,000002
+ALERTA manga/punho Ladino esquerda=True fase=0,5000
+opcao=Atual kit=6 modelo=Mago passos/s=5,288
+Mago corrida=False ciclo=16,64 altura=1,51 suspenso=0 folga=-0,3615 erroApoio=0,000001
+ALERTA manga/punho Mago esquerda=True fase=0,5000
+opcao=Atual kit=6 modelo=Guerreiro passos/s=6,250
+Guerreiro corrida=False ciclo=14,08 altura=1,28 suspenso=0 folga=-0,5081 erroApoio=0,000002
+ALERTA manga/punho Guerreiro esquerda=True fase=0,5000
+opcao=Atual kit=6 modelo=Paladino passos/s=5,978
+Paladino corrida=False ciclo=14,72 altura=1,33 suspenso=0 folga=-0,5314 erroApoio=0,000002
+ALERTA manga/punho Paladino esquerda=True fase=0,5000
+opcao=Atual kit=6 modelo=Aventureiro passos/s=7,719
+Aventureiro corrida=True ciclo=22,80 altura=2,83 suspenso=66 folga=-1,1839 erroApoio=0,000001
+ALERTA manga/punho Aventureiro esquerda=True fase=0,5000
+opcao=Atual kit=6 modelo=Patrulheiro passos/s=7,147
+Patrulheiro corrida=True ciclo=24,62 altura=3,06 suspenso=66 folga=-1,1839 erroApoio=0,000002
+ALERTA manga/punho Patrulheiro esquerda=True fase=0,5000
+opcao=Atual kit=6 modelo=Ladino passos/s=7,719
+Ladino corrida=True ciclo=22,80 altura=2,83 suspenso=66 folga=-1,1839 erroApoio=0,000001
+ALERTA manga/punho Ladino esquerda=True fase=0,5000
+opcao=Atual kit=6 modelo=Mago passos/s=7,422
+Mago corrida=True ciclo=23,71 altura=2,94 suspenso=66 folga=-1,1278 erroApoio=0,000002
+ALERTA manga/punho Mago esquerda=True fase=0,5000
+opcao=Atual kit=6 modelo=Guerreiro passos/s=8,772
+Guerreiro corrida=True ciclo=20,06 altura=2,49 suspenso=66 folga=-1,1278 erroApoio=0,000002
+ALERTA manga/punho Guerreiro esquerda=True fase=0,5000
+opcao=Atual kit=6 modelo=Paladino passos/s=8,391
+Paladino corrida=True ciclo=20,98 altura=2,60 suspenso=66 folga=-1,1839 erroApoio=0,000002
+ALERTA manga/punho Paladino esquerda=True fase=0,5000
+opcao=Moderada kit=0 modelo=Aventureiro passos/s=5,000
+Aventureiro corrida=False ciclo=17,60 altura=1,45 suspenso=0 folga=1,8183 erroApoio=0,000002
+opcao=Moderada kit=0 modelo=Patrulheiro passos/s=4,630
+Patrulheiro corrida=False ciclo=19,01 altura=1,57 suspenso=0 folga=1,8183 erroApoio=0,000001
+opcao=Moderada kit=0 modelo=Ladino passos/s=5,000
+Ladino corrida=False ciclo=17,60 altura=1,45 suspenso=0 folga=1,8183 erroApoio=0,000002
+opcao=Moderada kit=0 modelo=Mago passos/s=4,808
+Mago corrida=False ciclo=18,30 altura=1,51 suspenso=0 folga=1,8218 erroApoio=0,000002
+opcao=Moderada kit=0 modelo=Guerreiro passos/s=5,682
+Guerreiro corrida=False ciclo=15,49 altura=1,28 suspenso=0 folga=1,8213 erroApoio=0,000002
+opcao=Moderada kit=0 modelo=Paladino passos/s=5,435
+Paladino corrida=False ciclo=16,19 altura=1,33 suspenso=0 folga=1,8183 erroApoio=0,000002
+opcao=Moderada kit=0 modelo=Aventureiro passos/s=6,892
+Aventureiro corrida=True ciclo=25,54 altura=2,83 suspenso=66 folga=1,1660 erroApoio=0,000002
+opcao=Moderada kit=0 modelo=Patrulheiro passos/s=6,382
+Patrulheiro corrida=True ciclo=27,58 altura=3,06 suspenso=66 folga=1,1660 erroApoio=0,000002
+opcao=Moderada kit=0 modelo=Ladino passos/s=6,892
+Ladino corrida=True ciclo=25,54 altura=2,83 suspenso=66 folga=1,1660 erroApoio=0,000002
+opcao=Moderada kit=0 modelo=Mago passos/s=6,627
+Mago corrida=True ciclo=26,56 altura=2,94 suspenso=66 folga=1,1660 erroApoio=0,000002
+opcao=Moderada kit=0 modelo=Guerreiro passos/s=7,832
+Guerreiro corrida=True ciclo=22,47 altura=2,49 suspenso=66 folga=1,0068 erroApoio=0,000001
+opcao=Moderada kit=0 modelo=Paladino passos/s=7,492
+Paladino corrida=True ciclo=23,49 altura=2,60 suspenso=66 folga=1,0009 erroApoio=0,000002
+opcao=Moderada kit=6 modelo=Aventureiro passos/s=5,000
+Aventureiro corrida=False ciclo=17,60 altura=1,45 suspenso=0 folga=0,3436 erroApoio=0,000002
+opcao=Moderada kit=6 modelo=Patrulheiro passos/s=4,630
+Patrulheiro corrida=False ciclo=19,01 altura=1,57 suspenso=0 folga=0,3436 erroApoio=0,000001
+opcao=Moderada kit=6 modelo=Ladino passos/s=5,000
+Ladino corrida=False ciclo=17,60 altura=1,45 suspenso=0 folga=0,3436 erroApoio=0,000002
+opcao=Moderada kit=6 modelo=Mago passos/s=4,808
+Mago corrida=False ciclo=18,30 altura=1,51 suspenso=0 folga=0,3669 erroApoio=0,000002
+opcao=Moderada kit=6 modelo=Guerreiro passos/s=5,682
+Guerreiro corrida=False ciclo=15,49 altura=1,28 suspenso=0 folga=0,3669 erroApoio=0,000002
+opcao=Moderada kit=6 modelo=Paladino passos/s=5,435
+Paladino corrida=False ciclo=16,19 altura=1,33 suspenso=0 folga=0,3436 erroApoio=0,000002
+opcao=Moderada kit=6 modelo=Aventureiro passos/s=6,892
+Aventureiro corrida=True ciclo=25,54 altura=2,83 suspenso=66 folga=0,1681 erroApoio=0,000002
+opcao=Moderada kit=6 modelo=Patrulheiro passos/s=6,382
+Patrulheiro corrida=True ciclo=27,58 altura=3,06 suspenso=66 folga=0,1681 erroApoio=0,000002
+opcao=Moderada kit=6 modelo=Ladino passos/s=6,892
+Ladino corrida=True ciclo=25,54 altura=2,83 suspenso=66 folga=0,1681 erroApoio=0,000002
+opcao=Moderada kit=6 modelo=Mago passos/s=6,627
+Mago corrida=True ciclo=26,56 altura=2,94 suspenso=66 folga=0,2242 erroApoio=0,000002
+opcao=Moderada kit=6 modelo=Guerreiro passos/s=7,832
+Guerreiro corrida=True ciclo=22,47 altura=2,49 suspenso=66 folga=0,2242 erroApoio=0,000001
+opcao=Moderada kit=6 modelo=Paladino passos/s=7,492
+Paladino corrida=True ciclo=23,49 altura=2,60 suspenso=66 folga=0,1681 erroApoio=0,000002
+opcao=Longa kit=0 modelo=Aventureiro passos/s=4,661
+Aventureiro corrida=False ciclo=18,88 altura=1,45 suspenso=0 folga=1,8183 erroApoio=0,000001
+opcao=Longa kit=0 modelo=Patrulheiro passos/s=4,316
+Patrulheiro corrida=False ciclo=20,39 altura=1,57 suspenso=0 folga=1,8183 erroApoio=0,000002
+opcao=Longa kit=0 modelo=Ladino passos/s=4,661
+Ladino corrida=False ciclo=18,88 altura=1,45 suspenso=0 folga=1,8183 erroApoio=0,000001
+opcao=Longa kit=0 modelo=Mago passos/s=4,482
+Mago corrida=False ciclo=19,64 altura=1,51 suspenso=0 folga=1,8218 erroApoio=0,000002
+opcao=Longa kit=0 modelo=Guerreiro passos/s=5,297
+Guerreiro corrida=False ciclo=16,61 altura=1,28 suspenso=0 folga=1,8213 erroApoio=0,000002
+opcao=Longa kit=0 modelo=Paladino passos/s=5,066
+Paladino corrida=False ciclo=17,37 altura=1,33 suspenso=0 folga=1,8183 erroApoio=0,000002
+opcao=Longa kit=0 modelo=Aventureiro passos/s=6,327
+Aventureiro corrida=True ciclo=27,82 altura=2,83 suspenso=66 folga=1,1660 erroApoio=0,000002
+opcao=Longa kit=0 modelo=Patrulheiro passos/s=5,859
+Patrulheiro corrida=True ciclo=30,04 altura=3,06 suspenso=66 folga=1,1660 erroApoio=0,000002
+opcao=Longa kit=0 modelo=Ladino passos/s=6,327
+Ladino corrida=True ciclo=27,82 altura=2,83 suspenso=66 folga=1,1660 erroApoio=0,000002
+opcao=Longa kit=0 modelo=Mago passos/s=6,084
+Mago corrida=True ciclo=28,93 altura=2,94 suspenso=66 folga=1,1660 erroApoio=0,000002
+opcao=Longa kit=0 modelo=Guerreiro passos/s=7,190
+Guerreiro corrida=True ciclo=24,48 altura=2,49 suspenso=66 folga=1,0068 erroApoio=0,000002
+opcao=Longa kit=0 modelo=Paladino passos/s=6,877
+Paladino corrida=True ciclo=25,59 altura=2,60 suspenso=66 folga=1,0009 erroApoio=0,000002
+opcao=Longa kit=6 modelo=Aventureiro passos/s=4,661
+Aventureiro corrida=False ciclo=18,88 altura=1,45 suspenso=0 folga=0,3436 erroApoio=0,000001
+opcao=Longa kit=6 modelo=Patrulheiro passos/s=4,316
+Patrulheiro corrida=False ciclo=20,39 altura=1,57 suspenso=0 folga=0,3436 erroApoio=0,000002
+opcao=Longa kit=6 modelo=Ladino passos/s=4,661
+Ladino corrida=False ciclo=18,88 altura=1,45 suspenso=0 folga=0,3436 erroApoio=0,000001
+opcao=Longa kit=6 modelo=Mago passos/s=4,482
+Mago corrida=False ciclo=19,64 altura=1,51 suspenso=0 folga=0,3669 erroApoio=0,000002
+opcao=Longa kit=6 modelo=Guerreiro passos/s=5,297
+Guerreiro corrida=False ciclo=16,61 altura=1,28 suspenso=0 folga=0,3669 erroApoio=0,000002
+opcao=Longa kit=6 modelo=Paladino passos/s=5,066
+Paladino corrida=False ciclo=17,37 altura=1,33 suspenso=0 folga=0,3436 erroApoio=0,000002
+opcao=Longa kit=6 modelo=Aventureiro passos/s=6,327
+Aventureiro corrida=True ciclo=27,82 altura=2,83 suspenso=66 folga=0,1681 erroApoio=0,000002
+opcao=Longa kit=6 modelo=Patrulheiro passos/s=5,859
+Patrulheiro corrida=True ciclo=30,04 altura=3,06 suspenso=66 folga=0,1681 erroApoio=0,000002
+opcao=Longa kit=6 modelo=Ladino passos/s=6,327
+Ladino corrida=True ciclo=27,82 altura=2,83 suspenso=66 folga=0,1681 erroApoio=0,000002
+opcao=Longa kit=6 modelo=Mago passos/s=6,084
+Mago corrida=True ciclo=28,93 altura=2,94 suspenso=66 folga=0,2242 erroApoio=0,000002
+opcao=Longa kit=6 modelo=Guerreiro passos/s=7,190
+Guerreiro corrida=True ciclo=24,48 altura=2,49 suspenso=66 folga=0,2242 erroApoio=0,000002
+opcao=Longa kit=6 modelo=Paladino passos/s=6,877
+Paladino corrida=True ciclo=25,59 altura=2,60 suspenso=66 folga=0,1681 erroApoio=0,000002
+PASS apoio em 72 ciclos de 240 amostras. Alertas B/C=0

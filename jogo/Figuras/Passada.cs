@@ -3,6 +3,8 @@ using System.Numerics;
 
 namespace Cubetuzas.Figuras;
 
+internal enum VariantePassada { Atual, Moderada, Longa, Agil }
+
 // Deslocamento em voxels de figura. Y é a elevação e Z aponta para a frente do modelo.
 public sealed class Passada
 {
@@ -11,8 +13,29 @@ public sealed class Passada
     public float Corrida { get; private set; }
     internal float Proporcao {get;init;}=1;
     internal bool Original {get;set;}
-    internal float Apoio=>.5f-.14f*Corrida;
-    public float Comprimento=>(Original?1:Proporcao)*(Ciclo+((Original?CicloAntigo:CicloCorrida)-Ciclo)*Corrida);
+    internal bool Agil=>Variante==VariantePassada.Agil;
+    internal float VelocidadeCorrida=>Agil?Exploracao.Corpo.Corrida:8f;
+    internal float Apoio=>.5f-(Agil?.26f:.14f)*Corrida;
+    internal VariantePassada Alternativa(bool historico)=>historico
+        ?(VariantePassada)(((int)Variante+1)%3)
+        :Agil?VariantePassada.Atual:VariantePassada.Agil;
+    internal VariantePassada Variante {get;set;}=VariantePassada.Agil;
+    internal string Nome=>Variante switch {
+        VariantePassada.Agil=>"D · Ágil", VariantePassada.Moderada=>"B · Moderada", VariantePassada.Longa=>"C · Longa", _=>"A · Atual"};
+    internal float Extensao(bool correr)=>Variante switch {
+        VariantePassada.Moderada=>correr?1.12f:1.10f,
+        VariantePassada.Longa=>correr?1.22f:1.18f,
+        VariantePassada.Agil when correr=>VelocidadeCorrida/8f,
+        _=>1f};
+    public float Comprimento
+    {
+        get
+        {
+            if(Original)return Ciclo+(CicloAntigo-Ciclo)*Corrida;
+            float andar=Ciclo*Extensao(false);
+            return Proporcao*(andar+(CicloCorrida*Extensao(true)-andar)*Corrida);
+        }
+    }
     internal static float Suave(float x)=>x*x*(3-2*x);
     internal static float Rampa(float atual,bool acelerar,float dt)=>
         Math.Clamp(atual+(acelerar?1:-1)*dt/.25f,0,1);
@@ -72,6 +95,12 @@ public sealed class Passada
     {
         float t=(Fase+(esquerda?.5f:0))%1;
 
+        // Conservar o giro da bota dentro do apoio mais curto de D.
+        if(Agil && Corrida>0)
+        {
+            float antigo=.5f-.14f*Corrida;
+            t=t<Apoio?t*antigo/Apoio:antigo+(t-Apoio)*(1-antigo)/(1-Apoio);
+        }
         // Calcanhar, planta, ponta e retorno com o joelho à frente.
         float graus=t switch {
             <.12f=>-13*(1-Suave(t/.12f)),
@@ -99,6 +128,9 @@ public sealed class Passada
         if(t<apoio) return new Vector3(0,0,Comprimento*(apoio*.5f-t)*Peso);
         float u=(t-apoio)/(1-apoio);
         float curva=u*u*(3-2*u);
+        // Antecipar a recuperação, sem mudar valor ou derivada nas duas
+        // extremidades. A raiz percorre mais distância durante a suspensão.
+        if(Agil)curva+=4f*Corrida*u*u*(1-u)*(1-u)*(1-2*u);
         float arco=MathF.Sin(MathF.PI*u);
         float altura=Original?1.45f+.9f*Corrida:(1.45f+1.38f*Corrida)*Proporcao;
         return new Vector3(0,altura*arco*arco,Comprimento*(apoio*.5f-t+curva))*Peso;

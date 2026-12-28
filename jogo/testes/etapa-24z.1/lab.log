@@ -1,0 +1,58 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Aventureiro corrida=False ciclo=16,00 altura=1,45 suspenso=0 folga=1,8183 erroApoio=0,000002
+Aventureiro corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,7650 erroApoio=0,000002
+Patrulheiro corrida=False ciclo=17,28 altura=1,57 suspenso=0 folga=1,8183 erroApoio=0,000002
+Patrulheiro corrida=True ciclo=33,86 altura=3,06 suspenso=124 folga=0,7650 erroApoio=0,000002
+Ladino corrida=False ciclo=16,00 altura=1,45 suspenso=0 folga=1,8183 erroApoio=0,000002
+Ladino corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,7650 erroApoio=0,000002
+Mago corrida=False ciclo=16,64 altura=1,51 suspenso=0 folga=1,8218 erroApoio=0,000001
+Mago corrida=True ciclo=32,60 altura=2,94 suspenso=124 folga=0,7694 erroApoio=0,000002
+Guerreiro corrida=False ciclo=14,08 altura=1,28 suspenso=0 folga=1,8213 erroApoio=0,000002
+Guerreiro corrida=True ciclo=27,59 altura=2,49 suspenso=124 folga=0,4984 erroApoio=0,000002
+Paladino corrida=False ciclo=14,72 altura=1,33 suspenso=0 folga=1,8183 erroApoio=0,000002
+Paladino corrida=True ciclo=28,84 altura=2,60 suspenso=124 folga=0,4894 erroApoio=0,000002
+Aventureiro corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,7650 erroApoio=0,000002
+Patrulheiro corrida=True ciclo=33,86 altura=3,06 suspenso=124 folga=0,7650 erroApoio=0,000002
+Ladino corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,7650 erroApoio=0,000002
+Mago corrida=True ciclo=32,60 altura=2,94 suspenso=124 folga=0,7694 erroApoio=0,000002
+Guerreiro corrida=True ciclo=27,59 altura=2,49 suspenso=124 folga=0,4984 erroApoio=0,000002
+Paladino corrida=True ciclo=28,84 altura=2,60 suspenso=124 folga=0,4894 erroApoio=0,000002
+Aventureiro corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,7650 erroApoio=0,000002
+Patrulheiro corrida=True ciclo=33,86 altura=3,06 suspenso=124 folga=0,7650 erroApoio=0,000002
+Ladino corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,7650 erroApoio=0,000002
+Mago corrida=True ciclo=32,60 altura=2,94 suspenso=124 folga=0,7694 erroApoio=0,000002
+Guerreiro corrida=True ciclo=27,59 altura=2,49 suspenso=124 folga=0,1213 erroApoio=0,000002
+Paladino corrida=True ciclo=28,84 altura=2,60 suspenso=124 folga=0,2088 erroApoio=0,000002
+Aventureiro corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,6536 erroApoio=0,000002
+Patrulheiro corrida=True ciclo=33,86 altura=3,06 suspenso=124 folga=0,6536 erroApoio=0,000002
+Ladino corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,6536 erroApoio=0,000002
+Mago corrida=True ciclo=32,60 altura=2,94 suspenso=124 folga=0,6553 erroApoio=0,000002
+Guerreiro corrida=True ciclo=27,59 altura=2,49 suspenso=124 folga=0,6553 erroApoio=0,000002
+Paladino corrida=True ciclo=28,84 altura=2,60 suspenso=124 folga=0,6536 erroApoio=0,000002
+Aventureiro corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,3418 erroApoio=0,000002
+Patrulheiro corrida=True ciclo=33,86 altura=3,06 suspenso=124 folga=0,3418 erroApoio=0,000002
+Ladino corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,3418 erroApoio=0,000002
+Mago corrida=True ciclo=32,60 altura=2,94 suspenso=124 folga=0,3239 erroApoio=0,000002
+Guerreiro corrida=True ciclo=27,59 altura=2,49 suspenso=124 folga=0,1642 erroApoio=0,000002
+Paladino corrida=True ciclo=28,84 altura=2,60 suspenso=124 folga=0,1082 erroApoio=0,000002
+Aventureiro corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,7650 erroApoio=0,000002
+Patrulheiro corrida=True ciclo=33,86 altura=3,06 suspenso=124 folga=0,7650 erroApoio=0,000002
+Ladino corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,7650 erroApoio=0,000002
+Mago corrida=True ciclo=32,60 altura=2,94 suspenso=124 folga=0,7694 erroApoio=0,000002
+Guerreiro corrida=True ciclo=27,59 altura=2,49 suspenso=124 folga=0,4984 erroApoio=0,000002
+Paladino corrida=True ciclo=28,84 altura=2,60 suspenso=124 folga=0,4894 erroApoio=0,000002
+Aventureiro corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,6623 erroApoio=0,000002
+Patrulheiro corrida=True ciclo=33,86 altura=3,06 suspenso=124 folga=0,6623 erroApoio=0,000002
+Ladino corrida=True ciclo=31,35 altura=2,83 suspenso=124 folga=0,6623 erroApoio=0,000002
+Mago corrida=True ciclo=32,60 altura=2,94 suspenso=124 folga=0,6590 erroApoio=0,000002
+Guerreiro corrida=True ciclo=27,59 altura=2,49 suspenso=124 folga=0,5222 erroApoio=0,000002
+Paladino corrida=True ciclo=28,84 altura=2,60 suspenso=124 folga=0,4661 erroApoio=0,000002
+PASS 36 combinações de aparência e classe na corrida
+PASS Aventureiro terra, salto, água, ida e volta
+PASS Patrulheiro terra, salto, água, ida e volta
+PASS Ladino terra, salto, água, ida e volta
+PASS Mago terra, salto, água, ida e volta
+PASS Guerreiro terra, salto, água, ida e volta
+PASS Paladino terra, salto, água, ida e volta

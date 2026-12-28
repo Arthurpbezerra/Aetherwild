@@ -16,7 +16,7 @@ Cada identificador representa uma entrega independente. Abra a ficha da fase e e
 | [D.1 · Assets voxel do mundo](docs/etapas/D.1.md) | 24a → 24b → 24c → 24d → 24e → 24f → 24g |
 | [D.2 · Identidade gráfica e renderização](docs/etapas/D.2.md) | 24h → 24i → 24j → 24k → 24l → 24l.1 → 24m → 24n → 24o |
 | [D.3 · Continuidade da paisagem](docs/etapas/D.3.md) | 24p → 24q → 24r → 24s → 24t → 24u → 24v |
-| [D.4 · Movimentação e preparação para o combate](docs/etapas/D.4.md) | 24w → 24x → 24y → 24z → 24z.1 |
+| [D.4 · Movimentação e preparação para o combate](docs/etapas/D.4.md) | 24w → 24x → 24x.1 → 24y → 24z → 24z.1 |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
@@ -54,7 +54,7 @@ Aprovada até a 24o na branch `fase-d.2`. Usar a vila mobiliada, o bosque e a á
 
 ## Fase D.3 · Continuidade da paisagem
 
-Em `fase-d.3`, 24p a [24v](docs/etapas/D.3.md#24v) aprovadas. D.3 concluída com pendência de desempenho no Baixo. D.4 não iniciada. A [ficha D.3](docs/etapas/D.3.md) parte das falhas observadas no Ultra. Corrigir a representação dos objetos antes de aumentar o alcance detalhado. Manter a simulação independente do perfil gráfico.
+Em `fase-d.3`, 24p a [24v](docs/etapas/D.3.md#24v) aprovadas. D.3 concluída com pendência de desempenho no Baixo. Merge na main em `7c62ede`. A [ficha D.3](docs/etapas/D.3.md) parte das falhas observadas no Ultra. Corrigir a representação dos objetos antes de aumentar o alcance detalhado. Manter a simulação independente do perfil gráfico.
 
 | Etapa | Entrega |
 |---|---|
@@ -68,12 +68,13 @@ Em `fase-d.3`, 24p a [24v](docs/etapas/D.3.md#24v) aprovadas. D.3 concluída com
 
 ## Fase D.4 · Movimentação e preparação para o combate
 
-Planejada após D.3. A [ficha D.4](docs/etapas/D.4.md) separa ensaios, escolhas do autor e integração. Preservar os controles atuais até a escolha de uma alternativa.
+Concluída em `fase-d.4`. [24w](docs/etapas/D.4.md#24w) aprovada em `e9f7896`. 24x e 24x.1 aprovadas em `9e45ae5`. [24y](docs/etapas/D.4.md#24y) integra caminhada A e corrida D. 24y aprovada em `1c7a39c`. [24z](docs/etapas/D.4.md#24z) revisou os controles sem acrescentar esquiva. 24z aprovada em `a939548`. [24z.1](docs/etapas/D.4.md#24z1) validada e aprovada pelo autor. Fase E não iniciada. A [ficha D.4](docs/etapas/D.4.md) separa ensaios, escolhas do autor e integração. Shift mantém a corrida.
 
 | Etapa | Entrega |
 |---|---|
 | 24w | Medir velocidade, cadência e percepção de movimento no F5 e no laboratório F6. |
 | 24x | Comparar variantes de passada e ritmo. Registrar a escolha do autor. |
+| 24x.1 | Manter a caminhada A e comparar a corrida atual com 11 blocos/s, inclinação de 25° e pernas compactas no F5 e F6. |
 | 24y | Integrar a opção escolhida e verificar salto, câmera, natação, equipamentos e pet. |
 | 24z | Revisar controles e decidir se haverá ensaio de rolamento ou dash. Ensaio opcional, mediante pedido. |
 | 24z.1 | Validar a locomoção e documentar a passagem para a fase E. |

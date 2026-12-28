@@ -89,7 +89,7 @@ public sealed class Corpo
             Posicao=alvo+Vector3.UnitZ;
     }
 
-    public const float Caminhada=4, Corrida=8;
+    public const float Caminhada=4, Corrida=11, LimiteSaltoAgua=8;
     private Vector2? impulso;
 
     public void Avancar(Vector2 direcao, bool pular, float dt,float velocidade=Caminhada,
@@ -97,14 +97,15 @@ public sealed class Corpo
     {
         if (direcao.LengthSquared()>1) direcao=Vector2.Normalize(direcao);
         if(NoChao) impulso=null;
-        if (pular && NoChao && !Nadando) { impulso=direcao*velocidade*(Imersao>0 ? .65f : 1); Vertical=10; NoChao=false; }
+        if (pular && NoChao && !Nadando) { impulso=direcao*Math.Min(velocidade,LimiteSaltoAgua)*(Imersao>0 ? .65f : 1); Vertical=10; NoChao=false; }
 
         // No máximo 0,25 bloco por subpasso mesmo em queda à velocidade terminal.
         int passos=Math.Max(1,(int)MathF.Ceiling(dt*32/.25f));
         float t=dt/passos;
         for (int i=0;i<passos;i++)
         {
-            float ritmo=Nadando ? 3+(velocidade-Caminhada)*.5f : velocidade*(Imersao>0 ? .65f : 1);
+            float agua=Math.Min(velocidade,LimiteSaltoAgua);
+            float ritmo=Nadando ? 3+(agua-Caminhada)*.5f : Imersao>0 ? agua*.65f : velocidade;
             var horizontal=impulso ?? direcao*ritmo;
             Andar(Vector3.UnitX*(horizontal.X*t),subir);
             if(Nadando) MedirAgua();

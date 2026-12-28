@@ -1,0 +1,59 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Sol B · sombras 24 blocos
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=13,87 ms
+Água distante 18012 faces
+LOD árvores=952 grupos=103 peças=48806
+Horizonte 296085 faces, carga=479,31 ms
+seed=42 sections=44 faces=64329 mapa=235.280 fill=28.891 vegetacao=53.596 mesh=266.277 upload=66.414 ms
+Pista (397, 715) direção=<0. -1> 60 Hz, trecho estabilizado após 24 quadros
+Atual Aventureiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Atual Aventureiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Agil Aventureiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Agil Aventureiro kit=False corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=7.717 ciclo=2.8500 arranque=15 pose=11 repouso=11
+Atual Patrulheiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.091 ciclo=1.5709 arranque=1 pose=11 repouso=11
+Atual Patrulheiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.146 ciclo=2.2385 arranque=15 pose=11 repouso=11
+Agil Patrulheiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.091 ciclo=1.5709 arranque=1 pose=11 repouso=11
+Agil Patrulheiro kit=False corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=7.146 ciclo=3.0780 arranque=15 pose=11 repouso=11
+Atual Ladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Atual Ladino kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Agil Ladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Agil Ladino kit=False corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=7.717 ciclo=2.8500 arranque=15 pose=11 repouso=11
+Atual Mago kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.287 ciclo=1.5127 arranque=1 pose=11 repouso=11
+Atual Mago kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.421 ciclo=2.1556 arranque=15 pose=11 repouso=11
+Agil Mago kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.287 ciclo=1.5127 arranque=1 pose=11 repouso=11
+Agil Mago kit=False corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=7.421 ciclo=2.9640 arranque=15 pose=11 repouso=11
+Atual Guerreiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=6.248 ciclo=1.2800 arranque=1 pose=11 repouso=11
+Atual Guerreiro kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.770 ciclo=1.8240 arranque=15 pose=11 repouso=11
+Agil Guerreiro kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=6.248 ciclo=1.2800 arranque=1 pose=11 repouso=11
+Agil Guerreiro kit=False corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=8.770 ciclo=2.5080 arranque=15 pose=11 repouso=11
+Atual Paladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.977 ciclo=1.3382 arranque=1 pose=11 repouso=11
+Atual Paladino kit=False corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.388 ciclo=1.9069 arranque=15 pose=11 repouso=11
+Agil Paladino kit=False corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.977 ciclo=1.3382 arranque=1 pose=11 repouso=11
+Agil Paladino kit=False corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=8.388 ciclo=2.6220 arranque=15 pose=11 repouso=11
+Atual Aventureiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Atual Aventureiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Agil Aventureiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Agil Aventureiro kit=True corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=7.717 ciclo=2.8500 arranque=15 pose=11 repouso=11
+Atual Patrulheiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.091 ciclo=1.5709 arranque=1 pose=11 repouso=11
+Atual Patrulheiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.146 ciclo=2.2385 arranque=15 pose=11 repouso=11
+Agil Patrulheiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.091 ciclo=1.5709 arranque=1 pose=11 repouso=11
+Agil Patrulheiro kit=True corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=7.146 ciclo=3.0780 arranque=15 pose=11 repouso=11
+Atual Ladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Atual Ladino kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.717 ciclo=2.0727 arranque=15 pose=11 repouso=11
+Agil Ladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.499 ciclo=1.4545 arranque=1 pose=11 repouso=11
+Agil Ladino kit=True corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=7.717 ciclo=2.8500 arranque=15 pose=11 repouso=11
+Atual Mago kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.287 ciclo=1.5127 arranque=1 pose=11 repouso=11
+Atual Mago kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=7.421 ciclo=2.1556 arranque=15 pose=11 repouso=11
+Agil Mago kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.287 ciclo=1.5127 arranque=1 pose=11 repouso=11
+Agil Mago kit=True corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=7.421 ciclo=2.9640 arranque=15 pose=11 repouso=11
+Atual Guerreiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=6.248 ciclo=1.2800 arranque=1 pose=11 repouso=11
+Atual Guerreiro kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.770 ciclo=1.8240 arranque=15 pose=11 repouso=11
+Agil Guerreiro kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=6.248 ciclo=1.2800 arranque=1 pose=11 repouso=11
+Agil Guerreiro kit=True corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=8.770 ciclo=2.5080 arranque=15 pose=11 repouso=11
+Atual Paladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.977 ciclo=1.3382 arranque=1 pose=11 repouso=11
+Atual Paladino kit=True corrida=True d=7.9980 t=1.00 v=7.9980 passos/s=8.388 ciclo=1.9069 arranque=15 pose=11 repouso=11
+Agil Paladino kit=True corrida=False d=7.9980 t=2.00 v=3.9990 passos/s=5.977 ciclo=1.3382 arranque=1 pose=11 repouso=11
+Agil Paladino kit=True corrida=True d=10.9973 t=1.00 v=10.9973 passos/s=8.388 ciclo=2.6220 arranque=15 pose=11 repouso=11
+PASS 48 percursos planos e parada sem deslocamento

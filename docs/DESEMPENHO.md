@@ -871,3 +871,29 @@ Windows x64, i7-12700H, 23,7 GiB, RTX 3060 Laptop, driver 621.47. Godot 4.6.1 .N
 A meta de média até 16,67 ms falhou no primeiro Baixo. No tick 1938, mesmo ponto do pico da 24rs, havia duas tarefas locais, envio local de 0,258 ms, nenhum envio visual, GPU reportada de 2,948 ms e pausa de GC zero. Causa indeterminada. O pico não reapareceu no processo isolado. Não há evidência suficiente para atribuir o evento ao perfil.
 
 Pico de RSS do processo dos quatro perfis de 690,3 MiB, abaixo de 1 GiB. Na medição separada de alcance, reduzir de Ultra para Baixo liberou 164 seções extras em 652 ms, com RSS imediato de 625 MiB antes e depois. A triagem otimizada não mede FPS livre, estabilidade sustentada de três voltas de 60 s ou desempenho em outras GPUs.
+
+## 24w · Referência de movimento
+
+Godot 4.6.1 .NET Debug Compatibility, 1152 × 768, limite de 60 FPS. [Tempos e cadências](etapas/D.4.md#24w) em tempo simulado, com 24 trechos planos e 24 ciclos de laboratório. A medição exclui o tempo de captura e não estima latência de entrada, FPS livre ou estabilidade gráfica. A pendência de desempenho da 24v permanece aberta.
+
+## 24x · Ensaio de cadência
+
+[Referência e variantes](etapas/D.4.md#24x) em Godot 4.6.1 .NET Debug Compatibility, 1152 × 768. Dois processos, F5 com 72 trechos de tempo simulado a 60 Hz e F6 com 17.280 posições amostradas. Velocidades medidas de 3,999 e 7,998 blocos/s. Erro máximo de apoio registrado de 0,000002 voxel de figura. O objetivo foi comparar animações, sem medir FPS livre.
+
+## 24x.1 · Corrida experimental
+
+[Ensaio A/D](etapas/D.4.md#24x1) em Godot 4.6.1 .NET Debug Compatibility, 1152 × 768. 48 percursos a 60 Hz simulados e 11.520 posições de laboratório. Suspensão em 124/240 amostras de corrida D contra 66/240 em A. A cadência foi preservada pelo aumento do deslocamento da raiz por ciclo e pela redução da fração de apoio. Medição de locomoção, sem avaliação de FPS livre.
+
+## 24y
+
+Godot 4.6.1 .NET Debug, Compatibility, 1152 × 768. [Integração](etapas/D.4.md#24y) com testes funcionais curtos. Em 60 passos de simulação a partir da caminhada, Shift percorreu 10,181 blocos incluindo a aceleração, terminando a 11 blocos/s. A caminhada percorreu 3,999 blocos no mesmo tempo. Órbita isolada com mediana de 0,0090 ms e p99 de 0,0157 ms. No F6, 48 ciclos de 240 amostras para apoio e folga. Essas medições não estimam FPS livre.
+
+## 24z
+
+Godot 4.6.1 .NET, Compatibility, 1152 × 768, limite de 60 FPS. [Teste de entradas](etapas/D.4.md#24z) com eventos sintéticos nas duas cenas. 12/12 verificações passaram. O mapa informou 273,750 ms na primeira abertura da seed 42. Amostra única de carga, sem inferência sobre FPS ou regressão de desempenho.
+
+## 24z.1
+
+Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768, limite de 60 FPS. Uma execução por cenário, sem varrer perfis. [Órbita isolada](../jogo/testes/etapa-24z.1/camera.log) com mediana 0,0106 ms, p99 0,0199 ms e máximo 0,1044 ms. Na 24y a mediana foi 0,0090 ms e o p99 0,0157 ms. A amostra curta não permite atribuir a variação a uma regressão ou estimar FPS livre. Pico da 24v ainda pendente.
+
+Em 60 passos físicos, 3,999 blocos andando e 10,181 acelerando da caminhada para corrida, iguais à 24y. Laboratório com 48 ciclos de 240 posições. [Resultados](etapas/D.4.md#24z1).

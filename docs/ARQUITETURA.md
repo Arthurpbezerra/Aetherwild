@@ -310,3 +310,7 @@ Fluxo.GerarFonte produz dados temporários sem acessar a cena. Só a thread prin
 ## 24u · Transferência de malhas
 
 Ao sair da janela local, a seção entrega as malhas e os grupos de modelos já desenhados à faixa visual. Remove grades, referências interativas, luzes locais e apoios de contato. Ao voltar, espera a geração local ficar pronta, recupera as malhas de terreno por nível vertical e recria os lotes interativos com o estado de coleta vigente. A troca ocorre na thread principal antes da atualização da máscara. Resultados visuais atrasados não substituem seções já cobertas.
+
+## 24y · Movimento
+
+Corpo define a velocidade terrestre e limita o impulso de salto e a velocidade usada no cálculo aquático. A animação recebe a intensidade da aceleração separada da velocidade física. Passada inicia em D, que reproduz A ao caminhar. O laboratório usa a velocidade selecionada também na sequência de transições. Porte ajusta os punhos pelo tipo do item durante a corrida, sem trocar os marcadores ou atrelar a classe ao modelo.

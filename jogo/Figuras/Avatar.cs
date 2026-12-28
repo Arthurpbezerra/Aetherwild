@@ -144,7 +144,7 @@ internal sealed class Avatar
 	public void Reiniciar(float angulo)
 	{
 		Raiz.Rotation=new Vector3(0,angulo,0);
-		Movimento=new Passada{Proporcao=Movimento.Proporcao};
+		Movimento=new Passada{Proporcao=Movimento.Proporcao,Variante=Movimento.Variante};
 		Natacao=new();
 		Aplicar();
 	}
@@ -214,7 +214,7 @@ internal sealed class Avatar
 		calca.SetShaderParameter("pe_e",esquerdo);
 		calca.SetShaderParameter("quadril",alto);
 		float correr=Movimento.Corrida;
-		var peito=new Basis(Vector3.Right,Mathf.DegToRad((2+8*correr)*peso+5*corrida))*
+		var peito=new Basis(Vector3.Right,Mathf.DegToRad((2+8*correr)*peso+(Movimento.Agil?15:5)*corrida))*
 			new Basis(Vector3.Up,(.07f+.05f*correr)*peso*Mathf.Cos(fase));
 		var centro=repouso[(int)Osso.Peito];
 		this[Osso.Peito].Transform=new Transform3D(peito,centro+subida);
@@ -239,7 +239,7 @@ internal sealed class Avatar
 			var giro=new Basis(Vector3.Right,-.11f*(trajeto.Z+2.05f*andar+1.48f*corrida));
 			var item=itens[mao==Osso.MaoE?1:0];
 			if(item!=null) item.Liberar(this,Natacao.Peso,mao==Osso.MaoE?punhoE:punhoD);
-			item?.Animar(ref giro,ref trajeto,ar,andar,corrida,balanco,Natacao.Peso);
+			item?.Animar(ref giro,ref trajeto,ar,andar,corrida,balanco,Natacao.Peso,Movimento.Variante);
 			var origem=repouso[(int)mao]+subida+trajeto;
 			this[mao].Transform=new Transform3D(giro,origem);
 			item?.Recolher(this,mao,Natacao.Peso);
