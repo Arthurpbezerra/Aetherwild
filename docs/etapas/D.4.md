@@ -1,6 +1,6 @@
 # Fase D.4 — Movimentação e preparação para o combate
 
-**24w aprovada após a [D.3](D.3.md).** [24x.1](#24x1) aprovada com caminhada A e corrida D. [24y](#24y) aprovada. [24z](#24z) em avaliação. Usar as contribuições da análise de Claude e das ressalvas sobre cadência, animação, controles e compatibilidade como hipóteses. O escopo termina antes de ataques, dano ou inimigos. Executar uma entrega por pedido.
+**24w aprovada após a [D.3](D.3.md).** [24x.1](#24x1) aprovada com caminhada A e corrida D. [24y](#24y) aprovada. [24z](#24z) aprovada. [24z.1](#24z1) aprovada. Usar as contribuições da análise de Claude e das ressalvas sobre cadência, animação, controles e compatibilidade como hipóteses. O escopo termina antes de ataques, dano ou inimigos. Executar uma entrega por pedido.
 
 ## Referência de movimento antes da 24y
 
@@ -22,7 +22,7 @@ A sensação de lentidão pode vir do deslocamento, da frequência dos passos ou
 ## Cuidados de integração
 
 - Preservar por padrão Shift para correr, Espaço para pular ou subir e Ctrl para mergulhar. Mapear também 1–6, R, V, E, F, G, I, P, M, F3, H, K, O, J e B antes de reservar teclas. Avaliar a transferência de atalhos de inspeção para depuração sem remover acessos de teste.
-- O salto conserva impulso horizontal. O nado rápido depende da velocidade terrestre e o Brumelo acompanha até 8 blocos/s. Uma corrida mais rápida exige medir separadamente alcance do salto, ritmo aquático e distância do pet. Evitar mudanças indiretas nesses sistemas.
+- Na 24y o impulso horizontal de salto ficou limitado a 8 blocos/s, o nado rápido a 5 e o acompanhamento terrestre do Brumelo a 12. Uma corrida mais rápida exige medir separadamente alcance do salto, ritmo aquático e distância do pet. Evitar mudanças indiretas nesses sistemas.
 - Se houver deslocamento especial, modelar seu estado e término separadamente do impulso de salto. A divisão do tempo em subpassos usa 32 blocos/s como referência. Isso não garante colisão correta para qualquer curva de velocidade. Medir o pico por subpasso e testar cantos e paredes finas.
 - A corrida D a 11 blocos/s foi escolhida. Alteração do campo de visão, stamina, invulnerabilidade, mira assistida ou travada e regras por classe permanecem hipóteses. Nenhuma é pré-requisito para terminar a D.4.
 
@@ -118,4 +118,14 @@ A pedido do autor, manter a caminhada A e experimentar uma corrida mais rápida 
 
 Fontes da revisão estática em [Terreno](../../jogo/Terreno.cs), [Corpo](../../jogo/Exploracao/Corpo.cs), [mapa](../../jogo/TesteContinentes.cs) e [laboratório](../../jogo/Laboratorio.cs).
 
-**Validação dirigida.** [Registro](../../jogo/testes/etapa-24z/controles.log) com 12 verificações em uma execução. As oito do F5 mediram a captura do cursor ao iniciar, abrir a bolsa, tentar M e fechar com Esc, abrir gráficos, tentar I e fechar com Esc, abrir mapa, avançar com Espaço e voltar com M, soltar com Esc. As quatro do F6 verificaram o texto do botão após Espaço duas vezes e cada seta. A duração do passo foi conferida no código. Sem ensaio evasivo ou alterações de gameplay. 24z.1 não iniciada.
+**Validação dirigida.** [Registro](../../jogo/testes/etapa-24z/controles.log) com 12 verificações em uma execução. As oito do F5 mediram a captura do cursor ao iniciar, abrir a bolsa, tentar M e fechar com Esc, abrir gráficos, tentar I e fechar com Esc, abrir mapa, avançar com Espaço e voltar com M, soltar com Esc. As quatro do F6 verificaram o texto do botão após Espaço duas vezes e cada seta. A duração do passo foi conferida no código. Sem ensaio evasivo ou alterações de gameplay. Aprovada em `a939548`.
+
+## 24z.1
+
+Regressões validadas e entrega aprovada pelo autor. Sem alterações no jogo ou no formato de salvamento.
+
+- **F5.** [Movimento](../../jogo/testes/etapa-24z.1/movimento.log) com diagonal, salto, pouso, degrau, parede, aceleração, desaceleração e repouso. Na curva de retorno, o Brumelo ficou a até 5,357 blocos sem reposição. [Câmera](../../jogo/testes/etapa-24z.1/camera.log) com V, zoom, órbita, quatro degraus, obstáculos e retorno do mapa.
+- **Persistência.** [Gravação](../../jogo/testes/etapa-24z.1/gravar.log) após a missão e [reabertura no F5](../../jogo/testes/etapa-24z.1/carregar.log) em outro processo. Lia da Serra voltou com visual de Mago editado, classe Ladino, duas adagas, inventário, fontes coletadas e pet. Arquivo isolado criado nesta versão.
+- **F6.** [Laboratório](../../jogo/testes/etapa-24z.1/lab.log) com 12 ciclos livres e 36 de corrida equipada. Salto, recolhimento na água e volta à locomoção nas seis classes. Folga mínima de 0,1082 voxel entre caixas de manga e punho na corrida equipada. A possível sobreposição com escudo na caminhada A segue como ressalva da 24w.
+- **Ritmo.** Caminhada A a 4 blocos/s. Corrida D a 11 em vez de 8 blocos/s (+37,5%). O comprimento do ciclo aumenta na mesma proporção, preservando a cadência estabilizada para a mesma aparência. Suspensão de 66 para 124 amostras em 240 na corrida. [Custos medidos](../DESEMPENHO.md#24z1).
+- **Para E.** Preservar [prioridades](#24z), pivôs e retorno à locomoção. Q e X livres, sem reserva. A [proposta de combate](#proposta-para-a-fase-e) depende de aprovação. Mira, interrupção de golpes, esquiva, stamina e custos por ação seguem indefinidos. Nenhum ataque implementado.

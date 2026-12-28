@@ -1020,3 +1020,15 @@ Para reproduzir os [testes](../docs/etapas/D.4.md#24y), crie a pasta `res://test
 ## 24z
 
 [Controles e prioridades](../docs/etapas/D.4.md#24z). Para repetir a verificação com a exploração ativa no F5, use I → M → Esc, F3 → I → Esc e M → Espaço → M. O cursor deve voltar ao jogo ao fim de cada sequência. Esc libera o cursor. Abra `Laboratorio.tscn` com F6 e pressione Espaço, Espaço, → e ←. O botão deve indicar Continuar, Pausar, Continuar e Continuar.
+
+## 24z.1
+
+[Resultados da revisão](../docs/etapas/D.4.md#24z1). Para repetir sem substituir evidências, use uma cópia compilada e importada do projeto com pastas vazias em `testes/etapa-23` e `testes/etapa-24y`. Execute cada caso em processo separado a 1152 × 768 com `--max-fps 60`. Passe os argumentos da tabela depois de `--`.
+
+| Cena | Argumentos |
+|---|---|
+| Criacao.tscn | `--gravar-23` |
+| Terreno.tscn | `--carregar-23` |
+| Terreno.tscn | `--validar-locomocao --24y` |
+| Terreno.tscn | `--validar-camera --24y` |
+| Laboratorio.tscn | `--validar-24y` |
