@@ -55,7 +55,7 @@ public partial class Terreno
     {
         int alcance=alcancesVista[vistaAtual];
         materialLod.SetShaderParameter("limites",limitesLod[vistaAtual]);
-        centroLod=Vector2.Inf;
+        focoVista=centroLod=Vector2.Inf;
         atmosfera.FogDepthBegin=32;
         atmosfera.FogDepthEnd=alcance;
         atmosfera.FogDepthCurve=.72f;
@@ -80,6 +80,7 @@ public partial class Terreno
     private void AtualizarHorizonte()
     {
         if(horizonte==null)return;
+        if(horizonte.Visible)AtualizarDetalhe();
         if(mudouJanela)
         {
             texturaResidentes!.Update(residentes!);

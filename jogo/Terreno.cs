@@ -76,6 +76,7 @@ public partial class Terreno : Node3D
         var opcoes=OS.GetCmdlineUserArgs();
         if(luzVibrante)Previa(1);
         PrepararGraficos(opcoes);
+        if(Array.IndexOf(opcoes,"--validar-24t")>=0)ValidarDetalhe();
         if(Array.IndexOf(opcoes,"--validar-24pq")>=0)ValidarPaisagem();
         if(Array.IndexOf(opcoes,"--validar-24n")>=0)ValidarGraficos();
         if(Array.IndexOf(opcoes,"--validar-24m")>=0) ValidarCor();
@@ -153,6 +154,7 @@ public partial class Terreno : Node3D
 
     private void Remover(Chunk c)
     {
+        focoVista=Vector2.Inf;
         MarcarJanela(c,false);
         RemoverObjetos(c);
         for (int z=0;z<Escalas.Altura/Escalas.Secao;z++)
@@ -168,27 +170,35 @@ public partial class Terreno : Node3D
     }
 
     private double envioObjetosMs,maiorEnvioObjetosMs;
+    private MeshInstance3D MalhaSecao(Secao s,Malha m,Malha l,byte[]? vento)
+    {
+        var mesh=new ArrayMesh();
+        if(m.Faces>0)
+        {
+            MalhaGodot.Adicionar(mesh,m,vento);
+            mesh.SurfaceSetMaterial(0,vento==null?material:copas);
+        }
+        if(l.Faces>0)
+        {
+            MalhaGodot.Adicionar(mesh,l);
+            mesh.SurfaceSetMaterial(mesh.GetSurfaceCount()-1,agua);
+        }
+        var node=new MeshInstance3D { Mesh=mesh,ExtraCullMargin=vento==null?0:.08f,
+            Position=MalhaGodot.World(new V(s.X,s.Y,s.Z)*Escalas.Secao) };
+        return node;
+    }
+
     private void Instalar(Resultado resultado)
     {
         long t=Stopwatch.GetTimestamp();
+        focoVista=Vector2.Inf;
+        RetirarVisual(resultado.Chave);
         MarcarJanela(resultado.Chave,true);
         foreach (var (s,g,m,l,vento) in resultado.Partes)
         {
             Mundo.Instalar(s,g);
             if (m.Faces+l.Faces==0) continue;
-            var mesh=new ArrayMesh();
-            if(m.Faces>0)
-            {
-                MalhaGodot.Adicionar(mesh,m,vento);
-                mesh.SurfaceSetMaterial(0,vento==null?material:copas);
-            }
-            if(l.Faces>0)
-            {
-                MalhaGodot.Adicionar(mesh,l);
-                mesh.SurfaceSetMaterial(mesh.GetSurfaceCount()-1,agua);
-            }
-            var node=new MeshInstance3D { Mesh=mesh,ExtraCullMargin=vento==null?0:.08f,
-                Position=MalhaGodot.World(new V(s.X,s.Y,s.Z)*Escalas.Secao) };
+            var node=MalhaSecao(s,m,l,vento);
             nos.Add(s,node);
             AddChild(node);
             Faces+=m.Faces+l.Faces;
@@ -459,7 +469,7 @@ public partial class Terreno : Node3D
             case Key.H when horizonte!=null && vista<0:
                 vistaAtual=(vistaAtual+1)%alcancesVista.Length;
                 ConfigurarVista();
-                AvisoPartida($"{perfis[vistaAtual]} · {alcancesVista[vistaAtual]} blocos");
+                AvisarAlcance();
                 break;
             case Key.O when luzVibrante:
                 AlternarContato();

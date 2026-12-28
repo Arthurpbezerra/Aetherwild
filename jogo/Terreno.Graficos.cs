@@ -9,7 +9,7 @@ public partial class Terreno
     private static readonly string[][] alternativas=[
         ["Desligado","MSAA 2×","MSAA 4×","MSAA 8×"],
         ["Desligadas","24 blocos","48 blocos"],
-        ["Econômica · 192","Equilibrada · 320","Alta · 512","Ultra · 768"],
+        ["Econômica · 64 / 192","Equilibrada · 96 / 320","Alta · 160 / 512","Ultra · 224 / 768"],
         nomesEstilo,["Desligado","Ligado"],["Leve","Completo"]];
     // A cor é uma preferência artística, independente do orçamento gráfico.
     private static readonly int[][] niveisGraficos=[
@@ -44,7 +44,8 @@ public partial class Terreno
     {
         if(!luzVibrante || Automatico || horizonte==null)return;
         aaInicial=GetViewport().Msaa3D;
-        if(args.Contains("--validar-24o") || args.Contains("--24o"))arquivoGrafico="res://testes/etapa-24o/graficos.cfg";
+        if(args.Contains("--validar-24t"))arquivoGrafico="res://testes/etapa-24t/graficos.cfg";
+        else if(args.Contains("--validar-24o") || args.Contains("--24o"))arquivoGrafico="res://testes/etapa-24o/graficos.cfg";
         else if(args.Contains("--validar-24n"))
             arquivoGrafico="res://testes/etapa-24n/graficos.cfg";
         else if(!args.Any(a=>a.StartsWith("--validar-") || a=="--teste") && !Teste23)
@@ -136,7 +137,7 @@ public partial class Terreno
         qualidade.SetItemDisabled(4,true);
         qualidade.ItemSelected+=i=>EscolherQualidade((int)i);
         grade.AddChild(qualidade);
-        string[] nomes=["Antisserrilhamento","Sombras solares","Distância de visão","Estilo de cor","Brilho seletivo","Sombras de contato"];
+        string[] nomes=["Antisserrilhamento","Sombras solares","Detalhe / horizonte","Estilo de cor","Brilho seletivo","Sombras de contato"];
         for(int i=0;i<nomes.Length;i++)
         {
             grade.AddChild(new Label{Text=nomes[i]});
@@ -164,11 +165,16 @@ public partial class Terreno
         aplicarGrafico=Botao("Aplicar",()=>{
             var dados=seletores.Select(s=>s.Selected).ToArray();
             if(!GravarGraficos(dados)){mensagemGrafica.Text="Falha ao salvar as opções.";return;}
+            bool mudouDistancia=vistaAtual!=dados[2];
             UsarGraficos(dados);
             FecharGraficos();
+            if(mudouDistancia)AvisarAlcance();
         });
         aplicarGrafico.AddThemeColorOverride("font_color",new Color("ffdc94"));
     }
+
+    private void AvisarAlcance()=>AvisoPartida(
+        $"{perfis[vistaAtual]} · detalhe {raiosDetalhe[vistaAtual]} · horizonte {alcancesVista[vistaAtual]}");
 
     private void AbrirGraficos()
     {

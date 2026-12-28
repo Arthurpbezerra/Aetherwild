@@ -50,3 +50,16 @@ Cena do F5, seed 42, 1152 × 768. [Vistas](../../jogo/testes/etapa-24rs/vistas.l
 
 - 24r. Mirante em (527,737) com câmera elevada 24 blocos olhando para (-1, -0,29, 0,15). Deslocamento de 12 quadros no Econômico. Em (495,737) e (496,737) no Médio a janela mudou de seção. Nas amostras não observei rampas interpoladas, faixas artificiais ou frestas. [Vila no Ultra](../../jogo/testes/etapa-24rs/frente3.png) e [vista lateral](../../jogo/testes/etapa-24rs/lado.png) com caminho e alicerces apoiados. [Rio, lago e costa](../../jogo/testes/etapa-24rs/agua.log) passaram na comparação de nível e cor.
 - 24s. Pinheiro (477,722) a [41](../../jogo/testes/etapa-24rs/pinheiro41.png) e [105 blocos](../../jogo/testes/etapa-24rs/pinheiro105.png). [Carvalho](../../jogo/testes/etapa-24rs/Carvalho.png) e [árvore seca](../../jogo/testes/etapa-24rs/Morta.png) fora da janela. As copas distantes continuam mais simples que as locais. [Vento, apoio e coleta](../../jogo/testes/etapa-24rs/coleta.log) e [retomada com arbusto colhido e missão](../../jogo/testes/etapa-24rs/retorno.log) passaram antes da compactação final do terreno. Depois dela foram repetidos os ensaios visuais, de água e [desempenho](../DESEMPENHO.md#24r-e-24s).
+
+## 24t
+
+[Ensaio](../../jogo/testes/etapa-24t/raios.log) na cena do F5, seed 42, mirante (527,737), câmera elevada 35 blocos, direção (-1, -0,33, 0,15). Mínimo de quatro direções por grupo, em passos de um bloco até a primeira seção sem detalhe. As seções inteiras explicam a cobertura acima do alvo.
+
+| Perfil | Alvo | Eixo | Diagonal | Seções extras |
+|---|---:|---:|---:|---:|
+| Baixo | 64 | 65 | 88 | 5 |
+| [Médio](../../jogo/testes/etapa-24t/1.png) | 96 | 97 | 112 | 25 |
+| Alto | 160 | 161 | 178 | 85 |
+| [Ultra](../../jogo/testes/etapa-24t/3.png) | 224 | 225 | 248 | 169 |
+
+F3 aplicou Baixo e Ultra. H alternou para Médio, Alto e de Ultra para Baixo. Após esvaziar as filas, o hash do mundo e os 16 lotes interativos permaneceram idênticos. As seções extras continham exclusivamente nós de malha, sem fontes, colisores ou entidades. A redução removeu 164 nós de seção em 41 quadros. [Coleta e gravação](../../jogo/testes/etapa-24t/coleta.log), [retomada e missão](../../jogo/testes/etapa-24t/retorno.log) passaram. [Medições](../DESEMPENHO.md#24t). Parada antes da 24u.

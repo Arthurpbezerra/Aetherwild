@@ -961,3 +961,9 @@ Na cena principal, usar `-- --validar-24pq` para as vistas, `-- --validar-24 --2
 ## 24r e 24s · Terreno e vegetação distantes
 
 No F5, atravesse a margem em direção à vila e alterne os alcances com H. Compare degraus, caminho e bases das árvores. Use 5 para observar a costa. Na cena principal, use `-- --validar-24rs` para vistas, `-- --validar-24pq --24rs` para a água e `-- --validar-22 --24f --24rs` para coleta. Repita o último com `--continuar-24f` para conferir a retomada. [Resultados](../docs/etapas/D.3.md#24r-e-24s).
+
+## 24t · Detalhe e horizonte
+
+No F5, abra F3 e aplique um perfil ou use H. O primeiro número é o raio de detalhe em blocos. O segundo é o alcance da paisagem simplificada. Aguarde o carregamento progressivo antes de comparar. O Ultra usa 224 / 768. Colisão e coleta continuam locais.
+
+Na cena principal, use `-- --validar-24t` para a [comparação dos quatro alcances](../docs/etapas/D.3.md#24t) em configuração isolada. Para a rota curta, use `-- --validar-24g --triagem`.

@@ -832,3 +832,9 @@ Na D.4, repetir o trajeto com a mesma entrada, câmera, aparência e equipamento
 Cena principal, mesmas condições da 24pq, seed 42, Médio, 1152 × 768, 600 quadros a 60 FPS com rota 6×. [Primeira passagem](../jogo/testes/etapa-24rs/triagem.log) com 339.216 faces e pico isolado de 198,737 ms no tick 1938. Causa não determinada.
 
 [Após agrupar os topos em retângulos e reutilizar o buffer](../jogo/testes/etapa-24rs/perfil.log), 296.085 faces de terreno, média 16,658 ms, p95 16,694 ms, p99 16,796 ms, máximo 17,120 ms e 203 chamadas médias. RSS final 452,4 MiB, pico 491,3 MiB. Preparo do horizonte 460,87 ms ante 229,35 ms na 24pq. RSS final aumentou 46,2 MiB. O pico anterior não se repetiu nesta amostra curta. Não mede FPS livre nem estabilidade prolongada.
+
+## 24t
+
+[Triagem curta](../jogo/testes/etapa-24t/triagem.log) da cena principal nas condições da 24rs, perfil Médio, seed 42, 1152 × 768, limite de 60 FPS, 600 quadros a 6×. Média 16,659 ms, p95 16,689 ms, p99 16,781 ms, máximo 17,543 ms. Chamadas médias de 203,0 para 259,6. RSS final 503,8 MiB e pico 510,4 MiB. Sem ensaio prolongado ou FPS livre.
+
+[Ensaio separado dos alcances](../jogo/testes/etapa-24t/raios.log). De Alto a Ultra, 1,548 s para completar a faixa. De Ultra a Baixo, 652 ms para reduzir de 169 a 5 seções extras. A contagem de nós voltou à inicial, mas o RSS permaneceu em 642 MiB na leitura imediata. O teste não mede devolução posterior de memória ao sistema nem desempenho sustentado no Ultra.

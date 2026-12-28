@@ -91,7 +91,7 @@ public partial class Terreno
             Fluxo.Inicializar(Instalar);
             camera.LookAtFromPosition(pe+new Vector3(0,38,105),pe+Vector3.Up*15);
             await Foto("pinheiro105");
-            Verificar(residentes!.GetPixel(raiz.X/32,raiz.Y/32).R==0,"LOD fora da janela");
+            Verificar(!lotes.ContainsKey(new(raiz.X/32,raiz.Y/32)),"LOD fora da janela");
             if(refino)
             {
                 foreach(var especie in new[]{Cubetuzas.WorldGen.TipoArvore.Carvalho,Cubetuzas.WorldGen.TipoArvore.Morta})
@@ -100,7 +100,7 @@ public partial class Terreno
                         a=>a.Tipo.Tipo==especie &&
                             !System.Linq.Enumerable.Any(vegetacao.Raizes(a.X-9,a.Y-32,a.X+32,a.Y+9),
                                 b=>b!=a && b.Z+b.Tipo.Tronco>a.Z+3) &&
-                            vila!.Amostrar(a.X+12,a.Y-12).Topo<a.Z+5 && !vila!.Reservado(a.X,a.Y) && residentes.GetPixel(a.X/32,a.Y/32).R==0);
+                            vila!.Amostrar(a.X+12,a.Y-12).Topo<a.Z+5 && !vila!.Reservado(a.X,a.Y) && !lotes.ContainsKey(new(a.X/32,a.Y/32)));
                     var baseArvore=new Vector3(r.X+.5f,r.Z,-r.Y-.5f);
                     camera.LookAtFromPosition(baseArvore+new Vector3(20,19,22),baseArvore+Vector3.Up*6);
                     await Foto(especie.ToString());

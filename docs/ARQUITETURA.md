@@ -300,3 +300,9 @@ A máscara R8 de água vem dos níveis por bloco de Aguas com as substituições
 ## 24r e 24s
 
 [RelevoDistante](../jogo/WorldGen/RelevoDistante.cs) lê o piso do povoado e do continente por bloco. Agrupa retângulos de altura e material iguais em setores estáticos de 128 × 128 e consulta vizinhos além da borda para fechar degraus e margens. A máscara considera a coluna alta dona da parede. A cena reutiliza uma malha de trabalho para enviar os setores. A vegetação usa a cota das raízes e detalhes, com vento apenas nas peças vegetais marcadas. A máscara continua excluindo o desenho distante nas seções instaladas.
+
+## 24t · Faixa de detalhe
+
+[Terreno.Detalhe.cs](../jogo/Terreno.Detalhe.cs) cruza o disco horizontal da câmera com seções de 32 × 32. Replaneja após dois blocos de movimento, troca de alcance ou alteração da janela local. Prioriza menor distância ao retângulo. A fila aguarda o fluxo local, com até duas tarefas de geração, uma instalação e quatro remoções por quadro. Resultados obsoletos são descartados.
+
+Fluxo.GerarFonte produz dados temporários sem acessar a cena. Só a thread principal envia as malhas e agrupa os modelos visuais, sem luzes adicionais. A máscara R8 indica detalhe instalado de qualquer origem. Apenas a janela local instala grades no Mundo e registra lotes de interação. Ao receber uma seção local, a cena libera a cópia visual. O horizonte continua disponível para cobrir regiões sem detalhe.

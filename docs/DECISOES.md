@@ -154,3 +154,7 @@ Conservar a geração, o formato de partida e a área simulada da 24o. Represent
 ## 24r e 24s · Terreno distante por coluna
 
 Substituir o plano interpolado e o fechamento auxiliar da margem por setores de degraus estáticos. Aceitar maior custo de preparação para preservar caminhos e apoio da vegetação. A mudança é visual e mantém seed, gravação, colisão, interação, perfis e raios.
+
+## 24t · Distâncias gráficas
+
+Manter os quatro índices de distância e o formato das configurações. Cada índice seleciona raio de detalhe e horizonte em conjunto. A faixa extra usa seções inteiras, com raio nominal de 64, 96, 160 ou 224 blocos após o carregamento. O limite do mundo prevalece. A simulação continua com 16 seções horizontais. Nenhuma mudança na partida, seed ou persistência de coleta.

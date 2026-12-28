@@ -35,6 +35,8 @@ public partial class Terreno
 
     private async void ValidarPaisagem()
     {
+        // Comparar diretamente a água do horizonte com a local, como na 24q.
+        ensaioSemFaixa=true;
         SetPhysicsProcess(false);
         SetProcessUnhandledInput(false);
         try
