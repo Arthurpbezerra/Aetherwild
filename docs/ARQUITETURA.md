@@ -290,3 +290,9 @@ Os perfis reutilizam os campos do arquivo da 24n. A interface deduz a combinaç�
 - [D.3](etapas/D.3.md) deve distinguir simulação, detalhe visual e horizonte. Usar os mesmos dados da seed para as representações. Uma troca visual não pode duplicar NPCs, colisores, recompensas ou estados de coleta. Preservar a representação anterior até a substituta estar disponível.
 - [D.4](etapas/D.4.md) deve medir deslocamento físico e fase da passada separadamente. Manter a caixa de colisão comum às aparências e os marcadores das armas.
 - Para E, estudar regras de ação em C# testáveis fora da cena. Terreno coordena entrada e mundo. Avatar aplica a pose composta. Antes de gravar novos campos, considerar a validação estrita do JSON em [Partida.cs](../jogo/Exploracao/Partida.cs).
+
+## 24p e 24q · Fachadas e água distante
+
+A fachada usa intervalos de voxels consecutivos do mesmo material. O marcador lógico 112 e células vazias interrompem o intervalo. A fundação só se estende abaixo de blocos apoiados no piso. A cobertura usa o giro do módulo para alinhar o eixo de dois blocos com as fileiras.
+
+A máscara R8 de água vem dos níveis por bloco de Aguas com as substituições de piso do povoado. Zero indica seco. [AguaDistante.cs](../jogo/WorldGen/AguaDistante.cs) reúne trechos contíguos de igual nível em faixas, fecha quedas entre níveis e liga o recorte das margens à grade do horizonte. O shader compartilhado usa a posição mundial e a mesma altura física. A máscara de seções instaladas exclui a lâmina distante onde há malha local. A física continua consultando as seções locais.

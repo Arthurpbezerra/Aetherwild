@@ -146,3 +146,7 @@ Adotar Médio como padrão e preservar ajustes existentes no arquivo da 24n. A e
 Priorizar [D.3](etapas/D.3.md) pelas falhas observadas na vila e na água. Corrigir o modelo distante antes de ampliar a área detalhada. Os raios propostos são hipóteses para comparar custo e qualidade. Os perfis aprovados continuam válidos até haver novas medições.
 
 Na [D.4](etapas/D.4.md), aproveitar a análise de Claude sobre cadência e efeitos indiretos do deslocamento. O documento de sugestões antecede a aprovação da 24o. A ordem vigente é D.3, D.4 e planejamento de E. Não há decisão de alterar Shift, incluir stamina ou adotar um tipo de esquiva. A proposta de validar a espada primeiro fica reservada para E.
+
+## 24p e 24q · Transição visual
+
+Conservar a geração, o formato de partida e a área simulada da 24o. Representar vãos e coberturas no LOD e separar a lâmina de água do mapa simplificado de relevo. A transparência diminui gradualmente entre 22 e 40 blocos horizontais da câmera para tornar a cor independente do fundo antes da troca de malha. Atenuar ondas finas com a distância e a escala de tela.

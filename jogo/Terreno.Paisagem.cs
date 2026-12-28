@@ -83,16 +83,17 @@ public partial class Terreno
         }
 
         foreach(var (x,y,coluna) in vila!.ColunasLod())
+        foreach(var (baseZ,altura,id) in Povoado.FaixasLod(coluna))
         {
-            int topo=coluna.Keys.Max();
-            int id=coluna[topo];
-            if(topo<=vila.Z || id==112)continue;
-            Caixa(1,x+.5f,y+.5f,vila.Z-2,1,topo-vila.Z+3,1,id);
+            int apoio=baseZ==vila.Z+1?2:0;
+            Caixa(1,x+.5f,y+.5f,baseZ-apoio,1,altura+apoio,1,id);
         }
         foreach(var item in vila.TelhadosLod())
         {
             var p=item.Posicao;
-            Caixa(1,p.X,p.Y,p.Z,1.04f,1.12f,1.04f,item.Variante==1?104:106);
+            // A fileira tem dois blocos no eixo local de profundidade.
+            bool lateral=Mathf.Abs(Mathf.Sin(item.Giro))>.5f;
+            Caixa(1,p.X,p.Y,p.Z,lateral?2:1,1.125f,lateral?1:2,item.Variante==1?104:106);
         }
 
         for(int y=0;y<lado;y++)

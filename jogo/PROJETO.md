@@ -950,4 +950,10 @@ No F5, abra **F3 → Qualidade**. Escolha um perfil e clique em **Aplicar**. O e
 
 ## Planejamento após a 24o
 
-A versão jogável continua na 24o. A [D.3](../docs/etapas/D.3.md) usará F5, a margem da Vila Cedro e os perfis do F3 como referência. A [D.4](../docs/etapas/D.4.md) comparará a exploração com [Laboratorio.tscn](Laboratorio.tscn) aberto pelo F6. O planejamento não acrescenta comandos, ações, perfis nem campos à partida.
+A [D.3](../docs/etapas/D.3.md) usa F5, a margem da Vila Cedro e os perfis do F3 como referência. A [D.4](../docs/etapas/D.4.md) comparará a exploração com [Laboratorio.tscn](Laboratorio.tscn) aberto pelo F6. O planejamento não acrescenta comandos, ações, perfis nem campos à partida.
+
+## 24p e 24q · Vila e água distantes
+
+No F5, compare Médio e Ultra pelo F3 na margem voltada para a Vila Cedro. Aproxime-se até entrar na casa do telhado azul. Use 5 para a costa e 6 para o rio. Controles e partida permanecem iguais.
+
+Na cena principal, usar `-- --validar-24pq` para as vistas, `-- --validar-24 --24f --24pq` para o percurso da vila, `-- --validar-nado --24pq` para a água e `-- --validar-24g --triagem` para a rota curta. [Resultados](../docs/etapas/D.3.md#validação-conjunta).

@@ -98,6 +98,8 @@ internal sealed class TerrenoContinental : IFonteColunas
 
     internal float Altura(int x,int y)=>new Amostra(x,y).Campo(mapa.Dados,clima.Dados,0);
 
+    internal ReadOnlySpan<byte> NiveisAgua=>agua.Niveis;
+
     public Coluna Amostrar(int x,int y)
     {
         if((uint)x>=Lado*B || (uint)y>=Lado*B) return new(-1,0,0);

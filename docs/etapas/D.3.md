@@ -1,6 +1,6 @@
 # Fase D.3 — Continuidade da paisagem
 
-**Planejada, sem implementação.** Retomar as [pendências da 24o](D.2.md#pendências-das-imagens-do-autor). Executar uma etapa por pedido. A primeira é 24p. Encerrar a 24v antes de iniciar [D.4](D.4.md).
+**Em andamento.** A primeira entrega reúne 24p e 24q por solicitação do autor. Retomar as [pendências da 24o](D.2.md#pendências-das-imagens-do-autor). Encerrar a 24v antes de iniciar [D.4](D.4.md).
 
 ## Referência para comparar
 
@@ -20,7 +20,7 @@ A janela atual de 128 × 128 blocos se desloca em seções de 32. A transição 
 | 24u | Coordenar a substituição entre representações quando a próxima estiver pronta. Investigar pausas na volta à vila antes de escolher uma otimização. | Cruzar fronteiras nos dois sentidos e inverter a câmera durante carregamento. Sem buracos, objetos duplicados ou pontilhado reaparecendo. Correlacionar quadros lentos com tarefas, instalação, GPU e coleta de memória. Registrar picos sem explicação e comparar antes/depois das mudanças justificadas. |
 | 24v | Reunir as regressões visuais e funcionais. Validar perfis, persistência e custo da paisagem. | Repetir a rota da 24g, alternar perfis, voltar à origem e reabrir a partida. Conferir mapa, vila, pet, inventário, água e integridade do mundo. Publicar alcance medido, tempos de quadro, memória após retorno, limites e pendências por dispositivo. |
 
-Na 24p, [Povoado.Modelos.cs](../../jogo/WorldGen/Povoado.Modelos.cs) usa 112 para ocupação lógica acima das paredes. [Terreno.Paisagem.cs](../../jogo/Terreno.Paisagem.cs) examina apenas o topo, e representa módulos espaçados em dois blocos por caixas de 1,04. Na 24q, comparar [Agua.gdshader](../../jogo/Agua.gdshader) e [Horizonte.gdshader](../../jogo/Horizonte.gdshader). O segundo recebe apenas cor e altura. Preservar o gerador, a física e o formato da partida.
+Na referência anterior à 24p, [Povoado.Modelos.cs](../../jogo/WorldGen/Povoado.Modelos.cs) usa 112 para ocupação lógica acima das paredes. [Terreno.Paisagem.cs](../../jogo/Terreno.Paisagem.cs) examinava apenas o topo e representava módulos espaçados em dois blocos por caixas de 1,04. Na 24q, comparar [Agua.gdshader](../../jogo/Agua.gdshader) e [Horizonte.gdshader](../../jogo/Horizonte.gdshader). Antes da 24q o segundo recebia apenas cor e altura do terreno, sem nível separado da água. Preservar o gerador, a física e o formato da partida.
 
 ## Hipóteses de alcance da 24t
 
@@ -34,3 +34,12 @@ Valores em blocos para ensaio. A simulação permanece inicialmente em 16 chunks
 | Ultra | 224 | 768 |
 
 Aumentar o raio aos poucos. Dobrá-lo pode quadruplicar a área desenhada. Se o orçamento for excedido, registrar o maior raio sustentável e comparar uma representação intermediária. Corrigir falhas do nível distante mesmo que um raio maior as esconda. Seguir o [protocolo de desempenho](../DESEMPENHO.md) e distinguir triagem curta de medição sustentada.
+
+## Validação conjunta
+
+[Ensaio no F5](../../jogo/testes/etapa-24pq/vistas.log), seed 42. Os enquadramentos foram reconstruídos com a referência de 84 blocos, sem coordenadas exatas da captura do autor.
+
+- **24p**. Passaram os casos de coluna só com marcador, parede com vão e verga nas cinco casas. Inspeção da vila de [frente no Médio](../../jogo/testes/etapa-24pq/frente1.png), [Ultra](../../jogo/testes/etapa-24pq/frente3.png), [lado](../../jogo/testes/etapa-24pq/lado.png) e [acima](../../jogo/testes/etapa-24pq/acima.png). Coberturas apoiadas e fileiras contínuas. [Regressão](../../jogo/testes/etapa-24pq/vila.log) de aproximação, cinco interiores, conversa com Nara e gravação isolada.
+- **24q**. No Ultra, deslocar o centro da janela dois blocos com câmera fixa para comparar o mesmo ponto antes e depois da instalação. Passaram nível e cor no rio (576,583), lago (128,330) e costa (192,880). O quadrado central de 8 × 8 exclui folhas que contaminavam a leitura de 16 × 16 no lago. Maior diferença das médias RGB arredondadas por canal de 6/255. Sem corte retangular nas imagens comparadas. As capturas não excluem cintilação em todos os movimentos. [Natação e mergulho](../../jogo/testes/etapa-24pq/nado.log) preservados.
+
+[Desempenho](../DESEMPENHO.md#24p-e-24q). O relevo distante ainda usa a grade de quatro blocos. A 24r permanece pendente.

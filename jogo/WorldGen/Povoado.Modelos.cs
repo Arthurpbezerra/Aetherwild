@@ -20,6 +20,24 @@ internal sealed partial class Povoado
         foreach(var (p,coluna) in estruturas)yield return (p.Item1,p.Item2,coluna);
     }
 
+    // Uma coluna pode ter peitoril, vão, verga e um marcador de cobertura.
+    // Agrupar só intervalos contíguos do mesmo material.
+    internal static IEnumerable<(int Base,int Altura,byte Id)> FaixasLod(Dictionary<int,byte> coluna)
+    {
+        var alturas=new List<int>(coluna.Keys);
+        alturas.Sort();
+        for(int i=0;i<alturas.Count;)
+        {
+            int inicio=alturas[i++];
+            byte id=coluna[inicio];
+            if(id==112)continue;
+            int fim=inicio;
+            while(i<alturas.Count && alturas[i]==fim+1 && coluna[alturas[i]]==id)
+                fim=alturas[i++];
+            yield return (inicio,fim-inicio+1,id);
+        }
+    }
+
     internal IEnumerable<ObjetoVox> TelhadosLod()
     {
         foreach(var lista in modelos.Values)

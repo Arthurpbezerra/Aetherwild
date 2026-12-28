@@ -76,6 +76,7 @@ public partial class Terreno : Node3D
         var opcoes=OS.GetCmdlineUserArgs();
         if(luzVibrante)Previa(1);
         PrepararGraficos(opcoes);
+        if(Array.IndexOf(opcoes,"--validar-24pq")>=0)ValidarPaisagem();
         if(Array.IndexOf(opcoes,"--validar-24n")>=0)ValidarGraficos();
         if(Array.IndexOf(opcoes,"--validar-24m")>=0) ValidarCor();
         if(Array.IndexOf(opcoes,"--validar-24l")>=0) ValidarHorizonte();

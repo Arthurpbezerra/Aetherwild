@@ -28,6 +28,14 @@ internal sealed partial class Povoado : IFonteColunas
     }
 
     public Coluna Amostrar(int x,int y)=>pisos.TryGetValue((x,y),out var c)?c:baseMundo.Amostrar(x,y);
+    internal byte[] NiveisAgua()
+    {
+        var niveis=baseMundo.NiveisAgua.ToArray();
+        foreach(var ((x,y),c) in pisos)
+            niveis[y*Escalas.Mapa*Escalas.BlocosPorCelula+x]=(byte)Math.Max(0,c.Agua);
+        return niveis;
+    }
+
     internal bool Reservado(int x,int y)=>pisos.ContainsKey((x,y));
     internal Dictionary<int,byte>? Blocos(int x,int y)=>estruturas.GetValueOrDefault((x,y));
 

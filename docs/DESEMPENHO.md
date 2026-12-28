@@ -822,3 +822,7 @@ Pico do processo de 483,0 MiB. No Médio as chamadas médias passaram de 202,6 n
 Na D.3, usar a [24o](#24o--perfis) como referência. Priorizar pares de vistas afetadas e triagem da rota curta. Para picos, registrar o quadro e os vizinhos, tempo de CPU e GPU quando disponível, espera, instalação, fila e pausas de memória. O pico de 313,819 ms no tick 1938 coincidiu com 1,893 ms de envio. Outros picos ocorreram sem envio. A coincidência não comprova a causa. Comparar passagens frias e aquecidas sob o mesmo limite de FPS. Separar triagem de certificação sustentada.
 
 Na D.4, repetir o trajeto com a mesma entrada, câmera, aparência e equipamento. Registrar tempo e distância em velocidade estável, ciclos completos, contato dos pés e deslizamento. Separar variação de cadência de perda de quadros. Ver [ficha D.4](etapas/D.4.md). Nenhuma nova medição foi feita no planejamento.
+
+## 24p e 24q
+
+[Triagem](../jogo/testes/etapa-24pq/triagem.log) na cena principal, seed 42, 1152 × 768, referência Média, Godot 4.6.1 .NET Debug Compatibility, RTX 3060 Laptop. Em 600 quadros com limite de 60 FPS e rota acelerada 6×, média 16,655 ms, p95 16,692 ms, p99 16,731 ms e pico 16,933 ms. RSS final 406,2 MiB e pico 408,2 MiB. Média de 190,2 chamadas. A máscara acrescenta 1 MiB bruto. A lâmina distante tem 18.012 faces. O preparo do horizonte levou 229,35 ms nesta execução. Sem medição de FPS livre ou certificação de estabilidade prolongada.

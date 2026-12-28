@@ -272,3 +272,7 @@ As capturas do autor mostram telhados sem paredes e mudança abrupta de cor na �
 Na [D.3](etapas/D.3.md), preservar a leitura da casa de telhado azul entre as demais construções e o encontro da fachada com o solo. Manter a mesma identidade da água em ângulos rasantes. Variações por profundidade e iluminação são desejáveis. Uma linha reta de mudança de cor na fronteira de um chunk é uma falha.
 
 Na [D.4](etapas/D.4.md), comparar contato e passagem de perfil e por trás. Conferir o apoio das botas, a oposição das mãos e a estabilidade da mochila, sem alongar as pernas para ganhar velocidade. Em E, o alcance percebido deve acompanhar a trajetória da lâmina.
+
+## 24p e 24q · Referência visual
+
+A [vista lateral](../jogo/testes/etapa-24pq/lado.png) mostra as fachadas com vigas e vãos livres. Conferir a [costa antes](../jogo/testes/etapa-24pq/agua2-a.png) e [depois](../jogo/testes/etapa-24pq/agua2-b.png) da troca de seção. Os reflexos variam com o ângulo de observação e a transparência diminui gradualmente.
