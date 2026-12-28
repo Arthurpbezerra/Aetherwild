@@ -68,7 +68,7 @@ Em `fase-d.3`, 24p a [24v](docs/etapas/D.3.md#24v) aprovadas. D.3 concluída com
 
 ## Fase D.4 · Movimentação e preparação para o combate
 
-Em andamento em `fase-d.4`. [24w](docs/etapas/D.4.md#24w) aprovada em `e9f7896`. 24x e 24x.1 aprovadas em `9e45ae5`. [24y](docs/etapas/D.4.md#24y) integra caminhada A e corrida D. Aguardando aprovação antes da 24z. A [ficha D.4](docs/etapas/D.4.md) separa ensaios, escolhas do autor e integração. Shift mantém a corrida.
+Em andamento em `fase-d.4`. [24w](docs/etapas/D.4.md#24w) aprovada em `e9f7896`. 24x e 24x.1 aprovadas em `9e45ae5`. [24y](docs/etapas/D.4.md#24y) integra caminhada A e corrida D. 24y aprovada em `1c7a39c`. [24z](docs/etapas/D.4.md#24z) revisou os controles sem acrescentar esquiva. Aguardando aprovação antes da 24z.1. A [ficha D.4](docs/etapas/D.4.md) separa ensaios, escolhas do autor e integração. Shift mantém a corrida.
 
 | Etapa | Entrega |
 |---|---|

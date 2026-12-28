@@ -1,6 +1,6 @@
 # Fase D.4 — Movimentação e preparação para o combate
 
-**24w aprovada após a [D.3](D.3.md).** [24x.1](#24x1) aprovada com caminhada A e corrida D. [24y](#24y) em avaliação. Usar as contribuições da análise de Claude e das ressalvas sobre cadência, animação, controles e compatibilidade como hipóteses. O escopo termina antes de ataques, dano ou inimigos. Executar uma entrega por pedido.
+**24w aprovada após a [D.3](D.3.md).** [24x.1](#24x1) aprovada com caminhada A e corrida D. [24y](#24y) aprovada. [24z](#24z) em avaliação. Usar as contribuições da análise de Claude e das ressalvas sobre cadência, animação, controles e compatibilidade como hipóteses. O escopo termina antes de ataques, dano ou inimigos. Executar uma entrega por pedido.
 
 ## Referência de movimento antes da 24y
 
@@ -99,4 +99,23 @@ A pedido do autor, manter a caminhada A e experimentar uma corrida mais rápida 
 - **F5 passou.** [Locomoção](../../jogo/testes/etapa-24y/movimento.log) com S e Shift, diagonal, degrau de um bloco, parede, salto, pouso e parada. As seis combinações de espécie e corpo cobrem proporções de perna de 0,88 a 1,08. Na rua da vila, curva de 180° com o Brumelo a no máximo 5,357 blocos, sem reposição.
 - **Câmera e água passaram.** [Encosta com quatro degraus](../../jogo/testes/etapa-24y/camera.log), órbita, zoom, V e retorno do mapa. [Rio](../../jogo/testes/etapa-24y/nado.log) com flutuação, mergulho, nado rápido, saída e recuperação da espada e do escudo.
 - **F6 passou.** [Laboratório](../../jogo/testes/etapa-24y/lab.log) com os seis modelos de mãos livres e as 36 combinações de aparência e classe em corrida. A menor folga entre caixas de manga e punho foi de 0,1082 voxel. Ajustes específicos na corrida com adagas, arco, cajado e machado. Conferidos salto, transições e recolhimento e retorno dos itens de cada classe. A caminhada A preserva a ressalva da 24w sobre a guarda do escudo.
-- [Reprodução](../../jogo/PROJETO.md#24y) e [medições](../DESEMPENHO.md#24y). Aguardando aprovação. 24z não iniciada.
+- [Reprodução](../../jogo/PROJETO.md#24y) e [medições](../DESEMPENHO.md#24y). Aprovada em `1c7a39c`.
+
+## 24z
+
+**Decisão.** Manter a corrida D no Shift e adiar a escolha de esquiva até existir um ataque com tempo de reação observável. Q e X estão livres na exploração em teclado QWERTY. Nenhuma tecla reservada. Rolamento, dash, custos, invulnerabilidade e cancelamento de ataques continuam em aberto.
+
+| Contexto | Comandos e prioridade |
+|---|---|
+| Exploração com cursor capturado | WASD físico relativo à câmera. Direções opostas se anulam. Shift mantido acelera. Espaço solicita um salto ao pressionar, só com apoio fora do nado. Soltar Shift desacelera. |
+| Água | Em natação, Shift acelera, Espaço mantido sobe e Ctrl mergulha. Ctrl vence se ambos estiverem pressionados. Soltar permite retornar à flutuação. |
+| Câmera | Mouse gira, V alterna perspectiva e roda ajusta a distância em terceira pessoa. Esc ou perda de foco solta o cursor e limpa o salto pendente. Clique esquerdo recaptura. |
+| Interação | E prioriza conversa e depois exame. F coleta, G oferece, P salva em exploração ativa ou com inventário aberto. R retorna ao início. |
+| Interfaces | F3 abre gráficos e F3 ou Esc fecha. I abre a bolsa e I ou Esc fecha. M abre e fecha o mapa. Os painéis bloqueiam locomoção e limpam o pedido de salto. Teclas físicas ainda mantidas podem retomar o movimento ao recapturar. |
+| Mapa | ← volta, → ou Espaço avança. R destaca rios, S alterna saídas de lagos e C troca campo climático nas respectivas vistas. M retorna ao jogo. |
+| Inspeção no F5 | 1 oblíqua, 2 superior, 3 lateral, 4 exploração, 5 costa, 6 rio se disponível. Conforme o perfil, H alcance, O contato, K sombras, B brilho e J estilo. |
+| Laboratório F6 | Espaço pausa ou retoma. ← e → pausam e deslocam o tempo em 1/60 s. Barra e botões de porcentagem pausam na posição escolhida. T só pertence aos ensaios históricos. |
+
+Fontes da revisão estática em [Terreno](../../jogo/Terreno.cs), [Corpo](../../jogo/Exploracao/Corpo.cs), [mapa](../../jogo/TesteContinentes.cs) e [laboratório](../../jogo/Laboratorio.cs).
+
+**Validação dirigida.** [Registro](../../jogo/testes/etapa-24z/controles.log) com 12 verificações em uma execução. As oito do F5 mediram a captura do cursor ao iniciar, abrir a bolsa, tentar M e fechar com Esc, abrir gráficos, tentar I e fechar com Esc, abrir mapa, avançar com Espaço e voltar com M, soltar com Esc. As quatro do F6 verificaram o texto do botão após Espaço duas vezes e cada seta. A duração do passo foi conferida no código. Sem ensaio evasivo ou alterações de gameplay. 24z.1 não iniciada.

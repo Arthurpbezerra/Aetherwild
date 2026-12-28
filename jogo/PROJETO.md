@@ -1016,3 +1016,7 @@ Para reproduzir, passe `-- --validar-24x.1` à cena principal e ao laboratório 
 No F5, use WASD para a caminhada A e segure Shift para a corrida D. O seletor de passadas T foi retirado da exploração. Abra Laboratorio.tscn com F6 para ver o movimento e comparar mãos livres e equipamento. A escolha não depende da classe.
 
 Para reproduzir os [testes](../docs/etapas/D.4.md#24y), crie a pasta `res://testes/etapa-24y/` se ausente e passe separadamente à cena principal `-- --validar-locomocao --24y`, `-- --validar-camera --24y` e `-- --validar-nado --24y`. No laboratório use `-- --validar-24y`.
+
+## 24z
+
+[Controles e prioridades](../docs/etapas/D.4.md#24z). Para repetir a verificação com a exploração ativa no F5, use I → M → Esc, F3 → I → Esc e M → Espaço → M. O cursor deve voltar ao jogo ao fim de cada sequência. Esc libera o cursor. Abra `Laboratorio.tscn` com F6 e pressione Espaço, Espaço, → e ←. O botão deve indicar Continuar, Pausar, Continuar e Continuar.

@@ -887,3 +887,7 @@ Godot 4.6.1 .NET Debug Compatibility, 1152 × 768, limite de 60 FPS. [Tempos e c
 ## 24y
 
 Godot 4.6.1 .NET Debug, Compatibility, 1152 × 768. [Integração](etapas/D.4.md#24y) com testes funcionais curtos. Em 60 passos de simulação a partir da caminhada, Shift percorreu 10,181 blocos incluindo a aceleração, terminando a 11 blocos/s. A caminhada percorreu 3,999 blocos no mesmo tempo. Órbita isolada com mediana de 0,0090 ms e p99 de 0,0157 ms. No F6, 48 ciclos de 240 amostras para apoio e folga. Essas medições não estimam FPS livre.
+
+## 24z
+
+Godot 4.6.1 .NET, Compatibility, 1152 × 768, limite de 60 FPS. [Teste de entradas](etapas/D.4.md#24z) com eventos sintéticos nas duas cenas. 12/12 verificações passaram. O mapa informou 273,750 ms na primeira abertura da seed 42. Amostra única de carga, sem inferência sobre FPS ou regressão de desempenho.
