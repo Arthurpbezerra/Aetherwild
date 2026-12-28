@@ -822,3 +822,52 @@ Pico do processo de 483,0 MiB. No Médio as chamadas médias passaram de 202,6 n
 Na D.3, usar a [24o](#24o--perfis) como referência. Priorizar pares de vistas afetadas e triagem da rota curta. Para picos, registrar o quadro e os vizinhos, tempo de CPU e GPU quando disponível, espera, instalação, fila e pausas de memória. O pico de 313,819 ms no tick 1938 coincidiu com 1,893 ms de envio. Outros picos ocorreram sem envio. A coincidência não comprova a causa. Comparar passagens frias e aquecidas sob o mesmo limite de FPS. Separar triagem de certificação sustentada.
 
 Na D.4, repetir o trajeto com a mesma entrada, câmera, aparência e equipamento. Registrar tempo e distância em velocidade estável, ciclos completos, contato dos pés e deslizamento. Separar variação de cadência de perda de quadros. Ver [ficha D.4](etapas/D.4.md). Nenhuma nova medição foi feita no planejamento.
+
+## 24p e 24q
+
+[Triagem](../jogo/testes/etapa-24pq/triagem.log) na cena principal, seed 42, 1152 × 768, referência Média, Godot 4.6.1 .NET Debug Compatibility, RTX 3060 Laptop. Em 600 quadros com limite de 60 FPS e rota acelerada 6×, média 16,655 ms, p95 16,692 ms, p99 16,731 ms e pico 16,933 ms. RSS final 406,2 MiB e pico 408,2 MiB. Média de 190,2 chamadas. A máscara acrescenta 1 MiB bruto. A lâmina distante tem 18.012 faces. O preparo do horizonte levou 229,35 ms nesta execução. Sem medição de FPS livre ou certificação de estabilidade prolongada.
+
+## 24r e 24s
+
+Cena principal, mesmas condições da 24pq, seed 42, Médio, 1152 × 768, 600 quadros a 60 FPS com rota 6×. [Primeira passagem](../jogo/testes/etapa-24rs/triagem.log) com 339.216 faces e pico isolado de 198,737 ms no tick 1938. Causa não determinada.
+
+[Após agrupar os topos em retângulos e reutilizar o buffer](../jogo/testes/etapa-24rs/perfil.log), 296.085 faces de terreno, média 16,658 ms, p95 16,694 ms, p99 16,796 ms, máximo 17,120 ms e 203 chamadas médias. RSS final 452,4 MiB, pico 491,3 MiB. Preparo do horizonte 460,87 ms ante 229,35 ms na 24pq. RSS final aumentou 46,2 MiB. O pico anterior não se repetiu nesta amostra curta. Não mede FPS livre nem estabilidade prolongada.
+
+## 24t
+
+[Triagem curta](../jogo/testes/etapa-24t/triagem.log) da cena principal nas condições da 24rs, perfil Médio, seed 42, 1152 × 768, limite de 60 FPS, 600 quadros a 6×. Média 16,659 ms, p95 16,689 ms, p99 16,781 ms, máximo 17,543 ms. Chamadas médias de 203,0 para 259,6. RSS final 503,8 MiB e pico 510,4 MiB. Sem ensaio prolongado ou FPS livre.
+
+[Ensaio separado dos alcances](../jogo/testes/etapa-24t/raios.log). De Alto a Ultra, 1,548 s para completar a faixa. De Ultra a Baixo, 652 ms para reduzir de 169 a 5 seções extras. A contagem de nós voltou à inicial, mas o RSS permaneceu em 642 MiB na leitura imediata. O teste não mede devolução posterior de memória ao sistema nem desempenho sustentado no Ultra.
+
+## 24u
+
+Cena principal, seed 42, Médio, 1152 × 768, RTX 3060 Laptop, Godot 4.6.1 .NET Compatibility. Uma triagem de 600 quadros por versão, rota 6× limitada a 60 FPS, sem capturas durante a medição. A saída de uma seção da janela local descartava o detalhe antes de a representação visual ficar pronta.
+
+| Métrica | [Antes](../jogo/testes/etapa-24u/antes.log) | [Depois](../jogo/testes/etapa-24u/depois.log) |
+|---|---:|---:|
+| Travessias | 10 | 10 |
+| Seções que perderam detalhe ao sair | 40 | 0 |
+| Envios visuais | 129 | 85 |
+| Instalações visuais acumuladas | 246,91 ms | 164,06 ms |
+| Instalações locais acumuladas | 85,58 ms | 13,24 ms |
+| p99 | 16,801 ms | 16,754 ms |
+| Máximo | 17,024 ms | 16,922 ms |
+| Pico de memória residente | 507,6 MiB | 562,4 MiB |
+
+Na volta à origem pelo eixo X, o pior quadro inicial (tick 1374) coincidiu com duas tarefas visuais, GPU reportada de 3,570 ms, zero pausa de GC e nenhum envio. Depois, o máximo da rota (tick 3498) coincidiu com GPU de 3,397 ms, sem tarefas, envios ou pausa de GC. A leitura da GPU pode ter atraso. A média ficou em 16,657 ms nas duas passagens. A redução de trabalho de instalação veio com maior pico de memória observado. O pico anterior de 198,737 ms não se repetiu e sua causa segue indeterminada. A amostra não comprova eliminação de pausas esporádicas.
+
+## 24v
+
+Windows x64, i7-12700H, 23,7 GiB, RTX 3060 Laptop, driver 621.47. Godot 4.6.1 .NET Debug, SDK 8.0.206, Compatibility OpenGL 3.3, VSync desligado, 1152 × 768. Seed 42. [Rota 24g](../jogo/testes/etapa-24v/perfis.log) acelerada 6×, 600 quadros por perfil com limite de 60 FPS, sem capturas na medição. Tempos em ms. RSS em MiB após retorno. [Alcance](../jogo/testes/etapa-24v/raios.log) em blocos, mínimo de quatro direções por grupo no mirante, após carregar.
+
+| Perfil | Eixo / diagonal | Horizonte configurado | Média | p95 | p99 | Máximo | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Baixo | 65 / 88 | 192 | 16,948 | 16,689 | 16,844 | 208,692 | 594,7 |
+| Médio | 97 / 112 | 320 | 16,661 | 16,690 | 16,748 | 17,170 | 585,2 |
+| Alto | 161 / 178 | 512 | 16,661 | 16,685 | 16,781 | 17,094 | 626,2 |
+| Ultra | 225 / 248 | 768 | 16,661 | 16,695 | 16,915 | 17,488 | 690,3 |
+| [Baixo isolado](../jogo/testes/etapa-24v/baixo.log) | — | 192 | 16,657 | 16,712 | 16,790 | 16,950 | 525,9 |
+
+A meta de média até 16,67 ms falhou no primeiro Baixo. No tick 1938, mesmo ponto do pico da 24rs, havia duas tarefas locais, envio local de 0,258 ms, nenhum envio visual, GPU reportada de 2,948 ms e pausa de GC zero. Causa indeterminada. O pico não reapareceu no processo isolado. Não há evidência suficiente para atribuir o evento ao perfil.
+
+Pico de RSS do processo dos quatro perfis de 690,3 MiB, abaixo de 1 GiB. Na medição separada de alcance, reduzir de Ultra para Baixo liberou 164 seções extras em 652 ms, com RSS imediato de 625 MiB antes e depois. A triagem otimizada não mede FPS livre, estabilidade sustentada de três voltas de 60 s ou desempenho em outras GPUs.

@@ -76,9 +76,12 @@ public partial class Terreno : Node3D
         var opcoes=OS.GetCmdlineUserArgs();
         if(luzVibrante)Previa(1);
         PrepararGraficos(opcoes);
+        if(Array.IndexOf(opcoes,"--validar-24u")>=0)ValidarTransicao();
+        if(Array.IndexOf(opcoes,"--validar-24t")>=0)ValidarDetalhe();
+        if(Array.IndexOf(opcoes,"--validar-24pq")>=0)ValidarPaisagem();
         if(Array.IndexOf(opcoes,"--validar-24n")>=0)ValidarGraficos();
         if(Array.IndexOf(opcoes,"--validar-24m")>=0) ValidarCor();
-        if(Array.IndexOf(opcoes,"--validar-24l")>=0) ValidarHorizonte();
+        if(Array.IndexOf(opcoes,"--validar-24l")>=0 || Array.IndexOf(opcoes,"--validar-24rs")>=0) ValidarHorizonte();
         if(Array.IndexOf(opcoes,"--validar-24j")>=0 || Array.IndexOf(opcoes,"--validar-24h")>=0 || Array.IndexOf(opcoes,"--validar-24i")>=0) CompararEstilos();
         if(Array.IndexOf(opcoes,"--validar-24g")>=0 || Array.IndexOf(opcoes,"--validar-24o")>=0)
         {
@@ -152,8 +155,13 @@ public partial class Terreno : Node3D
 
     private void Remover(Chunk c)
     {
-        MarcarJanela(c,false);
-        RemoverObjetos(c);
+        focoVista=Vector2.Inf;
+        var visual=TransferirParaVista(c);
+        if(visual==null)
+        {
+            MarcarJanela(c,false);
+            RemoverObjetos(c);
+        }
         for (int z=0;z<Escalas.Altura/Escalas.Secao;z++)
         {
             var s=new Secao(c.X,c.Y,z);
@@ -161,35 +169,54 @@ public partial class Terreno : Node3D
             if (!nos.Remove(s,out var node)) continue;
             var mesh=(ArrayMesh)node.Mesh;
             for(int i=0;i<mesh.GetSurfaceCount();i++) Faces-=mesh.SurfaceGetArrayIndexLen(i)/6;
-            node.Free();
-            mesh.Dispose();
+            if(visual!=null)
+            {
+                node.CastShadow=GeometryInstance3D.ShadowCastingSetting.Off;
+                node.Reparent(visual,false);
+            }
+            else
+            {
+                node.Free();
+                mesh.Dispose();
+            }
         }
     }
 
     private double envioObjetosMs,maiorEnvioObjetosMs;
+    private MeshInstance3D MalhaSecao(Secao s,Malha m,Malha l,byte[]? vento)
+    {
+        var mesh=new ArrayMesh();
+        if(m.Faces>0)
+        {
+            MalhaGodot.Adicionar(mesh,m,vento);
+            mesh.SurfaceSetMaterial(0,vento==null?material:copas);
+        }
+        if(l.Faces>0)
+        {
+            MalhaGodot.Adicionar(mesh,l);
+            mesh.SurfaceSetMaterial(mesh.GetSurfaceCount()-1,agua);
+        }
+        var node=new MeshInstance3D { Mesh=mesh,ExtraCullMargin=vento==null?0:.08f,
+            Position=MalhaGodot.World(new V(s.X,s.Y,s.Z)*Escalas.Secao) };
+        return node;
+    }
+
     private void Instalar(Resultado resultado)
     {
         long t=Stopwatch.GetTimestamp();
+        focoVista=Vector2.Inf;
+        RecuperarMalhas(resultado.Chave);
         MarcarJanela(resultado.Chave,true);
         foreach (var (s,g,m,l,vento) in resultado.Partes)
         {
             Mundo.Instalar(s,g);
             if (m.Faces+l.Faces==0) continue;
-            var mesh=new ArrayMesh();
-            if(m.Faces>0)
+            if(!nos.ContainsKey(s))
             {
-                MalhaGodot.Adicionar(mesh,m,vento);
-                mesh.SurfaceSetMaterial(0,vento==null?material:copas);
+                var node=MalhaSecao(s,m,l,vento);
+                nos.Add(s,node);
+                AddChild(node);
             }
-            if(l.Faces>0)
-            {
-                MalhaGodot.Adicionar(mesh,l);
-                mesh.SurfaceSetMaterial(mesh.GetSurfaceCount()-1,agua);
-            }
-            var node=new MeshInstance3D { Mesh=mesh,ExtraCullMargin=vento==null?0:.08f,
-                Position=MalhaGodot.World(new V(s.X,s.Y,s.Z)*Escalas.Secao) };
-            nos.Add(s,node);
-            AddChild(node);
             Faces+=m.Faces+l.Faces;
         }
         if(vila!=null)
@@ -458,7 +485,7 @@ public partial class Terreno : Node3D
             case Key.H when horizonte!=null && vista<0:
                 vistaAtual=(vistaAtual+1)%alcancesVista.Length;
                 ConfigurarVista();
-                AvisoPartida($"{perfis[vistaAtual]} · {alcancesVista[vistaAtual]} blocos");
+                AvisarAlcance();
                 break;
             case Key.O when luzVibrante:
                 AlternarContato();

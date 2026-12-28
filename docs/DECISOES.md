@@ -146,3 +146,19 @@ Adotar Médio como padrão e preservar ajustes existentes no arquivo da 24n. A e
 Priorizar [D.3](etapas/D.3.md) pelas falhas observadas na vila e na água. Corrigir o modelo distante antes de ampliar a área detalhada. Os raios propostos são hipóteses para comparar custo e qualidade. Os perfis aprovados continuam válidos até haver novas medições.
 
 Na [D.4](etapas/D.4.md), aproveitar a análise de Claude sobre cadência e efeitos indiretos do deslocamento. O documento de sugestões antecede a aprovação da 24o. A ordem vigente é D.3, D.4 e planejamento de E. Não há decisão de alterar Shift, incluir stamina ou adotar um tipo de esquiva. A proposta de validar a espada primeiro fica reservada para E.
+
+## 24p e 24q · Transição visual
+
+Conservar a geração, o formato de partida e a área simulada da 24o. Representar vãos e coberturas no LOD e separar a lâmina de água do mapa simplificado de relevo. A transparência diminui gradualmente entre 22 e 40 blocos horizontais da câmera para tornar a cor independente do fundo antes da troca de malha. Atenuar ondas finas com a distância e a escala de tela.
+
+## 24r e 24s · Terreno distante por coluna
+
+Substituir o plano interpolado e o fechamento auxiliar da margem por setores de degraus estáticos. Aceitar maior custo de preparação para preservar caminhos e apoio da vegetação. A mudança é visual e mantém seed, gravação, colisão, interação, perfis e raios.
+
+## 24t · Distâncias gráficas
+
+Manter os quatro índices de distância e o formato das configurações. Cada índice seleciona raio de detalhe e horizonte em conjunto. A faixa extra usa seções inteiras, com raio nominal de 64, 96, 160 ou 224 blocos após o carregamento. O limite do mundo prevalece. A simulação continua com 16 seções horizontais. Nenhuma mudança na partida, seed ou persistência de coleta.
+
+## 24u · Continuidade
+
+Reutilizar a geometria estática da mesma coordenada e seed. Se o terreno se tornar editável, invalidar essa reutilização quando a geometria mudar. Para reduzir alternâncias, uma seção visual instalada pode permanecer até seis blocos além do raio de entrada durante o deslocamento. Ao mudar de perfil o primeiro planejamento usa o raio nominal. Sem transparência pontilhada, mudança de formato da partida ou ampliação da simulação.

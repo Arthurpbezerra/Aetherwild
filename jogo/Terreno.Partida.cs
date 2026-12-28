@@ -15,7 +15,9 @@ public partial class Terreno
     private ulong ate;
     private static bool Teste23=>OS.GetCmdlineUserArgs().Any(x=>x is "--gravar-23" or "--carregar-23" or "--incompativel-23");
 
-    private static string Pasta24f=>OS.GetCmdlineUserArgs().Contains("--24o")?"res://testes/etapa-24o/":OS.GetCmdlineUserArgs().Contains("--24k")?"res://testes/etapa-24k/":OS.GetCmdlineUserArgs().Contains("--24g")
+    private const string Pasta24v="res://testes/etapa-24v/";
+    private static bool Ensaio24v=>OS.GetCmdlineUserArgs().Contains("--24v");
+    private static string Pasta24f=>Ensaio24v?Pasta24v:OS.GetCmdlineUserArgs().Contains("--24t")?"res://testes/etapa-24t/":OS.GetCmdlineUserArgs().Contains("--24rs")?"res://testes/etapa-24rs/":OS.GetCmdlineUserArgs().Contains("--24pq")?"res://testes/etapa-24pq/vila/":OS.GetCmdlineUserArgs().Contains("--24o")?"res://testes/etapa-24o/":OS.GetCmdlineUserArgs().Contains("--24k")?"res://testes/etapa-24k/":OS.GetCmdlineUserArgs().Contains("--24g")
         ?"res://testes/etapa-24g/regressao/":"res://testes/etapa-24f/";
     private static bool Ensaio24f=>OS.GetCmdlineUserArgs().Contains("--24f");
     private static bool Continuar24f=>OS.GetCmdlineUserArgs().Contains("--continuar-24f");

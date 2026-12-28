@@ -9,11 +9,15 @@ void vertex() {
     // Cada peça da copa usa a mesma distância da raiz, inclusive na troca de LOD.
     float d = distance(CAMERA_POSITION_WORLD.xz, INSTANCE_CUSTOM.xy);
     float fim = limites[int(INSTANCE_CUSTOM.z)];
-    float escala = INSTANCE_CUSTOM.w > 0.5 ? 1.0-smoothstep(86.0,119.0,d) : 1.0;
-    if (d > fim || escala == 0.0) {
+    if (d > fim) {
         POSITION = vec4(2.0,2.0,2.0,1.0);
     } else {
-        vec4 mundo = MODEL_MATRIX * vec4(VERTEX * escala,1.0);
+        vec4 mundo = MODEL_MATRIX * vec4(VERTEX,1.0);
+        if (INSTANCE_CUSTOM.w > 0.5) {
+            float brisa = sin(TIME*1.7 + dot(INSTANCE_CUSTOM.xy,vec2(0.24,0.17)));
+            float peso = INSTANCE_CUSTOM.z > 1.5 ? VERTEX.y+0.5 : 1.0;
+            mundo.x += 0.08 * peso * brisa;
+        }
         ponto = mundo.xz * vec2(1.0,-1.0);
         POSITION = PROJECTION_MATRIX * VIEW_MATRIX * mundo;
     }

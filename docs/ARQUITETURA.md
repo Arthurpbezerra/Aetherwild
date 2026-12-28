@@ -290,3 +290,23 @@ Os perfis reutilizam os campos do arquivo da 24n. A interface deduz a combinaç�
 - [D.3](etapas/D.3.md) deve distinguir simulação, detalhe visual e horizonte. Usar os mesmos dados da seed para as representações. Uma troca visual não pode duplicar NPCs, colisores, recompensas ou estados de coleta. Preservar a representação anterior até a substituta estar disponível.
 - [D.4](etapas/D.4.md) deve medir deslocamento físico e fase da passada separadamente. Manter a caixa de colisão comum às aparências e os marcadores das armas.
 - Para E, estudar regras de ação em C# testáveis fora da cena. Terreno coordena entrada e mundo. Avatar aplica a pose composta. Antes de gravar novos campos, considerar a validação estrita do JSON em [Partida.cs](../jogo/Exploracao/Partida.cs).
+
+## 24p e 24q · Fachadas e água distante
+
+A fachada usa intervalos de voxels consecutivos do mesmo material. O marcador lógico 112 e células vazias interrompem o intervalo. A fundação só se estende abaixo de blocos apoiados no piso. A cobertura usa o giro do módulo para alinhar o eixo de dois blocos com as fileiras.
+
+A máscara R8 de água vem dos níveis por bloco de Aguas com as substituições de piso do povoado. Zero indica seco. [AguaDistante.cs](../jogo/WorldGen/AguaDistante.cs) reúne trechos contíguos de igual nível em faixas e fecha quedas entre níveis. O shader compartilhado usa a posição mundial e a mesma altura física. A máscara de seções instaladas exclui a lâmina distante onde há malha local. A física continua consultando as seções locais.
+
+## 24r e 24s
+
+[RelevoDistante](../jogo/WorldGen/RelevoDistante.cs) lê o piso do povoado e do continente por bloco. Agrupa retângulos de altura e material iguais em setores estáticos de 128 × 128 e consulta vizinhos além da borda para fechar degraus e margens. A máscara considera a coluna alta dona da parede. A cena reutiliza uma malha de trabalho para enviar os setores. A vegetação usa a cota das raízes e detalhes, com vento apenas nas peças vegetais marcadas. A máscara continua excluindo o desenho distante nas seções instaladas.
+
+## 24t · Faixa de detalhe
+
+[Terreno.Detalhe.cs](../jogo/Terreno.Detalhe.cs) cruza o disco horizontal da câmera com seções de 32 × 32. Replaneja após dois blocos de movimento, troca de alcance ou alteração da janela local. Prioriza menor distância ao retângulo. A fila aguarda o fluxo local, com até duas tarefas de geração, uma instalação e quatro remoções por quadro. Resultados obsoletos são descartados.
+
+Fluxo.GerarFonte produz dados temporários sem acessar a cena. Só a thread principal envia as malhas e agrupa os modelos visuais, sem luzes adicionais. A máscara R8 indica detalhe instalado de qualquer origem. Apenas a janela local instala grades no Mundo e registra lotes de interação. Ao receber uma seção local, a cena libera a cópia visual. O horizonte continua disponível para cobrir regiões sem detalhe.
+
+## 24u · Transferência de malhas
+
+Ao sair da janela local, a seção entrega as malhas e os grupos de modelos já desenhados à faixa visual. Remove grades, referências interativas, luzes locais e apoios de contato. Ao voltar, espera a geração local ficar pronta, recupera as malhas de terreno por nível vertical e recria os lotes interativos com o estado de coleta vigente. A troca ocorre na thread principal antes da atualização da máscara. Resultados visuais atrasados não substituem seções já cobertas.

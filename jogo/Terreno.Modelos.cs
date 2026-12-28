@@ -74,7 +74,7 @@ public partial class Terreno
         AddChild(raiz);
     }
 
-    private void Agrupar(Node3D raiz,List<ObjetoVox> itens,ObjetoVox? filtro)
+    private void Agrupar(Node3D raiz,List<ObjetoVox> itens,ObjetoVox? filtro,bool distante=false)
     {
         var grupos=new Dictionary<string,List<Transform3D>>();
         foreach(var item in itens)
@@ -84,7 +84,7 @@ public partial class Terreno
             if(!grupos.TryGetValue(nome,out var lista))grupos[nome]=lista=new();
             var pos=MalhaGodot.World(item.Posicao);
             lista.Add(new Transform3D(new Basis(Vector3.Up,item.Giro).Scaled(Vector3.One*item.Escala),pos));
-            if(item.Tipo=="Lantern_Amber")
+            if(!distante && item.Tipo=="Lantern_Amber")
                 raiz.AddChild(new OmniLight3D{Position=pos+Vector3.Up*.57f,LightEnergy=1.55f,
                     LightColor=new Color("FFB84E"),OmniRange=3.4f,
                     DistanceFadeEnabled=true,DistanceFadeBegin=26,DistanceFadeLength=14});
@@ -100,6 +100,7 @@ public partial class Terreno
                 Mesh=malha,InstanceCount=transforms.Count};
             for(int i=0;i<transforms.Count;i++)instancias.SetInstanceTransform(i,transforms[i]);
             var no=new MultiMeshInstance3D{Multimesh=instancias};
+            if(distante)no.CastShadow=GeometryInstance3D.ShadowCastingSetting.Off;
             if(nome.Contains("Bush_Berry") || nome.Contains("Flower_Meadow") || nome.Contains("Herb_Sprig"))
             {
                 no.MaterialOverride=plantas;

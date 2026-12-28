@@ -54,7 +54,7 @@ Aprovada até a 24o na branch `fase-d.2`. Usar a vila mobiliada, o bosque e a á
 
 ## Fase D.3 · Continuidade da paisagem
 
-Planejada. A [ficha D.3](docs/etapas/D.3.md) parte das falhas observadas no Ultra. Corrigir a representação dos objetos antes de aumentar o alcance detalhado. Manter a simulação independente do perfil gráfico.
+Em `fase-d.3`, 24p a [24v](docs/etapas/D.3.md#24v) aprovadas. D.3 concluída com pendência de desempenho no Baixo. D.4 não iniciada. A [ficha D.3](docs/etapas/D.3.md) parte das falhas observadas no Ultra. Corrigir a representação dos objetos antes de aumentar o alcance detalhado. Manter a simulação independente do perfil gráfico.
 
 | Etapa | Entrega |
 |---|---|

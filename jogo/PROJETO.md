@@ -950,4 +950,42 @@ No F5, abra **F3 → Qualidade**. Escolha um perfil e clique em **Aplicar**. O e
 
 ## Planejamento após a 24o
 
-A versão jogável continua na 24o. A [D.3](../docs/etapas/D.3.md) usará F5, a margem da Vila Cedro e os perfis do F3 como referência. A [D.4](../docs/etapas/D.4.md) comparará a exploração com [Laboratorio.tscn](Laboratorio.tscn) aberto pelo F6. O planejamento não acrescenta comandos, ações, perfis nem campos à partida.
+A [D.3](../docs/etapas/D.3.md) usa F5, a margem da Vila Cedro e os perfis do F3 como referência. A [D.4](../docs/etapas/D.4.md) comparará a exploração com [Laboratorio.tscn](Laboratorio.tscn) aberto pelo F6. O planejamento não acrescenta comandos, ações, perfis nem campos à partida.
+
+## 24p e 24q · Vila e água distantes
+
+No F5, compare Médio e Ultra pelo F3 na margem voltada para a Vila Cedro. Aproxime-se até entrar na casa do telhado azul. Use 5 para a costa e 6 para o rio. Controles e partida permanecem iguais.
+
+Na cena principal, usar `-- --validar-24pq` para as vistas, `-- --validar-24 --24f --24pq` para o percurso da vila, `-- --validar-nado --24pq` para a água e `-- --validar-24g --triagem` para a rota curta. [Resultados](../docs/etapas/D.3.md#validação-conjunta).
+
+## 24r e 24s · Terreno e vegetação distantes
+
+No F5, atravesse a margem em direção à vila e alterne os alcances com H. Compare degraus, caminho e bases das árvores. Use 5 para observar a costa. Na cena principal, use `-- --validar-24rs` para vistas, `-- --validar-24pq --24rs` para a água e `-- --validar-22 --24f --24rs` para coleta. Repita o último com `--continuar-24f` para conferir a retomada. [Resultados](../docs/etapas/D.3.md#24r-e-24s).
+
+## 24t · Detalhe e horizonte
+
+No F5, abra F3 e aplique um perfil ou use H. O primeiro número é o raio de detalhe em blocos. O segundo é o alcance da paisagem simplificada. Aguarde o carregamento progressivo antes de comparar. O Ultra usa 224 / 768. Colisão e coleta continuam locais.
+
+Na cena principal, use `-- --validar-24t` para a [comparação dos quatro alcances](../docs/etapas/D.3.md#24t) em configuração isolada. Para a rota curta, use `-- --validar-24g --triagem`.
+
+## 24u · Travessias
+
+No F5, aproxime-se da Vila Cedro e vire a câmera enquanto anda de volta. Para reproduzir a [travessia com inversões](../docs/etapas/D.3.md#24u), use `-- --validar-24u` na cena principal. Para medir separadamente os piores quadros por trecho, use `-- --validar-24g --triagem --24u`.
+
+## 24v · Regressão da paisagem
+
+Executar a cena do F5 com os argumentos abaixo, uma linha por processo e na ordem indicada. O sinalizador `--24v` separa configurações, partidas e imagens em `res://testes/etapa-24v/`. A comparação termina com Ultra salvo. Os testes de retomada verificam esse perfil. O último comando mede o Baixo em processo independente, sem carregar as preferências do usuário.
+
+```text
+-- --validar-24t --24v
+-- --validar-24o --24u --24v
+-- --retomar-24 --legado-24 --24f --24v
+-- --retomar-24 --legado-24 --24f --continuar-24f --24v
+-- --validar-24 --24f --24v
+-- --retomar-24 --24f --24v
+-- --validar-24pq --24v
+-- --validar-nado --24v
+-- --validar-24g --triagem --baixo-24o --24u
+```
+
+[Critérios e resultados](../docs/etapas/D.3.md#24v) e [medições](../docs/DESEMPENHO.md#24v).

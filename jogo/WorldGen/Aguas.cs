@@ -107,6 +107,8 @@ internal sealed class Aguas
         }
     }
 
+    internal ReadOnlySpan<byte> Niveis=>nivel;
+
     internal Coluna Preencher(int x,int y,Coluna solo)
     {
         int k=y*M+x;
