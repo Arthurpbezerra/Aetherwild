@@ -1033,6 +1033,19 @@ Para reproduzir os [testes](../docs/etapas/D.4.md#24y), crie a pasta `res://test
 | Terreno.tscn | `--validar-camera --24y` |
 | Laboratorio.tscn | `--validar-24y` |
 
-## Fase E · Planejamento aprovado
+## Bloco 1
 
-Nenhum comando de combate está ativo. Consultar os [controles disponíveis](../docs/etapas/D.4.md#24z) e o [roteiro de 25a a 30f](../ROTEIRO-IA.md#fase-e--combate-em-tempo-real). O [bloco 1](../ROTEIRO-IA.md#blocos-da-fase-e) reúne 25a–25f em uma única entrega. A 25a tratará da composição de ações. A primeira prévia da espada está prevista para a 25b em `Laboratorio.tscn` pelo F6. O corte chega ao F5 na 25c e o boneco de treinamento na 25e. Preservar `Terreno.tscn` como cena principal e isolar os testes de salvamento dos dados do jogador.
+[25a a 25f](../docs/etapas/E.1.md) em validação pelo autor. Use a execução normal sem argumentos de teste.
+
+1. **F5.** Clique para capturar o cursor se necessário. T coloca o personagem na praça de frente para o boneco e zera a contagem. A espada é emprestada se a classe não tiver uma. R volta ao início e restaura o equipamento. Evite P durante o ensaio se quiser preservar a posição salva.
+2. **Acerto e erro.** Clique esquerdo uma vez e espere o fim do golpe. O tecido deve clarear e contar um acerto. Segurar não repete. Afaste-se alguns passos e confira se o contador permanece igual. Esc e o primeiro clique de recaptura não devem atacar.
+3. **Movimento.** T para reiniciar. Compare Y com e sem assistência, mirando um pouco ao lado. Ataque andando e com Shift, inclusive para trás, de lado e em diagonal. Confira o deslocamento no painel e a retomada do ritmo. No rio (6), confira que a espada é recolhida ao nadar.
+4. **F6.** Abra `Laboratorio.tscn`. Em Movimento escolha Corte de espada. Use Frente ou Perfil, 0,25×, Espaço para pausar e ←/→ para um quadro. No ciclo de 1,2 s o corte começa aos 200 ms, fica ativo de 400 a 550 ms e termina aos 850 ms. Confira ombro, punho, direção da lâmina e retorno à caminhada.
+
+Informe se o acerto acompanha a espada, qual mira prefere e qualquer falha observada. Não é preciso enviar capturas ou medir FPS nesta entrega.
+
+## Bloco 1.1
+
+- **F6**. Abra `Laboratorio.tscn`. Em Movimento escolha **Comparar espadas**. Use os dois seletores inferiores para comparar qualquer par na mesma aparência. Arraste a barra para girar ou use as setas em passos de 5°. Os percentuais medem do pomo à ponta em relação ao Modelo D padrão.
+- **F5**. Capture o cursor e pressione **X** em terra para alternar A → C → B → E → F → equipamento anterior. O nome aparece à esquerda. Ande e gire a câmera para avaliar a escala. Entrar em natação encerra a prévia. **T** leva ao treino antigo.
+- A prévia não ataca. O modo Corte de espada e o treino com T continuam com a espada anterior até a 1.2. Informe sua preferência entre A e C para a espada inicial e eventuais ajustes nos modelos de duas mãos.

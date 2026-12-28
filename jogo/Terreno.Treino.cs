@@ -1,0 +1,194 @@
+using System;
+using Cubetuzas.Exploracao;
+using Cubetuzas.Figuras;
+using Cubetuzas.Voxels;
+using Godot;
+using V=System.Numerics.Vector3;
+
+public partial class Terreno
+{
+    private readonly CorteEspada corte=new();
+    private Node3D? boneco;
+    private Label? painelTreino;
+    private StandardMaterial3D? tecidoAlvo;
+    private V alvoTreino,origemCorte;
+    private bool emprestada,assistencia=true;
+    private int acertos,ultimoTotal=-1;
+    private bool ultimaMira,ultimoEmprestimo;
+    private string ultimaFase="";
+    private float direcaoCorte,impacto;
+    private string resumoCorte="";
+
+    private void PrepararTreino()
+    {
+        if(vila==null || Automatico || FiguraAnterior || compararPassadas ||
+           Array.Exists(OS.GetCmdlineUserArgs(),x=>x.StartsWith("--validar-") || x=="--teste"))return;
+        alvoTreino=vila.Ponto(3,0);
+        Jogador.Boneco=alvoTreino;
+        boneco=new Node3D{Name="BonecoDeTreino",Position=MalhaGodot.World(alvoTreino),
+            Rotation=new Vector3(0,Mathf.Atan2(-vila.Dx,vila.Dy),0)};
+        AddChild(boneco);
+        var madeira=new StandardMaterial3D{AlbedoColor=new Color("78452A")};
+        var palha=new StandardMaterial3D{AlbedoColor=new Color("F1B953")};
+        tecidoAlvo=new StandardMaterial3D{AlbedoColor=new Color("BE4330")};
+        void Bloco(Vector3 centro,Vector3 tamanho,Material material)
+        {
+            boneco.AddChild(new MeshInstance3D{Position=centro,Mesh=new BoxMesh{Size=tamanho},MaterialOverride=material});
+        }
+        Bloco(new(0,.09f,0),new(.74f,.18f,.74f),madeira);
+        Bloco(new(0,.39f,0),new(.27f,.62f,.27f),madeira);
+        Bloco(new(0,1.10f,0),new(.74f,.94f,.74f),palha);
+        Bloco(new(0,1.1f,0),new(.78f,.61f,.78f),tecidoAlvo);
+        Bloco(new(0,1.1f,.4f),new(.41f,.41f,.04f),palha);
+        Bloco(new(0,1.1f,.43f),new(.21f,.21f,.04f),tecidoAlvo);
+        Bloco(new(0,1.8f,0),new(.46f,.46f,.46f),palha);
+        Bloco(new(0,1.85f,0),new(.48f,.13f,.48f),tecidoAlvo);
+        foreach(int lado in new[]{-1,1})
+        {
+            Bloco(new(lado*.56f,1.39f,0),new(.38f,.19f,.2f),madeira);
+            Bloco(new(lado*.13f,1.85f,.25f),new(.08f,.08f,.04f),madeira);
+        }
+        painelTreino=new Label{Position=new(16,207),MouseFilter=Control.MouseFilterEnum.Ignore};
+        painelTreino.AddThemeConstantOverride("outline_size",5);
+        painelTreino.AddThemeColorOverride("font_color",new Color("FFE195"));
+        camada.AddChild(painelTreino);
+        AtualizarTreino(0);
+    }
+
+    private void IrAoTreino()
+    {
+        if(boneco==null || vila==null)return;
+        var (x,y)=vila.Celula(3,-1);
+        Posicionar(x,y,Mathf.Atan2(-vila.Dx,vila.Dy));
+        if(Equipado?.Direita!=ItemInicial.Espada)
+        {
+            Equipamento.Inicial(Classe.Aventureiro).Vestir(Personagem);
+            emprestada=true;
+        }
+        terceira=true;
+        pitch=-.94f;
+        IluminarFigura(Personagem.Raiz);
+        Mostrar(-1);
+        resumoCorte="";
+        acertos=0;
+    }
+
+    private void DevolverEspada()
+    {
+        if(!emprestada)return;
+        emprestada=false;
+        if(Equipado is {} kit)
+        {
+            kit.Vestir(Personagem);
+            IluminarFigura(Personagem.Raiz);
+        }
+        else
+        {
+            Personagem.Desarmar(false);
+            Personagem.PosarPunho(false,null);
+        }
+    }
+
+    private void AlternarEspada()
+    {
+        if(boneco==null || Jogador.Nadando || Personagem.Natacao.Peso>0 || corte.EmCurso)return;
+        var modelos=Espada.Catalogo;
+        int i=Personagem.EspadaExibida is {} atual ? Array.IndexOf(modelos,atual)+1 : 0;
+        Personagem.ExibirEspada(i<modelos.Length?modelos[i]:null);
+        if(Personagem.EspadaExibida!=null)
+        {
+            terceira=true;
+            AtualizarCamera();
+            IluminarFigura(Personagem.Raiz);
+        }
+        ultimaFase="troca";
+    }
+
+    private void IniciarCorte()
+    {
+        if(boneco==null || Personagem.EspadaExibida!=null || Jogador.Nadando || Personagem.Natacao.Peso>0 ||
+           (!emprestada && Equipado?.Direita!=ItemInicial.Espada) || !corte.Iniciar())return;
+        origemCorte=Jogador.Posicao;
+        direcaoCorte=yaw+Mathf.Pi;
+        var d=alvoTreino-origemCorte;
+        if(assistencia && d.LengthSquared()<9 && Math.Abs(d.Z)<1 &&
+           Interacao.CaminhoLivre(Mundo,origemCorte+V.UnitZ,alvoTreino+V.UnitZ))
+        {
+            float alvo=Mathf.Atan2(d.X,-d.Y);
+            if(Math.Abs(Mathf.AngleDifference(direcaoCorte,alvo))<.42f)
+                direcaoCorte=Mathf.RotateToward(direcaoCorte,alvo,.14f);
+        }
+    }
+
+    private void PararCorte()
+    {
+        if(!corte.EmCurso)return;
+        corte.Cancelar();
+        Personagem.TempoCorte=CorteEspada.Duracao;
+        Personagem.Reaplicar();
+    }
+
+    private bool Parede(int x,int y,int z)=>!Mundo.Residente(x,y) || Liquido.Bloqueia(Mundo.Ler(x,y,z));
+
+    private void AnimarJogador(V anterior,float dt,float intensidade)
+    {
+        if(Jogador.Nadando)
+        {
+            PararCorte();
+            Personagem.ExibirEspada(null);
+            ultimaFase="água";
+        }
+        bool golpe=corte.EmCurso;
+        float antes=corte.Tempo;
+        var fio=golpe?Personagem.Fio():default;
+        if(golpe)corte.Avancar(dt);
+        Personagem.TempoCorte=corte.Tempo;
+        Personagem.Raiz.Position=MalhaGodot.World(Jogador.Posicao);
+        Personagem.Avancar(Jogador.Posicao-anterior,Jogador.NoChao,dt,intensidade,Jogador.Nadando,Jogador.Vertical,
+            golpe && corte.Tempo<CorteEspada.Fim?direcaoCorte:null);
+        if(!golpe)return;
+        if(V.DistanceSquared(alvoTreino,Jogador.Posicao)<16 &&
+           corte.Atingir(antes,fio,Personagem.Fio(),anterior+V.UnitZ,Jogador.Posicao+V.UnitZ,alvoTreino,Parede))
+        {
+            acertos++;
+            impacto=.19f;
+        }
+        if(!corte.EmCurso)
+            resumoCorte=$"{(corte.Acertou?"Acerto":"Erro")}   ·   deslocamento {V.Distance(origemCorte,Jogador.Posicao):0.00} bl";
+    }
+
+    private void AtualizarTreino(float dt)
+    {
+        if(boneco==null || painelTreino==null)return;
+        if(!PodeExaminar || menuGrafico is {Visible:true})PararCorte();
+        boneco.Visible=vista<0 && Mundo.Residente((int)alvoTreino.X,(int)alvoTreino.Y);
+        painelTreino.Visible=PodeExaminar && menuGrafico is not {Visible:true} && !Jogador.Nadando;
+        if(impacto>0)
+        {
+            impacto=Math.Max(0,impacto-dt);
+            tecidoAlvo!.AlbedoColor=impacto>0?new Color("FFF8CA"):new Color("BE4330");
+        }
+        if(!painelTreino.Visible)return;
+        bool perto=V.DistanceSquared(Jogador.Posicao,alvoTreino)<100;
+        string texto="T  Treino de espada   ·   X  Modelos";
+        if(Personagem.EspadaExibida is {} modelo)
+        {
+            if(ultimaFase!=modelo.Nome)
+            {
+                ultimaFase=modelo.Nome;
+                painelTreino.Text=$"{modelo.Titulo}   ·   {modelo.Comprimento}% da altura padrão\nX  Próxima   ·   T  Voltar ao treino   ·   Prévia sem ataque";
+            }
+            return;
+        }
+        if(emprestada || corte.EmCurso || perto && Equipado?.Direita==ItemInicial.Espada)
+        {
+            string fase=corte.EmCurso?CorteEspada.Fase(corte.Tempo):resumoCorte;
+            if(assistencia==ultimaMira && emprestada==ultimoEmprestimo && fase==ultimaFase &&
+                acertos==ultimoTotal && painelTreino.Text!=texto)return;
+            (ultimaMira,ultimoEmprestimo,ultimaFase,ultimoTotal)=(assistencia,emprestada,fase,acertos);
+            texto=$"X  Modelos   ·   Clique  Cortar   ·   Y  Mira {(assistencia?"assistida":"livre")}   ·   Acertos {acertos}\n"+
+                  (emprestada?"Espada emprestada   ·   R  Voltar   ":"")+fase;
+        }
+        if(painelTreino.Text!=texto)painelTreino.Text=texto;
+    }
+}

@@ -322,3 +322,11 @@ A [E.1](etapas/E.1.md) começa pela evolução da ação em C# testável sem cen
 Terreno coordena a cena. A ação controla preparação, janela ativa e recuperação. Rastrear os alvos já atingidos por golpe e o volume percorrido pela lâmina entre amostras. Verificar obstáculos do mundo. A interação por raio continua independente. Separar o deslocamento da esquiva do impulso do salto. O movimento visual não substitui a colisão física.
 
 Na E.2, projetar leitura compatível com o JSON da D.4 por valores padrão ou migração versionada antes de gravar novos campos. Preservar arquivos ilegíveis, missão, inventário, personagem, pet e preferências gráficas separadas. A E.6 amplia a validação para múltiplos alvos e partidas de versões diferentes.
+
+## E.1 · Corte de espada
+
+`Exploracao/CorteEspada.cs` controla o relógio e testa os segmentos da lâmina em coordenadas da simulação. `Figuras/Avatar.cs` compõe a ação sobre a passada e converte as extremidades da malha da espada em pontos do mundo pela empunhadura direita. `Terreno.Treino.cs` integra o alvo único, o painel, a arma emprestada e o teste de voxels sólidos. O intervalo ativo é recortado antes de interpolar os segmentos com espaçamento máximo de 0,025 bloco entre amostras das extremidades. É uma aproximação linear entre poses. O boneco tem volumes simplificados e o registro único vale para este alvo.
+
+## Bloco 1.1
+
+`Figuras/Espadas.cs` descreve volumes procedurais com quatro células por voxel da figura. O catálogo é independente de `ItemInicial` e do JSON. `Avatar.ExibirEspada` oculta temporariamente os suportes equipados. A peça acompanha o marcador direito e o segundo punho usa o mesmo eixo a 18 células de distância. As poses de exposição são estáticas. O laboratório compara duas amostras em escala comum. A exploração bloqueia o corte durante a prévia e restaura o equipamento ao sair dela.
