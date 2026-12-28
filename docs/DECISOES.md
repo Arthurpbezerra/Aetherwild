@@ -162,3 +162,7 @@ Manter os quatro índices de distância e o formato das configurações. Cada í
 ## 24u · Continuidade
 
 Reutilizar a geometria estática da mesma coordenada e seed. Se o terreno se tornar editável, invalidar essa reutilização quando a geometria mudar. Para reduzir alternâncias, uma seção visual instalada pode permanecer até seis blocos além do raio de entrada durante o deslocamento. Ao mudar de perfil o primeiro planejamento usa o raio nominal. Sem transparência pontilhada, mudança de formato da partida ou ampliação da simulação.
+
+## 24y · Locomoção aprovada
+
+A caminhada A e a corrida D valem para todas as aparências e classes. Shift leva de 4 a 11 blocos/s em 0,25 s. Preservar o impulso de salto anterior, limitado a 8 blocos/s, e o nado rápido de 5 blocos/s. O Brumelo amigo pode atingir 12 blocos/s em terra para recuperar distância. A tecla T ficou restrita aos ensaios históricos. Partidas anteriores recebem o padrão sem migração.

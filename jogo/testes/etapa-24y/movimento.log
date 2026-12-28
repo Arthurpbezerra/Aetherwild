@@ -1,0 +1,22 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Sol B · sombras 24 blocos
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=12,37 ms
+Água distante 18012 faces
+LOD árvores=952 grupos=103 peças=48806
+Horizonte 296085 faces, carga=466,50 ms
+seed=42 sections=44 faces=64329 mapa=235.768 fill=28.889 vegetacao=52.575 mesh=262.310 upload=64.422 ms
+PASS velocidade=4 abertura=8,000 suspensão=0 diagonal, impulso, pouso, degrau e parede
+PASS velocidade=11 abertura=7,482 suspensão=1120 diagonal, impulso, pouso, degrau e parede
+F5 caminhada deslocamento=3,999 velocidade=4,00 abertura=7,99
+F5 corrida deslocamento=10,181 velocidade=11,00 abertura=7,48
+F5 desaceleracao deslocamento=4,816 velocidade=4,00 abertura=7,99
+PASS mundo Vareli Regular escala=1,00 deslocamento=20,35
+PASS mundo Vareli Robusto escala=0,96 deslocamento=20,35
+PASS mundo Silvane Regular escala=1,08 deslocamento=20,35
+PASS mundo Silvane Robusto escala=1,04 deslocamento=20,35
+PASS mundo Brumor Regular escala=0,92 deslocamento=20,35
+PASS mundo Brumor Robusto escala=0,88 deslocamento=20,35
+PASS curva e Brumelo sem reposição, separação máxima=5,357
+PASS S, Shift, transições e repouso no F5

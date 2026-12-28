@@ -34,7 +34,7 @@ public partial class Terreno
             corpo.Avancar(D.UnitX,true,PassoTeste,v);
             Verificar(!corpo.NoChao,"Impulsão");
             for(int i=1;i<30;i++) corpo.Avancar(D.Zero,false,PassoTeste);
-            Verificar(Math.Abs(corpo.Posicao.X-inicio.X-v/2)<.002f,"Impulso horizontal");
+            Verificar(Math.Abs(corpo.Posicao.X-inicio.X-Math.Min(v,Corpo.LimiteSaltoAgua)/2)<.002f,"Impulso horizontal");
             for(int i=0;i<60;i++) corpo.Avancar(D.Zero,false,PassoTeste);
             Verificar(corpo.NoChao && corpo.Posicao.Z==1,"Pouso");
             for(int i=0;i<300;i++) corpo.Avancar(D.UnitX,false,PassoTeste,v);
@@ -82,8 +82,8 @@ public partial class Terreno
             {
                 float v=Velocidade;
                 Mover(i<210?D.UnitX:D.Zero,i==97,PassoTeste,i>=75 && i<150);
-                Verificar(Math.Abs(Velocidade-v)<=.401f,"Rampa de velocidade");
-                if(i==89) acelerou=Velocidade>7.99f;
+                Verificar(Math.Abs(Velocidade-v)<=.701f,"Rampa de velocidade");
+                if(i==89) acelerou=Velocidade>10.99f;
                 if(i==165) retomou=Velocidade<4.01f;
                 if(i>=97 && !Jogador.NoChao) voo=true;
                 if(voo && Jogador.NoChao) pousou=true;
@@ -119,20 +119,21 @@ public partial class Terreno
                 {
                     float v=Velocidade;
                     _PhysicsProcess(PassoTeste);
-                    Verificar(Math.Abs(Velocidade-v)<=.401f,"Troca abrupta");
+                    Verificar(Math.Abs(Velocidade-v)<=.701f,"Troca abrupta");
                     var m=Personagem.Movimento;
                     float abertura=Math.Abs(m.Pe(false).Z-m.Pe(true).Z);
                     if(i<15 || abertura<=max || !Jogador.NoChao) continue;
                     max=abertura;
+                    if(Ensaio24y && i!=15)continue;
                     var alvo=Personagem.Raiz.GlobalPosition+Vector3.Up*1.17f;
                     camera.LookAtFromPosition(alvo+Vector3.Back*2.5f,alvo);
                     await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
                     using var img=GetViewport().GetTexture().GetImage();
-                    Verificar(img.SavePng($"res://testes/etapa-18b.3/{nome}.png")==Error.Ok,"Perfil");
+                    Verificar(img.SavePng($"res://testes/etapa-{(Ensaio24y?"24y":"18b.3")}/{nome}.png")==Error.Ok,"Perfil");
                 }
                 float dx=Jogador.Posicao.X-inicio;
                 GD.Print($"F5 {nome} deslocamento={dx:F3} velocidade={Velocidade:F2} abertura={max:F2}");
-                Verificar(Math.Abs(Velocidade-(correr?8:4))<.001f && max>6 && dx>(correr?7:3.9f),"Entrada "+nome);
+                Verificar(Math.Abs(Velocidade-(correr?11:4))<.001f && max>6 && dx>(correr?9.9f:3.9f),"Entrada "+nome);
             }
             await Trecho(false,"caminhada");
             await Trecho(true,"corrida");
@@ -141,6 +142,28 @@ public partial class Terreno
             for(int i=0;i<20;i++) _PhysicsProcess(PassoTeste);
             Verificar(Personagem.Movimento.Peso==0 && Personagem.Movimento.Corrida==0,"Parada");
             ValidarProporcoes();
+            if(Ensaio24y)
+            {
+                var v=vila!;
+                var (x,y)=v.Celula(0,-12);
+                Posicionar(x,y,Mathf.Atan2(-v.Dx,v.Dy));
+                var inicio=Jogador.Posicao;
+                animal!.RestaurarVinculo(v.Ponto(0,-14));
+                float maior=0;
+                for(int i=0;i<240;i++)
+                {
+                    var antes=animal.Posicao;
+                    AvancarBrumelo(PassoTeste);
+                    Verificar(V.Distance(antes,animal.Posicao)<.22f,"Reagrupamento na pista");
+                    float curva=i<120?0:Math.Clamp((i-120)/18f,0,1)*Mathf.Pi;
+                    Mover(new D(v.Dx*Mathf.Cos(curva)+v.Dy*Mathf.Sin(curva),
+                        v.Dy*Mathf.Cos(curva)-v.Dx*Mathf.Sin(curva)),false,PassoTeste,true);
+                    maior=Math.Max(maior,V.Distance(animal.Posicao,Jogador.Posicao));
+                    if(i==119)Verificar(V.Distance(inicio,Jogador.Posicao)>20,"Corrida na rua");
+                }
+                Verificar(maior<7 && animal.Amigo && V.Distance(inicio,Jogador.Posicao)<6,"Retorno e pet");
+                GD.Print($"PASS curva e Brumelo sem reposição, separação máxima={maior:F3}");
+            }
             GD.Print("PASS S, Shift, transições e repouso no F5");
             GetTree().Quit();
         }

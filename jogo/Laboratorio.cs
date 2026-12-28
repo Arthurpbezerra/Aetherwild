@@ -15,12 +15,13 @@ public partial class Laboratorio : Node3D
     private Button pausa=null!;
     private Avatar anterior=null!,atual=null!;
     private float fase,faseReferencia;
-    private VariantePassada variante;
+    private VariantePassada variante=VariantePassada.Agil;
+    private bool ensaioAnterior;
     private Button trocar=null!;
-    private bool Comparando=>!Transicao && variante!=VariantePassada.Atual;
+    private bool Comparando=>ensaioAnterior && !Transicao && variante!=VariantePassada.Atual;
     private void AlternarPassada()
     {
-        if(Transicao)return;
+        if(Transicao || !ensaioAnterior)return;
         variante=atual.Movimento.Alternativa(OS.GetCmdlineUserArgs().Contains("--validar-24x"));
         Montar();
     }
@@ -48,7 +49,7 @@ public partial class Laboratorio : Node3D
     // Reproduzir os mesmos comandos a 60 Hz, inclusive ao arrastar a barra para trás.
     private static Passada Sequencia(Avatar a,int quadro)
     {
-        var pose=new Passada{Original=a.CaminhadaAnterior,Proporcao=a.Movimento.Proporcao};
+        var pose=new Passada{Original=a.CaminhadaAnterior,Proporcao=a.Movimento.Proporcao,Variante=a.Movimento.Variante};
         float rampa=0;
         const float dt=1f/60;
         for(int i=0;i<=quadro;i++)
@@ -57,7 +58,7 @@ public partial class Laboratorio : Node3D
             bool shift=i>=75 && i<150;
             rampa=a.CaminhadaAnterior?Mathf.MoveToward(rampa,shift?1:0,6*dt):Passada.Rampa(rampa,shift,dt);
             float fator=a.CaminhadaAnterior?rampa:Passada.Suave(rampa);
-            pose.Avancar(andando?(4+4*fator)*dt:0,true,dt,0,fator);
+            pose.Avancar(andando?(4+((a.CaminhadaAnterior?8:pose.VelocidadeCorrida)-4)*fator)*dt:0,true,dt,0,fator);
         }
         return pose;
     }
@@ -69,6 +70,7 @@ public partial class Laboratorio : Node3D
         var visual=Aparencia.Modelos[modelo.Selected].Visual;
         anterior=new Avatar(visual:visual.Montar()){CaminhadaAnterior=!Comparando && classe.Selected==0 && modo.Selected<3};
         atual=new Avatar(visual:visual.Montar());
+        if(ensaioAnterior)anterior.Movimento.Variante=VariantePassada.Atual;
         if(!Transicao)atual.Movimento.Variante=variante;
         if(classe.Selected>0)
         {
@@ -76,7 +78,7 @@ public partial class Laboratorio : Node3D
             kit.Vestir(atual);
             if(Comparando)kit.Vestir(anterior);
         }
-        trocar.Visible=!Transicao;
+        trocar.Visible=ensaioAnterior && !Transicao;
         trocar.Text="T   ·   Alternar passada";
         referencia.Text=anterior.CaminhadaAnterior?"ANTERIOR":"MÃOS LIVRES";
         AddChild(anterior.Raiz);
@@ -141,7 +143,7 @@ public partial class Laboratorio : Node3D
             return;
         }
         etapa.Text=$"{pose}    ·    {fase*100:0.0}%";
-        estado.Text=modo.Text.ToUpperInvariant()+"   /   "+(classe.Selected>0?classe.Text:"ATUAL")+(!Transicao?"   ·   A":"");
+        estado.Text=modo.Text.ToUpperInvariant()+"   /   "+(classe.Selected>0?classe.Text:"ATUAL")+(!Transicao?(Corrida?$"   ·   {atual.Movimento.VelocidadeCorrida} bl/s":"   ·   4 bl/s"):"");
     }
 
     private void Pausar(bool valor)
@@ -268,12 +270,14 @@ public partial class Laboratorio : Node3D
         Legenda(new(),"Espaço para pausar   ·   Setas para avançar ou voltar um quadro   ·   Arraste a barra para examinar a passada",0,724,1152,15,"AEC1D1");
         GetViewport().SizeChanged+=Ajustar;
         Ajustar();
-        if(!OS.GetCmdlineUserArgs().Any(s=>s.StartsWith("--validar-")))variante=VariantePassada.Agil;
+
+        ensaioAnterior=OS.GetCmdlineUserArgs().Any(s=>s is "--validar-24w" or "--validar-24x" or "--validar-24x.1");
+        if(ensaioAnterior)variante=VariantePassada.Atual;
         if(OS.GetCmdlineUserArgs().Contains("--validar-18b3")) classe.Select(0);
         Montar();
         if(OS.GetCmdlineUserArgs().Any(s=>s is "--validar-24w" or "--validar-24x" or "--validar-24x.1"))MedirPassada();
-        if(OS.GetCmdlineUserArgs().Contains("--validar-18c2")) ValidarPorte();
-        if(!OS.GetCmdlineUserArgs().Any(s=>s.StartsWith("--validar-")))variante=VariantePassada.Agil;
+        if(OS.GetCmdlineUserArgs().Any(s=>s is "--validar-18c2" or "--validar-24y")) ValidarPorte();
+
         if(OS.GetCmdlineUserArgs().Contains("--validar-18b3")) Validar();
     }
 }

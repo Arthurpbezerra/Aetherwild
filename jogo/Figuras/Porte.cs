@@ -39,10 +39,19 @@ internal sealed class Porte(ItemInicial tipo,Marker3D mao,Node3D suporte,bool es
         }
         if(tipo==ItemInicial.Espada && variante!=VariantePassada.Atual)
             alvo.Y-=(.65f-.35f*passo)*(.65f*guarda+1.3f*correr);
-        // A inclinação de 25° aproxima a manga da guarda. Abrir
-        // a guarda apenas durante a corrida experimental.
-        if(variante==VariantePassada.Agil && tipo is ItemInicial.Escudo or ItemInicial.Espada)
-            alvo+=new Vector3(esquerda?.45f:-.45f,-.95f,-.3f)*correr;
+        // A inclinação de 25° aproxima a manga da guarda. Compensar
+        // conforme a empunhadura, sem deslocar o cabo em relação à mão.
+        if(variante==VariantePassada.Agil)
+        {
+            float baixar=tipo switch {
+                ItemInicial.Adaga=>1.65f,
+                ItemInicial.Arco=>1.4f,
+                ItemInicial.Cajado=>1.8f,
+                ItemInicial.Escudo or ItemInicial.Espada=>.95f,
+                _=>1.35f
+            };
+            alvo+=new Vector3(esquerda?.45f:-.45f,-baixar,-.3f)*correr;
+        }
         // Elevar a ponta ao acelerar. O cajado e o escudo ficam mais verticais.
         float levantar=tipo is ItemInicial.Adaga or ItemInicial.Machado or ItemInicial.Espada
             ? .13f*andar+.31f*correr : 0;

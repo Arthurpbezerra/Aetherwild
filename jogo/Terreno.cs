@@ -76,6 +76,7 @@ public partial class Terreno : Node3D
         var opcoes=OS.GetCmdlineUserArgs();
         if(luzVibrante)Previa(1);
         PrepararGraficos(opcoes);
+        compararPassadas=Array.IndexOf(opcoes,"--validar-24x")>=0 || Array.IndexOf(opcoes,"--validar-24x.1")>=0;
         if(Array.IndexOf(opcoes,"--validar-24w")>=0 || Array.IndexOf(opcoes,"--validar-24x")>=0 || Array.IndexOf(opcoes,"--validar-24x.1")>=0)MedirPassada();
         if(Array.IndexOf(opcoes,"--validar-24u")>=0)ValidarTransicao();
         if(Array.IndexOf(opcoes,"--validar-24t")>=0)ValidarDetalhe();
@@ -279,7 +280,7 @@ public partial class Terreno : Node3D
         bool ativo=Input.MouseMode==Input.MouseModeEnum.Captured;
         ajuda.Text=vista>=0 ? "1–3  Vistas     4  Explorar" :
             ativo && Jogador.Nadando ? "WASD  Nadar   Shift  Acelerar   Espaço  Subir / sair   Ctrl  Mergulhar   M  Mapa   R  Início" :
-            ativo ? "WASD  Andar   Shift  Correr   T  Corrida   Espaço  Pular   E  Usar   I  Bolsa   P  Salvar   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   F3  Gráficos   Esc  Cursor" :
+            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Usar   I  Bolsa   P  Salvar   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   F3  Gráficos   Esc  Cursor" :
             "Clique para explorar";
     }
 
@@ -346,7 +347,9 @@ public partial class Terreno : Node3D
     }
 
     private float rampa;
-    internal float Velocidade=>Mathf.Lerp(Corpo.Caminhada,Personagem.Movimento.VelocidadeCorrida,Cubetuzas.Figuras.Passada.Suave(rampa));
+    private static bool Ensaio24y=>Array.IndexOf(OS.GetCmdlineUserArgs(),"--24y")>=0;
+    private bool compararPassadas;
+    internal float Velocidade=>Mathf.Lerp(Corpo.Caminhada,Jogador.Imersao>0?Corpo.LimiteSaltoAgua:Personagem.Movimento.VelocidadeCorrida,Cubetuzas.Figuras.Passada.Suave(rampa));
     internal void Mover(D direcao,bool pular,float dt,bool correr=false,bool subir=false,bool mergulhar=false)
     {
         bool ativoAntes=Jogador.Nadando;
@@ -354,7 +357,7 @@ public partial class Terreno : Node3D
         if(Jogador.NoChao || Jogador.Nadando)
             rampa=Cubetuzas.Figuras.Passada.Rampa(rampa,correr && direcao!=D.Zero,dt);
         float intensidade=Cubetuzas.Figuras.Passada.Suave(rampa);
-        float ritmo=pular || Jogador.Imersao>0 ? Mathf.Lerp(Corpo.Caminhada,Corpo.Corrida,intensidade) : Velocidade;
+        float ritmo=pular ? Mathf.Lerp(Corpo.Caminhada,Corpo.LimiteSaltoAgua,intensidade) : Velocidade;
         Jogador.Avancar(direcao,pular,dt,Historico ? 6 : ritmo,subir || pular,mergulhar);
         if(ativoAntes!=Jogador.Nadando && !Automatico && atlas==null && vista<0 && Input.MouseMode==Input.MouseModeEnum.Captured)
             AtualizarAjuda();
@@ -485,7 +488,7 @@ public partial class Terreno : Node3D
         if(atlas!=null) return;
         switch (key.Keycode)
         {
-            case Key.T when vista<0:
+            case Key.T when compararPassadas && vista<0:
                 var passo=Personagem.Movimento;
                 passo.Variante=passo.Alternativa(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-24x")>=0);
                 AvisoPartida($"Corrida {passo.Nome}   ·   {passo.VelocidadeCorrida} blocos/s   ·   T para alternar");

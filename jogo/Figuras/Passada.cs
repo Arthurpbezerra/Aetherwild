@@ -14,18 +14,18 @@ public sealed class Passada
     internal float Proporcao {get;init;}=1;
     internal bool Original {get;set;}
     internal bool Agil=>Variante==VariantePassada.Agil;
-    internal float VelocidadeCorrida=>Agil?11f:8f;
+    internal float VelocidadeCorrida=>Agil?Exploracao.Corpo.Corrida:8f;
     internal float Apoio=>.5f-(Agil?.26f:.14f)*Corrida;
     internal VariantePassada Alternativa(bool historico)=>historico
         ?(VariantePassada)(((int)Variante+1)%3)
         :Agil?VariantePassada.Atual:VariantePassada.Agil;
-    internal VariantePassada Variante {get;set;}
+    internal VariantePassada Variante {get;set;}=VariantePassada.Agil;
     internal string Nome=>Variante switch {
         VariantePassada.Agil=>"D · Ágil", VariantePassada.Moderada=>"B · Moderada", VariantePassada.Longa=>"C · Longa", _=>"A · Atual"};
     internal float Extensao(bool correr)=>Variante switch {
         VariantePassada.Moderada=>correr?1.12f:1.10f,
         VariantePassada.Longa=>correr?1.22f:1.18f,
-        VariantePassada.Agil when correr=>11f/8f,
+        VariantePassada.Agil when correr=>VelocidadeCorrida/8f,
         _=>1f};
     public float Comprimento
     {

@@ -26,6 +26,7 @@ public partial class Terreno
             {
                 Personagem.Raiz.Free();
                 Personagem=new Avatar(visual:visual.Montar(),iluminado:true);
+                Personagem.Movimento.Variante=VariantePassada.Atual;
                 if(equipado)Equipamento.Inicial(Classe.Paladino).Vestir(Personagem);
                 IluminarFigura(Personagem.Raiz);
                 AddChild(Personagem.Raiz);

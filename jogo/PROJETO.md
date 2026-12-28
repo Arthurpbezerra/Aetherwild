@@ -1005,8 +1005,14 @@ Para reproduzir os testes, passe `-- --validar-24w` separadamente à cena princi
 
 ## 24x.1 · Corrida A e D
 
-A comparação ativa substitui o seletor da 24x. No F5, use W e Shift em piso seco e T para alternar entre A (8 blocos/s) e D (11 blocos/s). A sessão começa em A. A caminhada permanece em 4 blocos/s. Nenhuma escolha é gravada.
+Registro histórico da comparação, substituída pela 24y. No F5, use W e Shift em piso seco e T para alternar entre A (8 blocos/s) e D (11 blocos/s). A sessão começa em A. A caminhada permanece em 4 blocos/s. Nenhuma escolha é gravada.
 
 Abra Laboratorio.tscn com F6. Em Corrida, use Perfil e reprodução 1× para comparar A à esquerda e D à direita. Pause e examine a passagem e a suspensão. A câmera do laboratório é fixa, então a velocidade de deslocamento deve ser avaliada no F5. Em Caminhada as duas poses coincidem. T alterna entre a comparação e a vista original do laboratório.
 
 Para reproduzir, passe `-- --validar-24x.1` à cena principal e ao laboratório em processos separados, a 1152 × 768. [Critérios e medições](../docs/etapas/D.4.md#24x1).
+
+## 24y
+
+No F5, use WASD para a caminhada A e segure Shift para a corrida D. O seletor de passadas T foi retirado da exploração. Abra Laboratorio.tscn com F6 para ver o movimento e comparar mãos livres e equipamento. A escolha não depende da classe.
+
+Para reproduzir os [testes](../docs/etapas/D.4.md#24y), crie a pasta `res://testes/etapa-24y/` se ausente e passe separadamente à cena principal `-- --validar-locomocao --24y`, `-- --validar-camera --24y` e `-- --validar-nado --24y`. No laboratório use `-- --validar-24y`.
