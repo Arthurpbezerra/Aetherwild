@@ -166,3 +166,14 @@ Reutilizar a geometria estática da mesma coordenada e seed. Se o terreno se tor
 ## 24y · Locomoção aprovada
 
 A caminhada A e a corrida D valem para todas as aparências e classes. Shift leva de 4 a 11 blocos/s em 0,25 s. Preservar o impulso de salto anterior, limitado a 8 blocos/s, e o nado rápido de 5 blocos/s. O Brumelo amigo pode atingir 12 blocos/s em terra para recuperar distância. A tecla T ficou restrita aos ensaios históricos. Partidas anteriores recebem o padrão sem migração.
+
+## Fase E
+
+[Planejamento aprovado](../ROTEIRO-IA.md#fase-e--combate-em-tempo-real), sem implementação. As sugestões do Claude foram avaliadas à luz da D.4. A referência terrestre continua em 4 e 11 blocos/s, com Shift para correr. Preservar salto, câmera, água, equipamentos e pet.
+
+- Atacar com o botão esquerdo, combinar golpes por cliques sucessivos e usar o direito para ação secundária conforme a arma. O clique de recaptura do cursor não dispara ataque. Interfaces têm prioridade.
+- Mira livre pela câmera. Ensaiar assistência leve sem travar o alvo. Permitir deslocamento com redução ajustável durante o golpe. A 11 blocos/s, meio segundo sem redução desloca o jogador 5,5 blocos. Medir antes de fixar a velocidade.
+- Rolamento geral em Q. Comparar dash apenas no ensaio da 27c. Eventual habilidade de Ladino fica para decisão futura. Sem stamina na E. Duração, recarga, cancelamento, invulnerabilidade, pausa de impacto e antecipação de comandos exigem testes.
+- Manter 1–6 e R como hoje. Antes de usar 1–4 e R para habilidades futuras, realocar os atalhos conflitantes sem perder acesso à inspeção. X continua livre.
+- Ataques básicos pertencem às armas. Classe e aparência permanecem independentes. Renascimento inicial sem perda de itens. Sem PvP ou participação do pet no combate.
+- Definir a compatibilidade antes da primeira escrita de vida ou outros campos novos. Proteger partidas da D.4 desde a E.2.

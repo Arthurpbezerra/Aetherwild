@@ -1032,3 +1032,7 @@ Para reproduzir os [testes](../docs/etapas/D.4.md#24y), crie a pasta `res://test
 | Terreno.tscn | `--validar-locomocao --24y` |
 | Terreno.tscn | `--validar-camera --24y` |
 | Laboratorio.tscn | `--validar-24y` |
+
+## Fase E · Planejamento aprovado
+
+Nenhum comando de combate está ativo. Consultar os [controles disponíveis](../docs/etapas/D.4.md#24z) e o [roteiro de 25a a 30f](../ROTEIRO-IA.md#fase-e--combate-em-tempo-real). O [bloco 1](../ROTEIRO-IA.md#blocos-da-fase-e) reúne 25a–25f em uma única entrega. A 25a tratará da composição de ações. A primeira prévia da espada está prevista para a 25b em `Laboratorio.tscn` pelo F6. O corte chega ao F5 na 25c e o boneco de treinamento na 25e. Preservar `Terreno.tscn` como cena principal e isolar os testes de salvamento dos dados do jogador.

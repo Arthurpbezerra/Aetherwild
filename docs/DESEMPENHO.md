@@ -1,5 +1,13 @@
 # Protocolo de validação
 
+## Divisão dos testes
+
+Por padrão, o autor realiza os testes que consegue executar e medir diretamente, incluindo F5, F6, avaliação visual e desempenho observável. Esta divisão vale também para as fichas que pedem testes ou capturas. Não gerar capturas, repetir esses ensaios nem exigir relatórios extensos por padrão.
+
+Entregar um roteiro por bloco com cena ou tecla, ação, resultado esperado e, quando aplicável, onde ler a métrica, unidade e duração. Pedir apenas valores relevantes ou uma descrição de falha. Marcar como “pendente de validação pelo autor” até receber o resultado. Identificar medições relatadas pelo autor. Preservar os critérios de aceitação.
+
+O agente verifica a compilação e os pontos técnicos essenciais sem observação direta, como colisões entre quadros e integridade de salvamentos em cópias isoladas. Se o autor solicitar um teste específico, executar somente o escopo pedido e registrar as medições reais.
+
 ## Metas experimentais para desktop
 
 | Medida | Alvo inicial | A partir de |
@@ -897,3 +905,9 @@ Godot 4.6.1 .NET, Compatibility, 1152 × 768, limite de 60 FPS. [Teste de entrad
 Godot 4.6.1 .NET Debug, Compatibility, RTX 3060 Laptop, 1152 × 768, limite de 60 FPS. Uma execução por cenário, sem varrer perfis. [Órbita isolada](../jogo/testes/etapa-24z.1/camera.log) com mediana 0,0106 ms, p99 0,0199 ms e máximo 0,1044 ms. Na 24y a mediana foi 0,0090 ms e o p99 0,0157 ms. A amostra curta não permite atribuir a variação a uma regressão ou estimar FPS livre. Pico da 24v ainda pendente.
 
 Em 60 passos físicos, 3,999 blocos andando e 10,181 acelerando da caminhada para corrida, iguais à 24y. Laboratório com 48 ciclos de 240 posições. [Resultados](etapas/D.4.md#24z1).
+
+## Fase E · Protocolo previsto
+
+Planejar uma bateria por [bloco](../ROTEIRO-IA.md#blocos-da-fase-e). Compartilhar a mesma cena, semente e preparação quando os critérios permitirem. Após uma correção, repetir os casos afetados. Registrar uma vez a cobertura por etapa, inclusive falhas e itens não verificados. Usar testes curtos de C# para tempos, acertos e transições. No F6 inspecionar quadros críticos e no F5 validar o encontro pedido. Repetir a matriz completa de seis aparências e seis classes na 28i ou quando uma alteração compartilhada justificar. Usar cópias isoladas de saves na 26f e na 30c. Registrar cenário, versão, perfil, amostras, resultados e limitações. Sem medições novas neste planejamento.
+
+Na [30d](etapas/E.6.md), comparar a mesma rota e câmera com zero, um e vários inimigos. Separar o custo dos efeitos do custo de simulação e animação. Medir mediana, p99, pior quadro e memória. Revisitar o [pico da 24v](#24v) com o perfil Baixo, sem atribuí-lo antecipadamente ao combate.

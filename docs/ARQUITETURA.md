@@ -314,3 +314,11 @@ Ao sair da janela local, a seção entrega as malhas e os grupos de modelos já 
 ## 24y · Movimento
 
 Corpo define a velocidade terrestre e limita o impulso de salto e a velocidade usada no cálculo aquático. A animação recebe a intensidade da aceleração separada da velocidade física. Passada inicia em D, que reproduz A ao caminhar. O laboratório usa a velocidade selecionada também na sequência de transições. Porte ajusta os punhos pelo tipo do item durante a corrida, sem trocar os marcadores ou atrelar a classe ao modelo.
+
+## Fase E · Contratos planejados
+
+A [E.1](etapas/E.1.md) começa pela evolução da ação em C# testável sem cena. Separar a intenção de movimento da direção do golpe. Compor locomoção, ação e aplicação final no avatar. Manter os pivôs do Modelo D e os marcadores de empunhadura e costas. Durante o corte, referenciar as mãos ao peito sem herdar indevidamente a orientação de repouso. Reutilizar a pose no F6 e F5.
+
+Terreno coordena a cena. A ação controla preparação, janela ativa e recuperação. Rastrear os alvos já atingidos por golpe e o volume percorrido pela lâmina entre amostras. Verificar obstáculos do mundo. A interação por raio continua independente. Separar o deslocamento da esquiva do impulso do salto. O movimento visual não substitui a colisão física.
+
+Na E.2, projetar leitura compatível com o JSON da D.4 por valores padrão ou migração versionada antes de gravar novos campos. Preservar arquivos ilegíveis, missão, inventário, personagem, pet e preferências gráficas separadas. A E.6 amplia a validação para múltiplos alvos e partidas de versões diferentes.

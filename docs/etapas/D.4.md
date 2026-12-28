@@ -28,7 +28,7 @@ A sensação de lentidão pode vir do deslocamento, da frequência dos passos ou
 
 ## Proposta para a fase E
 
-A planejar e aprovar separadamente. Primeiro validar um golpe legível antes de expandir para combos, outras armas e habilidades.
+Planejamento aprovado e detalhado no [roteiro da E](../../ROTEIRO-IA.md#fase-e--combate-em-tempo-real). Primeiro validar um golpe legível antes de expandir para combos, outras armas e habilidades.
 
 1. **Espada no laboratório.** Compor locomoção, ação e aplicação final. Preservar os pivôs existentes, empunhaduras e recolhimento aquático. Testar preparação, janela ativa e recuperação quadro a quadro, com direção de ataque separável do deslocamento.
 2. **Alvo de treino no F5.** Comparar arco visível e volume percorrido pela lâmina, incluindo movimento do corpo. Verificar acerto, erro, obstáculo e no máximo um acerto por alvo por golpe simples. Um raio de interação isolado não representa o arco. Definir eventual tolerância após medir a pose.
@@ -128,4 +128,4 @@ Regressões validadas e entrega aprovada pelo autor. Sem alterações no jogo ou
 - **Persistência.** [Gravação](../../jogo/testes/etapa-24z.1/gravar.log) após a missão e [reabertura no F5](../../jogo/testes/etapa-24z.1/carregar.log) em outro processo. Lia da Serra voltou com visual de Mago editado, classe Ladino, duas adagas, inventário, fontes coletadas e pet. Arquivo isolado criado nesta versão.
 - **F6.** [Laboratório](../../jogo/testes/etapa-24z.1/lab.log) com 12 ciclos livres e 36 de corrida equipada. Salto, recolhimento na água e volta à locomoção nas seis classes. Folga mínima de 0,1082 voxel entre caixas de manga e punho na corrida equipada. A possível sobreposição com escudo na caminhada A segue como ressalva da 24w.
 - **Ritmo.** Caminhada A a 4 blocos/s. Corrida D a 11 em vez de 8 blocos/s (+37,5%). O comprimento do ciclo aumenta na mesma proporção, preservando a cadência estabilizada para a mesma aparência. Suspensão de 66 para 124 amostras em 240 na corrida. [Custos medidos](../DESEMPENHO.md#24z1).
-- **Para E.** Preservar [prioridades](#24z), pivôs e retorno à locomoção. Q e X livres, sem reserva. A [proposta de combate](#proposta-para-a-fase-e) depende de aprovação. Mira, interrupção de golpes, esquiva, stamina e custos por ação seguem indefinidos. Nenhum ataque implementado.
+- **Para E.** Preservar [prioridades](#24z), pivôs e retorno à locomoção. Q e X livres, sem reserva. A [proposta de combate](#proposta-para-a-fase-e) originou as [decisões da fase E](../DECISOES.md#fase-e). Tempos e custos por ação seguem em aberto. Nenhum ataque implementado.

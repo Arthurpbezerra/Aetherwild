@@ -34,6 +34,12 @@ Hoje o jogo gera um continente finito a partir de uma semente inteira. O F5 usa 
 - **Moradores.** Associar a cada NPC uma moradia e, quando aplicável, uma profissão e posto de trabalho. Lojas devem ter balcão acessível e identificação visual. Validar caminhos entre casa, praça e trabalho. Um ferreiro pode ter oficina anexa à casa.
 - **Exemplos.** Uma vila ribeirinha pode incluir cais e mercado de pesca. Uma vila de serra pode combinar patamares de pedra, pontes e forja. Começar pequeno na etapa 24 e testar várias sementes antes de expandir.
 
+## Combate durante a exploração
+
+O [plano aprovado da fase E](../ROTEIRO-IA.md#fase-e--combate-em-tempo-real) prevê confrontos em tempo real no próprio mundo. O jogador poderá treinar na vila, reconhecer a preparação de um ataque, sair do alcance ou rolar, contra-atacar e seguir explorando. A primeira derrota permite renascer sem perder itens. Brumelo e moradores ficam protegidos.
+
+A aparência permanece independente da classe. A arma determina o ataque básico. As seis classes começam com equipamentos distintos. Progressão, atributos e habilidades de classe ficam para a fase F. A fase E não inclui PvP.
+
 ## Decisões de design pendentes
 
 | Pergunta | Momento para revisar | Consequência |
@@ -41,9 +47,9 @@ Hoje o jogo gera um continente finito a partir de uma semente inteira. O F5 usa 
 | Haverá multiplayer ou outros alvos além de desktop? | Antes de 0 | Autoridade da simulação, exportação e controles |
 | Mundo finito ou geração sem limites? | Antes de 12a | Drenagem global e limites do mapa |
 | Será possível construir, minerar ou derrubar árvores? | Antes de 19 | Identidade de estruturas, invalidação e salvamento |
-| Como ajustar ritmo e controles sem prejudicar a exploração? | D.4 | Cadência, corrida, controles e eventual ensaio de esquiva |
-| Como integrar combate e exploração ao ciclo de RPG? | Planejamento da fase E | Inimigos, habilidades e progressão |
-| Quais habilidades e especializações cada classe terá? | Ao definir a mecânica central | Ataques, animações e progressão por classe |
+| Quanta assistência de mira e redução de velocidade usar por arma? | 25d, 25e e 30e | Precisão e mobilidade |
+| Que interrupções e proteção o rolamento permite? | 27d e 27e | Reação a ataques e recuperação |
+| Quais habilidades e especializações cada classe terá? | Fase F | Ataques, animações e progressão por classe |
 
 Até haver uma definição, o protótipo considera uma sessão local, mapa finito e terreno sem edição pelo jogador. A edição de blocos em testes serve para verificar a malha. Rede, economia simulada, combate completo e construção livre ficam fora da primeira demonstração.
 

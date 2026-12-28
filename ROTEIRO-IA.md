@@ -4,7 +4,7 @@ O alvo técnico é **Godot 4 .NET com C#**. Este documento organiza o trabalho f
 
 ## Ordem de execução
 
-Cada identificador representa uma entrega independente. Abra a ficha da fase e execute apenas a linha solicitada. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
+Nas fases A a D.4, cada identificador representa uma entrega independente. Na fase E, usar os [sete blocos](#blocos-da-fase-e). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
 
 | Ficha | Sequência |
 |---|---|
@@ -17,6 +17,12 @@ Cada identificador representa uma entrega independente. Abra a ficha da fase e e
 | [D.2 · Identidade gráfica e renderização](docs/etapas/D.2.md) | 24h → 24i → 24j → 24k → 24l → 24l.1 → 24m → 24n → 24o |
 | [D.3 · Continuidade da paisagem](docs/etapas/D.3.md) | 24p → 24q → 24r → 24s → 24t → 24u → 24v |
 | [D.4 · Movimentação e preparação para o combate](docs/etapas/D.4.md) | 24w → 24x → 24x.1 → 24y → 24z → 24z.1 |
+| [E.1 · Fundação do combate](docs/etapas/E.1.md) | 25a → 25b → 25c → 25d → 25e → 25f |
+| [E.2 · Vida, dano e primeiro inimigo](docs/etapas/E.2.md) | 26a → 26b → 26c → 26d → 26e → 26f |
+| [E.3 · Esquiva e mobilidade](docs/etapas/E.3.md) | 27a → 27b → 27c → 27d → 27e |
+| [E.4 · Combos e armas das seis classes](docs/etapas/E.4.md) | 28a → 28b → 28c → 28d → 28e → 28f → 28g → 28h → 28i |
+| [E.5 · Sensação de combate e efeitos](docs/etapas/E.5.md) | 29a → 29b → 29c → 29d → 29e → 29f |
+| [E.6 · Integração e validação](docs/etapas/E.6.md) | 30a → 30b → 30c → 30d → 30e → 30f |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
@@ -79,13 +85,112 @@ Concluída em `fase-d.4`. [24w](docs/etapas/D.4.md#24w) aprovada em `e9f7896`. 2
 | 24z | Revisar controles e decidir se haverá ensaio de rolamento ou dash. Ensaio opcional, mediante pedido. |
 | 24z.1 | Validar a locomoção e documentar a passagem para a fase E. |
 
-## Direção proposta após a fase D.4
+## Fase E · Combate em tempo real
 
-Para a E, planejar primeiro uma espada no laboratório, depois um alvo de treino no F5 e um inimigo simples. Reservar ataques, dano e esquiva de combate para essa fase. Ver [proposta de combate](docs/etapas/D.4.md#proposta-para-a-fase-e).
+**Planejamento aprovado, implementação não iniciada.** A D.4 foi integrada à main em `e454c74`. A primeira entrega será o bloco 1 (25a–25f), quando solicitado. Cada ficha contém os critérios de aceitação. Preservar a [locomoção aprovada](docs/etapas/D.4.md#24z1) e validar o primeiro corte antes de ampliar o combate.
+
+O jogador poderá lutar durante a exploração, com mira livre, assistência leve em teste e mobilidade ajustada à arma. Clique esquerdo para ataque básico, direito para ação secundária e Q para rolamento. Ver [decisões e limites](docs/DECISOES.md#fase-e). Esses comandos ainda não estão ativos.
+
+### Blocos da fase E
+
+As 38 etapas são itens de verificação agrupados em sete entregas. Um pedido de bloco autoriza todas as etapas do intervalo em ordem, com uma validação integrada e uma única pausa para avaliação ao final. Não iniciar o bloco seguinte sem pedido. Se surgir um impedimento real, registrar até onde foi possível avançar.
+
+| Bloco | Ficha | Etapas | Entrega | O que avaliar |
+|---|---|---|---|---|
+| 1 | [E.1](docs/etapas/E.1.md) | 25a–25f | Golpe de espada, mira e boneco de treino | Avaliar o corte no F6 e acertar o boneco em movimento no F5. |
+| 2 | [E.2](docs/etapas/E.2.md) | 26a–26f | Primeiro inimigo e ciclo de vida | Enfrentar a criatura, renascer e reabrir a partida com o progresso preservado. |
+| 3 | [E.3](docs/etapas/E.3.md) | 27a–27e | Esquiva e mobilidade | Comparar rolamento e dash contra o mesmo ataque e avaliar a recuperação. |
+| 4 | [E.4](docs/etapas/E.4.md) | 28a–28e | Combos, armas corpo a corpo e guarda | Comparar espada, adagas, machado e escudo. |
+| 5 | [E.4](docs/etapas/E.4.md) | 28f–28i | Projéteis e integração das seis classes | Testar arco e cajado e conferir as 36 combinações no laboratório. |
+| 6 | [E.5](docs/etapas/E.5.md) | 29a–29f | Impacto, efeitos e som | Comparar o mesmo encontro com e sem efeitos e avaliar a legibilidade. |
+| 7 | [E.6](docs/etapas/E.6.md) | 30a–30f | Mundo, desempenho e validação final | Enfrentar grupos, reabrir partidas e revisar métricas e pendências antes da F. |
+
+Usar os critérios da ficha como lista de verificação. Testar cada dependência quando ficar pronta e reutilizar resultados válidos dentro do bloco. Consolidar documentação, evidências e relatório no fechamento. Corrigir falhas antes de avançar sobre o sistema afetado. O bloco 4 termina na 28e. A matriz completa da 28i fica no bloco 5.
+
+### [E.1 · Fundação do combate](docs/etapas/E.1.md)
+
+Validar um corte de espada contra um boneco antes de criar inimigos.
+
+| Etapa | Entrega |
+|---|---|
+| 25a | Ações e locomoção |
+| 25b | Espada no laboratório |
+| 25c | Ataque na exploração |
+| 25d | Direção e mobilidade |
+| 25e | Alvo de treinamento |
+| 25f | Resposta ao impacto |
+
+### [E.2 · Vida, dano e primeiro inimigo](docs/etapas/E.2.md)
+
+Completar um encontro local com risco de derrota e retorno seguro ao mundo.
+
+| Etapa | Entrega |
+|---|---|
+| 26a | Vida e dano |
+| 26b | Criatura hostil original |
+| 26c | Percepção e perseguição |
+| 26d | Ataque inimigo |
+| 26e | Derrota e renascimento |
+| 26f | Mundo e salvamento |
+
+### [E.3 · Esquiva e mobilidade](docs/etapas/E.3.md)
+
+Escolher a resposta defensiva diante de um ataque já observável.
+
+| Etapa | Entrega |
+|---|---|
+| 27a | Laboratório de esquiva |
+| 27b | Rolamento direcional |
+| 27c | Comparação com dash |
+| 27d | Interrupções e invulnerabilidade |
+| 27e | Regressão de esquiva |
+
+### [E.4 · Combos e armas das seis classes](docs/etapas/E.4.md)
+
+Dar identidade a cada arma mantendo aparência e classe independentes.
+
+| Etapa | Entrega |
+|---|---|
+| 28a | Encadeamento de golpes |
+| 28b | Espada do Aventureiro |
+| 28c | Adagas do Ladino |
+| 28d | Machado do Guerreiro |
+| 28e | Escudo do Paladino |
+| 28f | Projéteis |
+| 28g | Arco do Patrulheiro |
+| 28h | Cajado do Mago |
+| 28i | Matriz de classes e aparências |
+
+### [E.5 · Sensação de combate e efeitos](docs/etapas/E.5.md)
+
+Tornar preparação, impacto e recuperação fáceis de distinguir em movimento.
+
+| Etapa | Entrega |
+|---|---|
+| 29a | Rastros de armas |
+| 29b | Partículas de impacto |
+| 29c | Reação e recuo |
+| 29d | Pausa de impacto e câmera |
+| 29e | Vida e números de dano |
+| 29f | Sons e resposta audiovisual |
+
+### [E.6 · Integração e validação](docs/etapas/E.6.md)
+
+Consolidar o combate no mundo procedural e medir o custo antes da progressão.
+
+| Etapa | Entrega |
+|---|---|
+| 30a | Inimigos por bioma |
+| 30b | Múltiplos inimigos |
+| 30c | Compatibilidade de partidas |
+| 30d | Desempenho |
+| 30e | Controles e balanceamento |
+| 30f | Validação final |
+
+## Direção proposta após a fase E
 
 | Fase | Tema para planejamento |
 |---|---|
-| E | Combate, inimigos e esquiva |
 | F | Experiência, níveis, atributos e habilidades de classe |
 | G | Armas, armaduras, raridades e recompensas |
 | H | Masmorras e chefes |
@@ -610,7 +715,9 @@ Corrija o item afetado e repita os testes pertinentes antes de aprovar.
 - Teste declarado como aprovado sem a imagem ter sido gerada e aberta.
 - A etapa seguinte começou sem a imagem do teste.
 
-## Relatório no fim de cada etapa
+## Relatório no fim de cada entrega
+
+Seguir a [divisão dos testes](docs/DESEMPENHO.md#divisão-dos-testes). Na E, registrar uma vez por bloco as verificações técnicas realizadas. Para os testes do autor, entregar apenas o roteiro curto e registrar a validação pendente. Os itens abaixo se aplicam às verificações efetivamente realizadas.
 
 - Identificador, resultado geral e arquivos alterados.
 - Ambiente, comandos, parâmetros e sementes usados.
