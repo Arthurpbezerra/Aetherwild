@@ -41,7 +41,7 @@ public partial class Terreno
         SetProcessUnhandledInput(false);
         try
         {
-            string pasta=OS.GetCmdlineUserArgs().Contains("--24rs")?"res://testes/etapa-24rs/":"res://testes/etapa-24pq/";
+            string pasta=Ensaio24v?Pasta24v:OS.GetCmdlineUserArgs().Contains("--24rs")?"res://testes/etapa-24rs/":"res://testes/etapa-24pq/";
             System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath(pasta));
             await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
             SetProcess(false);

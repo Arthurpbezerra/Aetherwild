@@ -33,7 +33,7 @@ public partial class Terreno
             if(transicao)RenderingServer.ViewportSetMeasureRenderTime(rid,true);
             if(comparar)
             {
-                System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath("res://testes/etapa-24o/"));
+                System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath(Ensaio24v?Pasta24v:"res://testes/etapa-24o/"));
                 RenderingServer.ViewportSetMeasureRenderTime(rid,true);
                 await Frame();
                 AbrirGraficos();
@@ -44,7 +44,7 @@ public partial class Terreno
                 await Frame();
                 await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
                 using var foto=GetViewport().GetTexture().GetImage();
-                Verificar(foto.SavePng("res://testes/etapa-24o/menu.png")==Error.Ok,"Menu");
+                Verificar(foto.SavePng((Ensaio24v?Pasta24v:"res://testes/etapa-24o/")+"menu.png")==Error.Ok,"Menu");
                 FecharGraficos();
             }
             bool curto=triagem || OS.GetCmdlineUserArgs().Contains("--rapido");

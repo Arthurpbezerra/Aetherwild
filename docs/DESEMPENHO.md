@@ -855,3 +855,19 @@ Cena principal, seed 42, Médio, 1152 × 768, RTX 3060 Laptop, Godot 4.6.1 .NET 
 | Pico de memória residente | 507,6 MiB | 562,4 MiB |
 
 Na volta à origem pelo eixo X, o pior quadro inicial (tick 1374) coincidiu com duas tarefas visuais, GPU reportada de 3,570 ms, zero pausa de GC e nenhum envio. Depois, o máximo da rota (tick 3498) coincidiu com GPU de 3,397 ms, sem tarefas, envios ou pausa de GC. A leitura da GPU pode ter atraso. A média ficou em 16,657 ms nas duas passagens. A redução de trabalho de instalação veio com maior pico de memória observado. O pico anterior de 198,737 ms não se repetiu e sua causa segue indeterminada. A amostra não comprova eliminação de pausas esporádicas.
+
+## 24v
+
+Windows x64, i7-12700H, 23,7 GiB, RTX 3060 Laptop, driver 621.47. Godot 4.6.1 .NET Debug, SDK 8.0.206, Compatibility OpenGL 3.3, VSync desligado, 1152 × 768. Seed 42. [Rota 24g](../jogo/testes/etapa-24v/perfis.log) acelerada 6×, 600 quadros por perfil com limite de 60 FPS, sem capturas na medição. Tempos em ms. RSS em MiB após retorno. [Alcance](../jogo/testes/etapa-24v/raios.log) em blocos, mínimo de quatro direções por grupo no mirante, após carregar.
+
+| Perfil | Eixo / diagonal | Horizonte configurado | Média | p95 | p99 | Máximo | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Baixo | 65 / 88 | 192 | 16,948 | 16,689 | 16,844 | 208,692 | 594,7 |
+| Médio | 97 / 112 | 320 | 16,661 | 16,690 | 16,748 | 17,170 | 585,2 |
+| Alto | 161 / 178 | 512 | 16,661 | 16,685 | 16,781 | 17,094 | 626,2 |
+| Ultra | 225 / 248 | 768 | 16,661 | 16,695 | 16,915 | 17,488 | 690,3 |
+| [Baixo isolado](../jogo/testes/etapa-24v/baixo.log) | — | 192 | 16,657 | 16,712 | 16,790 | 16,950 | 525,9 |
+
+A meta de média até 16,67 ms falhou no primeiro Baixo. No tick 1938, mesmo ponto do pico da 24rs, havia duas tarefas locais, envio local de 0,258 ms, nenhum envio visual, GPU reportada de 2,948 ms e pausa de GC zero. Causa indeterminada. O pico não reapareceu no processo isolado. Não há evidência suficiente para atribuir o evento ao perfil.
+
+Pico de RSS do processo dos quatro perfis de 690,3 MiB, abaixo de 1 GiB. Na medição separada de alcance, reduzir de Ultra para Baixo liberou 164 seções extras em 652 ms, com RSS imediato de 625 MiB antes e depois. A triagem otimizada não mede FPS livre, estabilidade sustentada de três voltas de 60 s ou desempenho em outras GPUs.

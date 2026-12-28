@@ -1,0 +1,75 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Sol B · sombras 24 blocos
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=13,38 ms
+Água distante 18012 faces
+LOD árvores=952 grupos=103 peças=48806
+Horizonte 296085 faces, carga=470,33 ms
+seed=42 sections=44 faces=64329 mapa=247.269 fill=27.857 vegetacao=52.453 mesh=258.851 upload=63.094 ms
+Sol B · sombras 48 blocos
+Triagem acelerada 6x, limite 60 FPS, sem capturas. Não mede FPS livre.
+Sol B · sombras 0 blocos
+Perfil Baixo setores=10/103
+tick=1199 pos=<527,50006. 737,5. 71> objetos=372 grupos=90 fila=0
+tick=2399 pos=<397,50003. 737,5. 60> objetos=564 grupos=93 fila=0
+tick=2790 pos=<397,50003. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=2999 pos=<397,50003. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=3599 pos=<397,50003. 737,5. 60> objetos=564 grupos=93 fila=0
+ciclos=600 desenhos=600 forcados=0
+ida tick=492 ms=16.844 gpu=1.977 gc=0.000 local=0.000 visual=0.000 tarefas=0+2
+volta tick=1938 ms=208.692 gpu=2.948 gc=0.000 local=0.258 visual=0.000 tarefas=2+0
+vila tick=2796 ms=16.735 gpu=2.711 gc=0.000 local=0.000 visual=0.000 tarefas=0+0
+retorno tick=3240 ms=16.736 gpu=2.003 gc=0.000 local=0.000 visual=0.000 tarefas=2+0
+trocas=10 perdas=0 enviosExtras=48 visualMs=96,48 localMs=27,14
+tick=1938 lento=208.692 gc=0.000 envio=0.258 fila=2
+GPU média=2,597 ms
+volta=1 tempo=10168.8 media=16.948 p95=16.689 p99=16.844 max=208.692 lentos=1 chamadas=113.0 primitivas=630661 objetos=564 grupos=93 antes=549019648 rss=623562752 pico=623562752 filaMax=4 movimento=114.38 envioMax=4.00 objetosMs=5.42 objetosMax=0.43
+Sol B · sombras 24 blocos
+Perfil Médio setores=13/103
+tick=1199 pos=<527,5. 737,5. 71> objetos=372 grupos=90 fila=0
+tick=2399 pos=<397,49997. 737,5. 60> objetos=564 grupos=93 fila=0
+tick=2790 pos=<397,49997. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=2999 pos=<397,49997. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=3599 pos=<397,49997. 737,5. 60> objetos=564 grupos=93 fila=0
+ciclos=600 desenhos=600 forcados=0
+ida tick=48 ms=17.170 gpu=5.338 gc=2.480 local=0.303 visual=0.000 tarefas=1+1
+volta tick=1608 ms=16.753 gpu=5.028 gc=0.000 local=0.000 visual=0.000 tarefas=0+0
+vila tick=2532 ms=16.880 gpu=5.088 gc=0.000 local=0.000 visual=0.000 tarefas=2+0
+retorno tick=3576 ms=16.748 gpu=3.579 gc=0.000 local=0.000 visual=0.000 tarefas=0+0
+trocas=10 perdas=0 enviosExtras=80 visualMs=144,43 localMs=11,59
+GPU média=4,501 ms
+volta=2 tempo=9996.8 media=16.661 p95=16.690 p99=16.748 max=17.170 lentos=0 chamadas=260.4 primitivas=1513668 objetos=564 grupos=93 antes=630390784 rss=613670912 pico=633634816 filaMax=4 movimento=109.59 envioMax=0.85 objetosMs=5.50 objetosMax=0.59
+Sol B · sombras 48 blocos
+Perfil Alto setores=27/103
+tick=1199 pos=<527,49994. 737,5. 71> objetos=372 grupos=90 fila=0
+tick=2399 pos=<397,5. 737,5. 60> objetos=564 grupos=93 fila=0
+tick=2790 pos=<397,5. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=2999 pos=<397,5. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=3599 pos=<397,5. 737,5. 60> objetos=564 grupos=93 fila=0
+ciclos=600 desenhos=600 forcados=0
+ida tick=366 ms=16.808 gpu=2.272 gc=0.000 local=0.000 visual=0.000 tarefas=0+0
+volta tick=1626 ms=17.022 gpu=2.538 gc=0.420 local=0.000 visual=1.348 tarefas=0+2
+vila tick=2460 ms=17.094 gpu=6.540 gc=0.950 local=0.000 visual=0.000 tarefas=0+2
+retorno tick=3444 ms=16.919 gpu=4.943 gc=0.000 local=0.000 visual=0.000 tarefas=0+0
+trocas=10 perdas=0 enviosExtras=149 visualMs=257,23 localMs=12,34
+GPU média=3,689 ms
+volta=3 tempo=9996.5 media=16.661 p95=16.685 p99=16.781 max=17.094 lentos=0 chamadas=419.7 primitivas=2124359 objetos=564 grupos=93 antes=622952448 rss=656658432 pico=659034112 filaMax=4 movimento=114.10 envioMax=0.93 objetosMs=5.60 objetosMax=0.55
+Perfil Ultra setores=41/103
+tick=1199 pos=<527,50006. 737,5. 71> objetos=372 grupos=90 fila=0
+tick=2399 pos=<397,50003. 737,5. 60> objetos=564 grupos=93 fila=0
+tick=2790 pos=<397,50003. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=2999 pos=<397,50003. 689,5. 57> objetos=498 grupos=79 fila=0
+tick=3599 pos=<397,50003. 737,5. 60> objetos=564 grupos=93 fila=0
+ciclos=600 desenhos=600 forcados=0
+ida tick=1026 ms=16.963 gpu=2.408 gc=0.000 local=0.000 visual=0.000 tarefas=0+0
+volta tick=2358 ms=17.062 gpu=2.160 gc=0.000 local=0.000 visual=0.000 tarefas=0+0
+vila tick=2538 ms=17.032 gpu=3.545 gc=0.000 local=0.076 visual=0.000 tarefas=2+0
+retorno tick=3282 ms=17.488 gpu=6.107 gc=0.835 local=0.000 visual=1.690 tarefas=0+2
+trocas=10 perdas=0 enviosExtras=200 visualMs=400,41 localMs=12,48
+GPU média=3,639 ms
+volta=4 tempo=9996.6 media=16.661 p95=16.695 p99=16.915 max=17.488 lentos=0 chamadas=581.8 primitivas=2624582 objetos=564 grupos=93 antes=662396928 rss=723873792 pico=723873792 filaMax=4 movimento=116.14 envioMax=0.82 objetosMs=5.59 objetosMax=0.50
+Sol B · sombras 24 blocos
+Sol B · sombras 48 blocos
+PASS perfis, simulação, regeneração e retorno
+PASS perfil vila

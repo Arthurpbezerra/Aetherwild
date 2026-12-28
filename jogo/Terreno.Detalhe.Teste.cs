@@ -12,13 +12,12 @@ public partial class Terreno
         SetProcessUnhandledInput(false);
         try
         {
-            const string pasta="res://testes/etapa-24t/";
+            string pasta=Ensaio24v?Pasta24v:"res://testes/etapa-24t/";
             System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath(pasta));
             await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
             terceira=false;
             Posicionar(527,737,0);
             var olho=camera.Position+Vector3.Up*35;
-            camera.LookAtFromPosition(olho,olho+new Vector3(-1,-.33f,.15f));
             int setoresFixos=horizonte!.GetChildCount()-visuais.Count;
             var hash=Mundo.Hash();
             var locais=lotes.ToDictionary(p=>p.Key,p=>p.Value.No);
@@ -27,6 +26,21 @@ public partial class Terreno
                 using var evento=new InputEventKey{Keycode=tecla,Pressed=true};
                 GetViewport().PushInput(evento,true);
             }
+            if(Ensaio24v)
+            {
+                Tecla(Key.M);
+                await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
+                Verificar(atlas is {EmJogo:true} && atlas.Semente==Semente,"Mapa");
+                using var mapa=GetViewport().GetTexture().GetImage();
+                Verificar(mapa.SavePng(pasta+"mapa.png")==Error.Ok,"Mapa PNG");
+                Tecla(Key.M);
+                await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                Verificar(atlas==null && Mundo.Hash()==hash,"Voltar do mapa");
+                GD.Print("PASS M, seed e retorno ao mundo");
+            }
+            // O fechamento do mapa restaura a câmera de exploração.
+            camera.LookAtFromPosition(olho,olho+new Vector3(-1,-.33f,.15f));
             using var processo=Process.GetCurrentProcess();
             foreach(var (nivel,atalho) in new[]{(0,false),(1,true),(2,true),(3,false),(0,true)})
             {

@@ -1,6 +1,6 @@
 # Fase D.3 — Continuidade da paisagem
 
-**Em andamento.** A primeira entrega reúne 24p e 24q por solicitação do autor. Retomar as [pendências da 24o](D.2.md#pendências-das-imagens-do-autor). Encerrar a 24v antes de iniciar [D.4](D.4.md).
+**D.3 concluída.** 24p a [24v](#24v) aprovadas, com ressalva no Baixo. Referência nas [pendências da 24o](D.2.md#pendências-das-imagens-do-autor). [D.4](D.4.md) não iniciada.
 
 ## Referência para comparar
 
@@ -69,3 +69,14 @@ F3 aplicou Baixo e Ultra. H alternou para Médio, Alto e de Ultra para Baixo. Ap
 [Travessia no F5](../../jogo/testes/etapa-24u/troca.log), seed 42, Médio. Em Y=737, cruzar X=399 → 400 → 399, com a câmera elevada 17 blocos. Inverter a câmera com a fila local ativa em cada passagem. As 41 seções permaneceram cobertas. A máscara coincidiu com a união dos conjuntos local e visual, sem seção simultânea nos dois. No retorno, as 44 malhas originais foram reaproveitadas e as 16 seções locais recuperaram o mesmo hash.
 
 Inspeção da [vila antes](../../jogo/testes/etapa-24u/antes.png), [ida](../../jogo/testes/etapa-24u/final400.png), [volta](../../jogo/testes/etapa-24u/final399.png) e inversões na [ida](../../jogo/testes/etapa-24u/inversao400.png) e [volta](../../jogo/testes/etapa-24u/inversao399.png). Sem frestas, duplicações ou pontilhado visíveis nessas amostras. A diferença de silhueta entre versões simplificadas e detalhadas ainda pode ser percebida na borda distante. [Investigação e limites](../DESEMPENHO.md#24u). Parada antes da 24v.
+
+## 24v
+
+[Comandos da cena principal](../../jogo/PROJETO.md#24v--regressão-da-paisagem). Configuração, imagens e partidas de ensaio isoladas em testes/etapa-24v. Nenhuma migração nova.
+
+- **Passou · mapa e alcance.** M abriu o [mapa](../../jogo/testes/etapa-24v/mapa.png) da seed 42 e fechou sem alterar o hash. F3 e H alternaram os perfis. [Cobertura](../../jogo/testes/etapa-24v/raios.log) atingiu os quatro alvos. Mantidas as 16 seções locais. Inspecionadas as vistas do [Médio](../../jogo/testes/etapa-24v/1.png) e [Ultra](../../jogo/testes/etapa-24v/3.png).
+- **Passou · integridade.** [Quatro retornos](../../jogo/testes/etapa-24v/perfis.log) com hash inicial, posição dentro de 0,15 bloco e fila local vazia. Sem perda de detalhe nas 40 trocas de janela medidas.
+- **Passou · vila.** [Cinco interiores, conversa, gravação](../../jogo/testes/etapa-24v/vila.log) e [retomada](../../jogo/testes/etapa-24v/retorno.log). Geração em duas ordens nas sementes 0, 1, 2, 42 e 73. Nas imagens, coberturas apoiadas na aproximação e nas vistas distantes.
+- **Passou · compatibilidade.** Abrir [cópia do gerador 2](../../jogo/testes/etapa-24v/retomar.log), gravar e [reabrir no gerador 3](../../jogo/testes/etapa-24v/reabrir.log) preservou Brumelo, erva, contagem de frutas, equipamento, posição, conversa e configuração Ultra.
+- **Passou · água.** [Rio, lago e costa](../../jogo/testes/etapa-24v/agua.log) com diferença máxima de 6/255 por canal nas médias centrais arredondadas. Comparação direta de horizonte e malha local com a faixa extra desativada nesse ensaio. [Nado com a faixa ativa](../../jogo/testes/etapa-24v/nado.log), flutuação, visão subaquática e saída pela margem passaram.
+- **Desempenho parcial.** [Medições por perfil](../DESEMPENHO.md#24v). A média do Baixo falhou na primeira passagem e passou na repetição isolada. Estabilidade prolongada e outros dispositivos não verificados. Aprovação registrada. Manter para investigação futura o pico de 208,692 ms no tick 1938 da volta à vila.

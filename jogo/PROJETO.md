@@ -971,3 +971,21 @@ Na cena principal, use `-- --validar-24t` para a [comparação dos quatro alcanc
 ## 24u · Travessias
 
 No F5, aproxime-se da Vila Cedro e vire a câmera enquanto anda de volta. Para reproduzir a [travessia com inversões](../docs/etapas/D.3.md#24u), use `-- --validar-24u` na cena principal. Para medir separadamente os piores quadros por trecho, use `-- --validar-24g --triagem --24u`.
+
+## 24v · Regressão da paisagem
+
+Executar a cena do F5 com os argumentos abaixo, uma linha por processo e na ordem indicada. O sinalizador `--24v` separa configurações, partidas e imagens em `res://testes/etapa-24v/`. A comparação termina com Ultra salvo. Os testes de retomada verificam esse perfil. O último comando mede o Baixo em processo independente, sem carregar as preferências do usuário.
+
+```text
+-- --validar-24t --24v
+-- --validar-24o --24u --24v
+-- --retomar-24 --legado-24 --24f --24v
+-- --retomar-24 --legado-24 --24f --continuar-24f --24v
+-- --validar-24 --24f --24v
+-- --retomar-24 --24f --24v
+-- --validar-24pq --24v
+-- --validar-nado --24v
+-- --validar-24g --triagem --baixo-24o --24u
+```
+
+[Critérios e resultados](../docs/etapas/D.3.md#24v) e [medições](../docs/DESEMPENHO.md#24v).

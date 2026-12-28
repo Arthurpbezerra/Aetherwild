@@ -44,7 +44,8 @@ public partial class Terreno
     {
         if(!luzVibrante || Automatico || horizonte==null)return;
         aaInicial=GetViewport().Msaa3D;
-        if(args.Contains("--validar-24t"))arquivoGrafico="res://testes/etapa-24t/graficos.cfg";
+        if(Ensaio24v)arquivoGrafico=Pasta24v+(args.Contains("--validar-24t")?"alcances.cfg":"graficos.cfg");
+        else if(args.Contains("--validar-24t"))arquivoGrafico="res://testes/etapa-24t/graficos.cfg";
         else if(args.Contains("--validar-24o") || args.Contains("--24o"))arquivoGrafico="res://testes/etapa-24o/graficos.cfg";
         else if(args.Contains("--validar-24n"))
             arquivoGrafico="res://testes/etapa-24n/graficos.cfg";
@@ -71,6 +72,11 @@ public partial class Terreno
             }
         }
         UsarGraficos(dados);
+        if(Ensaio24v && args.Contains("--retomar-24"))
+        {
+            Verificar(ValoresGraficos().SequenceEqual(niveisGraficos[3]),"Persistência Ultra");
+            GD.Print("PASS Ultra reaberto");
+        }
     }
 
     private void UsarGraficos(int[] g)

@@ -1,6 +1,6 @@
 # Estado atual
 
-**24p e 24q da [D.3](etapas/D.3.md#validação-conjunta) aprovadas em `fase-d.3`.** D.2 publicada em `f1930d3` e integrada à main em `164c43b`. Commit `3ce6de2`. [24r e 24s](etapas/D.3.md#24r-e-24s) aprovadas em `95f876e`. [24t](etapas/D.3.md#24t) aprovada em `3596be7`. [24u](etapas/D.3.md#24u) aprovada pelo autor. 24v não iniciada.
+**24p e 24q da [D.3](etapas/D.3.md#validação-conjunta) aprovadas em `fase-d.3`.** D.2 publicada em `f1930d3` e integrada à main em `164c43b`. Commit `3ce6de2`. [24r e 24s](etapas/D.3.md#24r-e-24s) aprovadas em `95f876e`. [24t](etapas/D.3.md#24t) aprovada em `3596be7`. [24u](etapas/D.3.md#24u) aprovada em `49ea41f`. [24v](etapas/D.3.md#24v) aprovada. D.3 concluída. Regressões funcionais passaram. Investigar futuramente o pico de 208,692 ms no Baixo durante a [triagem](DESEMPENHO.md#24v). D.4 não iniciada.
 
 **Fases A, B e B.1 concluídas. Etapas 0 a 11e.3 aprovadas.** [Projeto e comandos](../jogo/PROJETO.md). Godot 4.6.1 .NET e SDK .NET 8.0.206.
 
