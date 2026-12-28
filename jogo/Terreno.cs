@@ -302,7 +302,6 @@ public partial class Terreno : Node3D
         else while (z>0 && !Liquido.Solido(Mundo.Ler(x,y,z))) z--;
         rampa=0;
         PararCorte();
-        Personagem.ExibirEspada(null);
         DevolverEspada();
         Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,z+1));
         if(boneco!=null)Jogador.Boneco=alvoTreino;
@@ -366,8 +365,8 @@ public partial class Terreno : Node3D
         float ritmo=pular ? Mathf.Lerp(Corpo.Caminhada,Corpo.LimiteSaltoAgua,intensidade) : Velocidade;
         if(corte.EmCurso)
         {
-            float peso=CorteEspada.Peso(corte.Tempo+dt*.5f);
-            ritmo*=1-.68f*peso;
+            float peso=corte.Ritmo.Peso(corte.Tempo+dt*.5f);
+            ritmo*=1-corte.Ritmo.Reducao*peso;
             intensidade*=1-peso;
         }
         Jogador.Avancar(direcao,pular,dt,Historico ? 6 : ritmo,subir || pular,mergulhar);
@@ -394,6 +393,7 @@ public partial class Terreno : Node3D
     public override void _UnhandledInput(InputEvent e)
     {
         if (menuGrafico is {Visible:true} || BolsaAberta || atlas!=null || Automatico || vista>=0) return;
+        if(EditandoGolpe)return;
         if (e is InputEventMouseButton {Pressed:true,ButtonIndex:MouseButton.Left})
         {
             if(Input.MouseMode!=Input.MouseModeEnum.Captured)Capturar(true);
@@ -422,6 +422,12 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.T && !compararPassadas) IrAoTreino();
             if (k.Keycode==Key.X) AlternarEspada();
             if (k.Keycode==Key.Y) assistencia=!assistencia;
+            if (k.Keycode==Key.C && !corte.EmCurso)painelGolpes?.Proximo();
+            if (k.Keycode==Key.Z)
+            {
+                AlternarAjustes();
+                GetViewport().SetInputAsHandled();
+            }
             if (k.Keycode==Key.Space) salto=true;
             if (k.Keycode==Key.R) { Reiniciar(); AtualizarAjuda(); }
             if (k.Keycode==Key.V) AlternarCamera();
@@ -453,6 +459,12 @@ public partial class Terreno : Node3D
     public override void _UnhandledKeyInput(InputEvent @event)
     {
         if (Automatico || @event is not InputEventKey {Pressed:true,Echo:false} key) return;
+        if(EditandoGolpe)
+        {
+            if(key.Keycode is Key.Z or Key.Escape)AlternarAjustes();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if(menuGrafico is {Visible:true})
         {
             if(key.Keycode is Key.Escape or Key.F3)FecharGraficos();

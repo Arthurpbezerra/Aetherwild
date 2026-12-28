@@ -184,4 +184,17 @@ T substitui o antigo seletor experimental na exploração normal. O treino empre
 
 ## Bloco 1.1
 
-A e C são espadas de uma mão. B, E e F exigem duas. O sabre D foi descartado. Primeiro aprovar a forma e a escala. A e C são candidatas à espada inicial. A troca definitiva e as animações ficam na 1.2. A prévia não concede itens nem muda o alcance do golpe antigo.
+A e C são espadas de uma mão. B, E e F exigem duas. O sabre D foi descartado. O autor aprovou a modelagem e escolheu A como espada inicial.
+
+## Bloco 1.2
+
+A substitui a malha do item Espada sem alterar os identificadores salvos. O treino permite testar os cinco modelos sem modificar a bolsa ou a classe. O escudo fica oculto ao usar duas mãos e retorna com o equipamento original. Os ritmos e a redução de movimento estão em avaliação.
+
+| Espadas | Preparação | Janela ativa | Recuperação | Total | Velocidade terrestre solicitada durante o contato |
+|---|---:|---:|---:|---:|---:|
+| A e C | 190 ms | 170 ms | 290 ms | 650 ms | 42% |
+| B, E e F | 340 ms | 260 ms | 460 ms | 1060 ms | 18% |
+
+## Bloco 1.3
+
+Os golpes são selecionados individualmente. Z edita um ajuste comum e C troca o movimento. Attack Speed altera a preparação, a janela ativa e a recuperação da espada. A velocidade de reprodução do laboratório continua independente. Nenhuma mudança no arquivo de partida, na mira ou na renderização. A solicitação de esconder o ponto sem remover o recurso está registrada no [bloco 1.4](etapas/E.1.md#bloco-14).

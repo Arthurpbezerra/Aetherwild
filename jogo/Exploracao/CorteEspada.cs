@@ -8,34 +8,73 @@ internal readonly record struct Lamina(Vector3 Base,Vector3 Ponta)
     internal Lamina Ate(Lamina outra,float t)=>new(Vector3.Lerp(Base,outra.Base,t),Vector3.Lerp(Ponta,outra.Ponta,t));
 }
 
-// Relógio em segundos. O laboratório pode amostrar qualquer instante sem reproduzir o histórico.
-internal sealed class CorteEspada
+internal enum Golpe { HorizontalDireito, HorizontalEsquerdo, Descendente, Ascendente, Vertical, Estocada }
+
+// Capturar uma cópia dos parâmetros ao iniciar a ação. Modificadores futuros
+// multiplicam AttackSpeed sem modificar os valores salvos ou o relógio do jogo.
+internal readonly record struct AjusteGolpe(Golpe Tipo,float AttackSpeed,float Preparo,
+    float Execucao,float Recuperacao,float Corpo,float Mobilidade)
 {
-    internal const float Inicio=.20f,Fim=.35f,Duracao=.65f;
-    internal float Tempo {get;private set;}=Duracao;
-    internal bool EmCurso=>Tempo<Duracao;
-    internal bool Acertou {get;private set;}
-    internal static string Fase(float t)=>t switch {
-        <0 or >=Duracao=>"Repouso", <Inicio=>"Preparação", <Fim=>"Corte ativo", _=>"Recuperação"};
-    internal static float Peso(float t)
+    internal static readonly AjusteGolpe Padrao=new(Golpe.HorizontalDireito,1,1,1,1,1,1);
+
+    internal RitmoCorte Calcular(bool dupla,float multiplicador=1)
+    {
+        float velocidade=Math.Clamp(AttackSpeed*multiplicador,.5f,3f);
+        float fator=Tipo switch {Golpe.Vertical=>1.12f,Golpe.Estocada=>.86f,
+            Golpe.Ascendente=>1.05f,_=>1f};
+        float inicio=(dupla?.21f:.12f)*Preparo*fator/velocidade;
+        float fim=inicio+(dupla?.26f:.17f)*Execucao*fator/velocidade;
+        float duracao=fim+(dupla?.37f:.24f)*Recuperacao*fator/velocidade;
+        float mobilidade=Math.Clamp((dupla?.23f:.49f)*Mobilidade,0,1);
+        return new(inicio,fim,duracao,1-mobilidade,Tipo,Corpo);
+    }
+}
+
+internal readonly record struct RitmoCorte(float Inicio,float Fim,float Duracao,float Reducao,Golpe Tipo,float Corpo)
+{
+    internal static readonly RitmoCorte Leve=AjusteGolpe.Padrao.Calcular(false);
+
+    internal string Fase(float t)=>t<0 || t>=Duracao?"Repouso":
+        t<Inicio?"Preparação":t<Fim?"Corte ativo":"Recuperação";
+
+    internal float Peso(float t)
     {
         float u=Math.Clamp(Math.Min(t/Inicio,(Duracao-t)/(Duracao-Fim)),0,1);
+        // O punho começa a responder já no primeiro instante da preparação.
+        return t<Inicio?u*(2-u):u*u*(3-2*u);
+    }
+
+    // Acelerar o fio no meio do golpe e desacelerar perto dos extremos.
+    internal float Arco(float t)
+    {
+        float u=Math.Clamp((t-Inicio)/(Fim-Inicio),0,1);
         return u*u*(3-2*u);
     }
-    internal bool Iniciar()
+}
+
+internal sealed class CorteEspada
+{
+    internal RitmoCorte Ritmo {get;private set;}=RitmoCorte.Leve;
+    internal float Tempo {get;private set;}=RitmoCorte.Leve.Duracao;
+    internal bool EmCurso=>Tempo<Ritmo.Duracao;
+    internal bool Acertou {get;private set;}
+
+    internal bool Iniciar(RitmoCorte ritmo)
     {
         if(EmCurso)return false;
+        Ritmo=ritmo;
         Tempo=0;
         Acertou=false;
         return true;
     }
-    internal void Cancelar()=>Tempo=Duracao;
-    internal void Avancar(float dt)=>Tempo=Math.Min(Duracao,Tempo+dt);
+    internal void Cancelar()=>Tempo=Ritmo.Duracao;
+    internal void Avancar(float dt)=>Tempo=Math.Min(Ritmo.Duracao,Tempo+dt);
 
     // Um único boneco na E.1. Recortar o intervalo antes de varrer o fio em espaço de mundo.
     internal bool Atingir(float anterior,Lamina de,Lamina para,Vector3 peitoAntes,Vector3 peito,
         Vector3 alvo,Func<int,int,int,bool> solido)
     {
+        float Inicio=Ritmo.Inicio,Fim=Ritmo.Fim;
         if(Acertou || anterior>=Fim || Tempo<Inicio || Tempo<=anterior)return false;
         float a=Math.Max(0,(Inicio-anterior)/(Tempo-anterior));
         float b=Math.Min(1,(Fim-anterior)/(Tempo-anterior));

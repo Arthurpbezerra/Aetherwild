@@ -27,6 +27,10 @@ public partial class Laboratorio : Node3D
 	}
 	private bool parado,sincronizando;
 	private readonly float[] velocidades=[.1f,.25f,.5f,1,1.5f];
+	private PainelGolpes painelGolpes=null!;
+	private float CicloGolpe=>.40f+Math.Max(painelGolpes.Ajuste.Calcular(anterior.EspadaAtiva!.Dupla).Duracao,
+		painelGolpes.Ajuste.Calcular(atual.EspadaAtiva!.Dupla).Duracao);
+	private bool Golpes=>modo.Selected==6;
 	private bool Vitrine=>modo.Selected==7;
 	private readonly OptionButton espadaEsquerda=new(),espadaDireita=new();
 	private readonly Label dica=new();
@@ -48,7 +52,7 @@ public partial class Laboratorio : Node3D
 		}
 		a.ExibirPassada(pose,agua);
 	}
-	private float Frequencia=>modo.Selected==6?1/1.2f:modo.Selected==5?1f/3:Transicao?.25f:(Corrida?atual.Movimento.VelocidadeCorrida:4f)/(U*atual.Movimento.Comprimento);
+	private float Frequencia=>Golpes?1/CicloGolpe:modo.Selected==5?1f/3:Transicao?.25f:(Corrida?atual.Movimento.VelocidadeCorrida:4f)/(U*atual.Movimento.Comprimento);
 
 	// Reproduzir os mesmos comandos a 60 Hz, inclusive ao arrastar a barra para trás.
 	private static Passada Sequencia(Avatar a,int quadro)
@@ -74,12 +78,14 @@ public partial class Laboratorio : Node3D
 			classe.Selected=(int)Classe.Aventureiro+1;
 			fase=0;
 		}
-		if(Vitrine && !espadaEsquerda.Visible)vista.Select(0);
+		if((Vitrine || Golpes) && !espadaEsquerda.Visible)vista.Select(0);
 		classe.Disabled=modo.Selected==6 || Vitrine;
 		ritmo.Disabled=Vitrine;
-		espadaEsquerda.Visible=espadaDireita.Visible=Vitrine;
-		foreach(var b in botoesTempo)b.Visible=!Vitrine;
+		if(!Golpes)painelGolpes.Painel.Hide();
+		espadaEsquerda.Visible=espadaDireita.Visible=Vitrine || Golpes;
+		foreach(var b in botoesTempo)b.Visible=!Vitrine && !Golpes;
 		dica.Text=Vitrine?"Escolha as duas espadas   ·   Arraste a barra para girar   ·   Setas para ajuste fino":
+			Golpes?"Z  Ajustes   ·   C  Próximo golpe   ·   Espaço  Pausa   ·   Setas  Quadro   ·   Arraste para rever":
 			"Espaço para pausar   ·   Setas para avançar ou voltar um quadro   ·   Arraste a barra para examinar a passada";
 		Ajustar();
 		anterior?.Raiz.Free();
@@ -93,6 +99,12 @@ public partial class Laboratorio : Node3D
 		{
 			anterior.ExibirEspada(Espada.Catalogo[espadaEsquerda.Selected]);
 			atual.ExibirEspada(Espada.Catalogo[espadaDireita.Selected]);
+		}
+		else if(Golpes)
+		{
+			var kit=Equipamento.Inicial(Classe.Aventureiro);
+			kit.Vestir(anterior,Espada.Catalogo[espadaEsquerda.Selected]);
+			kit.Vestir(atual,Espada.Catalogo[espadaDireita.Selected]);
 		}
 		else if(classe.Selected>0)
 		{
@@ -142,14 +154,15 @@ public partial class Laboratorio : Node3D
 		{
 			if(modo.Selected==6)
 			{
-				if(a==atual)a.TempoCorte=fase*1.2f-.2f;
-				a.Amostrar(fase*3%1,false);
+				a.RitmoGolpe=painelGolpes.Ajuste.Calcular(a.EspadaAtiva!.Dupla);
+				a.TempoCorte=fase*CicloGolpe-.15f;
+				a.Amostrar(fase*Mathf.Max(1,Mathf.Round(CicloGolpe*2.75f))%1,false);
 			}
 			else if(modo.Selected>=3) Especial(a,modo.Selected,(int)(fase*(modo.Selected==5?180:240)+.0001f));
 			else if(Transicao) a.ExibirPassada(Sequencia(a,(int)(fase*240+.0001f)));
 			else a.Amostrar(Comparando && a==anterior?faseReferencia:fase,Corrida);
 			float salto=modo.Selected==3?Math.Clamp((fase*240-65)/45,0,1):0;
-			var pos=(a==atual?Vector3.Right:Vector3.Left)*19*U;
+			var pos=(a==atual?Vector3.Right:Vector3.Left)*(Golpes?34:19)*U;
 			pos.Y=4*U*Mathf.Sin(Mathf.Pi*salto);
 			if(vista.Selected==3)
 			{
@@ -173,7 +186,14 @@ public partial class Laboratorio : Node3D
 		if(modo.Selected==3) pose=quadro switch {<30=>"Repouso",<65=>"Impulso",<88=>"Subida",<110=>"Queda",<180=>"Pouso e caminhada",_=>"Repouso"};
 		if(modo.Selected==4) pose=quadro switch {<36=>"Margem",<51=>"Recolhendo",<105=>"Natação",<135=>"Mergulho",<180=>"Natação",<195=>"Retomando",_=>"Margem"};
 		if(modo.Selected==5) pose="Respiração";
-		if(modo.Selected==6) pose=$"{Cubetuzas.Exploracao.CorteEspada.Fase(atual.TempoCorte)}   ·   {fase*1200:0} ms";
+		if(Golpes)
+		{
+			static string Rotulo(Avatar avatar)=>avatar.EspadaAtiva!.Titulo+"   ·   "+avatar.RitmoGolpe.Fase(avatar.TempoCorte);
+			referencia.Text=Rotulo(anterior);
+			estado.Text=Rotulo(atual);
+			etapa.Text=$"{painelGolpes.Nome}   ·   {painelGolpes.Ajuste.AttackSpeed:0.00}×   ·   {fase*CicloGolpe*1000:0} ms   ·   {fase*100:0.0}%";
+			return;
+		}
 		if(Comparando)
 		{
 			string Medida(Avatar a)
@@ -211,6 +231,12 @@ public partial class Laboratorio : Node3D
 	public override void _UnhandledKeyInput(InputEvent e)
 	{
 		if(e is not InputEventKey {Pressed:true} k) return;
+		if(Golpes && !k.Echo)
+		{
+			if(k.Keycode==Key.Z)painelGolpes.Painel.Visible=!painelGolpes.Aberto;
+			if(k.Keycode==Key.Escape)painelGolpes.Painel.Hide();
+			if(k.Keycode==Key.C)painelGolpes.Proximo();
+		}
 		if(Vitrine)
 		{
 			if(k.Keycode is Key.Left or Key.Right)Mostrar(Mathf.PosMod(fase+(k.Keycode==Key.Left?-1:1)/72f,1));
@@ -280,7 +306,7 @@ public partial class Laboratorio : Node3D
 		float escala=Math.Min(size.X/1152,size.Y/768);
 		tela.Scale=Vector2.One*escala;
 		tela.Position=(size-tela.Size*escala)/2;
-		float altura=Vitrine?78:59.2f;
+		float altura=Golpes?94:Vitrine?78:59.2f;
 		camera.Size=altura*U*size.Y/(768*escala);
 		camera.Position=new(0,altura*.25f*U,6);
 	}
@@ -325,13 +351,17 @@ public partial class Laboratorio : Node3D
 		var modelos=Espada.Catalogo.Select(m=>m.Titulo).ToArray();
 		void Seletor(OptionButton lista,Avatar a)
 		{
-			a.ExibirEspada(Espada.Catalogo[lista.Selected]);
+			if(Golpes)Equipamento.Inicial(Classe.Aventureiro).Vestir(a,Espada.Catalogo[lista.Selected]);
+			else a.ExibirEspada(Espada.Catalogo[lista.Selected]);
 			Mostrar(fase);
 		}
 		Lista(espadaEsquerda,110,350,modelos,0,()=>Seletor(espadaEsquerda,anterior));
 		Lista(espadaDireita,692,350,modelos,2,()=>Seletor(espadaDireita,atual));
 		espadaEsquerda.Position=new(110,670);
 		espadaDireita.Position=new(692,670);
+		painelGolpes=new PainelGolpes(()=>Mostrar(fase),()=>painelGolpes.Painel.Hide());
+		tela.AddChild(painelGolpes.Painel);
+		painelGolpes.Painel.Position=new(431,152);
 		GetViewport().SizeChanged+=Ajustar;
 		Ajustar();
 

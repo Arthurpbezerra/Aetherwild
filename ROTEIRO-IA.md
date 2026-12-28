@@ -4,7 +4,7 @@ O alvo técnico é **Godot 4 .NET com C#**. Este documento organiza o trabalho f
 
 ## Ordem de execução
 
-Nas fases A a D.4, cada identificador representa uma entrega independente. Na fase E, usar os [nove blocos](#blocos-da-fase-e). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
+Nas fases A a D.4, cada identificador representa uma entrega independente. Na fase E, usar os [onze blocos](#blocos-da-fase-e). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
 
 | Ficha | Sequência |
 |---|---|
@@ -17,7 +17,7 @@ Nas fases A a D.4, cada identificador representa uma entrega independente. Na fa
 | [D.2 · Identidade gráfica e renderização](docs/etapas/D.2.md) | 24h → 24i → 24j → 24k → 24l → 24l.1 → 24m → 24n → 24o |
 | [D.3 · Continuidade da paisagem](docs/etapas/D.3.md) | 24p → 24q → 24r → 24s → 24t → 24u → 24v |
 | [D.4 · Movimentação e preparação para o combate](docs/etapas/D.4.md) | 24w → 24x → 24x.1 → 24y → 24z → 24z.1 |
-| [E.1 · Fundação do combate](docs/etapas/E.1.md) | 25a → 25b → 25c → 25d → 25e → 25f → 1.1 → 1.2 |
+| [E.1 · Fundação do combate](docs/etapas/E.1.md) | 25a → 25b → 25c → 25d → 25e → 25f → 1.1 → 1.2 → 1.3 → 1.4 |
 | [E.2 · Vida, dano e primeiro inimigo](docs/etapas/E.2.md) | 26a → 26b → 26c → 26d → 26e → 26f |
 | [E.3 · Esquiva e mobilidade](docs/etapas/E.3.md) | 27a → 27b → 27c → 27d → 27e |
 | [E.4 · Combos e armas das seis classes](docs/etapas/E.4.md) | 28a → 28b → 28c → 28d → 28e → 28f → 28g → 28h → 28i |
@@ -87,19 +87,21 @@ Concluída em `fase-d.4`. [24w](docs/etapas/D.4.md#24w) aprovada em `e9f7896`. 2
 
 ## Fase E · Combate em tempo real
 
-**Bloco 1.1 implementado em `fase-e.1`, aguardando escolha visual.** [Comparar espadas](jogo/PROJETO.md#bloco-11). Bloco 1.2 apenas planejado. A D.4 foi integrada à main em `e454c74`. [Testes da espada](jogo/PROJETO.md#bloco-1). Bloco 2 não iniciado. Cada ficha contém os critérios de aceitação. Preservar a [locomoção aprovada](docs/etapas/D.4.md#24z1) e validar o primeiro corte antes de ampliar o combate.
+**Bloco 1.3 implementado em `fase-e.1`.** [Ajustes e testes](jogo/PROJETO.md#bloco-13) pendentes de avaliação pelo autor. Bloco 1.4 apenas planejado. A D.4 foi integrada à main em `e454c74`. [Testes da espada](jogo/PROJETO.md#bloco-1). Bloco 2 não iniciado. Cada ficha contém os critérios de aceitação. Preservar a [locomoção aprovada](docs/etapas/D.4.md#24z1) e validar o primeiro corte antes de ampliar o combate.
 
 O jogador poderá lutar durante a exploração, com mira livre, assistência leve em teste e mobilidade ajustada à arma. Clique esquerdo para ataque básico, direito para ação secundária e Q para rolamento. Ver [decisões e limites](docs/DECISOES.md#fase-e). O clique esquerdo já controla a espada. A ação secundária e o rolamento continuam planejados.
 
 ### Blocos da fase E
 
-As 38 etapas originais continuam em sete entregas principais. Os dois refinamentos da E.1 levam o total a nove blocos. Um pedido de bloco autoriza todas as etapas do intervalo em ordem, com uma validação integrada e uma única pausa para avaliação ao final. Não iniciar o bloco seguinte sem pedido. Se surgir um impedimento real, registrar até onde foi possível avançar.
+As 38 etapas originais continuam em sete entregas principais. Os quatro refinamentos da E.1 levam o total a onze blocos. Um pedido de bloco autoriza todas as etapas do intervalo em ordem, com uma validação integrada e uma única pausa para avaliação ao final. Não iniciar o bloco seguinte sem pedido. Se surgir um impedimento real, registrar até onde foi possível avançar.
 
 | Bloco | Ficha | Etapas | Entrega | O que avaliar |
 |---|---|---|---|---|
 | 1 | [E.1](docs/etapas/E.1.md) | 25a–25f | Golpe de espada, mira e boneco de treino | Avaliar o corte no F6 e acertar o boneco em movimento no F5. |
 | 1.1 | [E.1](docs/etapas/E.1.md#bloco-11) | Após 25f | Modelagem de cinco espadas | Comparar A e C de uma mão e B, E e F de duas mãos no F6 e F5. Escolher a espada inicial. |
 | 1.2 | [E.1](docs/etapas/E.1.md#bloco-12) | Após 1.1 | Animação das espadas aprovadas | Avaliar postura, golpes por empunhadura e alcance real antes do bloco 2. |
+| 1.3 | [E.1](docs/etapas/E.1.md#bloco-13) | Após 1.2 | Seis golpes e Attack Speed | Avaliar o fio, a fluidez e os tempos ajustáveis no F5 e F6. |
+| 1.4 | [E.1](docs/etapas/E.1.md#bloco-14) | Após 1.3 | Mira e nitidez em movimento | Ocultar o ponto por padrão, comparar assistência e investigar o borrão. |
 | 2 | [E.2](docs/etapas/E.2.md) | 26a–26f | Primeiro inimigo e ciclo de vida | Enfrentar a criatura, renascer e reabrir a partida com o progresso preservado. |
 | 3 | [E.3](docs/etapas/E.3.md) | 27a–27e | Esquiva e mobilidade | Comparar rolamento e dash contra o mesmo ataque e avaliar a recuperação. |
 | 4 | [E.4](docs/etapas/E.4.md) | 28a–28e | Combos, armas corpo a corpo e guarda | Comparar espada, adagas, machado e escudo. |
@@ -123,6 +125,8 @@ Validar um corte de espada contra um boneco antes de criar inimigos.
 | 25f | Resposta ao impacto |
 | Bloco 1.1 | Modelos, escala, encaixes e comparação visual das espadas |
 | Bloco 1.2 | Postura, movimentos de uma e duas mãos, acerto e recuperação |
+| Bloco 1.3 | Fio, repertório e ajustes de velocidade e mobilidade |
+| Bloco 1.4 | Ponto de interação, assistência e diagnóstico de nitidez |
 
 ### [E.2 · Vida, dano e primeiro inimigo](docs/etapas/E.2.md)
 

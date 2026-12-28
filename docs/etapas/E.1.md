@@ -1,6 +1,6 @@
 # E.1 · Fundação do combate
 
-**Bloco 1.1 implementado. Escolha visual pendente.** Validar um corte de espada contra um boneco antes de criar inimigos.
+**Bloco 1.1 aprovado. Bloco 1.3 em validação pelo autor. Bloco 1.4 apenas planejado.** Validar um corte de espada contra um boneco antes de criar inimigos.
 
 Entrada após [D.4](D.4.md). Consultar [roteiro](../../ROTEIRO-IA.md), [decisões](../DECISOES.md), [arquitetura](../ARQUITETURA.md) e [validação](../DESEMPENHO.md). Seguir os [blocos da fase E](../../ROTEIRO-IA.md#blocos-da-fase-e).
 
@@ -17,7 +17,7 @@ Entrada após [D.4](D.4.md). Consultar [roteiro](../../ROTEIRO-IA.md), [decisõe
 
 Usar o mesmo cálculo de pose no laboratório e no mundo. Medir a trajetória desde a empunhadura até a ponta. O raio de interação não cobre o arco da espada. Só ajustar tolerância depois de observar acertos e erros.
 
-Ao encerrar o bloco solicitado, registrar resultado, evidências, limites e pendências no [estado do projeto](../ESTADO-ATUAL.md). Após 25f, os blocos 1.1 e 1.2 são entregas independentes antes da [E.2](E.2.md).
+Ao encerrar o bloco solicitado, registrar resultado, evidências, limites e pendências no [estado do projeto](../ESTADO-ATUAL.md). Após 25f, os blocos 1.1 a 1.4 são entregas independentes antes da [E.2](E.2.md).
 
 ## Entrega 25a–25f
 
@@ -45,3 +45,22 @@ Critérios de aceitação pelo autor. Conferir dois modelos simultâneos no F6, 
 Somente após escolha e pedido do autor. Integrar a espada inicial escolhida, revisar repouso e compor golpes próprios para uma e duas mãos. Coordenar tronco, ombros e punhos sem alongar membros. Manter os dois punhos no cabo nas armas grandes, sem escudo simultâneo. Preservar a compatibilidade da partida e as poses aquáticas.
 
 Validar preparação, corte, recuperação e volta à movimentação no F6 e F5. Derivar base e ponta do fio de cada modelo, conferir arco, obstáculos e acerto único em movimento. Comparar sensação de peso e mobilidade sem antecipar combos da 28a ou inimigos da 26a. Parar antes do bloco 2.
+
+### Entrega do bloco 1.2
+
+A é a espada inicial do Aventureiro e do Paladino. A e C usam corte lateral com uma mão. B, E e F usam um golpe diagonal mais lento, com as duas mãos vinculadas ao mesmo cabo. A troca no treino é temporária. A seleção do laboratório compara duas ações sincronizadas pelo início do golpe, com recuperação independente.
+
+[Verificação técnica](../DESEMPENHO.md#bloco-12) concluída. [Verificações no Godot](../../jogo/PROJETO.md#bloco-12) pendentes de validação pelo autor, incluindo alcance em movimento, fluidez, escudo e transição aquática. Sem combos, defesa ou inimigos.
+
+## Bloco 1.3
+
+Implementado em `fase-e.1`. O autor identificou que a face larga parecia atingir o alvo e a preparação era lenta. A nova orientação acompanha o plano do golpe. A e C usam uma mão, B, E e F usam duas. Há dois horizontais opostos, diagonal descendente, diagonal ascendente, vertical e estocada. Sem combos ou habilidades.
+
+- **Aceitação técnica.** Verificar fio, tempo total, contato único e obstáculos nos cinco modelos. [Resultados](../DESEMPENHO.md#bloco-13).
+- **Aceitação pelo autor.** [F5 e F6](../../jogo/PROJETO.md#bloco-13) pendentes. Comparar as empunhaduras, confirmar se o fio conduz o corte e se a preparação responde sem travar. Conferir a saída do golpe, os ajustes salvos e a mobilidade na exploração. Parar antes do bloco 1.4.
+
+## Bloco 1.4
+
+Planejado, sem implementação. Ocultar por padrão o ponto de interação branco ou amarelo, preservando o código, a seleção de objetos, a coleta e as conversas. Permitir reativação persistente pelo F3. Separar a visibilidade do ponto da assistência de combate. Comparar assistência desligada por padrão, leve e moderada, registrando direção antes e depois ao mirar fora do centro do boneco, à distância e atrás de obstáculos.
+
+Investigar perda de nitidez durante órbita e corrida em rota e resolução constantes. Isolar brilho seletivo, antisserrilhamento, resolução, cadência dos quadros e sincronização da câmera. Não presumir motion blur. Se confirmado um efeito de desfoque, expor controle persistente e reversível em F3, desligado por padrão. Validar as opções após reabrir o jogo e parar antes do bloco 2.

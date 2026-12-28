@@ -919,3 +919,11 @@ Na [30d](etapas/E.6.md), comparar a mesma rota e câmera com zero, um e vários 
 ## Bloco 1.1
 
 Compilação .NET sem erros ou avisos. Ensaio isolado em C# com Grade e Mesher. Busca pelas seis faces a partir do punho alcançou todas as células ocupadas. A, C, B, E e F tiveram respectivamente 1880, 2724, 4772, 5540 e 8148 células conectadas. A extensão longitudinal dos vértices confirmou 78, 90, 106, 116 e 122 células. Encaixes visuais e controles do Godot pendentes de validação pelo autor.
+
+## Bloco 1.2
+
+Compilação do projeto .NET sem erros ou avisos. Ensaio isolado com o cálculo do cabo e as extremidades dos cinco modelos da montagem compilada, centro fixo a 8 voxels e alvo alinhado. A 15, 30, 60, 120 e 144 Hz simulados, cada espada registrou um único acerto a 1 e 1,8 bloco, nenhum a 4 blocos e nenhum a 2 blocos com parede intermediária. 100 de 100 casos passaram. O ensaio não mede FPS nem valida visualmente o avatar, o deslocamento ou a transição aquática.
+
+## Bloco 1.3
+
+Build .NET sem erros ou avisos. Ensaio C# isolado com as cinco geometrias, seis golpes, Attack Speed 0,5×, 1× e 2,5×, simulação a 30, 60 e 144 Hz. Em cada combinação, contato único a 1 e 1,8 bloco, erro a 4 e bloqueio por parede a 2. 1.080/1.080 casos passaram com centro fixo. Também foram conferidos o tempo inversamente proporcional à velocidade e o movimento da ponta no plano da lâmina em nove amostras internas por janela. Sem medições gráficas ou execução das cenas. A avaliação visual, a persistência no Godot e o alcance em deslocamento ficam com o autor.

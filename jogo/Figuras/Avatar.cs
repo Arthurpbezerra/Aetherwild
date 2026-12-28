@@ -187,26 +187,29 @@ internal sealed class Avatar
 		if(mira.HasValue || distancia>.00001f)
 		{
 			float rumo=mira??Mathf.Atan2(deslocamento.X,-deslocamento.Y);
-			Raiz.Rotation=new Vector3(0,Mathf.RotateToward(Raiz.Rotation.Y,rumo,dt*(mira.HasValue?18:15)),0);
+			Raiz.Rotation=new Vector3(0,Mathf.RotateToward(Raiz.Rotation.Y,rumo,dt*(mira.HasValue?Mathf.Max(18,Mathf.Pi/RitmoGolpe.Inicio):15)),0);
 		}
 		if(!legado && dt>0) Natacao.Avancar(nadando,distancia/dt,vertical,dt);
 		Movimento.Avancar(nadando?0:distancia,chao || nadando,dt,nadando?0:deslocamento.Z,corrida);
 		Aplicar();
 	}
 
-	internal float TempoCorte {get;set;}=CorteEspada.Duracao;
+	internal Espada? EspadaAtiva {get;set;}
+	internal float TempoCorte {get;set;}=-1;
 
-	// O eixo Y local da arma segue o cabo. A lâmina da malha ocupa as células 6 a 23.
 	internal Lamina Fio()
 	{
+		var modelo=EspadaAtiva!;
 		var t=EmpunhaduraD.GlobalTransform;
-		V Ponto(float i)
+		V Ponto(Vector3 local)
 		{
-			var p=t*new Vector3(0,i*.43f,0);
+			var p=t*local;
 			return new(p.X,-p.Z,p.Y);
 		}
-		return new(Ponto(6),Ponto(23));
+		return new(Ponto(modelo.BaseFio),Ponto(modelo.PontaFio));
 	}
+
+	internal RitmoCorte RitmoGolpe { get;set; }=RitmoCorte.Leve;
 
 	internal void Reaplicar()=>Aplicar();
 
@@ -264,10 +267,12 @@ internal sealed class Avatar
 		float correr=Movimento.Corrida;
 		var peito=new Basis(Vector3.Right,Mathf.DegToRad((2+8*correr)*peso+(Movimento.Agil?15:5)*corrida))*
 			new Basis(Vector3.Up,(.07f+.05f*correr)*peso*Mathf.Cos(fase));
-		float pesoCorte=CorteEspada.Peso(TempoCorte);
-		float arco=Mathf.Clamp((TempoCorte-CorteEspada.Inicio)/(CorteEspada.Fim-CorteEspada.Inicio),0,1);
-		if(pesoCorte>0)
-			peito=new Basis(Vector3.Up,Mathf.Lerp(-.48f,.56f,arco)*pesoCorte)*peito;
+		var ritmo=RitmoGolpe;
+		bool dupla=EspadaAtiva?.Dupla==true;
+		float pesoCorte=ritmo.Peso(TempoCorte);
+		if(pesoCorte>0)peito=GestoEspada.Tronco(ritmo,TempoCorte,dupla)*peito;
+		var cabo=EspadaAtiva==null?Transform3D.Identity:
+			GestoEspada.Cabo(dupla,ritmo,TempoCorte,ar,Mathf.Cos(fase)*(peso+andar+corrida));
 		var centro=repouso[(int)Osso.Peito];
 		this[Osso.Peito].Transform=new Transform3D(peito,centro+subida);
 		this[Osso.Cabeca].Position=centro+subida+peito*(repouso[(int)Osso.Cabeca]-centro);
@@ -294,19 +299,27 @@ internal sealed class Avatar
 			item?.Animar(ref giro,ref trajeto,ar,andar,corrida,balanco,Natacao.Peso,Movimento.Variante);
 			var origem=repouso[(int)mao]+subida+trajeto;
 			var pose=new Transform3D(giro,origem);
-			if(pesoCorte>0)
+			bool direita=mao==Osso.MaoD;
+			if(EspadaAtiva!=null && (direita || dupla) && Natacao.Peso<1)
 			{
-				var tronco=this[Osso.Peito].Transform;
-				bool direita=mao==Osso.MaoD;
-				float elevacao=Mathf.Lerp(.36f,-.23f,arco);
-				var rotacaoCorte=new Basis(Vector3.Up,Mathf.Lerp(-.84f,.67f,arco))*new Basis(Vector3.Right,-elevacao);
-				// A orientação desejada é a do cabo, independente da pegada em repouso.
-				var eixo=rotacaoCorte*new Basis(Vector3.Right,Mathf.Pi/2);
-				var punho=new Vector3(-2.4f,2.6f,1.6f)+rotacaoCorte*new Vector3(0,0,6.1f);
-				var alvo=direita ? tronco*new Transform3D(eixo,punho)*EmpunhaduraD.Transform.AffineInverse()
-					: tronco*new Transform3D(new Basis(Vector3.Right,-.22f),new Vector3(8.7f,.6f,2.1f));
-				pose=pose.InterpolateWith(alvo,pesoCorte);
-				this[ombro].Basis=rot.Slerp(peito*new Basis(Vector3.Right,direita?-1.04f:-.32f),pesoCorte);
+				var alvo=cabo;
+				alvo.Origin+=centro+subida;
+				if(!direita)alvo.Origin-=cabo.Basis.Y*(Espada.Separacao*Espada.Unidade);
+				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
+				var empunhar=alvo*encaixe.Transform.AffineInverse();
+				float firme=1-Passada.Suave(Natacao.Peso);
+				pose=firme==1?empunhar:pose.InterpolateWith(empunhar,firme);
+				var eixo=alvo.Origin-pos;
+				float erguer=Mathf.Atan2(eixo.Z,-eixo.Y);
+				var manga=new Basis(Vector3.Up,Mathf.Atan2(eixo.X,eixo.Z))*new Basis(Vector3.Right,-erguer);
+				this[ombro].Basis=rot.Slerp(manga,firme*(dupla?.72f:.30f+.48f*pesoCorte));
+			}
+			else if(!direita && pesoCorte>0)
+			{
+				// A mão livre ou o escudo recua para abrir passagem à ponta.
+				var apoio=new Transform3D(new Basis(Vector3.Right,-.18f),centro+subida+new Vector3(9.2f,.4f,1.2f));
+				pose=pose.InterpolateWith(apoio,pesoCorte);
+				this[ombro].Basis=rot.Slerp(peito*new Basis(Vector3.Right,-.32f),pesoCorte);
 			}
 			this[mao].Transform=pose;
 			item?.Recolher(this,mao,Natacao.Peso);

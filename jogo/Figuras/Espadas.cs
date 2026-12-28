@@ -11,6 +11,12 @@ internal sealed record Espada(char Id,string Nome,int Comprimento,bool Dupla)
         new('A',"Longa",78,false), new('C',"Reforçada",90,false),
         new('B',"Larga",106,true), new('E',"Rúnica",116,true), new('F',"Ferro pesado",122,true)
     ];
+    internal static Espada Inicial=>Catalogo[0];
+    private int Pomo=>Dupla?29:14;
+    private int Guarda=>Dupla?12:10;
+    internal Vector3 BaseFio=>Vector3.Up*(Guarda*Unidade);
+    // O chanfro de F termina nas células de -11 a -8, fora do eixo do cabo.
+    internal Vector3 PontaFio=>new Vector3(Id=='F'?-9:0,Comprimento-Pomo,0)*Unidade;
     internal string Titulo=>$"{Id}  ·  {Nome}  /  {(Dupla?"2 mãos":"1 mão")}";
     // A altura de referência do Modelo D é 25 voxels. Cada célula da espada mede 1/4 de voxel.
     internal const float Unidade=.25f;
@@ -27,7 +33,7 @@ internal sealed record Espada(char Id,string Nome,int Comprimento,bool Dupla)
 
     internal Grade Esculpir()
     {
-        int baseCabo=Dupla?29:14;
+        int baseCabo=Pomo;
         var g=new Grade(Centro*2,Meio*2,Comprimento);
         void Celula(int x,int y,int h,int cor)=>g[Centro+x,Meio+y,baseCabo+h]=(byte)cor;
         void Faixa(int h,int largura,int espessura,int cor)
@@ -56,7 +62,7 @@ internal sealed record Espada(char Id,string Nome,int Comprimento,bool Dupla)
                     metal+(k==0?0:k==1?1:2));
         }
         int topo=Comprimento-baseCabo;
-        int inicio=Dupla?12:10;
+        int inicio=Guarda;
         for(int h=inicio;h<topo;h++)
         {
             int t=topo-h;
@@ -106,7 +112,7 @@ internal sealed record Espada(char Id,string Nome,int Comprimento,bool Dupla)
 
     internal MeshInstance3D Criar()
     {
-        int baseCabo=Dupla?29:14;
+        int baseCabo=Pomo;
         return new MeshInstance3D{Name="Espada"+Id,Mesh=MalhaGodot.Upload(Mesher.Build(Esculpir(),Cores)),
             MaterialOverride=new StandardMaterial3D{VertexColorUseAsAlbedo=true,ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded},
             Layers=2,Scale=Vector3.One*Unidade,Position=new Vector3(-Centro,-baseCabo,Meio)*Unidade};

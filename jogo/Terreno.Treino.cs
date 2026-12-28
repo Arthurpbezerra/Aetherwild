@@ -8,6 +8,26 @@ using V=System.Numerics.Vector3;
 public partial class Terreno
 {
     private readonly CorteEspada corte=new();
+    private PainelGolpes? painelGolpes;
+    private bool EditandoGolpe=>painelGolpes?.Aberto==true;
+
+    private void AlternarAjustes()
+    {
+        if(painelGolpes==null)return;
+        PararCorte();
+        salto=false;
+        painelGolpes.Painel.Visible=!EditandoGolpe;
+        Capturar(!EditandoGolpe);
+    }
+
+    private void PosicionarAjustes()
+    {
+        if(painelGolpes==null)return;
+        var janela=GetViewport().GetVisibleRect().Size;
+        float escala=Math.Min(1,Math.Min(janela.X/320,janela.Y/480));
+        painelGolpes.Painel.Scale=Vector2.One*escala;
+        painelGolpes.Painel.Position=new Vector2(janela.X-310*escala,Math.Max(8,(janela.Y-440*escala)/2));
+    }
     private Node3D? boneco;
     private Label? painelTreino;
     private StandardMaterial3D? tecidoAlvo;
@@ -52,6 +72,10 @@ public partial class Terreno
         painelTreino.AddThemeConstantOverride("outline_size",5);
         painelTreino.AddThemeColorOverride("font_color",new Color("FFE195"));
         camada.AddChild(painelTreino);
+        painelGolpes=new PainelGolpes(()=>{ultimaFase="ajuste";resumoCorte="";},AlternarAjustes);
+        camada.AddChild(painelGolpes.Painel);
+        GetViewport().SizeChanged+=PosicionarAjustes;
+        PosicionarAjustes();
         AtualizarTreino(0);
     }
 
@@ -84,6 +108,7 @@ public partial class Terreno
         }
         else
         {
+            Personagem.EspadaAtiva=null;
             Personagem.Desarmar(false);
             Personagem.PosarPunho(false,null);
         }
@@ -93,21 +118,27 @@ public partial class Terreno
     {
         if(boneco==null || Jogador.Nadando || Personagem.Natacao.Peso>0 || corte.EmCurso)return;
         var modelos=Espada.Catalogo;
-        int i=Personagem.EspadaExibida is {} atual ? Array.IndexOf(modelos,atual)+1 : 0;
-        Personagem.ExibirEspada(i<modelos.Length?modelos[i]:null);
-        if(Personagem.EspadaExibida!=null)
+        int i=Personagem.EspadaAtiva is {} atual ? Array.IndexOf(modelos,atual)+1 : 0;
+        if(i==modelos.Length)DevolverEspada();
+        else
         {
-            terceira=true;
-            AtualizarCamera();
+            var kit=Equipado is {Direita:ItemInicial.Espada} equipado ? equipado : Equipamento.Inicial(Classe.Aventureiro);
+            kit.Vestir(Personagem,modelos[i]);
+            emprestada=true;
             IluminarFigura(Personagem.Raiz);
         }
+        Personagem.Reaplicar();
+        terceira=true;
+        AtualizarCamera();
+        resumoCorte="";
         ultimaFase="troca";
     }
 
     private void IniciarCorte()
     {
-        if(boneco==null || Personagem.EspadaExibida!=null || Jogador.Nadando || Personagem.Natacao.Peso>0 ||
-           (!emprestada && Equipado?.Direita!=ItemInicial.Espada) || !corte.Iniciar())return;
+        if(boneco==null || Personagem.EspadaAtiva is not {} espada || Jogador.Nadando ||
+           Personagem.Natacao.Peso>0 || !corte.Iniciar(painelGolpes!.Ajuste.Calcular(espada.Dupla)))return;
+        Personagem.RitmoGolpe=corte.Ritmo;
         origemCorte=Jogador.Posicao;
         direcaoCorte=yaw+Mathf.Pi;
         var d=alvoTreino-origemCorte;
@@ -124,7 +155,7 @@ public partial class Terreno
     {
         if(!corte.EmCurso)return;
         corte.Cancelar();
-        Personagem.TempoCorte=CorteEspada.Duracao;
+        Personagem.TempoCorte=-1;
         Personagem.Reaplicar();
     }
 
@@ -135,26 +166,35 @@ public partial class Terreno
         if(Jogador.Nadando)
         {
             PararCorte();
-            Personagem.ExibirEspada(null);
             ultimaFase="água";
         }
-        bool golpe=corte.EmCurso;
-        float antes=corte.Tempo;
-        var fio=golpe?Personagem.Fio():default;
-        if(golpe)corte.Avancar(dt);
-        Personagem.TempoCorte=corte.Tempo;
-        Personagem.Raiz.Position=MalhaGodot.World(Jogador.Posicao);
-        Personagem.Avancar(Jogador.Posicao-anterior,Jogador.NoChao,dt,intensidade,Jogador.Nadando,Jogador.Vertical,
-            golpe && corte.Tempo<CorteEspada.Fim?direcaoCorte:null);
-        if(!golpe)return;
-        if(V.DistanceSquared(alvoTreino,Jogador.Posicao)<16 &&
-           corte.Atingir(antes,fio,Personagem.Fio(),anterior+V.UnitZ,Jogador.Posicao+V.UnitZ,alvoTreino,Parede))
+        // Subdividir apenas a animação do golpe. A física do jogador já avançou uma vez.
+        int passos=corte.EmCurso?Math.Clamp((int)MathF.Ceiling(12*dt/(corte.Ritmo.Fim-corte.Ritmo.Inicio)),1,32):1;
+        var de=anterior;
+        for(int i=1;i<=passos;i++)
         {
-            acertos++;
-            impacto=.19f;
+            var ate=V.Lerp(anterior,Jogador.Posicao,(float)i/passos);
+            bool golpe=corte.EmCurso;
+            float antes=corte.Tempo;
+            var fio=golpe?Personagem.Fio():default;
+            if(golpe)corte.Avancar(dt/passos);
+            Personagem.TempoCorte=corte.EmCurso?corte.Tempo:-1;
+            Personagem.Raiz.Position=MalhaGodot.World(ate);
+            Personagem.Avancar(ate-de,Jogador.NoChao,dt/passos,intensidade,Jogador.Nadando,Jogador.Vertical,
+                golpe && corte.Tempo<corte.Ritmo.Fim?direcaoCorte:null);
+            if(golpe)
+            {
+                if(V.DistanceSquared(alvoTreino,ate)<16 &&
+                   corte.Atingir(antes,fio,Personagem.Fio(),de+V.UnitZ,ate+V.UnitZ,alvoTreino,Parede))
+                {
+                    acertos++;
+                    impacto=.19f;
+                }
+                if(!corte.EmCurso)
+                    resumoCorte=$"{(corte.Acertou?"Acerto":"Erro")}   ·   deslocamento {V.Distance(origemCorte,ate):0.00} bl";
+            }
+            de=ate;
         }
-        if(!corte.EmCurso)
-            resumoCorte=$"{(corte.Acertou?"Acerto":"Erro")}   ·   deslocamento {V.Distance(origemCorte,Jogador.Posicao):0.00} bl";
     }
 
     private void AtualizarTreino(float dt)
@@ -169,25 +209,15 @@ public partial class Terreno
             tecidoAlvo!.AlbedoColor=impacto>0?new Color("FFF8CA"):new Color("BE4330");
         }
         if(!painelTreino.Visible)return;
-        bool perto=V.DistanceSquared(Jogador.Posicao,alvoTreino)<100;
-        string texto="T  Treino de espada   ·   X  Modelos";
-        if(Personagem.EspadaExibida is {} modelo)
+        string texto="T  Treino de espada   ·   X  Modelos   ·   Z  Ajustes";
+        if(Personagem.EspadaAtiva is {} modelo)
         {
-            if(ultimaFase!=modelo.Nome)
-            {
-                ultimaFase=modelo.Nome;
-                painelTreino.Text=$"{modelo.Titulo}   ·   {modelo.Comprimento}% da altura padrão\nX  Próxima   ·   T  Voltar ao treino   ·   Prévia sem ataque";
-            }
-            return;
-        }
-        if(emprestada || corte.EmCurso || perto && Equipado?.Direita==ItemInicial.Espada)
-        {
-            string fase=corte.EmCurso?CorteEspada.Fase(corte.Tempo):resumoCorte;
+            string fase=corte.EmCurso?corte.Ritmo.Fase(corte.Tempo):resumoCorte;
             if(assistencia==ultimaMira && emprestada==ultimoEmprestimo && fase==ultimaFase &&
                 acertos==ultimoTotal && painelTreino.Text!=texto)return;
             (ultimaMira,ultimoEmprestimo,ultimaFase,ultimoTotal)=(assistencia,emprestada,fase,acertos);
-            texto=$"X  Modelos   ·   Clique  Cortar   ·   Y  Mira {(assistencia?"assistida":"livre")}   ·   Acertos {acertos}\n"+
-                  (emprestada?"Espada emprestada   ·   R  Voltar   ":"")+fase;
+            texto=$"{modelo.Titulo}   ·   X  Trocar   ·   Clique  Cortar   ·   Y  Mira {(assistencia?"assistida":"livre")}\n"+
+                  $"C  {painelGolpes!.Nome}   ·   Z  Ajustes {painelGolpes.Ajuste.AttackSpeed:0.00}×   ·   Acertos {acertos}   ·   {fase}";
         }
         if(painelTreino.Text!=texto)painelTreino.Text=texto;
     }

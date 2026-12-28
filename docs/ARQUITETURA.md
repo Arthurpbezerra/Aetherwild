@@ -330,3 +330,15 @@ Na E.2, projetar leitura compatível com o JSON da D.4 por valores padrão ou mi
 ## Bloco 1.1
 
 `Figuras/Espadas.cs` descreve volumes procedurais com quatro células por voxel da figura. O catálogo é independente de `ItemInicial` e do JSON. `Avatar.ExibirEspada` oculta temporariamente os suportes equipados. A peça acompanha o marcador direito e o segundo punho usa o mesmo eixo a 18 células de distância. As poses de exposição são estáticas. O laboratório compara duas amostras em escala comum. A exploração bloqueia o corte durante a prévia e restaura o equipamento ao sair dela.
+
+## Bloco 1.2
+
+O modo de exposição estática da 1.1 permanece no laboratório. Para os golpes, Equipamento.Vestir associa ao avatar o modelo escolhido ou A por padrão. RitmoCorte fornece peso, fase e progresso angular ao mundo e ao laboratório. Avatar.Cabo define o referencial compartilhado pelos dois punhos com separação de 4,5 voxels da figura. A transição para o nado devolve o controle ao sistema de recolhimento.
+
+O segmento de acerto usa os limites da lâmina no catálogo e a transformação global da empunhadura. A ponta chanfrada de F inclui deslocamento lateral. A varredura continua aproximada por segmentos entre poses, sem simular toda a largura da lâmina. Nenhum novo campo persistente.
+
+## Bloco 1.3
+
+AjusteGolpe.Calcular compõe os tempos base por empunhadura com o tipo, multiplicadores de fase e o inverso de AttackSpeed. Um fator adicional permite efeitos futuros sem alterar a configuração do usuário. A velocidade efetiva fica limitada a 0,5–3×. A ação captura o ritmo no início. A pose usa o mesmo relógio que o teste do fio. GestoEspada.Cabo orienta o eixo X da lâmina na tangente do arco e o eixo Y ao longo do cabo. A estocada translada a ponta em linha reta. A subdivisão do golpe amostra o movimento entre passos de física sem reaplicar o deslocamento ao jogador.
+
+PainelGolpes compartilha os controles entre as cenas. Salvar escreve somente `user://treino-espadas.cfg`. O laboratório reproduz o gesto no lugar. A redução da velocidade terrestre é observável no F5.
