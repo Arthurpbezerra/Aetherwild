@@ -150,3 +150,7 @@ Na [D.4](etapas/D.4.md), aproveitar a análise de Claude sobre cadência e efeit
 ## 24p e 24q · Transição visual
 
 Conservar a geração, o formato de partida e a área simulada da 24o. Representar vãos e coberturas no LOD e separar a lâmina de água do mapa simplificado de relevo. A transparência diminui gradualmente entre 22 e 40 blocos horizontais da câmera para tornar a cor independente do fundo antes da troca de malha. Atenuar ondas finas com a distância e a escala de tela.
+
+## 24r e 24s · Terreno distante por coluna
+
+Substituir o plano interpolado e o fechamento auxiliar da margem por setores de degraus estáticos. Aceitar maior custo de preparação para preservar caminhos e apoio da vegetação. A mudança é visual e mantém seed, gravação, colisão, interação, perfis e raios.

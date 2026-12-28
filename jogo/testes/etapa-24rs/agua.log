@@ -1,0 +1,17 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+Sol B · sombras 24 blocos
+Povoado Vila Cedro praça=<397,5. 702,5. 57> direção=0,-1 planejamento=12,67 ms
+Água distante 18012 faces
+LOD árvores=952 grupos=103 peças=48806
+Horizonte 296085 faces, carga=451,62 ms
+seed=42 sections=44 faces=64329 mapa=235.885 fill=27.560 vegetacao=51.156 mesh=272.450 upload=57.555 ms
+PASS marcadores, intervalos e cinco vergas
+Sol B · sombras 48 blocos
+centro 0 30c0ee -> 2abaec
+PASS água 0 emenda=576,583 nível=48
+centro 1 2fb9e6 -> 30baea
+PASS água 1 emenda=128,330 nível=53
+centro 2 6ae8f7 -> 67e8f7
+PASS água 2 emenda=192,880 nível=48

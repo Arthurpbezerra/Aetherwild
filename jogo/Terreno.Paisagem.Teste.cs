@@ -39,7 +39,7 @@ public partial class Terreno
         SetProcessUnhandledInput(false);
         try
         {
-            const string pasta="res://testes/etapa-24pq/";
+            string pasta=OS.GetCmdlineUserArgs().Contains("--24rs")?"res://testes/etapa-24rs/":"res://testes/etapa-24pq/";
             System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath(pasta));
             await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
             SetProcess(false);
@@ -90,7 +90,7 @@ public partial class Terreno
                 }
             }
             var niveis=vila.NiveisAgua();
-            var (teste,_)=AguaDistante.Construir(new byte[]{3,3,0,2,0,1,0,0,0,0,0,0,0,0,0,0},4,V.One,new float[2,2]);
+            var teste=AguaDistante.Construir(new byte[]{3,3,0,2,0,1,0,0,0,0,0,0,0,0,0,0},4,V.One);
             Verificar(teste.Faces==4 && teste.Vertices[0].Position.Z==4,"Faixas, seco e queda");
             foreach(int tipo in new[]{0,1,2})
             {

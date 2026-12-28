@@ -162,10 +162,10 @@ public partial class Terreno
             if(comparar)
             {
                 RenderingServer.ViewportSetMeasureRenderTime(rid,false);
-                var alto=horizonte!.Mesh;
+                var alto=horizonte!.GetChild<MeshInstance3D>(0).Mesh;
                 UsarGraficos(padraoGrafico);
                 UsarGraficos(niveisGraficos[3]);
-                Verificar(alto==horizonte.Mesh && Mundo.Hash()==hash,"Reuso do horizonte");
+                Verificar(alto==horizonte.GetChild<MeshInstance3D>(0).Mesh && Mundo.Hash()==hash,"Reuso do horizonte");
                 GD.Print("PASS perfis, simulação, regeneração e retorno");
             }
             GD.Print("PASS perfil vila");

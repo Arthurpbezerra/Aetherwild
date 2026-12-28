@@ -7,20 +7,9 @@ namespace Cubetuzas.WorldGen;
 // Mesma cota da água local, inclusive nos canais de uma célula.
 internal static class AguaDistante
 {
-    internal static (Malha Agua,Malha Margem) Construir(ReadOnlySpan<byte> niveis,int lado,Vector3 cor,float[,] alturas)
+    internal static Malha Construir(ReadOnlySpan<byte> niveis,int lado,Vector3 cor)
     {
         var agua=new Malha();
-        var margem=new Malha();
-        // O recorte na encosta precisa de uma parede até a lâmina.
-        // Interpolar a grade de quatro blocos nas extremidades de cada segmento.
-        float Cota(Vector3 p)
-        {
-            int x=Math.Min((int)p.X/4,lado/4-1),y=Math.Min((int)p.Y/4,lado/4-1);
-            float u=p.X/4-x,v=p.Y/4-y;
-            float a=alturas[x,y],b=alturas[x+1,y],c=alturas[x,y+1],d=alturas[x+1,y+1];
-            float k=a-b-c+d;
-            return a+(b-a)*u+(c-a)*v+Math.Max(k*Math.Min(u,v),k*Math.Max(0,u+v-1));
-        }
         static void Face(Malha m,Vector3 a,Vector3 b,Vector3 c,Vector3 d,Vector3 normal,Vector3 cor)
         {
             int i=m.Vertices.Count;
@@ -34,14 +23,7 @@ internal static class AguaDistante
         {
             if(vizinho>=h)return;
             var a=new Vector3(x,y,h+1);
-            if(vizinho==0)
-            {
-                var fim=a+eixo;
-                float z0=Math.Max(a.Z,Cota(a)),z1=Math.Max(a.Z,Cota(fim));
-                if(z0>a.Z || z1>a.Z)
-                    Face(margem,a,fim,new(fim.X,fim.Y,z1),new(x,y,z0),-n,new(.52f,.39f,.24f));
-                return;
-            }
+            if(vizinho==0)return;
             var b=new Vector3(x,y,vizinho+1);
             Face(agua,a,a+eixo,b+eixo,b,n,cor);
         }
@@ -62,6 +44,6 @@ internal static class AguaDistante
             int z=h+1;
             Face(agua,new(inicio,y,z),new(x,y,z),new(x,y+1,z),new(inicio,y+1,z),Vector3.UnitZ,cor);
         }
-        return (agua,margem);
+        return agua;
     }
 }

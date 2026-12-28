@@ -826,3 +826,9 @@ Na D.4, repetir o trajeto com a mesma entrada, câmera, aparência e equipamento
 ## 24p e 24q
 
 [Triagem](../jogo/testes/etapa-24pq/triagem.log) na cena principal, seed 42, 1152 × 768, referência Média, Godot 4.6.1 .NET Debug Compatibility, RTX 3060 Laptop. Em 600 quadros com limite de 60 FPS e rota acelerada 6×, média 16,655 ms, p95 16,692 ms, p99 16,731 ms e pico 16,933 ms. RSS final 406,2 MiB e pico 408,2 MiB. Média de 190,2 chamadas. A máscara acrescenta 1 MiB bruto. A lâmina distante tem 18.012 faces. O preparo do horizonte levou 229,35 ms nesta execução. Sem medição de FPS livre ou certificação de estabilidade prolongada.
+
+## 24r e 24s
+
+Cena principal, mesmas condições da 24pq, seed 42, Médio, 1152 × 768, 600 quadros a 60 FPS com rota 6×. [Primeira passagem](../jogo/testes/etapa-24rs/triagem.log) com 339.216 faces e pico isolado de 198,737 ms no tick 1938. Causa não determinada.
+
+[Após agrupar os topos em retângulos e reutilizar o buffer](../jogo/testes/etapa-24rs/perfil.log), 296.085 faces de terreno, média 16,658 ms, p95 16,694 ms, p99 16,796 ms, máximo 17,120 ms e 203 chamadas médias. RSS final 452,4 MiB, pico 491,3 MiB. Preparo do horizonte 460,87 ms ante 229,35 ms na 24pq. RSS final aumentou 46,2 MiB. O pico anterior não se repetiu nesta amostra curta. Não mede FPS livre nem estabilidade prolongada.

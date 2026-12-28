@@ -295,4 +295,8 @@ Os perfis reutilizam os campos do arquivo da 24n. A interface deduz a combinaç�
 
 A fachada usa intervalos de voxels consecutivos do mesmo material. O marcador lógico 112 e células vazias interrompem o intervalo. A fundação só se estende abaixo de blocos apoiados no piso. A cobertura usa o giro do módulo para alinhar o eixo de dois blocos com as fileiras.
 
-A máscara R8 de água vem dos níveis por bloco de Aguas com as substituições de piso do povoado. Zero indica seco. [AguaDistante.cs](../jogo/WorldGen/AguaDistante.cs) reúne trechos contíguos de igual nível em faixas, fecha quedas entre níveis e liga o recorte das margens à grade do horizonte. O shader compartilhado usa a posição mundial e a mesma altura física. A máscara de seções instaladas exclui a lâmina distante onde há malha local. A física continua consultando as seções locais.
+A máscara R8 de água vem dos níveis por bloco de Aguas com as substituições de piso do povoado. Zero indica seco. [AguaDistante.cs](../jogo/WorldGen/AguaDistante.cs) reúne trechos contíguos de igual nível em faixas e fecha quedas entre níveis. O shader compartilhado usa a posição mundial e a mesma altura física. A máscara de seções instaladas exclui a lâmina distante onde há malha local. A física continua consultando as seções locais.
+
+## 24r e 24s
+
+[RelevoDistante](../jogo/WorldGen/RelevoDistante.cs) lê o piso do povoado e do continente por bloco. Agrupa retângulos de altura e material iguais em setores estáticos de 128 × 128 e consulta vizinhos além da borda para fechar degraus e margens. A máscara considera a coluna alta dona da parede. A cena reutiliza uma malha de trabalho para enviar os setores. A vegetação usa a cota das raízes e detalhes, com vento apenas nas peças vegetais marcadas. A máscara continua excluindo o desenho distante nas seções instaladas.

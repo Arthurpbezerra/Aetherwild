@@ -53,32 +53,46 @@ public partial class Terreno
             arvores++;
             float x=r.X+.5f,y=r.Y+.5f,s=Arvore.EscalaEm(Semente,r.X,r.Y);
             float h=r.Tipo.Tronco*s;
-            Caixa(0,x,y,r.Z-3,2*s,h+3,2*s,r.Tipo.Casca+1);
-            int folha=r.Tipo.InicioFolhas;
-            if(r.Tipo.Tipo==TipoArvore.Pinheiro)
+            int casca=r.Tipo.Casca,folha=r.Tipo.InicioFolhas;
+            float raio=r.Tipo.Raio*s;
+            Caixa(0,x,y,r.Z-1,2*raio,2.6f*s,2*raio,casca);
+            Caixa(0,x,y,r.Z,1.55f*raio,h*.62f,1.55f*raio,casca+1);
+            Caixa(0,x,y,r.Z+h*.59f,raio,h*.41f,raio,casca+2);
+            float fase=(r.X*13+r.Y*7)%17;
+            for(int d=0;d<4;d++)
             {
-                for(int i=0;i<5;i++)
+                float a=d*Mathf.Pi/2;
+                float dx=Mathf.Cos(a),dy=Mathf.Sin(a);
+                void Ramo(float z,float alcance,float esp,int id,bool folhas=false)
                 {
-                    float l=(10-1.75f*i)*s;
-                    Caixa(0,x,y,r.Z+h*(.16f+.17f*i),l,.19f*h,l,folha+5+i*3);
-                    Caixa(0,x,y,r.Z+h*(.18f+.17f*i),l+5,2*s,l*.5f,folha+7+i*3,detalhe:true);
-                    Caixa(0,x,y,r.Z+h*(.18f+.17f*i),l*.5f,2*s,l+5,folha+7+i*3,detalhe:true);
+                    Caixa(0,x,y,z,esp+Mathf.Abs(dx)*alcance,esp,esp+Mathf.Abs(dy)*alcance,
+                        id,dx*alcance/2,dy*alcance/2,folhas);
                 }
-            }
-            else if(r.Tipo.Tipo==TipoArvore.Carvalho)
-            {
-                Caixa(0,x,y,r.Z+h*.68f,13*s,8*s,13*s,folha+8);
-                Caixa(0,x,y,r.Z+h*1.35f,9*s,4*s,9*s,folha+15);
-                foreach(int d in new[]{-1,1})
+                float f=Mathf.Sin(fase+d*2);
+                if(r.Tipo.Tipo==TipoArvore.Pinheiro)
                 {
-                    Caixa(0,x,y,r.Z+h*.76f,6*s,5*s,8*s,folha+11,d*6*s,0,true);
-                    Caixa(0,x,y,r.Z+h*.81f,8*s,6*s,5*s,folha+12,0,d*6*s,true);
+                    for(int i=0;i<6;i++)
+                    {
+                        float z=r.Z+h*(.18f+.145f*i);
+                        float l=(7.6f-i*1.21f)*s;
+                        if(d==0)Caixa(0,x,y,z,l*1.23f,h*.158f,l*1.23f,folha+4+i*3,0,0,true);
+                        float alcance=l*(.81f+.12f*Mathf.Sin(fase+i+d*2));
+                        if(i<3)Ramo(z,alcance*.84f,s,casca+1);
+                        Ramo(z+s*(.4f+.4f*f),alcance,l*.34f+.6f*s,folha+6+i*3,true);
+                    }
                 }
-            }
-            else
-            {
-                Caixa(0,x,y,r.Z+h*.6f,7*s,s,s,67);
-                Caixa(0,x,y,r.Z+h*.8f,s,s,5*s,68);
+                else
+                {
+                    float z=r.Z+h*(.48f+.08f*d);
+                    float l=(3.6f+f)*s;
+                    Ramo(z,l,1.3f*s,casca+1);
+                    Caixa(0,x,y,z,s,3*s,s,casca+2,dx*l,dy*l);
+                    if(r.Tipo.Tipo==TipoArvore.Morta)continue;
+                    float baseCopa=z+2*s;
+                    Caixa(0,x,y,baseCopa,7*s,6*s,7*s,folha+7+d,dx*l,dy*l,true);
+                    Caixa(0,x,y,baseCopa+4*s,5*s,4*s,5*s,folha+14+d,dx*l,dy*l,true);
+                    if(d==0)Caixa(0,x,y,r.Z+h*.82f,9*s,9*s,9*s,folha+16,0,0,true);
+                }
             }
         }
 
@@ -100,8 +114,10 @@ public partial class Terreno
         for(int x=0;x<lado;x++)
         {
             if(!vegetacao.Detalhe(x,y,out int z,out bool pedra,out bool tufo) || vila.Reservado(x,y))continue;
-            float l=tufo?.65f:1.65f;
-            Caixa(2,x+.5f,y+.5f,z-1,l,tufo?1.8f:2.5f,l,pedra?69:tufo?71:72);
+            float l=tufo?.5f:1.5f;
+            Caixa(2,x+.5f,y+.5f,z,l,tufo?.78f:.85f,l,pedra?69:tufo?71:72,0,0,!pedra);
+            if(!tufo)Caixa(2,x+.5f,y+.5f,z+.8f,l*.68f,pedra?.4f:.65f,l*.72f,
+                pedra?70:73,.17f,-.1f,!pedra);
         }
 
         var cubo=new BoxMesh();

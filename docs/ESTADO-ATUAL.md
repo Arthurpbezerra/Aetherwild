@@ -1,6 +1,6 @@
 # Estado atual
 
-**24p e 24q da [D.3](etapas/D.3.md#validação-conjunta) aprovadas em `fase-d.3`.** D.2 publicada em `f1930d3` e integrada à main em `164c43b`. A 24r e a [D.4](etapas/D.4.md) não começaram.
+**24p e 24q da [D.3](etapas/D.3.md#validação-conjunta) aprovadas em `fase-d.3`.** D.2 publicada em `f1930d3` e integrada à main em `164c43b`. Commit `3ce6de2`. [24r e 24s](etapas/D.3.md#24r-e-24s) aprovadas pelo autor. 24t e D.4 não iniciadas.
 
 **Fases A, B e B.1 concluídas. Etapas 0 a 11e.3 aprovadas.** [Projeto e comandos](../jogo/PROJETO.md). Godot 4.6.1 .NET e SDK .NET 8.0.206.
 
