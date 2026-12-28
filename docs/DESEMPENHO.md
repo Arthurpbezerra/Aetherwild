@@ -838,3 +838,20 @@ Cena principal, mesmas condições da 24pq, seed 42, Médio, 1152 × 768, 600 qu
 [Triagem curta](../jogo/testes/etapa-24t/triagem.log) da cena principal nas condições da 24rs, perfil Médio, seed 42, 1152 × 768, limite de 60 FPS, 600 quadros a 6×. Média 16,659 ms, p95 16,689 ms, p99 16,781 ms, máximo 17,543 ms. Chamadas médias de 203,0 para 259,6. RSS final 503,8 MiB e pico 510,4 MiB. Sem ensaio prolongado ou FPS livre.
 
 [Ensaio separado dos alcances](../jogo/testes/etapa-24t/raios.log). De Alto a Ultra, 1,548 s para completar a faixa. De Ultra a Baixo, 652 ms para reduzir de 169 a 5 seções extras. A contagem de nós voltou à inicial, mas o RSS permaneceu em 642 MiB na leitura imediata. O teste não mede devolução posterior de memória ao sistema nem desempenho sustentado no Ultra.
+
+## 24u
+
+Cena principal, seed 42, Médio, 1152 × 768, RTX 3060 Laptop, Godot 4.6.1 .NET Compatibility. Uma triagem de 600 quadros por versão, rota 6× limitada a 60 FPS, sem capturas durante a medição. A saída de uma seção da janela local descartava o detalhe antes de a representação visual ficar pronta.
+
+| Métrica | [Antes](../jogo/testes/etapa-24u/antes.log) | [Depois](../jogo/testes/etapa-24u/depois.log) |
+|---|---:|---:|
+| Travessias | 10 | 10 |
+| Seções que perderam detalhe ao sair | 40 | 0 |
+| Envios visuais | 129 | 85 |
+| Instalações visuais acumuladas | 246,91 ms | 164,06 ms |
+| Instalações locais acumuladas | 85,58 ms | 13,24 ms |
+| p99 | 16,801 ms | 16,754 ms |
+| Máximo | 17,024 ms | 16,922 ms |
+| Pico de memória residente | 507,6 MiB | 562,4 MiB |
+
+Na volta à origem pelo eixo X, o pior quadro inicial (tick 1374) coincidiu com duas tarefas visuais, GPU reportada de 3,570 ms, zero pausa de GC e nenhum envio. Depois, o máximo da rota (tick 3498) coincidiu com GPU de 3,397 ms, sem tarefas, envios ou pausa de GC. A leitura da GPU pode ter atraso. A média ficou em 16,657 ms nas duas passagens. A redução de trabalho de instalação veio com maior pico de memória observado. O pico anterior de 198,737 ms não se repetiu e sua causa segue indeterminada. A amostra não comprova eliminação de pausas esporádicas.

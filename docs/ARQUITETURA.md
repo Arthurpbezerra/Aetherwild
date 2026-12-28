@@ -306,3 +306,7 @@ A máscara R8 de água vem dos níveis por bloco de Aguas com as substituições
 [Terreno.Detalhe.cs](../jogo/Terreno.Detalhe.cs) cruza o disco horizontal da câmera com seções de 32 × 32. Replaneja após dois blocos de movimento, troca de alcance ou alteração da janela local. Prioriza menor distância ao retângulo. A fila aguarda o fluxo local, com até duas tarefas de geração, uma instalação e quatro remoções por quadro. Resultados obsoletos são descartados.
 
 Fluxo.GerarFonte produz dados temporários sem acessar a cena. Só a thread principal envia as malhas e agrupa os modelos visuais, sem luzes adicionais. A máscara R8 indica detalhe instalado de qualquer origem. Apenas a janela local instala grades no Mundo e registra lotes de interação. Ao receber uma seção local, a cena libera a cópia visual. O horizonte continua disponível para cobrir regiões sem detalhe.
+
+## 24u · Transferência de malhas
+
+Ao sair da janela local, a seção entrega as malhas e os grupos de modelos já desenhados à faixa visual. Remove grades, referências interativas, luzes locais e apoios de contato. Ao voltar, espera a geração local ficar pronta, recupera as malhas de terreno por nível vertical e recria os lotes interativos com o estado de coleta vigente. A troca ocorre na thread principal antes da atualização da máscara. Resultados visuais atrasados não substituem seções já cobertas.

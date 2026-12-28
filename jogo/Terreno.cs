@@ -76,6 +76,7 @@ public partial class Terreno : Node3D
         var opcoes=OS.GetCmdlineUserArgs();
         if(luzVibrante)Previa(1);
         PrepararGraficos(opcoes);
+        if(Array.IndexOf(opcoes,"--validar-24u")>=0)ValidarTransicao();
         if(Array.IndexOf(opcoes,"--validar-24t")>=0)ValidarDetalhe();
         if(Array.IndexOf(opcoes,"--validar-24pq")>=0)ValidarPaisagem();
         if(Array.IndexOf(opcoes,"--validar-24n")>=0)ValidarGraficos();
@@ -155,8 +156,12 @@ public partial class Terreno : Node3D
     private void Remover(Chunk c)
     {
         focoVista=Vector2.Inf;
-        MarcarJanela(c,false);
-        RemoverObjetos(c);
+        var visual=TransferirParaVista(c);
+        if(visual==null)
+        {
+            MarcarJanela(c,false);
+            RemoverObjetos(c);
+        }
         for (int z=0;z<Escalas.Altura/Escalas.Secao;z++)
         {
             var s=new Secao(c.X,c.Y,z);
@@ -164,8 +169,16 @@ public partial class Terreno : Node3D
             if (!nos.Remove(s,out var node)) continue;
             var mesh=(ArrayMesh)node.Mesh;
             for(int i=0;i<mesh.GetSurfaceCount();i++) Faces-=mesh.SurfaceGetArrayIndexLen(i)/6;
-            node.Free();
-            mesh.Dispose();
+            if(visual!=null)
+            {
+                node.CastShadow=GeometryInstance3D.ShadowCastingSetting.Off;
+                node.Reparent(visual,false);
+            }
+            else
+            {
+                node.Free();
+                mesh.Dispose();
+            }
         }
     }
 
@@ -192,15 +205,18 @@ public partial class Terreno : Node3D
     {
         long t=Stopwatch.GetTimestamp();
         focoVista=Vector2.Inf;
-        RetirarVisual(resultado.Chave);
+        RecuperarMalhas(resultado.Chave);
         MarcarJanela(resultado.Chave,true);
         foreach (var (s,g,m,l,vento) in resultado.Partes)
         {
             Mundo.Instalar(s,g);
             if (m.Faces+l.Faces==0) continue;
-            var node=MalhaSecao(s,m,l,vento);
-            nos.Add(s,node);
-            AddChild(node);
+            if(!nos.ContainsKey(s))
+            {
+                var node=MalhaSecao(s,m,l,vento);
+                nos.Add(s,node);
+                AddChild(node);
+            }
             Faces+=m.Faces+l.Faces;
         }
         if(vila!=null)

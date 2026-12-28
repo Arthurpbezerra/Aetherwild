@@ -967,3 +967,7 @@ No F5, atravesse a margem em direção à vila e alterne os alcances com H. Comp
 No F5, abra F3 e aplique um perfil ou use H. O primeiro número é o raio de detalhe em blocos. O segundo é o alcance da paisagem simplificada. Aguarde o carregamento progressivo antes de comparar. O Ultra usa 224 / 768. Colisão e coleta continuam locais.
 
 Na cena principal, use `-- --validar-24t` para a [comparação dos quatro alcances](../docs/etapas/D.3.md#24t) em configuração isolada. Para a rota curta, use `-- --validar-24g --triagem`.
+
+## 24u · Travessias
+
+No F5, aproxime-se da Vila Cedro e vire a câmera enquanto anda de volta. Para reproduzir a [travessia com inversões](../docs/etapas/D.3.md#24u), use `-- --validar-24u` na cena principal. Para medir separadamente os piores quadros por trecho, use `-- --validar-24g --triagem --24u`.

@@ -29,6 +29,8 @@ public partial class Terreno
             bool comparar=OS.GetCmdlineUserArgs().Contains("--validar-24o");
             bool triagem=comparar || OS.GetCmdlineUserArgs().Contains("--triagem");
             var rid=GetViewport().GetViewportRid();
+            bool transicao=OS.GetCmdlineUserArgs().Contains("--24u");
+            if(transicao)RenderingServer.ViewportSetMeasureRenderTime(rid,true);
             if(comparar)
             {
                 System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath("res://testes/etapa-24o/"));
@@ -92,6 +94,11 @@ public partial class Terreno
                 int tick=0, fila=0, pico=0, lotesAtivos=0;
                 double anterior=0, chamadas=0, triangulos=0, mover=0;
                 double gc=GC.GetTotalPauseDuration().TotalMilliseconds,envio=EnvioMs;
+                double visual=tempoVisuais,inicioVisual=visual,inicioLocal=envio;
+                int enviosAntes=enviosVisuais, trocas=0, perdas=0;
+                var janela=Fluxo.Origem;
+                var locais=lotes.Keys.ToHashSet();
+                var piores=new Dictionary<string,(double ms,string dados)>();
                 var lentos=new List<string>();
                 var tempos=new List<double>(18000);
                 var tempo=Stopwatch.StartNew();
@@ -109,6 +116,24 @@ public partial class Terreno
                     if(comparar)gpu+=RenderingServer.ViewportGetMeasuredRenderTimeGpu(rid);
                     double agora=tempo.Elapsed.TotalMilliseconds;
                     double pausa=GC.GetTotalPauseDuration().TotalMilliseconds;
+                    if(transicao)
+                    {
+                        if(janela!=Fluxo.Origem)
+                        {
+                            trocas++;
+                            foreach(var c in locais)
+                                if(!lotes.ContainsKey(c) && !visuais.ContainsKey(c))perdas++;
+                            janela=Fluxo.Origem;
+                        }
+                        locais.Clear();
+                        locais.UnionWith(lotes.Keys);
+                        double dt=agora-anterior;
+                        double render=RenderingServer.ViewportGetMeasuredRenderTimeGpu(rid);
+                        string trecho=tick<1200?"ida":tick<2400?"volta":tick<3000?"vila":"retorno";
+                        if(dt>piores.GetValueOrDefault(trecho).ms)
+                            piores[trecho]=(dt,FormattableString.Invariant($"tick={tick} ms={dt:F3} gpu={render:F3} gc={pausa-gc:F3} local={EnvioMs-envio:F3} visual={tempoVisuais-visual:F3} tarefas={Fluxo.Ativos}+{gerandoVista.Count}"));
+                        visual=tempoVisuais;
+                    }
                     if(agora-anterior>(triagem?33.34:16.67))
                         lentos.Add(FormattableString.Invariant($"tick={tick} lento={agora-anterior:F3} gc={pausa-gc:F3} envio={EnvioMs-envio:F3} fila={Fluxo.Pendentes}"));
                     gc=pausa;
@@ -151,6 +176,11 @@ public partial class Terreno
                 Verificar(desenhosReais-desenhados>=tempos.Count,"Quadros ausentes");
                 for(int i=0;i<(triagem?20:90);i++)await Frame();
                 Verificar(Fluxo.Pendentes==0 && Fluxo.Residentes==16 && Mundo.Hash()==hash && V.Distance(origem,Jogador.Posicao)<.15f,"Retorno");
+                if(transicao)
+                {
+                    foreach(var p in piores)GD.Print($"{p.Key} {p.Value.dados}");
+                    GD.Print($"trocas={trocas} perdas={perdas} enviosExtras={enviosVisuais-enviosAntes} visualMs={tempoVisuais-inicioVisual:F2} localMs={EnvioMs-inicioLocal:F2}");
+                }
                 foreach(var linha in lentos.Take(triagem?5:int.MaxValue))GD.Print(linha);
                 processo.Refresh();
                 MedirObjetos(ref totalObjetos,ref maxObjetos,false);

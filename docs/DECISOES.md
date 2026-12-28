@@ -158,3 +158,7 @@ Substituir o plano interpolado e o fechamento auxiliar da margem por setores de 
 ## 24t · Distâncias gráficas
 
 Manter os quatro índices de distância e o formato das configurações. Cada índice seleciona raio de detalhe e horizonte em conjunto. A faixa extra usa seções inteiras, com raio nominal de 64, 96, 160 ou 224 blocos após o carregamento. O limite do mundo prevalece. A simulação continua com 16 seções horizontais. Nenhuma mudança na partida, seed ou persistência de coleta.
+
+## 24u · Continuidade
+
+Reutilizar a geometria estática da mesma coordenada e seed. Se o terreno se tornar editável, invalidar essa reutilização quando a geometria mudar. Para reduzir alternâncias, uma seção visual instalada pode permanecer até seis blocos além do raio de entrada durante o deslocamento. Ao mudar de perfil o primeiro planejamento usa o raio nominal. Sem transparência pontilhada, mudança de formato da partida ou ampliação da simulação.

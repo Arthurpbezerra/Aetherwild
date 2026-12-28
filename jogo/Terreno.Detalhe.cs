@@ -15,6 +15,40 @@ public partial class Terreno
     private bool ensaioSemFaixa;
     private Vector2 focoVista=Vector2.Inf;
 
+    // Ao sair da física, conservar apenas o desenho já pronto. O lote perde
+    // imediatamente os itens interativos, luzes locais e sombras de contato.
+    private Node3D? TransferirParaVista(Chunk c)
+    {
+        if(horizonte==null || ensaioSemFaixa || !lotes.Remove(c,out var lote))return null;
+        var raiz=lote.No;
+        raiz.GetNodeOrNull<MultiMeshInstance3D>("Apoios/Manchas")?.Multimesh.Dispose();
+        foreach(var filho in raiz.GetChildren())
+        {
+            if(filho is MultiMeshInstance3D grupo)
+                grupo.CastShadow=GeometryInstance3D.ShadowCastingSetting.Off;
+            else filho.Free();
+        }
+        raiz.Reparent(horizonte,false);
+        visuais.Add(c,raiz);
+        return raiz;
+    }
+
+    // A geração local ainda fornece as grades. A geometria da mesma seed e
+    // coordenada é idêntica e pode voltar à simulação sem novo upload.
+    private void RecuperarMalhas(Chunk c)
+    {
+        if(!visuais.TryGetValue(c,out var raiz))return;
+        foreach(var filho in raiz.GetChildren())
+        {
+            if(filho is not MeshInstance3D malha)continue;
+            var s=new Secao(c.X,c.Y,Mathf.RoundToInt(malha.Position.Y/Escalas.Secao));
+            malha.Reparent(this,false);
+            malha.CastShadow=GeometryInstance3D.ShadowCastingSetting.On;
+            nos.Add(s,malha);
+        }
+        RetirarVisual(c);
+    }
+
     private void RetirarVisual(Chunk c)
     {
         if(!visuais.Remove(c,out var raiz))return;
@@ -29,8 +63,11 @@ public partial class Terreno
 
     // Só os recursos de desenho sobrevivem à transferência. Grades e marcadores
     // nunca entram em Mundo, nos lotes interativos ou no fluxo de simulação.
+    private int enviosVisuais;
+    private double tempoVisuais;
     private void DesenharVisual(Resultado r)
     {
+        long inicio=System.Diagnostics.Stopwatch.GetTimestamp();
         var raiz=new Node3D();
         foreach(var (s,_,m,l,vento) in r.Partes)
         {
@@ -43,8 +80,11 @@ public partial class Terreno
         horizonte!.AddChild(raiz);
         visuais.Add(r.Chave,raiz);
         MarcarJanela(r.Chave,true);
+        enviosVisuais++;
+        tempoVisuais+=System.Diagnostics.Stopwatch.GetElapsedTime(inicio).TotalMilliseconds;
     }
 
+    private int perfilPlanejado=-1;
     private void PlanejarVista(Vector2 centro)
     {
         focoVista=centro;
@@ -61,10 +101,13 @@ public partial class Terreno
             if(lotes.ContainsKey(c))continue;
             var min=new Vector2(x*n,y*n);
             float d=centro.DistanceSquaredTo(centro.Clamp(min,min+Vector2.One*n));
-            if(d>raio*raio)continue;
+            // Margem de saída para não alternar a mesma borda a cada passo.
+            int limite=visuais.ContainsKey(c) && perfilPlanejado==vistaAtual?raio+6:raio;
+            if(d>limite*limite)continue;
             alvoVista.Add(c);
             if(!visuais.ContainsKey(c) && !gerandoVista.ContainsKey(c))ordem.Add((d,c));
         }
+        perfilPlanejado=vistaAtual;
         ordem.Sort((a,b)=>a.Distancia.CompareTo(b.Distancia));
         foreach(var item in ordem)filaVista.Enqueue(item.Chave);
     }
@@ -88,7 +131,7 @@ public partial class Terreno
             if(!tarefa.IsCompleted)continue;
             gerandoVista.Remove(c);
             var r=tarefa.GetAwaiter().GetResult();
-            if(alvoVista.Contains(c) && !lotes.ContainsKey(c))DesenharVisual(r);
+            if(alvoVista.Contains(c) && !lotes.ContainsKey(c) && !visuais.ContainsKey(c))DesenharVisual(r);
             break;
         }
         int seed=Semente;

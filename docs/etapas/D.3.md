@@ -63,3 +63,9 @@ Cena do F5, seed 42, 1152 × 768. [Vistas](../../jogo/testes/etapa-24rs/vistas.l
 | [Ultra](../../jogo/testes/etapa-24t/3.png) | 224 | 225 | 248 | 169 |
 
 F3 aplicou Baixo e Ultra. H alternou para Médio, Alto e de Ultra para Baixo. Após esvaziar as filas, o hash do mundo e os 16 lotes interativos permaneceram idênticos. As seções extras continham exclusivamente nós de malha, sem fontes, colisores ou entidades. A redução removeu 164 nós de seção em 41 quadros. [Coleta e gravação](../../jogo/testes/etapa-24t/coleta.log), [retomada e missão](../../jogo/testes/etapa-24t/retorno.log) passaram. [Medições](../DESEMPENHO.md#24t). Parada antes da 24u.
+
+## 24u
+
+[Travessia no F5](../../jogo/testes/etapa-24u/troca.log), seed 42, Médio. Em Y=737, cruzar X=399 → 400 → 399, com a câmera elevada 17 blocos. Inverter a câmera com a fila local ativa em cada passagem. As 41 seções permaneceram cobertas. A máscara coincidiu com a união dos conjuntos local e visual, sem seção simultânea nos dois. No retorno, as 44 malhas originais foram reaproveitadas e as 16 seções locais recuperaram o mesmo hash.
+
+Inspeção da [vila antes](../../jogo/testes/etapa-24u/antes.png), [ida](../../jogo/testes/etapa-24u/final400.png), [volta](../../jogo/testes/etapa-24u/final399.png) e inversões na [ida](../../jogo/testes/etapa-24u/inversao400.png) e [volta](../../jogo/testes/etapa-24u/inversao399.png). Sem frestas, duplicações ou pontilhado visíveis nessas amostras. A diferença de silhueta entre versões simplificadas e detalhadas ainda pode ser percebida na borda distante. [Investigação e limites](../DESEMPENHO.md#24u). Parada antes da 24v.
