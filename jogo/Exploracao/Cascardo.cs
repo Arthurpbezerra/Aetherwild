@@ -8,6 +8,8 @@ internal enum AcaoInseto { Patrulha, Perseguicao, Preparo, Golpe, Recuperacao, R
 
 internal sealed class Cascardo
 {
+    internal int Id {get;init;}=-1;
+    internal System.Collections.Generic.List<Cascardo>? Vizinhos {get;init;}
     internal const float Maxima=90f;
     internal const float Aviso=.78f, Janela=.18f;
     internal readonly Vida Vida=new(Maxima);
@@ -49,7 +51,7 @@ internal sealed class Cascardo
         atingiu=false;
     }
 
-    internal bool Avancar(Secoes mundo,Vector3 jogador,float dt)
+    internal bool Avancar(Secoes mundo,Vector3 jogador,float dt,bool atacar=true)
     {
         Tempo+=dt;
         Impacto=Math.Max(0,Impacto-dt);
@@ -85,7 +87,7 @@ internal sealed class Cascardo
             case AcaoInseto.Perseguicao:
                 if(!ve){Entrar(AcaoInseto.Retorno);break;}
                 Frente=rumo;
-                if(distancia<=1.55f)Entrar(AcaoInseto.Preparo);
+                if(distancia<=1.55f){if(atacar)Entrar(AcaoInseto.Preparo);}
                 else if(!Mover(mundo,jogador,jogador,3.2f*dt))Entrar(AcaoInseto.Retorno);
                 break;
             case AcaoInseto.Retorno:
@@ -125,6 +127,9 @@ internal sealed class Cascardo
         if(Math.Abs(Vector3.Dot(offset,eixo))>5.4f ||
            Math.Abs(offset.X*eixo.Y-offset.Y*eixo.X)>2.7f ||
            Vector3.DistanceSquared(p,jogador)<.94f || !Brumelo.Livre(mundo,p))return false;
+        if(Vizinhos!=null)foreach(var outro in Vizinhos)
+            if(outro!=this && outro.Vida.Vivo && Vector3.DistanceSquared(p,outro.Posicao)<1.65f &&
+                Vector3.DistanceSquared(p,outro.Posicao)<Vector3.DistanceSquared(Posicao,outro.Posicao))return false;
         Posicao=p;
         return true;
     }

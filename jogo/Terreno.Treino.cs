@@ -218,14 +218,17 @@ public partial class Terreno
                     trilha?.Amostrar(fio.Ate(atual,(fim-antes)/intervalo),fim);
                 }
                 else trilha?.Limpar();
-                var alvo=AlvoProximo(ate);
-                bool inseto=alvo!=alvoTreino;
-                if(V.DistanceSquared(alvo,ate)<16 && (inseto || vidaTreino.Vivo) &&
-                   corte.Atingir(antes,fio,atual,de+V.UnitZ,ate+V.UnitZ,alvo,Parede,inseto))
+                if(ativo)
                 {
-                    Acertar(inseto?ContatoTiro.Cascardo:ContatoTiro.Boneco,DanoAtual,corte.Contato,PesoArma);
+                    if(vidaTreino.Vivo && V.DistanceSquared(alvoTreino,ate)<16 &&
+                       corte.Atingir(antes,fio,atual,de+V.UnitZ,ate+V.UnitZ,alvoTreino,Parede))
+                        Acertar(ContatoTiro.Boneco,DanoAtual,corte.Contato,PesoArma);
+                    foreach(var h in inimigos)
+                        if(h.Vida.Vivo && V.DistanceSquared(h.Posicao,ate)<16 &&
+                           corte.Atingir(antes,fio,atual,de+V.UnitZ,ate+V.UnitZ,h.Posicao,Parede,true,h.Id))
+                            Acertar(ContatoTiro.Cascardo,DanoAtual,corte.Contato,PesoArma,hostil:h);
                 }
-                else if(ativo && ComEfeito && !tocouParede && !corte.Acertou)
+                if(ativo && ComEfeito && !tocouParede && !corte.Acertou)
                 {
                     var d=atual.Ponta-atual.Base;
                     if(d.LengthSquared()>.00001f && Interacao.Primeiro(Mundo,atual.Base,V.Normalize(d),d.Length(),true) is {} parede)

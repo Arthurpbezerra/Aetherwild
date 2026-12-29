@@ -975,3 +975,13 @@ Build limpo. Ensaio na DLL a 60 Hz confirmou zero flechas durante cinco segundos
 ## Bloco 6
 
 Compilação .NET sem restauração, zero avisos e erros. Ensaio isolado da DLL com Cascardo a X=10,31 em piso plano, eixo Y, jogador a X=8. Deslocamento de 0,0616 e 0,28 bloco nos extremos leve e pesado. Com parede ou falta de piso a partir de X=11, deslocamento zero. Frente preservada nos quatro casos. Sem execução gráfica, medição de quadros ou audição. [Comparação curta](../jogo/PROJETO.md#bloco-6) delegada ao autor.
+
+## Bloco 7
+
+Build .NET Debug sem restauração, zero avisos ou erros. Ensaios de lógica diretamente na DLL, sem abrir o Godot.
+
+- Sementes 42, 73 e 123, 42 setores por semente com terreno, vila e vegetação. Respectivamente 13, 16 e 13 postos. Duas consultas por setor coincidiram, sem IDs repetidos, postos bloqueados ou invasão das zonas protegidas. Na semente 42, os três locais do teste F7 estavam livres.
+- Um corte atravessou dois alvos e recusou o segundo contato em cada um. Projétil escolheu o alvo dianteiro mesmo listado por último. Uma parede anterior impediu ambos os acertos.
+- Migração isolada do pet da 24v (formato 1 usado na D.4), de cópia da partida local v2 e de dados de teste v2/v3. Releitura preservou os campos anteriores, inclusive vida fracionária e derrotas. Backup verificado na cópia real. ID repetido bloqueou a regravação sem alterar o arquivo inválido. A partida original não foi editada.
+- **30d pendente com o autor.** F7 registra intervalos reais entre quadros, mediana, p99, máximo, fila no pico, RSS inicial/final e custo médio de IA com tiros, poses com HUD e efeitos. As parcelas de CPU são parciais. Não representam o custo da GPU nem o tempo total de renderização.
+- **24v em separado.** O [registro de 24rs](../jogo/testes/etapa-24rs/triagem.log) mostra 198,737 ms no tick 1938 e o [de 24v](../jogo/testes/etapa-24v/perfis.log) mostra 208,692 ms no mesmo trecho de volta, ambos com duas tarefas e sem pausa de GC. Envios locais de 1,759 e 0,258 ms. O pico não reapareceu no Baixo isolado (16,950 ms). Os dados não isolam a causa. F7 não reproduz a travessia acelerada de setores.

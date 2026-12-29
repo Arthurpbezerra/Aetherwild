@@ -1199,3 +1199,14 @@ Eclipse, Presas e Geada medem aproximadamente 100%, 110% e 120% da altura padrã
 3. Em **F6**, abra Laboratorio.tscn → Ataques e combos. Use Perfil, 0,25× e Espaço. Compare o rastro ao fio no corte ativo e troque a arma. O rastro deve sumir na recuperação. Som e dano são avaliados no F5.
 
 A pausa proposta vai de 25 a 60 ms conforme o peso em contatos a menos de quatro blocos. A vida fica arredondada. O dano exibido considera a vida restante e mantém as frações necessárias. Para ajustar, consulte Terreno.Efeitos.cs, Figuras/SonsCombate.cs e Exploracao/Cascardo.cs.
+
+## Bloco 7
+
+**F5 · Comparação curta**
+
+1. Com o jogo em foco, escolha uma arma com **9** e feche o arsenal. Pressione **F7** uma vez por cenário. A ordem é zero, um e três Cascardos temporários. Aguarde a mensagem de conclusão antes de avançar. Use o mesmo perfil, resolução, posição e direção da câmera. Para uma comparação parada, mantenha o personagem imóvel nos três casos. Cada amostra leva cerca de 5,5 s a 60 FPS.
+2. Na saída do Godot, procure as três linhas **30d**. Guarde mediana, p99, pico e RSS. Para comparar efeitos, use **L** antes da série seguinte. Abrir menus ou mudar o modo durante a amostra pode interrompê-la. **U** mantém o encontro individual. **R** volta ao início. O dano recebido é real.
+3. Após medir, compare as seis classes pelo arsenal no cenário com três inimigos. Confira corte em dois alvos, flecha bloqueada pelo primeiro, troca de alvo, guarda frontal, Q, derrota e retorno. Em **F6**, abra Laboratorio.tscn → Ataques e combos e use N e L para revisar modelos e movimento.
+4. No mundo aberto, procure Cascardos fora da zona segura. Fira um, afaste-se e volte. Confira mapa M, água, inventário I e pet. Salve com **P**, espere a confirmação e reabra com F5. Confira posição, progresso e vida. Só os encontros naturais persistem por grupo. O primeiro salvamento de uma partida antiga cria backup e converte para v3.
+
+**Ajustes** · [Distribuição](Exploracao/Bandos.cs), [intervalo e encontro](Terreno.Encontro.cs), [dano e ritmo](Exploracao/BalanceamentoCombate.cs), [perseguição e investida](Exploracao/Cascardo.cs). Balanceamento final pendente.

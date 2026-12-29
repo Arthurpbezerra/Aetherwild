@@ -240,3 +240,9 @@ O arco é exceção à repetição. Clique breve garante tiro mínimo após 0,30
 ## E.5 · Comparação dos efeitos
 
 L alterna os modos por sessão. A pausa curta consome apenas tempo da simulação de exploração, sem alterar o relógio global ou bloquear menus. A vibração usa deslocamento temporário da câmera, preservando a órbita. O recuo físico continua em todos os modos. Vida segue inteira no HUD, dano flutuante reflete decimais efetivamente perdidos, inclusive no golpe final. Sem mudança de save. Bloco 6 e ajustes aprovados pelo autor.
+
+## E.6 · Encontros e compatibilidade
+
+Valores experimentais. Por setor de 32 × 32 há 75% de chance de tentar um encontro em solo elegível. Floresta e selva admitem até três, pradaria, savana e taiga até dois, areia e neve até um. Sem postos a menos de 26 blocos do início ou 38 da praça. U ativa o adversário individual existente. F7 usa inimigos temporários e não grava a vida deles. O jogador continua sujeito a dano e derrota.
+
+Formato 3 mantém o gerador 3, a vida do encontro individual e o progresso atual. Registra a vida dos inimigos naturais feridos ou derrotados por ID. Ao retornar, sobreviventes retomam a patrulha no posto, sem persistir pose ou perseguição. Não há reaparecimento automático de derrotados. Rejeitar ID duplicado ou fora do mapa e vida inválida. Mudanças futuras na identificação dos postos exigem revisão de compatibilidade. Preferências gráficas continuam separadas.

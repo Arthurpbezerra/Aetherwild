@@ -57,11 +57,12 @@ internal sealed class Projetil(Vector3 origem,Vector3 direcao,PerfilDisparo perf
 
     // A mira e o voo escolhem o primeiro contato no segmento inteiro do quadro.
     internal static ContatoTiro Rastrear(Secoes mundo,Vector3 a,Vector3 b,Vector3 boneco,
-        Vector3? inimigo,out Vector3 ponto)
+        System.Collections.Generic.List<Cascardo> inimigos,out Vector3 ponto,out Cascardo? atingido)
     {
         var d=b-a;
         float comprimento=d.Length();
         ponto=b;
+        atingido=null;
         if(comprimento<.00001f)return ContatoTiro.Livre;
         var barreira=Interacao.Primeiro(mundo,a,d/comprimento,comprimento,true,true);
         float menor=barreira is {} bloco?Vector3.Distance(a,bloco.Ponto)/comprimento:1.00001f;
@@ -74,15 +75,21 @@ internal sealed class Projetil(Vector3 origem,Vector3 direcao,PerfilDisparo perf
         }
         Caixa(boneco,.45f,.57f,1.63f,ContatoTiro.Boneco);
         Caixa(boneco,.30f,1.51f,2.09f,ContatoTiro.Boneco);
-        if(inimigo is {} p)Caixa(p,.61f,.18f,1.51f,ContatoTiro.Cascardo);
+        foreach(var h in inimigos)
+        {
+            if(!h.Vida.Vivo)continue;
+            float antes=menor;
+            Caixa(h.Posicao,.61f,.18f,1.51f,ContatoTiro.Cascardo);
+            if(menor<antes)atingido=h;
+        }
         ponto=a+d*Math.Min(1,menor);
         return contato;
     }
 
-    internal ContatoTiro Avancar(Secoes mundo,float dt,Vector3 boneco,Vector3? inimigo)
+    internal ContatoTiro Avancar(Secoes mundo,float dt,Vector3 boneco,System.Collections.Generic.List<Cascardo> inimigos,out Cascardo? atingido)
     {
         float passo=Math.Min(restante,perfil.Velocidade*dt);
-        var contato=Rastrear(mundo,Posicao,Posicao+direcao*passo,boneco,inimigo,out var fim);
+        var contato=Rastrear(mundo,Posicao,Posicao+direcao*passo,boneco,inimigos,out var fim,out atingido);
         Posicao=fim;
         restante-=passo;
         return contato==ContatoTiro.Livre && restante<=0?ContatoTiro.Fim:contato;

@@ -1,6 +1,6 @@
 # E.6 · Integração e validação
 
-**Planejamento aprovado. Implementação não iniciada.** Consolidar o combate no mundo procedural e medir o custo antes da progressão.
+**Bloco 7 aprovado pelo autor. Métricas F7 e investigação da 24v em aberto.** Consolidar o combate no mundo procedural e medir o custo antes da progressão.
 
 Entrada após [E.5](E.5.md). Consultar [roteiro](../../ROTEIRO-IA.md), [decisões](../DECISOES.md), [arquitetura](../ARQUITETURA.md) e [validação](../DESEMPENHO.md). Seguir os [blocos da fase E](../../ROTEIRO-IA.md#blocos-da-fase-e).
 
@@ -18,3 +18,12 @@ Entrada após [E.5](E.5.md). Consultar [roteiro](../../ROTEIRO-IA.md), [decisõe
 Usar cópias isoladas das partidas e manter comparáveis semente, rota, perfil e resolução. A triagem curta não substitui uma investigação direcionada quando um pico se repetir.
 
 Ao encerrar o bloco solicitado, registrar resultado, evidências, limites e pendências no [estado do projeto](../ESTADO-ATUAL.md). Ao concluir 30f, parar antes da fase F.
+
+## Entrega em fase-e.6
+
+- **30a** · Até três Cascardos por setor, derivados da semente e da superfície do bioma. A posição exige solo contínuo, espaço livre e afastamento do início e da praça. U e F7 criam encontros explícitos na vila.
+- **30b** · Preparações separadas por pelo menos 0,36 s, perseguição com visibilidade, separação física e acerto por alvo. Uma flecha ou magia termina no primeiro contato. A mira assistida de curto alcance procura o alvo vivo visível mais próximo. O HUD identifica o vivo mais próximo.
+- **30c** · Formatos 1 e 2 migram para 3 ao salvar, com backup. Persistem as vidas dos grupos alterados. O gerador permanece na versão 3.
+- **30d** · [Ensaios e limites](../DESEMPENHO.md#bloco-7). F7 mede o mesmo ponto com zero, um e três adversários. A rota de streaming da 24v permanece separada.
+- **30e** · Mantidos os perfis de dano, recuperação, alcance, controle e esquiva. Ataque contínuo para corpo a corpo e cajado, carga manual e zoom para arco, guarda para escudo. Nenhum ajuste definitivo de dificuldade.
+- **30f** · [Guia de aceitação](../../jogo/PROJETO.md#bloco-7). Aprovado pelo autor. F não iniciada.

@@ -23,7 +23,7 @@ public partial class Terreno
         alturaMira=Mathf.MoveToward(alturaMira,PodeMirar?1.2f:0,dt*6);
     }
     private bool Distancia=>Personagem.PerfilTiro!=null;
-    private V? InimigoVivo=>hostil is {Vida.Vivo:true}?hostil.Posicao:null;
+
 
     private void ComandarAtaque(bool clique)
     {
@@ -45,14 +45,14 @@ public partial class Terreno
         tiros.Clear();
     }
 
-    private void Acertar(ContatoTiro contato,float dano,V ponto,float peso=.45f,bool projetil=false)
+    private void Acertar(ContatoTiro contato,float dano,V ponto,float peso=.45f,bool projetil=false,Cascardo? hostil=null)
     {
         if(contato==ContatoTiro.Parede && Mundo.Residente((int)ponto.X,(int)ponto.Y))Resposta(Som.Pedra,ponto,peso,soar:!projetil);
         if(contato==ContatoTiro.Cascardo && hostil is {Vida.Vivo:true})
         {
             float antes=hostil.Vida.Atual;
             hostil.Receber(dano);
-            Resposta(Som.Acerto,ponto,peso,"Cascardo",antes-hostil.Vida.Atual,soar:!projetil);
+            Resposta(Som.Acerto,ponto,peso,RotuloInimigo(hostil),antes-hostil.Vida.Atual,soar:!projetil);
             if(hostil.Vida.Vivo)hostil.Recuar(Mundo,Jogador.Posicao,peso);
         }
         if(contato==ContatoTiro.Boneco && vidaTreino.Vivo)
@@ -75,11 +75,11 @@ public partial class Terreno
         var inicio=Simular(Personagem.Tiro!.Origem);
         var peito=Jogador.Posicao+V.UnitZ*1.2f;
         // A arma pode passar visualmente da parede ao ser erguida.
-        var bloqueio=Projetil.Rastrear(Mundo,peito,inicio,alvoTreino,InimigoVivo,out var obstaculo);
-        if(bloqueio!=ContatoTiro.Livre){Acertar(bloqueio,perfil.Dano,obstaculo,projetil:true);return;}
+        var bloqueio=Projetil.Rastrear(Mundo,peito,inicio,alvoTreino,inimigos,out var obstaculo,out var bloqueador);
+        if(bloqueio!=ContatoTiro.Livre){Acertar(bloqueio,perfil.Dano,obstaculo,projetil:true,hostil:bloqueador);return;}
         var olho=Simular(camera.Position);
         var raio=Simular(camera.ProjectRayNormal(CentroMira()));
-        Projetil.Rastrear(Mundo,olho,olho+raio*(perfil.Alcance+V.Distance(olho,inicio)),alvoTreino,InimigoVivo,out var alvo);
+        Projetil.Rastrear(Mundo,olho,olho+raio*(perfil.Alcance+V.Distance(olho,inicio)),alvoTreino,inimigos,out var alvo,out _);
         var delta=alvo-inicio;
         if(V.Dot(delta,raio)<=.001f)return;
         var direcao=V.Normalize(delta);
@@ -97,10 +97,10 @@ public partial class Terreno
         for(int i=tiros.Count-1;i>=0;i--)
         {
             var (tiro,visual)=tiros[i];
-            var contato=tiro.Avancar(Mundo,dt,alvoTreino,InimigoVivo);
+            var contato=tiro.Avancar(Mundo,dt,alvoTreino,inimigos,out var atingido);
             visual.Position=MalhaGodot.World(tiro.Posicao);
             if(contato==ContatoTiro.Livre)continue;
-            Acertar(contato,tiro.Dano,tiro.Posicao,projetil:true);
+            Acertar(contato,tiro.Dano,tiro.Posicao,projetil:true,hostil:atingido);
             visual.QueueFree();
             tiros.RemoveAt(i);
         }
