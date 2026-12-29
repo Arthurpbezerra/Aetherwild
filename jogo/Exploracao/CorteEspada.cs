@@ -67,7 +67,8 @@ internal sealed class CorteEspada
     internal RitmoCorte Ritmo {get;private set;}=RitmoCorte.Leve;
     internal float Tempo {get;private set;}=RitmoCorte.Leve.Duracao;
     internal bool EmCurso=>Tempo<Ritmo.Duracao;
-    internal bool Acertou {get;private set;}
+    private readonly System.Collections.Generic.HashSet<int> atingidos=new();
+    internal bool Acertou=>atingidos.Count>0;
 
     internal Vector3 Contato {get;private set;}
 
@@ -76,18 +77,18 @@ internal sealed class CorteEspada
         if(EmCurso)return false;
         Ritmo=ritmo;
         Tempo=0;
-        Acertou=false;
+        atingidos.Clear();
         return true;
     }
     internal void Cancelar()=>Tempo=Ritmo.Duracao;
     internal void Avancar(float dt)=>Tempo=Math.Min(Ritmo.Duracao,Tempo+dt);
 
-    // Um único boneco na E.1. Recortar o intervalo antes de varrer o fio em espaço de mundo.
+    // Um contato por alvo e golpe. Recortar o intervalo antes de varrer o fio em espaço de mundo.
     internal bool Atingir(float anterior,Lamina de,Lamina para,Vector3 peitoAntes,Vector3 peito,
-        Vector3 alvo,Func<int,int,int,bool> solido,bool inseto=false)
+        Vector3 alvo,Func<int,int,int,bool> solido,bool inseto=false,int id=-100)
     {
         float Inicio=Ritmo.Inicio,Fim=Ritmo.Fim;
-        if(Acertou || anterior>=Fim || Tempo<Inicio || Tempo<=anterior)return false;
+        if(atingidos.Contains(id) || anterior>=Fim || Tempo<Inicio || Tempo<=anterior)return false;
         float a=Math.Max(0,(Inicio-anterior)/(Tempo-anterior));
         float b=Math.Min(1,(Fim-anterior)/(Tempo-anterior));
         float viagem=Math.Max(Vector3.Distance(de.Base,para.Base),Vector3.Distance(de.Ponta,para.Ponta));
@@ -112,7 +113,7 @@ internal sealed class CorteEspada
             if(Bloqueado(origem,fio.Base,solido) || Bloqueado(fio.Base,ponto,solido) ||
                Bloqueado(origem,ponto,solido))continue;
             Contato=ponto;
-            Acertou=true;
+            atingidos.Add(id);
             return true;
         }
         return false;

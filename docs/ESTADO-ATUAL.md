@@ -1,5 +1,7 @@
 # Estado atual
 
+**E.6 · Bloco 7 (30a–30f) em fase-e.6.** Commit da E.5 `9446fd8` e merge `0abe9c9` publicados. Encontros por setor, combate em grupo, save v3 e comparação por F7 implementados. [Ensaios técnicos](DESEMPENHO.md#bloco-7) concluídos. Bloco 7 aprovado pelo autor. Permanecem abertos o registro das métricas [F7](../jogo/PROJETO.md#bloco-7), a investigação do pico da 24v e o balanceamento final de dificuldade. A política de reaparecimento dos inimigos naturais será revista com a progressão. Parada antes da F.
+
 **E.5 · Bloco 6 (29a–29f) implementado na fase-e.5.** E.4 publicada em `73765e5` e integrada à main em `a707e97`. O cajado conclui o ciclo automático em andamento ao soltar o botão. Áudio revisado com preparo silencioso, vento só ao errar e som único no lançamento dos projéteis. Compilação e ensaio isolado de recuo concluídos. [Aprovação visual e sonora pelo autor](../jogo/PROJETO.md#bloco-6) concluída. Parada antes do bloco 7.
 
 **E.4 · Bloco 5 e ajustes aprovados pelo autor em `fase-e.4`. Merge publicado na main.** [Guia](../jogo/PROJETO.md#bloco-5). Vida no HUD arredondada para inteiros, com mínimo de 1 enquanto vivo. Cálculos e saves mantêm decimais. Arcos 51% mais altos e 16% mais largos, com corda ajustada. Mira central à distância, zoom do arco com o direito e uma flecha ao soltar o esquerdo. Cajado e corpo a corpo mantêm repetição. Arsenal com 23 conjuntos. Compilação e lógica isolada aprovadas. Blocos 4 a 4.2 aprovados pelo autor no commit local `89dddbc`.

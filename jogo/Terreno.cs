@@ -247,8 +247,17 @@ public partial class Terreno : Node3D
         FinalizarGravacao();
         AtualizarVila((float)delta);
         AtualizarTreino((float)delta);
+        ulong marca=quadrosBando>=0?Time.GetTicksUsec():0;
         ExibirEncontro();
+        if(quadrosBando>=0)
+        {
+            ulong agora=Time.GetTicksUsec();
+            posesUs+=agora-marca;
+            marca=agora;
+        }
         ExibirEfeitos((float)delta);
+        if(quadrosBando>=0)efeitosUs+=Time.GetTicksUsec()-marca;
+        MedirBandos();
         AtualizarDiagnostico();
         AtualizarHorizonte();
         AtualizarContato();
@@ -314,7 +323,8 @@ public partial class Terreno : Node3D
         LimparEfeitos();
         if(!manterArma)DevolverEquipamento();
         Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,z+1));
-        Jogador.Hostil=hostil;
+        SairArena();
+        Jogador.Hostis=inimigos;
         if(boneco!=null)Jogador.Boneco=alvoTreino;
         if(vila!=null && !Automatico) Jogador.Morador=Casa;
         SituarBrumelo(x,y);
@@ -431,8 +441,10 @@ public partial class Terreno : Node3D
         AvancarBrumelo((float)delta);
         Mover(DirecaoTeclas(),salto,(float)delta,Input.IsPhysicalKeyPressed(Key.Shift),
             Input.IsPhysicalKeyPressed(Key.Space),Input.IsPhysicalKeyPressed(Key.Ctrl));
+        ulong marca=quadrosBando>=0?Time.GetTicksUsec():0;
         AvancarTiros((float)delta);
         AvancarEncontro((float)delta);
+        if(quadrosBando>=0)simulacaoUs+=Time.GetTicksUsec()-marca;
         salto=false;
     }
 
@@ -477,6 +489,7 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.E && !Conversar()) Examinar();
             if (k.Keycode==Key.F) Coletar();
             if (k.Keycode==Key.G) Oferecer();
+            if (k.Keycode==Key.F7 && hostil!=null)CompararBandos();
             if (k.Keycode==Key.U && !compararPassadas) IrAoEncontro();
             if (k.Keycode==Key.T && !compararPassadas) IrAoTreino();
             if (k.Keycode==Key.L && !k.Echo)AlternarEfeitos();

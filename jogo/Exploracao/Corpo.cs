@@ -60,7 +60,7 @@ public sealed class Corpo
         else Nadando=false;
     }
 
-    internal Cascardo? Hostil {get;set;}
+    internal System.Collections.Generic.List<Cascardo>? Hostis {get;set;}
     internal Vector3? Boneco {get;set;}
     internal Vector3? Morador {get;set;}
     internal Brumelo? Animal {get;set;}
@@ -68,7 +68,8 @@ public sealed class Corpo
     private void Andar(Vector3 delta,bool subir)
     {
         var alvo=Posicao+delta;
-        if(Hostil is {Vida.Vivo:true} h && alvo.Z<h.Posicao.Z+1.5f && alvo.Z+Altura>h.Posicao.Z &&
+        if(Hostis!=null)foreach(var h in Hostis)
+        if(h.Vida.Vivo && alvo.Z<h.Posicao.Z+1.5f && alvo.Z+Altura>h.Posicao.Z &&
             Vector2.DistanceSquared(new(alvo.X,alvo.Y),new(h.Posicao.X,h.Posicao.Y))<.94f &&
             Vector3.DistanceSquared(alvo,h.Posicao)<Vector3.DistanceSquared(Posicao,h.Posicao)) return;
         if(Boneco is {} b && alvo.Z<b.Z+2 && alvo.Z+Altura>b.Z &&

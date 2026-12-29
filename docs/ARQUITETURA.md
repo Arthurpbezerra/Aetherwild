@@ -378,3 +378,7 @@ RitmoCorte.Mobilidade descreve a curva instantânea. TempoPerdido integra a redu
 ## E.5 · Resposta de combate
 
 CorteEspada registra o contato aprovado. Terreno.Disparo apura a perda de vida depois da aplicação e encaminha o resultado a Terreno.Efeitos. O rastro guarda até 32 amostras do fio por até 75 ms. Partículas e textos reutilizam 36 cubos e oito rótulos. SonsCombate sintetiza oito amostras PCM na inicialização e alterna quatro canais. O laboratório compartilha Rastro, sem dano. Cascardo.Recuar usa o movimento validado do inimigo em passos de até 0,06 bloco, mantendo a direção anunciada.
+
+## E.6 · Encontros
+
+Exploracao/Bandos calcula os postos sem cenas, usando a malha lógica residente e a superfície da coluna. O ID é o índice linear do setor vezes três mais a vaga. Terreno.Bandos revisa a vizinhança de 3 × 3 setores a cada 0,35 s, registra vida ao descarregar e reutiliza os modelos de Cascardo. Corpo, mira, ataques e projéteis consultam a mesma lista. CorteEspada limpa os IDs atingidos a cada novo golpe. A simulação não depende do efeito visual. O arquivo recebe uma cópia ordenada dos estados antes da gravação assíncrona.
