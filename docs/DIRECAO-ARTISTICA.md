@@ -292,3 +292,7 @@ Corpo a 75%, mãos a 80% e armas a 100% da referência A. A cabeça recebe adici
 ## Ajuste de escala do mundo
 
 Brumelo a 75% em todos os eixos. Cadeira e mesa a 75% da altura, cama e estante a 80%. Largura e profundidade preservadas.
+
+## Fase F · Interface planejada
+
+Manter Cedro Pixel, HUD transparente, vida vermelha e stamina verde. Integrar mana azul, nível e XP com hierarquia discreta. Usar ícones originais e indicar recarga e indisponibilidade também por forma ou texto. Conferir que efeitos de evolução e habilidades preservam a leitura dos ataques, do personagem compacto e dos nomes no mundo.

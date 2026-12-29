@@ -14,6 +14,6 @@ Aprovado pelo autor. [Guia F5](../../jogo/PROJETO.md#bloco-9). Tab alterna resum
 
 ## Bloco 10 · Menus
 
-Implementado em fase-e.7. Inventário com ícones, arsenal com filtro por família e prévia 3D, gráficos, treino, criação e laboratório com tema Cedro. Compilação limpa. Bloco 10 e ajustes de escala aprovados pelo autor. Para regressão, verificar foco, textos, redimensionamento, preferências e retorno ao jogo pelo [guia](../../jogo/PROJETO.md#bloco-10). Fase F em revisão.
+Implementado em fase-e.7. Inventário com ícones, arsenal com filtro por família e prévia 3D, gráficos, treino, criação e laboratório com tema Cedro. Compilação limpa. Bloco 10 e ajustes de escala aprovados pelo autor. Para regressão, verificar foco, textos, redimensionamento, preferências e retorno ao jogo pelo [guia](../../jogo/PROJETO.md#bloco-10). [Fase F](../../ROTEIRO-IA.md#blocos-da-fase-f) planejada.
 
-XP, mana, barra de habilidades e custos definitivos de recursos permanecem para revisão na F.
+XP, mana, barra de habilidades e custos definitivos de recursos estão planejados para a F.

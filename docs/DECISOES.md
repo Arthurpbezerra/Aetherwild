@@ -266,3 +266,10 @@ O D compacto passa a ser o padrão humanoide, incluindo Nara. O porte temporári
 ## Ajuste de escala do mundo
 
 Caixa única para todas as aparências, independente de cabelo e espécie. Brumelo a 75% com medidas próprias ao seguir. Redução vertical dos móveis mantendo a planta, inclusive a cama de 2 × 3. Estante ocupa dois níveis. Sem mudança no formato de save, nas construções ou nos monstros.
+
+## Fase F · Decisões aprovadas para implementação futura
+
+- Nível 20 como teto inicial configurável, sem perda de XP na morte. Dificuldade regional e reaparecimento controlado.
+- Crescimento automático por classe e pontos livres em Vitalidade, Força, Destreza, Inteligência e Resistência.
+- Corrida livre fora do combate. Esquivas e habilidades usam recursos. Custos, curva de XP, pontos por nível, tempos e requisitos específicos serão ajustados nos blocos correspondentes.
+- Habilidades por classe com requisitos de arma. Especializações adiadas. [Seis blocos](../ROTEIRO-IA.md#blocos-da-fase-f), sem implementação nesta revisão.

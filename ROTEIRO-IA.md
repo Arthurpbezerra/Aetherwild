@@ -4,7 +4,7 @@ O alvo técnico é **Godot 4 .NET com C#**. Este documento organiza o trabalho f
 
 ## Ordem de execução
 
-Nas fases A a D.4, cada identificador representa uma entrega independente. Na fase E, usar os [blocos](#blocos-da-fase-e). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
+Nas fases A a D.4, cada identificador representa uma entrega independente. Nas fases E e F, usar os [blocos da E](#blocos-da-fase-e) e os [blocos da F](#blocos-da-fase-f). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
 
 | Ficha | Sequência |
 |---|---|
@@ -24,6 +24,12 @@ Nas fases A a D.4, cada identificador representa uma entrega independente. Na fa
 | [E.5 · Sensação de combate e efeitos](docs/etapas/E.5.md) | 29a → 29b → 29c → 29d → 29e → 29f |
 | [E.6 · Integração e validação](docs/etapas/E.6.md) | 30a → 30b → 30c → 30d → 30e → 30f |
 | [E.7 · Interface e HUD](docs/etapas/E.7.md) | Blocos 8 → 9 → 10 |
+| [F.1 · Experiência e níveis](docs/etapas/F.1.md) | Bloco 1 · 31a–31f |
+| [F.2 · Atributos e estatísticas](docs/etapas/F.2.md) | Bloco 2 · 32a–32f |
+| [F.3 · Stamina, mana e combate](docs/etapas/F.3.md) | Bloco 3 · 33a–33f |
+| [F.4 · Sistema de habilidades](docs/etapas/F.4.md) | Bloco 4 · 34a–34f |
+| [F.5 · Habilidades das seis classes](docs/etapas/F.5.md) | Bloco 5 · 35a–35f |
+| [F.6 · Interface, balanceamento e integração](docs/etapas/F.6.md) | Bloco 6 · 36a–36f |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
@@ -207,11 +213,29 @@ Consolidar o combate no mundo procedural e medir o custo antes da progressão.
 
 [Design aprovado](docs/etapas/E.7.md). Bloco 8 aprovado em `fase-e.7`. Commit local `684ba07`. [Bloco 9](jogo/PROJETO.md#bloco-9) aprovado. Commit local `2b6a116`. [Bloco 10](jogo/PROJETO.md#bloco-10) e ajustes de escala aprovados. E.7 concluída. Reservar XP, mana e habilidades para a fase F.
 
-## Direção proposta após a fase E
+## Fase F · Progressão e habilidades
+
+Planejamento aprovado. Implementação pendente. O combate continua em tempo real, a aparência permanece livre, a arma determina o ataque básico e a classe define as habilidades e seus requisitos de equipamento.
+
+### Blocos da fase F
+
+| Bloco | Ficha | Etapas | Resultado |
+|---|---|---|---|
+| 1 | [F.1 · Experiência e níveis](docs/etapas/F.1.md) | 31a–31f | Ganhar XP ao vencer um encontro ou concluir uma missão e perceber o avanço ao retornar à região. |
+| 2 | [F.2 · Atributos e estatísticas](docs/etapas/F.2.md) | 32a–32f | Combinar identidade da classe e decisões individuais de desenvolvimento. |
+| 3 | [F.3 · Stamina, mana e combate](docs/etapas/F.3.md) | 33a–33f | Administrar recursos sem penalizar deslocamentos comuns pelo mundo. |
+| 4 | [F.4 · Sistema de habilidades](docs/etapas/F.4.md) | 34a–34f | Permitir que as seis classes usem o mesmo sistema de ativação e evolução. |
+| 5 | [F.5 · Habilidades das seis classes](docs/etapas/F.5.md) | 35a–35f | Entregar duas habilidades e uma especial por classe, com requisitos de arma e evolução por nível. |
+| 6 | [F.6 · Interface, balanceamento e integração](docs/etapas/F.6.md) | 36a–36f | Fechar o ciclo de evolução no F5 e permitir comparações rápidas pelo F6. |
+
+A numeração dos blocos recomeça na F. Cada pedido de bloco inclui as seis etapas da ficha. Trabalhar em uma branch por subfase (`fase-f.1` a `fase-f.6`) a partir da última entrega integrada. Compilar uma vez ao concluir o conjunto, registrar verificações essenciais e entregar um roteiro curto ao autor. Aguardar aprovação e instrução para publicar e seguir.
+
+Limite inicial de 20 níveis, configurável. Sem perda de XP por morte. A dificuldade é regional, sem equiparar automaticamente cada inimigo ao jogador. Evolução híbrida, corrida livre fora de combate e 18 habilidades no [catálogo F.5](docs/etapas/F.5.md). Especializações ficam para expansão futura. Progressão de equipamentos começa na G.
+
+## Direção proposta após a fase F
 
 | Fase | Tema para planejamento |
 |---|---|
-| F | Experiência, níveis, atributos e habilidades de classe |
 | G | Armas, armaduras, raridades e recompensas |
 | H | Masmorras e chefes |
 | I | Cidades, moradores, comércio e expansão dos pets |

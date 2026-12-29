@@ -49,10 +49,16 @@ A aparência permanece independente da classe. A arma determina o ataque básico
 | Será possível construir, minerar ou derrubar árvores? | Antes de 19 | Identidade de estruturas, invalidação e salvamento |
 | Quanta assistência de mira e redução de velocidade usar por arma? | 25d, 25e e 30e | Precisão e mobilidade |
 | Que interrupções e proteção o rolamento permite? | 27d e 27e | Reação a ataques e recuperação |
-| Quais habilidades e especializações cada classe terá? | Fase F | Ataques, animações e progressão por classe |
+| Quais especializações ampliarão as seis classes? | Expansão futura | A fase F já define três habilidades por classe |
 
 Até haver uma definição, o protótipo considera uma sessão local, mapa finito e terreno sem edição pelo jogador. A edição de blocos em testes serve para verificar a malha. Rede, economia simulada, combate completo e construção livre ficam fora da primeira demonstração.
 
 ## Primeiro povoado da etapa 24
 
 Um povoado por mundo próximo à clareira. A semente define a implantação, o nome e variações das casas em torno de uma praça de desenho comum. O ponto de encontro é a casa de telhado azul, onde Nara ajuda a descobrir como conquistar o Brumelo. Outras cidades, comércio e rotinas dos habitantes continuam como possibilidades.
+
+## Progressão aprovada para a fase F
+
+Explorar uma região, vencer encontros e concluir missões rende XP. Voltar a uma área conhecida deve permitir perceber o crescimento do personagem. Os inimigos seguem a dificuldade regional e a morte preserva XP.
+
+A classe fornece crescimento automático e o jogador distribui pontos. A arma mantém o ataque básico. Cada classe recebe duas habilidades e uma especial no [catálogo aprovado](etapas/F.5.md). A aparência permanece independente. A corrida consome stamina apenas em combate. Raridade e progressão de equipamento ficam para G.

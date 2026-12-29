@@ -402,3 +402,9 @@ Avatar usa PorteVisual.CompactoD por padrão e preserva as escalas independentes
 ## Ajuste de escala do mundo
 
 Corpo usa altura física e raio por instância. O jogador usa 1,55 e 0,255. CorpoPet define as medidas do seguidor. Escalas.EscalaVertical orienta os lotes e as cenas de comparação, preservando as malhas VOX de origem e a base dos objetos.
+
+## Fase F · Contratos planejados
+
+Separar regras de progressão, atributos, recursos e habilidades das cenas e da geração. A simulação valida ações e concede XP. HUD e laboratório consultam esse estado. Conservar a precisão decimal centralizada do combate. Recalcular bônus a partir das escolhas persistidas.
+
+A partida atual usa formato 3 e gerador 3. Na F.1, prever migração dos formatos aceitos de 1 a 3 e preservar mundo, personagem, missão, inventário, pet e encontros. Distinguir a versão do save da versão do gerador. Identificar cada recompensa por evento, inclusive após recarga de setores. As evoluções posteriores do save devem ler as entregas anteriores da F.

@@ -1258,3 +1258,18 @@ Ajustes aprovados pelo autor. Valores aproximados calculados pelas escalas. A ca
 ## Ajuste de escala do mundo
 
 No F5, atravesse um vão de dois blocos, pule sob o teto e confira V, interação e natação. Observe o Brumelo antes e depois de oferecer a fruta. Entre nas casas, contorne as cadeiras e confira o topo da estante. No F6, use EscalaMundo.tscn com 2 e 3.
+
+## Fase F · Guia previsto
+
+[Planejamento aprovado](../ROTEIRO-IA.md#blocos-da-fase-f). As funções abaixo ainda serão implementadas. Os atalhos atuais continuam válidos.
+
+| Bloco | Conferência do autor após a entrega |
+|---|---|
+| F.1 | Comparar XP de missão e combate, morte, retorno à região e save antigo. |
+| F.2 | Distribuir pontos e conferir atributos após recarregar. |
+| F.3 | Correr dentro e fora de combate, esgotar e recuperar recursos. |
+| F.4 | Conferir ativação, bloqueios e recarga da habilidade de prova. |
+| F.5 | Experimentar três habilidades por classe com armas compatíveis. |
+| F.6 | Conferir interface e progressão no F5 e comparar classes pelo laboratório F6. |
+
+Atualizar os comandos e caminhos de balanceamento ao concluir cada bloco. Não há novo atalho disponível nesta revisão.

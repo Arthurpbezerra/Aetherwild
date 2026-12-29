@@ -997,3 +997,7 @@ Build .NET Debug sem restauração, zero erros e avisos. Ensaio na DLL verificou
 ## E.7 · Bloco 10
 
 Build .NET sem erros ou avisos. Painéis centrais se ajustam ao conteúdo e à janela por eventos. Testes visuais e medições em execução ficam com o autor. Sem novos números de desempenho.
+
+## Fase F
+
+Protocolo planejado para os [seis blocos](../ROTEIRO-IA.md#blocos-da-fase-f). Na implementação, compilar por entrega e limitar as verificações técnicas aos riscos alterados, como migração, XP duplicado ou cobrança repetida. O autor executa testes visuais e medições. Registrar resultados recebidos e deixar os demais pendentes. Na F.6, comparar o mesmo encontro e perfil gráfico antes e depois das habilidades. Manter separados o pico da 24v e as métricas F7.
