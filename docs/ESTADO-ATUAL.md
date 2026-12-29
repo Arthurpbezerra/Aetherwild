@@ -1,10 +1,6 @@
 # Estado atual
 
-**Fase E planejada e aprovada. Implementação não iniciada.** A D.4 foi publicada em `39c2d0f` e integrada à main em `e454c74`. O [roteiro](../ROTEIRO-IA.md#fase-e--combate-em-tempo-real) organiza 38 etapas em [sete blocos](../ROTEIRO-IA.md#blocos-da-fase-e). Próxima entrega mediante pedido, [bloco 1 · 25a–25f](etapas/E.1.md), da composição das ações ao boneco de treino. Os controles atuais continuam os da [24z](etapas/D.4.md#24z).
-
-**24p e 24q da [D.3](etapas/D.3.md#validação-conjunta) aprovadas em `fase-d.3`.** D.2 publicada em `f1930d3` e integrada à main em `164c43b`. Commit `3ce6de2`. [24r e 24s](etapas/D.3.md#24r-e-24s) aprovadas em `95f876e`. [24t](etapas/D.3.md#24t) aprovada em `3596be7`. [24u](etapas/D.3.md#24u) aprovada em `49ea41f`. [24v](etapas/D.3.md#24v) aprovada. D.3 concluída. Regressões funcionais passaram. Investigar futuramente o pico de 208,692 ms no Baixo durante a [triagem](DESEMPENHO.md#24v). D.3 integrada à main em `7c62ede`.
-
-**D.4 concluída na branch `fase-d.4`.** [24w](etapas/D.4.md#24w) aprovada em `e9f7896`. 24x e 24x.1 aprovadas em `9e45ae5`. [24y](etapas/D.4.md#24y) testada no F5 e F6. Caminhada A e corrida D são o padrão. O seletor T saiu do uso normal. 24y aprovada em `1c7a39c`. [24z](etapas/D.4.md#24z) revisou os controles sem acrescentar esquiva. 24z aprovada em `a939548`. [24z.1](etapas/D.4.md#24z1) validada e aprovada pelo autor. Fase E não iniciada.
+**Fase E · Bloco 1.4 aprovado na branch `fase-e.1`.** D.4 integrada à main em `e454c74`. [Planejamento](../ROTEIRO-IA.md#blocos-da-fase-e) publicado em `fd993d1`. Blocos 1 e 1.1 em `ef1e751`. O autor aprovou a modelagem e escolheu a espada A como inicial. 1.3 aprovado e registrado com a 1.2 em `4eaf0f8`. Ponto oculto e assistência desligada por padrão. [Mira e diagnóstico de nitidez](../jogo/PROJETO.md#bloco-14) aprovados pelo autor. Treino com o enquadramento da 1.3 restaurado. Revisão de visibilidade adiada pelo autor. Causa do borrão em aberto. Bloco 2 não iniciado.
 
 **Pendências mantidas.** Investigar o pico de desempenho da [24v](DESEMPENHO.md#24v) e conferir a possível sobreposição entre manga e punho com escudo na [caminhada A](etapas/D.4.md#24z1).
 

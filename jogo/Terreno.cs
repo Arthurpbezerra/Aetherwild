@@ -91,6 +91,7 @@ public partial class Terreno : Node3D
             if(Array.IndexOf(opcoes,"--suave")>=0)Previa(2);
             PerfilVila();
         }
+        PrepararTreino();
         if(erroPartida!=null) AvisoPartida(erroPartida+" Arquivo preservado.");
         else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--gravar-23")>=0) ValidarAmizade();
@@ -243,6 +244,8 @@ public partial class Terreno : Node3D
         if (Fluxo.Pendentes>0) Fluxo.Processar(Instalar);
         FinalizarGravacao();
         AtualizarVila((float)delta);
+        AtualizarTreino((float)delta);
+        AtualizarDiagnostico();
         AtualizarHorizonte();
         AtualizarContato();
         AtualizarMissao((float)delta);
@@ -299,7 +302,12 @@ public partial class Terreno : Node3D
         if(vila!=null) z=vila.Amostrar(x,y).Topo;
         else while (z>0 && !Liquido.Solido(Mundo.Ler(x,y,z))) z--;
         rampa=0;
+        PararCorte();
+        leituraMira="";
+        ultimaFase="posição";
+        DevolverEspada();
         Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,z+1));
+        if(boneco!=null)Jogador.Boneco=alvoTreino;
         if(vila!=null && !Automatico) Jogador.Morador=Casa;
         SituarBrumelo(x,y);
         yaw=angulo;
@@ -358,13 +366,17 @@ public partial class Terreno : Node3D
             rampa=Cubetuzas.Figuras.Passada.Rampa(rampa,correr && direcao!=D.Zero,dt);
         float intensidade=Cubetuzas.Figuras.Passada.Suave(rampa);
         float ritmo=pular ? Mathf.Lerp(Corpo.Caminhada,Corpo.LimiteSaltoAgua,intensidade) : Velocidade;
+        if(corte.EmCurso)
+        {
+            float peso=corte.Ritmo.Peso(corte.Tempo+dt*.5f);
+            ritmo*=1-corte.Ritmo.Reducao*peso;
+            intensidade*=1-peso;
+        }
         Jogador.Avancar(direcao,pular,dt,Historico ? 6 : ritmo,subir || pular,mergulhar);
         if(ativoAntes!=Jogador.Nadando && !Automatico && atlas==null && vista<0 && Input.MouseMode==Input.MouseModeEnum.Captured)
             AtualizarAjuda();
         Fluxo.Planejar(Jogador.Posicao,Remover);
-        var deslocamento=Jogador.Posicao-anterior;
-        Personagem.Raiz.Position=MalhaGodot.World(Jogador.Posicao);
-        Personagem.Avancar(deslocamento,Jogador.NoChao,dt,intensidade,Jogador.Nadando,Jogador.Vertical);
+        AnimarJogador(anterior,dt,intensidade);
         orbita.Acompanhar(Jogador.Posicao.Z,dt);
         AtualizarCamera(dt);
     }
@@ -384,7 +396,13 @@ public partial class Terreno : Node3D
     public override void _UnhandledInput(InputEvent e)
     {
         if (menuGrafico is {Visible:true} || BolsaAberta || atlas!=null || Automatico || vista>=0) return;
-        if (e is InputEventMouseButton {Pressed:true,ButtonIndex:MouseButton.Left}) Capturar(true);
+        if(EditandoGolpe)return;
+        if (e is InputEventMouseButton {Pressed:true,ButtonIndex:MouseButton.Left})
+        {
+            if(Input.MouseMode!=Input.MouseModeEnum.Captured)Capturar(true);
+            else IniciarCorte();
+            return;
+        }
         if (Input.MouseMode!=Input.MouseModeEnum.Captured) return;
         if(terceira && e is InputEventMouseButton {Pressed:true} roda)
         {
@@ -404,6 +422,16 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.E && !Conversar()) Examinar();
             if (k.Keycode==Key.F) Coletar();
             if (k.Keycode==Key.G) Oferecer();
+            if (k.Keycode==Key.T && !compararPassadas) IrAoTreino();
+            if (k.Keycode==Key.X) AlternarEspada();
+            if (k.Keycode==Key.Y) AlternarAssistencia();
+            if (k.Keycode==Key.N) AlternarDiagnostico();
+            if (k.Keycode==Key.C && !corte.EmCurso)painelGolpes?.Proximo();
+            if (k.Keycode==Key.Z)
+            {
+                AlternarAjustes();
+                GetViewport().SetInputAsHandled();
+            }
             if (k.Keycode==Key.Space) salto=true;
             if (k.Keycode==Key.R) { Reiniciar(); AtualizarAjuda(); }
             if (k.Keycode==Key.V) AlternarCamera();
@@ -435,6 +463,12 @@ public partial class Terreno : Node3D
     public override void _UnhandledKeyInput(InputEvent @event)
     {
         if (Automatico || @event is not InputEventKey {Pressed:true,Echo:false} key) return;
+        if(EditandoGolpe)
+        {
+            if(key.Keycode is Key.Z or Key.Escape)AlternarAjustes();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if(menuGrafico is {Visible:true})
         {
             if(key.Keycode is Key.Escape or Key.F3)FecharGraficos();

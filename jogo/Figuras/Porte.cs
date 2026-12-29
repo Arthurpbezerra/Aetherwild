@@ -60,10 +60,12 @@ internal sealed class Porte(ItemInicial tipo,Marker3D mao,Node3D suporte,bool es
         trajeto=alvo.Lerp(trajeto,agua);
     }
 
-    private Transform3D Guardado()
+    private Transform3D Guardado(Avatar avatar)
     {
         // O marcador Costas fica na superfície da mochila. Separar os pares por lado e profundidade.
         (float graus,Vector3 centro)=tipo switch {
+            ItemInicial.Espada when avatar.EspadaAtiva is {} espada=>
+                (-43,new Vector3(-4.6f,-4,-(espada.Dupla?2.8f:2.1f))),
             ItemInicial.Escudo=>(0,new Vector3(1.2f,-1,-1.2f)),
             ItemInicial.Adaga=>(esquerda?-25:25,new Vector3(esquerda?1.5f:-1.5f,-2.5f,-1.45f)),
             ItemInicial.Arco=>(-73,new Vector3(0,.6f,-1.6f)),
@@ -81,7 +83,7 @@ internal sealed class Porte(ItemInicial tipo,Marker3D mao,Node3D suporte,bool es
         var pai=t>=.5f?costas:mao;
         if(suporte.GetParent()!=pai) suporte.Reparent(pai,false);
         if(t==0) { suporte.Transform=Transform3D.Identity; return; }
-        var fim=Guardado();
+        var fim=Guardado(a);
         if(t==1) { suporte.Transform=fim; return; }
 
         // Interpolar no referencial comum do corpo, passando por fora do ombro.

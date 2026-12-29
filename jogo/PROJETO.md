@@ -1033,6 +1033,44 @@ Para reproduzir os [testes](../docs/etapas/D.4.md#24y), crie a pasta `res://test
 | Terreno.tscn | `--validar-camera --24y` |
 | Laboratorio.tscn | `--validar-24y` |
 
-## Fase E · Planejamento aprovado
+## Bloco 1
 
-Nenhum comando de combate está ativo. Consultar os [controles disponíveis](../docs/etapas/D.4.md#24z) e o [roteiro de 25a a 30f](../ROTEIRO-IA.md#fase-e--combate-em-tempo-real). O [bloco 1](../ROTEIRO-IA.md#blocos-da-fase-e) reúne 25a–25f em uma única entrega. A 25a tratará da composição de ações. A primeira prévia da espada está prevista para a 25b em `Laboratorio.tscn` pelo F6. O corte chega ao F5 na 25c e o boneco de treinamento na 25e. Preservar `Terreno.tscn` como cena principal e isolar os testes de salvamento dos dados do jogador.
+[25a a 25f](../docs/etapas/E.1.md) em validação pelo autor. Use a execução normal sem argumentos de teste.
+
+1. **F5.** Clique para capturar o cursor se necessário. T coloca o personagem na praça de frente para o boneco e zera a contagem. A espada é emprestada se a classe não tiver uma. R volta ao início e restaura o equipamento. Evite P durante o ensaio se quiser preservar a posição salva.
+2. **Acerto e erro.** Clique esquerdo uma vez e espere o fim do golpe. O tecido deve clarear e contar um acerto. Segurar não repete. Afaste-se alguns passos e confira se o contador permanece igual. Esc e o primeiro clique de recaptura não devem atacar.
+3. **Movimento.** T para reiniciar. Compare Y com e sem assistência, mirando um pouco ao lado. Ataque andando e com Shift, inclusive para trás, de lado e em diagonal. Confira o deslocamento no painel e a retomada do ritmo. No rio (6), confira que a espada é recolhida ao nadar.
+4. **F6.** Abra `Laboratorio.tscn`. Em Movimento escolha Corte de espada. Use Frente ou Perfil, 0,25×, Espaço para pausar e ←/→ para um quadro. Para os ajustes atuais, ver [bloco 1.3](#bloco-13). Confira ombro, punho, direção da lâmina e retorno à caminhada.
+
+Informe se o acerto acompanha a espada, qual mira prefere e qualquer falha observada. Não é preciso enviar capturas ou medir FPS nesta entrega.
+
+## Bloco 1.1
+
+- **F6**. Abra `Laboratorio.tscn`. Em Movimento escolha **Comparar espadas**. Use os dois seletores inferiores para comparar qualquer par na mesma aparência. Arraste a barra para girar ou use as setas em passos de 5°. Os percentuais medem do pomo à ponta em relação ao Modelo D padrão.
+- A exposição estática continua disponível. Para atacar e avaliar os movimentos, use o bloco 1.2 com os cinco modelos.
+
+## Bloco 1.2
+
+Registro histórico. O bloco 1.3 substitui os tempos fixos.
+
+**F5**. Capture o cursor e pressione T para começar com a espada A na praça. Clique para cortar. Fora do golpe, X alterna C → B → E → F → equipamento da partida. T reinicia o treino e R volta ao início. Y alterna a assistência. Experimente o mesmo alvo parado, recuando e correndo. Confira um acerto por golpe e a recuperação da velocidade. No rio (6), escolha uma espada em terra e confira o recolhimento e a volta às mãos ao sair da água. No Paladino, as pesadas devem liberar a mão do escudo. A seleção de treino não altera os itens salvos.
+
+**F6**. Abra `Laboratorio.tscn` e selecione **Corte de espada** em Movimento. Compare A e B nos seletores inferiores e depois troque o par. Observe Frente e Perfil a 0,25×. Espaço pausa e as setas avançam ou recuam um quadro. A barra percorre 1,6 s. Os dois golpes começam aos 200 ms. A e C ficam ativos de 390 a 560 ms, B, E e F de 540 a 800 ms. Observe os dois punhos no cabo, a trajetória da ponta e o retorno à caminhada. Informe a letra do modelo e o instante se notar algo estranho.
+
+## Bloco 1.3
+
+**F6**. Abra `Laboratorio.tscn`, selecione **Movimento → Corte de espada** e compare A e B. Pressione C para alternar os seis movimentos ou Z para escolher um golpe e ajustar os fatores. A barra permite rever a trajetória. Espaço pausa e as setas avançam ou recuam um quadro. A velocidade no topo é só para reprodução. Use 1× para avaliar o ritmo real e 0,25× para conferir o fio. O ciclo se adapta à espada mais lenta.
+
+**F5**. Capture o cursor. T leva ao treino, X troca a espada, C muda o golpe fora de uma ação e clique esquerdo ataca. Z abre o mesmo painel. Feche com Z, Esc ou Fechar antes de atacar. Compare parado e em corrida. A mobilidade controla a fração de velocidade terrestre disponível durante o golpe.
+
+**Ajustes**. Attack Speed de 0,5× a 2,5×. Preparação, execução e recuperação de 0,5× a 2×. Tronco de 0 a 1,5× e mobilidade de 0 a 2×. O painel mostra o tempo total para cada empunhadura. Salvar transfere o golpe e os fatores para a próxima abertura de qualquer cena. Padrão restaura os valores da sessão. Use Padrão e Salvar para desfazer um ajuste persistente.
+
+Como referência, a preparação horizontal caiu de 190 para 120 ms com uma mão e de 340 para 210 ms com duas. O golpe horizontal completo dura 530 ou 840 ms a 1×. A 2× dura 265 ou 420 ms. Informe modelo, golpe e ajustes preferidos ou o instante em que perceber um problema.
+
+## Bloco 1.4
+
+**F5 · treino.** T posiciona o jogador a um bloco do alvo com a câmera normal de treino. V mantém a troca de perspectiva e R retorna ao início. Use C para escolher estocada. Mire um pouco de lado e clique sem mover o mouse entre as tentativas. Y alterna Desligada, Leve e Moderada. Compare o desvio em graus mostrado após cada golpe. Em linha reta, a correção deve ser zero.
+
+**F3 · preferências.** Ponto de interação e Assistência de mira começam desligados. Verifique E em um arbusto com o ponto oculto. Ative o ponto, aplique, reabra o projeto e confira a preferência. Use F3 para ocultá-lo novamente. Y salva o nível de assistência automaticamente.
+
+**F5 · nitidez.** Pressione R, depois N. Mantenha a resolução e o zoom. Gire parado e corra em linha reta. Repita após alternar o brilho com B no estilo Vibrante. Se persistir, compare o mesmo trecho com antisserrilhamento desligado no F3, mantendo o restante igual. Restaure as opções originais. N fecha o diagnóstico. Informe se o borrão aparece no giro, na corrida ou em ambos, e se alguma opção fez diferença. Não é necessário enviar capturas. F6 não mudou.

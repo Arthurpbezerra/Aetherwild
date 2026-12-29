@@ -60,12 +60,16 @@ public sealed class Corpo
         else Nadando=false;
     }
 
+    internal Vector3? Boneco {get;set;}
     internal Vector3? Morador {get;set;}
     internal Brumelo? Animal {get;set;}
 
     private void Andar(Vector3 delta,bool subir)
     {
         var alvo=Posicao+delta;
+        if(Boneco is {} b && alvo.Z<b.Z+2 && alvo.Z+Altura>b.Z &&
+            Math.Abs(alvo.X-b.X)<.73f && Math.Abs(alvo.Y-b.Y)<.73f &&
+            Vector3.DistanceSquared(alvo,b)<Vector3.DistanceSquared(Posicao,b)) return;
         if(Morador is {} npc && alvo.Z<npc.Z+Altura && alvo.Z+Altura>npc.Z &&
             Math.Abs(alvo.X-npc.X)<.76f && Math.Abs(alvo.Y-npc.Y)<.76f &&
             Vector3.DistanceSquared(alvo,npc)<Vector3.DistanceSquared(Posicao,npc)) return;

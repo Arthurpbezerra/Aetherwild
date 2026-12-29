@@ -911,3 +911,27 @@ Em 60 passos físicos, 3,999 blocos andando e 10,181 acelerando da caminhada par
 Planejar uma bateria por [bloco](../ROTEIRO-IA.md#blocos-da-fase-e). Compartilhar a mesma cena, semente e preparação quando os critérios permitirem. Após uma correção, repetir os casos afetados. Registrar uma vez a cobertura por etapa, inclusive falhas e itens não verificados. Usar testes curtos de C# para tempos, acertos e transições. No F6 inspecionar quadros críticos e no F5 validar o encontro pedido. Repetir a matriz completa de seis aparências e seis classes na 28i ou quando uma alteração compartilhada justificar. Usar cópias isoladas de saves na 26f e na 30c. Registrar cenário, versão, perfil, amostras, resultados e limitações. Sem medições novas neste planejamento.
 
 Na [30d](etapas/E.6.md), comparar a mesma rota e câmera com zero, um e vários inimigos. Separar o custo dos efeitos do custo de simulação e animação. Medir mediana, p99, pior quadro e memória. Revisitar o [pico da 24v](#24v) com o perfil Baixo, sem atribuí-lo antecipadamente ao combate.
+
+## Bloco 1
+
+`dotnet build jogo/Cubetuzas.csproj --no-restore` passou com zero erros e avisos. Ensaio C# isolado com o relógio e segmentos sintéticos a 15, 30, 60, 120 e 144 Hz. Em cada frequência passaram contato único, limite, erro além da ponta, parede sólida, cabeça, cancelamento e reinício. A ponta sintética chegou a 1,70 bloco, com contato no centro a 2,14 e erro a 2,17 pela extensão do alvo. Esses números não medem o alcance real da animação. Não foram medidos FPS, latência ou desempenho gráfico. F5 e F6 ficam com o autor.
+
+## Bloco 1.1
+
+Compilação .NET sem erros ou avisos. Ensaio isolado em C# com Grade e Mesher. Busca pelas seis faces a partir do punho alcançou todas as células ocupadas. A, C, B, E e F tiveram respectivamente 1880, 2724, 4772, 5540 e 8148 células conectadas. A extensão longitudinal dos vértices confirmou 78, 90, 106, 116 e 122 células. Encaixes visuais e controles do Godot pendentes de validação pelo autor.
+
+## Bloco 1.2
+
+Compilação do projeto .NET sem erros ou avisos. Ensaio isolado com o cálculo do cabo e as extremidades dos cinco modelos da montagem compilada, centro fixo a 8 voxels e alvo alinhado. A 15, 30, 60, 120 e 144 Hz simulados, cada espada registrou um único acerto a 1 e 1,8 bloco, nenhum a 4 blocos e nenhum a 2 blocos com parede intermediária. 100 de 100 casos passaram. O ensaio não mede FPS nem valida visualmente o avatar, o deslocamento ou a transição aquática.
+
+## Bloco 1.3
+
+Build .NET sem erros ou avisos. Ensaio C# isolado com as cinco geometrias, seis golpes, Attack Speed 0,5×, 1× e 2,5×, simulação a 30, 60 e 144 Hz. Em cada combinação, contato único a 1 e 1,8 bloco, erro a 4 e bloqueio por parede a 2. 1.080/1.080 casos passaram com centro fixo. Também foram conferidos o tempo inversamente proporcional à velocidade e o movimento da ponta no plano da lâmina em nove amostras internas por janela. Sem medições gráficas ou execução das cenas. A avaliação visual, a persistência no Godot e o alcance em deslocamento ficam com o autor.
+
+## Bloco 1.4
+
+Build .NET com zero avisos ou erros. Ensaio C# isolado da assistência com 126 casos aprovados. Três níveis, dois lados, rumos de 0° e ±175° e sete situações por combinação, incluindo bloqueio informado, desnível, distância e passagem por ±180°. Com erro de 20° a dois blocos em linha livre, o desvio restante foi 20°, 10° e 2°. O teste não executou a cena nem mediu acertos visuais.
+
+**Investigação de nitidez.** Cor.gdshader lê o quadro atual no nível zero. O brilho seletivo espalha luz de oito vizinhos em torno de regiões claras. Não foi encontrado histórico temporal, amostragem por velocidade ou desfoque de movimento configurado. O projeto usa Compatibility, MSAA selecionável e VSync desligado no arquivo de projeto. A câmera acompanha a posição na física e também gira nos eventos do mouse. A diferença de cadência pode gerar percepção de movimento irregular. Nem isso nem o brilho estão confirmados como causa.
+
+N exibe a dimensão do viewport, AA, brilho, VSync, frequência física, taxa de chamadas de processamento, pior intervalo e quantos quadros não tiveram novo passo físico na amostra de cerca de um segundo. Esse último número pode ser normal quando a taxa de renderização supera a da física. Não representa tempo de GPU ou quadros perdidos. Comparação visual em [rota constante](../jogo/PROJETO.md#bloco-14) pendente do autor.

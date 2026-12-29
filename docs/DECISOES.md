@@ -169,11 +169,38 @@ A caminhada A e a corrida D valem para todas as aparências e classes. Shift lev
 
 ## Fase E
 
-[Planejamento aprovado](../ROTEIRO-IA.md#fase-e--combate-em-tempo-real), sem implementação. As sugestões do Claude foram avaliadas à luz da D.4. A referência terrestre continua em 4 e 11 blocos/s, com Shift para correr. Preservar salto, câmera, água, equipamentos e pet.
+[Planejamento aprovado](../ROTEIRO-IA.md#fase-e--combate-em-tempo-real). Bloco 1 em validação. As sugestões do Claude foram avaliadas à luz da D.4. A referência terrestre continua em 4 e 11 blocos/s, com Shift para correr. Preservar salto, câmera, água, equipamentos e pet.
 
 - Atacar com o botão esquerdo, combinar golpes por cliques sucessivos e usar o direito para ação secundária conforme a arma. O clique de recaptura do cursor não dispara ataque. Interfaces têm prioridade.
 - Mira livre pela câmera. Ensaiar assistência leve sem travar o alvo. Permitir deslocamento com redução ajustável durante o golpe. A 11 blocos/s, meio segundo sem redução desloca o jogador 5,5 blocos. Medir antes de fixar a velocidade.
 - Rolamento geral em Q. Comparar dash apenas no ensaio da 27c. Eventual habilidade de Ladino fica para decisão futura. Sem stamina na E. Duração, recarga, cancelamento, invulnerabilidade, pausa de impacto e antecipação de comandos exigem testes.
-- Manter 1–6 e R como hoje. Antes de usar 1–4 e R para habilidades futuras, realocar os atalhos conflitantes sem perder acesso à inspeção. X continua livre.
+- Manter 1–6 e R como hoje. Antes de usar 1–4 e R para habilidades futuras, realocar os atalhos conflitantes sem perder acesso à inspeção. X passou a alternar modelos na prévia da 1.1.
 - Ataques básicos pertencem às armas. Classe e aparência permanecem independentes. Renascimento inicial sem perda de itens. Sem PvP ou participação do pet no combate.
 - Definir a compatibilidade antes da primeira escrita de vida ou outros campos novos. Proteger partidas da D.4 desde a E.2.
+
+## E.1 · Treino
+
+T substitui o antigo seletor experimental na exploração normal. O treino empresta a espada visualmente se necessário, sem editar classe, inventário ou formato da partida. R retorna ao início com o equipamento da partida. A mira livre ou assistida em Y é local à sessão. Os tempos, a redução de velocidade e a tolerância geométrica são parâmetros de teste.
+
+## Bloco 1.1
+
+A e C são espadas de uma mão. B, E e F exigem duas. O sabre D foi descartado. O autor aprovou a modelagem e escolheu A como espada inicial.
+
+## Bloco 1.2
+
+A substitui a malha do item Espada sem alterar os identificadores salvos. O treino permite testar os cinco modelos sem modificar a bolsa ou a classe. O escudo fica oculto ao usar duas mãos e retorna com o equipamento original. Os ritmos e a redução de movimento estão em avaliação.
+
+| Espadas | Preparação | Janela ativa | Recuperação | Total | Velocidade terrestre solicitada durante o contato |
+|---|---:|---:|---:|---:|---:|
+| A e C | 190 ms | 170 ms | 290 ms | 650 ms | 42% |
+| B, E e F | 340 ms | 260 ms | 460 ms | 1060 ms | 18% |
+
+## Bloco 1.3
+
+Os golpes são selecionados individualmente. Z edita um ajuste comum e C troca o movimento. Attack Speed altera a preparação, a janela ativa e a recuperação da espada. A velocidade de reprodução do laboratório continua independente. Nenhuma mudança no arquivo de partida, na mira ou na renderização. A solicitação de esconder o ponto sem remover o recurso está registrada no [bloco 1.4](etapas/E.1.md#bloco-14).
+
+## Bloco 1.4
+
+Preservar o marcador branco/amarelo e o raio de interação. A opção de exibir o ponto começa desligada, assim como a assistência. Leve corrige metade do erro até 10° em cone de 26° para cada lado. Moderada corrige 90% até 30° em cone de 48° para cada lado. Limites comuns de 3,5 blocos de distância e 1 bloco de diferença vertical, com linha livre até o boneco. A assistência gira a direção inicial do golpe, sem travar a câmera, aumentar o alcance ou garantir acerto.
+
+A pedido do autor, o treino voltou ao enquadramento da 1.3, a um bloco do alvo. A câmera lateral e o atalho L foram retirados. Reavaliar a visibilidade apenas se atrapalhar a jogabilidade. O diagnóstico N também é temporário.

@@ -26,8 +26,11 @@ internal readonly record struct Equipamento(ItemInicial Direita,ItemInicial? Esq
         _=>Direita.ToString()
     };
 
-    internal void Vestir(Avatar avatar)
+    internal void Vestir(Avatar avatar,Espada? modelo=null)
     {
+        var espada=Direita==ItemInicial.Espada?modelo??Espada.Inicial:null;
+        avatar.EspadaAtiva=espada;
+        avatar.TempoCorte=-1;
         void Mao(Marker3D ponto,ItemInicial? item,bool esquerda)
         {
             avatar.Desarmar(esquerda);
@@ -35,11 +38,11 @@ internal readonly record struct Equipamento(ItemInicial Direita,ItemInicial? Esq
             if(item is not {} tipo) return;
             var suporte=new Node3D{Name="Item"};
             ponto.AddChild(suporte);
-            suporte.AddChild(Esculpir(tipo));
+            suporte.AddChild(tipo==ItemInicial.Espada?espada!.Criar():Esculpir(tipo));
             avatar.Equipar(esquerda,new Porte(tipo,ponto,suporte,esquerda));
         }
         Mao(avatar.EmpunhaduraD,Direita,false);
-        Mao(avatar.EmpunhaduraE,Esquerda,true);
+        Mao(avatar.EmpunhaduraE,espada?.Dupla==true?null:Esquerda,true);
     }
 
     // +Z aponta para a frente do avatar. O cabo segue +Y local do punho.
@@ -78,10 +81,9 @@ internal readonly record struct Equipamento(ItemInicial Direita,ItemInicial? Esq
         }
         switch(tipo)
         {
-            case ItemInicial.Espada:
             case ItemInicial.Adaga:
-                int largura=tipo==ItemInicial.Espada?5:4;
-                int altura=tipo==ItemInicial.Espada?15:8;
+                const int largura=4;
+                const int altura=8;
                 Bloco(-1,-1,-6,2,2,11,1);
                 Bloco(-2,-2,-7,4,4,2,3);
                 Bloco(-1,-2,-8,2,4,1,8);
