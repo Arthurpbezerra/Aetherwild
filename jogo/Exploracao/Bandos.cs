@@ -6,12 +6,16 @@ using Cubetuzas.Voxels;
 
 namespace Cubetuzas.Exploracao;
 
-internal readonly record struct EstadoBando(int Id,float Vida);
+internal readonly record struct EstadoBando(int Id,float Vida,double? Restante=null);
 
 internal static class Bandos
 {
     internal const int Lado=Escalas.Mapa*Escalas.BlocosPorCelula;
     internal const int Setores=Lado/Escalas.Secao;
+    internal static int Dificuldade(int superficie)=>superficie switch {
+        86 or 87 or 94 or 95=>3, 88 or 89 or 90 or 91 or 92 or 93=>2,
+        82 or 83 or 84 or 85=>1,_=>0};
+
     // Cada setor tem até três postos permanentes, independentes da ordem de carregamento.
     internal static IEnumerable<(int Id,Vector3 Ponto)> Planejar(int semente,int sx,int sy,
         IFonteColunas terreno,Secoes mundo,Vector2 inicio,Vector2 vila)
@@ -25,9 +29,7 @@ internal static class Bandos
             return (int)((estado>>8)%(uint)limite);
         }
         int x=sx*Escalas.Secao+9+Sortear(14),y=sy*Escalas.Secao+9+Sortear(14);
-        int qtd=terreno.Amostrar(x,y).Superficie switch {
-            86 or 87 or 94 or 95=>3, 88 or 89 or 90 or 91 or 92 or 93=>2,
-            82 or 83 or 84 or 85=>1,_=>0};
+        int qtd=Dificuldade(terreno.Amostrar(x,y).Superficie);
         if(qtd==0 || Sortear(100)>=75)yield break;
         var pontos=new List<Vector3>(3);
         for(int i=0;i<qtd;i++)

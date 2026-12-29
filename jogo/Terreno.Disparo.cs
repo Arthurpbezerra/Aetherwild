@@ -52,6 +52,7 @@ public partial class Terreno
         {
             float antes=hostil.Vida.Atual;
             hostil.Receber(dano);
+            if(!hostil.Vida.Vivo)RegistrarDerrota(hostil);
             Resposta(Som.Acerto,ponto,peso,RotuloInimigo(hostil),antes-hostil.Vida.Atual,soar:!projetil);
             if(hostil.Vida.Vivo)hostil.Recuar(Mundo,Jogador.Posicao,peso);
         }

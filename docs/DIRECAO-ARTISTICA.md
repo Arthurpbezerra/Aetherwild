@@ -296,3 +296,7 @@ Brumelo a 75% em todos os eixos. Cadeira e mesa a 75% da altura, cama e estante 
 ## Fase F · Interface planejada
 
 Manter Cedro Pixel, HUD transparente, vida vermelha e stamina verde. Integrar mana azul, nível e XP com hierarquia discreta. Usar ícones originais e indicar recarga e indisponibilidade também por forma ou texto. Conferir que efeitos de evolução e habilidades preservam a leitura dos ataques, do personagem compacto e dos nomes no mundo.
+
+## F.1 · Experiência
+
+Faixa âmbar abaixo da stamina com nível e progresso. No teto, preencher a barra e indicar XP máximo. Ganhos sobem e desaparecem. A evolução ganha destaque e um efeito sonoro curto. Exibir nível junto ao nome dos inimigos naturais, preservando a barra individual de vida.

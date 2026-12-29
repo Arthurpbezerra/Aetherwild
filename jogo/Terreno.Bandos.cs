@@ -10,6 +10,18 @@ public partial class Terreno
 {
     private readonly List<Cascardo> inimigos=new();
     private readonly Dictionary<int,float> feridos=new();
+    // Prazos em tempo simulado. Salvar apenas o saldo para não contar o jogo fechado.
+    private readonly Dictionary<int,double> retornos=new();
+    private double relogioBandos;
+    private void RegistrarDerrota(Cascardo h)
+    {
+        if(arena!=MundoAberto)return;
+        int premio=Progressao.PremioDerrota(h,retornos,relogioBandos);
+        if(premio==0)return;
+        Registrar(h);
+        Premiar(premio);
+    }
+
     private readonly HashSet<int> setoresAtivos=new();
     private readonly List<CascardoVisual> modelosBando=new();
     private float revisar, intervaloAtaque;
@@ -24,7 +36,8 @@ public partial class Terreno
     private EstadoBando[] EstadosGrupos()
     {
         foreach(var h in inimigos)Registrar(h);
-        return feridos.OrderBy(p=>p.Key).Select(p=>new EstadoBando(p.Key,p.Value)).ToArray();
+        return feridos.OrderBy(p=>p.Key).Select(p=>new EstadoBando(p.Key,p.Value,
+            p.Value>0?null:Math.Clamp(retornos[p.Key]-relogioBandos,0,Progressao.Intervalo))).ToArray();
     }
     private void SairArena()
     {
@@ -38,7 +51,9 @@ public partial class Terreno
 
     private void AtualizarBandos(float dt)
     {
-        if(vila==null || Continente==null || Automatico || (revisar-=dt)>0)return;
+        if(vila==null || Continente==null || Automatico)return;
+        relogioBandos+=dt;
+        if((revisar-=dt)>0)return;
         revisar=.35f;
         var p=Jogador.Posicao;
         if(arena!=MundoAberto)
@@ -56,7 +71,18 @@ public partial class Terreno
         for(int i=inimigos.Count-1;i>=0;i--)
         {
             var h=inimigos[i];
-            if(!Fora(h.Id/3))continue;
+            if(!Fora(h.Id/3))
+            {
+                if(!h.Vida.Vivo && retornos.TryGetValue(h.Id,out double prazo) &&
+                   Progressao.PodeVoltar(prazo-relogioBandos,h.Posto,p) && Brumelo.Livre(Mundo,h.Posto) &&
+                   !inimigos.Exists(outro=>outro.Vida.Vivo && V.DistanceSquared(outro.Posicao,h.Posto)<2))
+                {
+                    h.Repor(Cascardo.Maxima,p);
+                    retornos.Remove(h.Id);
+                    feridos.Remove(h.Id);
+                }
+                continue;
+            }
             Registrar(h);
             inimigos.RemoveAt(i);
         }
@@ -71,10 +97,11 @@ public partial class Terreno
                 new(Continente.Inicio.X,Continente.Inicio.Y),new(vilaXY.X,vilaXY.Y)))
             {
                 float vida=feridos.GetValueOrDefault(id,Cascardo.Maxima);
-                if(vida<=0)continue;
-                var h=new Cascardo(pos,id%2==0?V.UnitX:V.UnitY){Id=id,Vizinhos=inimigos};
+                int dificuldade=Bandos.Dificuldade(Continente.Amostrar((int)pos.X,(int)pos.Y).Superficie);
+                int nivel=Progressao.NivelRegional(setor,new(Continente.Inicio.X,Continente.Inicio.Y),dificuldade);
+                var h=new Cascardo(pos,id%2==0?V.UnitX:V.UnitY){Id=id,Vizinhos=inimigos,Nivel=nivel};
                 h.Repor(vida,p);
-                if(!Brumelo.Livre(Mundo,h.Posicao) || V.DistanceSquared(h.Posicao,p)<1)continue;
+                if(vida>0 && (!Brumelo.Livre(Mundo,h.Posicao) || V.DistanceSquared(h.Posicao,p)<1))continue;
                 inimigos.Add(h);
             }
         }

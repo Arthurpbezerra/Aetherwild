@@ -1,6 +1,6 @@
 # F.1 · Experiência e níveis
 
-**Bloco 1 · Planejamento aprovado, implementação pendente.** [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-f) · [Visão do jogo](../VISAO-DO-JOGO.md) · [Validação](../DESEMPENHO.md#fase-f)
+**Bloco 1 · Implementado em `fase-f.1`. Build limpo e [ensaio de regras e saves](../DESEMPENHO.md#fase-f) concluídos. [F5 aprovado pelo autor](../../jogo/PROJETO.md#f1--experiência-e-níveis).** [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-f) · [Visão do jogo](../VISAO-DO-JOGO.md) · [Validação](../DESEMPENHO.md#fase-f)
 
 Ganhar XP ao vencer um encontro ou concluir uma missão e perceber o avanço ao retornar à região.
 
