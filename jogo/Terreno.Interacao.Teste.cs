@@ -94,11 +94,11 @@ public partial class Terreno
                 AtualizarCamera();
                 duracao=0;
                 await Foto("mira-"+i);
-                Verificar(Selecionar()!=null && faixa.Visible && leitura.Text.Contains("Examinar"),"Seleção "+i);
+                Verificar(Selecionar()!=null && !faixa.Visible,"Terreno comum sem dica permanente "+i);
                 Teclar(Key.E,true);
                 Verificar(duracao==0,"Repetição de tecla");
                 Teclar(Key.E);
-                Verificar(duracao>0 && leitura.Text.Contains("Altitude"),"Resposta");
+                Verificar(duracao>0 && Selecionar() is {} visto && leitura.Text==NomeObjeto(visto.Material),"Resposta");
                 await Foto("resposta-"+i);
                 pitch=1.45f;
                 AtualizarCamera();

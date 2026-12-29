@@ -1219,4 +1219,10 @@ No F5, confira as duas barras no alto à esquerda e a missão à direita. Use F1
 2. Use U, receba dano e afaste-se para testar a cura. Compare os números da vida e o preenchimento vermelho.
 3. Alterne V, mapa M, inventário I e gráficos F3. Redimensione a janela. Confira acentos, legibilidade e se o HUD volta sem sobreposição.
 
-[Tipografia](../docs/arte/cedro-pixel.png) · [Código do HUD](Terreno.Hud.cs). Missão expansível, identificadores no mundo e revisão dos menus ficam para os próximos blocos.
+[Tipografia](../docs/arte/cedro-pixel.png) · [Código do HUD](Terreno.Hud.cs). A missão e os identificadores estão no bloco 9. Menus ficam para o bloco 10.
+
+## Bloco 9
+
+1. No F5, use **Tab** para expandir e recolher a missão no centro esquerdo. Confira a distância e a redução de opacidade em combate. F1 alterna a ajuda e oculta os rótulos de jogo.
+2. Com **U**, acerte o Cascardo. Confira o nome acima da barra verde e a redução proporcional a cada golpe. Com **F7**, avance até o grupo de três e confira se cada barra reflete apenas a vida do respectivo alvo. Teste paredes, distância e derrota.
+3. Aproxime-se de Nara e do Brumelo. Confira nomes, marcadores e dicas de **E** para conversar, **F** para colher e **G** para oferecer a fruta. Verifique a missão depois do vínculo. Abra e feche mapa e bolsa para conferir o retorno do HUD.

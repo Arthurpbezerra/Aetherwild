@@ -10,7 +10,7 @@ Aceitação pelo F5. Conferir leitura e acentos, barras durante corrida, esquiva
 
 ## Bloco 9 · Missões e identificação no mundo
 
-Planejado. Alternar resumo e detalhes da missão, com objetivo e distância. Verificar uma tecla livre, pois J já alterna estilo gráfico. Identificar espécie e vida sobre inimigos, nome sobre NPCs, indicador de missão e dicas contextuais. Respeitar distância, oclusão, coleta e conversa. Conferir grupos, sobreposição, pet e linha de visão. Nível depende da futura fase F.
+Aprovado pelo autor. [Guia F5](../../jogo/PROJETO.md#bloco-9). Tab alterna resumo e detalhes a 35% da altura à esquerda. O resumo perde opacidade em combate. Nomes vêm das entidades. A barra verde representa a fração individual de vida de combate. Identificar espécie e vida sobre inimigos, nome sobre NPCs, indicador de missão e dicas contextuais. Respeitar distância, oclusão, coleta e conversa. Conferir grupos, sobreposição, pet e linha de visão. Nível depende da futura fase F.
 
 ## Bloco 10 · Menus
 

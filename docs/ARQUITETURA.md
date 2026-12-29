@@ -386,3 +386,7 @@ Exploracao/Bandos calcula os postos sem cenas, usando a malha lógica residente 
 ## E.7 · HUD
 
 Terreno.Hud centraliza tipografia, layout e desenho dos dois indicadores na camada existente. O desenho é invalidado quando muda o inteiro exibido. A fonte [Cedro Pixel](../jogo/Assets/HUD/CedroPixel.ttf) é um recurso local. O [gerador](../ferramentas/fonte_cedro.py) usa Python e fontTools somente para editar a tipografia. O jogo carrega o TTF diretamente pelo Godot.
+
+## E.7 · Bloco 9
+
+Terreno.Rotulos projeta as posições pela câmera e desenha nomes individuais na camada do HUD. A barra lê Vida.Fracao, independente do arredondamento numérico. Os rótulos são filtrados por distância, visibilidade, setor e linha de visão. Há limite de deslocamento vertical para evitar associar um nome ao vizinho. Em aglomerações, rótulos sem espaço podem ficar ocultos. Terreno.Amizade controla o resumo e os detalhes. Terreno.Interacao dá prioridade às mensagens temporárias, depois conversa, oferta, coleta e exame.

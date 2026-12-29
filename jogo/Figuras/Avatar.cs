@@ -6,6 +6,7 @@ using V=System.Numerics.Vector3;
 
 internal sealed class Avatar
 {
+	internal string Nome {get;init;}=string.Empty;
 	public readonly Node3D Raiz=new() { Name="Personagem" };
 	private readonly Node3D[] nos=new Node3D[9];
 	private readonly Vector3[] repouso=new Vector3[9];

@@ -107,7 +107,6 @@ public partial class Terreno
             leitura.Text=$"+1 {fonte.Tipo}    ·    Total {Bolsa.Quantidade(fonte.Tipo)}    ·    I  Inventário";
         }
         else leitura.Text=Bolsa.Colhida(fonte)?"Planta já colhida":"Limite atingido    ·    I  Inventário";
-        materialExibido=0;
         duracao=2.5f;
         AtualizarInteracao(0);
     }

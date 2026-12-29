@@ -15,7 +15,7 @@ public partial class Terreno
     private float revisar, intervaloAtaque;
     private const int MundoAberto=-1, TreinoIndividual=-2;
     private int arena=MundoAberto;
-    private static string RotuloInimigo(Cascardo h)=>"Cascardo "+(h.Id<0?-h.Id:h.Id+1);
+    private static string RotuloInimigo(Cascardo h)=>h.Nome+" "+(h.Id<0?-h.Id:h.Id+1);
 
     private void Registrar(Cascardo h)
     {

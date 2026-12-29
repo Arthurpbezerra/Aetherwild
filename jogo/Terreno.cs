@@ -577,6 +577,13 @@ public partial class Terreno : Node3D
             GetViewport().SetInputAsHandled();
             return;
         }
+        if(key.Keycode==Key.Tab && PodeExaminar && animal!=null)
+        {
+            detalharMissao=!detalharMissao;
+            atalhos=false;
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if(key.Keycode==Key.I && PodeExaminar)
         {
             PararCorte();

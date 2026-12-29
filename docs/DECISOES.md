@@ -250,3 +250,7 @@ Formato 3 mantém o gerador 3, a vida do encontro individual e o progresso atual
 ## E.7 · Bloco 8
 
 A barra de vida lê a vida do jogador. A stamina de 0 a 100 serve para avaliar o HUD. Correr em solo consome 10/s e uma esquiva aceita consome 20. Após 0,6 s, recupera 20/s. Zerar não bloqueia ações. O valor reinicia no reposicionamento e não integra a partida v3. Parâmetros sujeitos à revisão na F. F1 mantém os atalhos de teste disponíveis sem ocupar a exploração.
+
+## E.7 · Bloco 9
+
+Tab abre e recolhe os detalhes da missão. J permanece no estilo gráfico. O título fica no centro esquerdo e o resumo diminui para 48% de opacidade em combate. O nome exibido é definido por criatura ou NPC. Cascardo é o nome padrão dessa espécie. Nara e Brumelo são protegidos e não têm atributo de vida de combate. Exibir neles nome e marcador quando aplicável. Sem alteração no salvamento.

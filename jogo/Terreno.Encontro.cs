@@ -140,11 +140,12 @@ public partial class Terreno
             _=>"Patrulha"
         };
         string info=perto?$"{RotuloInimigo(alvo!)} {alvo!.Vida.Exibida}/90  ·  {estado}":"U  Enfrentar Cascardo   ·   F7  Comparar";
+        bool alerta=inimigos.Exists(h=>h.Acao==AcaoInseto.Preparo);
         painelVida.Modulate=ferido?new Color("FF7062"):
-            perto && alvo?.Acao==AcaoInseto.Preparo?new Color("FFD05C"):Colors.White;
-        painelVida.Visible=atalhos || perto;
+            alerta?new Color("FFD05C"):Colors.White;
+        painelVida.Visible=atalhos || alerta;
         painelVida.Position=new(16,atalhos?300:105);
-        string texto=atalhos?$"{info}\n{EstadoDefesa()}   ·   L  Efeitos {efeitos}":info;
+        string texto=atalhos?$"{info}\n{EstadoDefesa()}   ·   L  Efeitos {efeitos}":"Investida! Afaste-se";
         if(painelVida.Text!=texto)painelVida.Text=texto;
     }
 }

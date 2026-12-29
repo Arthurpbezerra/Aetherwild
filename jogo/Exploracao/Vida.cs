@@ -7,6 +7,7 @@ internal sealed class Vida
     internal const float MaximaJogador=100f;
     private readonly float maxima;
     internal float Atual {get;private set;}
+    internal float Fracao=>Atual/maxima;
     internal bool Vivo=>Atual>0;
     internal int Exibida=>Vivo?Math.Max(1,(int)MathF.Round(Atual,MidpointRounding.AwayFromZero)):0;
 

@@ -11,8 +11,6 @@ public partial class Terreno
         VerticalAlignment=VerticalAlignment.Center};
     private readonly Panel faixa=new();
     private float duracao;
-    private byte materialExibido;
-    private Fonte? plantaExibida;
     private bool PodeExaminar=>!BolsaAberta && !Automatico && atlas==null && vista<0 &&
         Input.MouseMode==Input.MouseModeEnum.Captured;
 
@@ -83,7 +81,6 @@ public partial class Terreno
         var alvo=Selecionar();
         leitura.Text=alvo is {} a?NomeObjeto(a.Material)
             :"Aproxime-se e mire em um objeto visível";
-        materialExibido=0;
         duracao=2.5f;
         AtualizarInteracao(0);
     }
@@ -106,28 +103,25 @@ public partial class Terreno
         var alvo=Selecionar();
         mira.Modulate=!mirar && alvo.HasValue?new Color("FFCF75"):Colors.White;
         duracao=Mathf.Max(0,duracao-dt);
-        faixa.Visible=duracao>0 || alvo.HasValue;
-        if(!faixa.Visible && !PodeConversar()) return;
-        Fonte? planta=alvo is {} atual?Fonte.Localizar(Mundo,atual):null;
-        if(duracao==0 && !planta.HasValue && !PodeConversar() && !atalhos)
+        if(duracao<=0)
         {
-            faixa.Hide();
-            return;
+            string dica="";
+            if(PodeConversar())dica=$"E   Conversar com {nara!.Nome}";
+            else if(animal is {Amigo:false} && animal.Perto(Jogador.Posicao) && Bolsa.Quantidade(Recurso.Fruta)>0)
+                dica=$"G   Oferecer fruta a {animal.Nome}";
+            else if(alvo is {} a)
+            {
+                if(Fonte.Localizar(Mundo,a) is {} f)
+                    dica=Bolsa.Colhida(f)?"Planta já colhida":f.Tipo==Recurso.Fruta?"F   Coletar fruta":"F   Coletar erva";
+                else if(atalhos || a.Material>=96 || a.Material is 69 or 70)
+                    dica="E   Examinar  ·  "+NomeObjeto(a.Material);
+            }
+            faixa.Visible=dica.Length>0;
+            if(!faixa.Visible)return;
+            if(leitura.Text!=dica)leitura.Text=dica;
         }
-        if(duracao==0 && PodeConversar())
-        {
-            leitura.Text="E    Conversar com Nara";
-            faixa.Visible=true;
-            materialExibido=0;
-        }
-        else if(duracao==0 && alvo is {} a && (materialExibido!=a.Material || plantaExibida!=planta))
-        {
-            leitura.Text="E    Examinar    ·    "+NomeObjeto(a.Material);
-            plantaExibida=planta;
-            if(planta is {} f) leitura.Text+=Bolsa.Colhida(f)?"    ·    Já colhida":$"    ·    F  Coletar {f.Tipo.ToString().ToLowerInvariant()}";
-            materialExibido=a.Material;
-        }
-        faixa.Size=new(Mathf.Min(tamanho.X-24,duracao>0 || planta.HasValue?560:300),duracao>0?62:46);
+        else faixa.Show();
+        faixa.Size=new(Mathf.Min(tamanho.X-24,duracao>0?560:380),duracao>0?62:46);
         faixa.Position=new((tamanho.X-faixa.Size.X)/2,tamanho.Y-faixa.Size.Y-18);
     }
 }

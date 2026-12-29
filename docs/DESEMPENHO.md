@@ -989,3 +989,7 @@ Build .NET Debug sem restauração, zero avisos ou erros. Ensaios de lógica dir
 ## Bloco 8
 
 Compilação Debug sem restauração, zero erros e avisos. Verificação do TTF com fontTools e Pillow, 141 caracteres, algarismos com avanço igual e acentos portugueses presentes. A 24 px, 100/100 ocupa 84 px dos 89 reservados na barra. A amostra da fonte é independente do Godot. [Avaliação visual no F5](../jogo/PROJETO.md#bloco-8) com o autor.
+
+## Bloco 9
+
+Build .NET Debug sem restauração, zero erros e avisos. Ensaio na DLL verificou vida cheia, metade, 0,4 de 90 e zero sem afetar outro alvo de 120 PV. Avaliação visual de posicionamento, oclusão e grupos reservada ao autor.

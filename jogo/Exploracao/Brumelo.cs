@@ -8,6 +8,7 @@ internal enum Comportamento { Repouso, Passeio, Alerta, Fuga }
 
 internal sealed class Brumelo
 {
+    internal string Nome {get;init;}="Brumelo";
     private readonly Secoes mundo;
     private readonly Vector3 inicio,fim;
     private Vector3 destino;

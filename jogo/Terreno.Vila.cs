@@ -18,7 +18,7 @@ public partial class Terreno
         var visual=new Aparencia(Especie.Vareli,CorpoVisual.Regular,Corte.Coque,BarbaVisual.Nenhuma,
             2,4,1,RoupaVisual.Faixa).Montar();
         visual.Mochila=false;
-        nara=new Avatar(visual:visual,iluminado:luzVibrante);
+        nara=new Avatar(visual:visual,iluminado:luzVibrante){Nome="Nara"};
         nara.Raiz.Position=MalhaGodot.World(Casa);
         nara.Reiniciar(Mathf.Atan2(-vila.Dx,vila.Dy));
         IluminarFigura(nara.Raiz);
@@ -48,7 +48,6 @@ public partial class Terreno
             : Bolsa.Quantidade(Recurso.Fruta)>0?"Nara  ·  Ofereça a fruta com G perto do Brumelo."
             :"Nara  ·  Colha uma fruta com F para o Brumelo da clareira.";
         duracao=5;
-        materialExibido=0;
         AtualizarInteracao(0);
         return true;
     }

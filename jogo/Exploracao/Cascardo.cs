@@ -8,6 +8,7 @@ internal enum AcaoInseto { Patrulha, Perseguicao, Preparo, Golpe, Recuperacao, R
 
 internal sealed class Cascardo
 {
+    internal string Nome {get;init;}="Cascardo";
     internal int Id {get;init;}=-1;
     internal System.Collections.Generic.List<Cascardo>? Vizinhos {get;init;}
     internal const float Maxima=90f;

@@ -134,7 +134,6 @@ public partial class Terreno
     {
         if(BolsaAberta) { avisoBolsa.Text=texto; return; }
         leitura.Text=texto;
-        materialExibido=0;
         duracao=4;
         AtualizarInteracao(0);
     }

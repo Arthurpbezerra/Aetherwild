@@ -18,9 +18,11 @@ public partial class Terreno
     private void PrepararHud()
     {
         cedro=GD.Load<FontFile>("res://Assets/HUD/CedroPixel.ttf") ?? ThemeDB.FallbackFont;
+        camada.AddChild(rotulos);
+        rotulos.Draw+=DesenharRotulos;
         camada.AddChild(barras);
         barras.Draw+=DesenharBarras;
-        foreach(var label in new[]{tituloMissao,objetivo,leitura})
+        foreach(var label in new[]{tituloMissao,objetivo,comandoMissao,leitura})
         {
             label.AddThemeFontOverride("font",cedro);
             label.AddThemeFontSizeOverride("font_size",label==tituloMissao?24:20);
@@ -56,6 +58,9 @@ public partial class Terreno
         bool jogo=PodeExaminar && !EditandoGolpe && !ArsenalAberto && menuGrafico is not {Visible:true};
         var tela=GetViewport().GetVisibleRect().Size;
         barras.Visible=jogo;
+        rotulos.Size=tela;
+        rotulos.Visible=jogo && !atalhos;
+        if(rotulos.Visible)rotulos.QueueRedraw();
         ajuda.Visible=!Automatico && !BolsaAberta && atlas==null && !ArsenalAberto && !EditandoGolpe &&
             menuGrafico is not {Visible:true} && (vista>=0 || !jogo || atalhos);
         ajuda.Position=new(16,jogo?105:14);
@@ -72,18 +77,15 @@ public partial class Terreno
             staminaHud=vigor;
             barras.QueueRedraw();
         }
-        bool estreita=tela.X<690;
-        float largura=Math.Clamp(tela.X-(estreita?32:370),240,414);
+        float largura=Math.Clamp(tela.X*.38f,240,detalharMissao?404:310);
         if(objetivo.CustomMinimumSize.X!=largura-24)
         {
             objetivo.CustomMinimumSize=new(largura-24,0);
             missao.ResetSize();
         }
-        missao.Position=new(Math.Max(8,tela.X-largura-16),estreita?104:16);
+        float limite=tela.Y-missao.Size.Y-90;
+        missao.Position=new(6,Mathf.Round(Mathf.Clamp(tela.Y*.35f-12,138,Math.Max(138,limite))));
         if(atalhos)missao.Hide();
-        if(painelVida!=null && !atalhos && estreita)
-            painelVida.Position=new(16,missao.Visible?missao.Position.Y+missao.Size.Y+8:105);
-
     }
 
     private void DesenharBarras()
