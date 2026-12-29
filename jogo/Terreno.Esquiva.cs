@@ -21,6 +21,8 @@ public partial class Terreno
         var d=DirecaoTeclas();
         if(d==D.Zero)d=new(-MathF.Sin(yaw),MathF.Cos(yaw));
         if(!esquiva.Iniciar(d,testarDash,testarProtecao,corte))return;
+        stamina=Math.Max(0,stamina-20);
+        descanso=.6f;
         PararCorte();
         salto=false;
         resumoCorte="";

@@ -253,7 +253,7 @@ public partial class Terreno
         if(boneco==null || painelTreino==null)return;
         if(!PodeExaminar || EditandoGolpe || menuGrafico is {Visible:true})PararCorte();
         boneco.Visible=vista<0 && Mundo.Residente((int)alvoTreino.X,(int)alvoTreino.Y);
-        painelTreino.Visible=PodeExaminar && menuGrafico is not {Visible:true} && !Jogador.Nadando;
+        painelTreino.Visible=atalhos && PodeExaminar && menuGrafico is not {Visible:true} && !Jogador.Nadando;
         if(impacto>0)
         {
             impacto=Math.Max(0,impacto-dt);

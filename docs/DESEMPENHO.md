@@ -985,3 +985,7 @@ Build .NET Debug sem restauração, zero avisos ou erros. Ensaios de lógica dir
 - Migração isolada do pet da 24v (formato 1 usado na D.4), de cópia da partida local v2 e de dados de teste v2/v3. Releitura preservou os campos anteriores, inclusive vida fracionária e derrotas. Backup verificado na cópia real. ID repetido bloqueou a regravação sem alterar o arquivo inválido. A partida original não foi editada.
 - **30d pendente com o autor.** F7 registra intervalos reais entre quadros, mediana, p99, máximo, fila no pico, RSS inicial/final e custo médio de IA com tiros, poses com HUD e efeitos. As parcelas de CPU são parciais. Não representam o custo da GPU nem o tempo total de renderização.
 - **24v em separado.** O [registro de 24rs](../jogo/testes/etapa-24rs/triagem.log) mostra 198,737 ms no tick 1938 e o [de 24v](../jogo/testes/etapa-24v/perfis.log) mostra 208,692 ms no mesmo trecho de volta, ambos com duas tarefas e sem pausa de GC. Envios locais de 1,759 e 0,258 ms. O pico não reapareceu no Baixo isolado (16,950 ms). Os dados não isolam a causa. F7 não reproduz a travessia acelerada de setores.
+
+## Bloco 8
+
+Compilação Debug sem restauração, zero erros e avisos. Verificação do TTF com fontTools e Pillow, 141 caracteres, algarismos com avanço igual e acentos portugueses presentes. A 24 px, 100/100 ocupa 84 px dos 89 reservados na barra. A amostra da fonte é independente do Godot. [Avaliação visual no F5](../jogo/PROJETO.md#bloco-8) com o autor.

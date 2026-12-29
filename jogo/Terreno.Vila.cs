@@ -59,7 +59,7 @@ public partial class Terreno
         var delta=Casa-Jogador.Posicao;
         nara.Raiz.Visible=Mundo.Residente((int)Casa.X,(int)Casa.Y);
         if(nara.Raiz.Visible && PodeExaminar) nara.Avancar(V.Zero,true,dt);
-        guia.Visible=PodeExaminar;
+        guia.Visible=atalhos && PodeExaminar;
         if(!guia.Visible) return;
         float angulo=Mathf.Wrap(Mathf.Atan2(-delta.X,delta.Y)-yaw,-Mathf.Pi,Mathf.Pi);
         string seta=Mathf.Abs(angulo)<.13f?"↑":angulo>0?"←":"→";

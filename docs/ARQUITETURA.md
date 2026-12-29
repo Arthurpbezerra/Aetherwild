@@ -382,3 +382,7 @@ CorteEspada registra o contato aprovado. Terreno.Disparo apura a perda de vida d
 ## E.6 · Encontros
 
 Exploracao/Bandos calcula os postos sem cenas, usando a malha lógica residente e a superfície da coluna. O ID é o índice linear do setor vezes três mais a vaga. Terreno.Bandos revisa a vizinhança de 3 × 3 setores a cada 0,35 s, registra vida ao descarregar e reutiliza os modelos de Cascardo. Corpo, mira, ataques e projéteis consultam a mesma lista. CorteEspada limpa os IDs atingidos a cada novo golpe. A simulação não depende do efeito visual. O arquivo recebe uma cópia ordenada dos estados antes da gravação assíncrona.
+
+## E.7 · HUD
+
+Terreno.Hud centraliza tipografia, layout e desenho dos dois indicadores na camada existente. O desenho é invalidado quando muda o inteiro exibido. A fonte [Cedro Pixel](../jogo/Assets/HUD/CedroPixel.ttf) é um recurso local. O [gerador](../ferramentas/fonte_cedro.py) usa Python e fontTools somente para editar a tipografia. O jogo carrega o TTF diretamente pelo Godot.

@@ -276,3 +276,7 @@ Na [D.4](etapas/D.4.md), comparar contato e passagem de perfil e por trás. Conf
 ## 24p e 24q · Referência visual
 
 A [vista lateral](../jogo/testes/etapa-24pq/lado.png) mostra as fachadas com vigas e vãos livres. Conferir a [costa antes](../jogo/testes/etapa-24pq/agua2-a.png) e [depois](../jogo/testes/etapa-24pq/agua2-b.png) da troca de seção. Os reflexos variam com o ângulo de observação e a transparência diminui gradualmente.
+
+## E.7 · HUD
+
+[Espécime tipográfico](arte/cedro-pixel.png). Cedro Pixel usa uma grade de sete linhas nas maiúsculas, acentos em português e algarismos tabulares. O manifesto pt-BR do Veloren associa Alkhemikal e HaxrCorp a papéis tipográficos, com escala por idioma. O código de barras e rótulos sobre personagens usa a segunda fonte. Aetherwild utiliza desenho próprio, sem importar esses arquivos. HUD transparente aprovado com contorno escuro nos textos e ícones. Coração vermelho e raio amarelo diferenciam os indicadores sem depender da cor do preenchimento.

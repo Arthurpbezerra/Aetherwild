@@ -81,7 +81,7 @@ public partial class Terreno
         if(!PodeExaminar) return;
         // Revalidar no evento de tecla, inclusive depois de girar a câmera.
         var alvo=Selecionar();
-        leitura.Text=alvo is {} a?$"{NomeObjeto(a.Material)}    ·    X {a.X}    Y {a.Y}    Altitude {a.Z}"
+        leitura.Text=alvo is {} a?NomeObjeto(a.Material)
             :"Aproxime-se e mire em um objeto visível";
         materialExibido=0;
         duracao=2.5f;
@@ -109,6 +109,11 @@ public partial class Terreno
         faixa.Visible=duracao>0 || alvo.HasValue;
         if(!faixa.Visible && !PodeConversar()) return;
         Fonte? planta=alvo is {} atual?Fonte.Localizar(Mundo,atual):null;
+        if(duracao==0 && !planta.HasValue && !PodeConversar() && !atalhos)
+        {
+            faixa.Hide();
+            return;
+        }
         if(duracao==0 && PodeConversar())
         {
             leitura.Text="E    Conversar com Nara";
@@ -122,7 +127,7 @@ public partial class Terreno
             if(planta is {} f) leitura.Text+=Bolsa.Colhida(f)?"    ·    Já colhida":$"    ·    F  Coletar {f.Tipo.ToString().ToLowerInvariant()}";
             materialExibido=a.Material;
         }
-        faixa.Size=new(duracao>0 || planta.HasValue?460:320,42);
-        faixa.Position=new((tamanho.X-faixa.Size.X)/2,tamanho.Y-76);
+        faixa.Size=new(Mathf.Min(tamanho.X-24,duracao>0 || planta.HasValue?560:300),duracao>0?62:46);
+        faixa.Position=new((tamanho.X-faixa.Size.X)/2,tamanho.Y-faixa.Size.Y-18);
     }
 }

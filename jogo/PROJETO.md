@@ -1210,3 +1210,13 @@ A pausa proposta vai de 25 a 60 ms conforme o peso em contatos a menos de quatro
 4. No mundo aberto, procure Cascardos fora da zona segura. Fira um, afaste-se e volte. Confira mapa M, água, inventário I e pet. Salve com **P**, espere a confirmação e reabra com F5. Confira posição, progresso e vida. Só os encontros naturais persistem por grupo. O primeiro salvamento de uma partida antiga cria backup e converte para v3.
 
 **Ajustes** · [Distribuição](Exploracao/Bandos.cs), [intervalo e encontro](Terreno.Encontro.cs), [dano e ritmo](Exploracao/BalanceamentoCombate.cs), [perseguição e investida](Exploracao/Cascardo.cs). Balanceamento final pendente.
+
+## Bloco 8
+
+No F5, confira as duas barras no alto à esquerda e a missão à direita. Use F1 para mostrar e ocultar controles, guia da vila e treino. Mire no chão e use E para conferir somente o nome do material.
+
+1. Corra com Shift + W e use Q. Observe o gasto e a recuperação da barra verde. É uma prévia visual, sem restrição de movimento.
+2. Use U, receba dano e afaste-se para testar a cura. Compare os números da vida e o preenchimento vermelho.
+3. Alterne V, mapa M, inventário I e gráficos F3. Redimensione a janela. Confira acentos, legibilidade e se o HUD volta sem sobreposição.
+
+[Tipografia](../docs/arte/cedro-pixel.png) · [Código do HUD](Terreno.Hud.cs). Missão expansível, identificadores no mundo e revisão dos menus ficam para os próximos blocos.

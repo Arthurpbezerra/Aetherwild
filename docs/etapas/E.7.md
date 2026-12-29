@@ -1,0 +1,19 @@
+# E.7 · Interface e HUD
+
+Design aprovado. [Amostra da fonte Cedro Pixel](../arte/cedro-pixel.png). [Guia de teste](../../jogo/PROJETO.md#bloco-8).
+
+## Bloco 8 · Identidade visual e indicadores
+
+Implementado em fase-e.7. Aprovado pelo autor com o HUD transparente. Vida real em vermelho e stamina experimental em verde, números inteiros, ícones pixelados e texto com contorno escuro diretamente sobre o cenário. Missão existente à direita. F1 alterna a ajuda, o guia da vila e o painel de treino. E exibe o nome sem coordenadas. Preservar avisos de perigo, mira e números de dano.
+
+Aceitação pelo F5. Conferir leitura e acentos, barras durante corrida, esquiva, ferimento e cura, ausência de sobreposição com menus e retorno após mudanças de câmera e resolução. Não limitar a movimentação por stamina nesta entrega.
+
+## Bloco 9 · Missões e identificação no mundo
+
+Planejado. Alternar resumo e detalhes da missão, com objetivo e distância. Verificar uma tecla livre, pois J já alterna estilo gráfico. Identificar espécie e vida sobre inimigos, nome sobre NPCs, indicador de missão e dicas contextuais. Respeitar distância, oclusão, coleta e conversa. Conferir grupos, sobreposição, pet e linha de visão. Nível depende da futura fase F.
+
+## Bloco 10 · Menus
+
+Planejado. Aplicar a identidade visual ao inventário, arsenal e menus. Preservar interação, foco, navegação, preferências e salvamentos. Validar nas resoluções suportadas, com textos longos e ao retornar ao jogo. Aguardar aprovação antes da F.
+
+XP, mana, barra de habilidades e custos definitivos de recursos permanecem para revisão na F.

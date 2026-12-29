@@ -246,3 +246,7 @@ L alterna os modos por sessão. A pausa curta consome apenas tempo da simulaçã
 Valores experimentais. Por setor de 32 × 32 há 75% de chance de tentar um encontro em solo elegível. Floresta e selva admitem até três, pradaria, savana e taiga até dois, areia e neve até um. Sem postos a menos de 26 blocos do início ou 38 da praça. U ativa o adversário individual existente. F7 usa inimigos temporários e não grava a vida deles. O jogador continua sujeito a dano e derrota.
 
 Formato 3 mantém o gerador 3, a vida do encontro individual e o progresso atual. Registra a vida dos inimigos naturais feridos ou derrotados por ID. Ao retornar, sobreviventes retomam a patrulha no posto, sem persistir pose ou perseguição. Não há reaparecimento automático de derrotados. Rejeitar ID duplicado ou fora do mapa e vida inválida. Mudanças futuras na identificação dos postos exigem revisão de compatibilidade. Preferências gráficas continuam separadas.
+
+## E.7 · Bloco 8
+
+A barra de vida lê a vida do jogador. A stamina de 0 a 100 serve para avaliar o HUD. Correr em solo consome 10/s e uma esquiva aceita consome 20. Após 0,6 s, recupera 20/s. Zerar não bloqueia ações. O valor reinicia no reposicionamento e não integra a partida v3. Parâmetros sujeitos à revisão na F. F1 mantém os atalhos de teste disponíveis sem ocupar a exploração.

@@ -1,5 +1,7 @@
 # Estado atual
 
+**E.7 · Bloco 8 implementado em fase-e.7**, criada da main em `49417d4`. [Cedro Pixel](arte/cedro-pixel.png), vida, stamina visual e F1. Aprovada a variante transparente, sem painéis azuis e bordas douradas. Build limpo. [Bloco 8 e ajustes](../jogo/PROJETO.md#bloco-8) aprovados. [Blocos 9 e 10](etapas/E.7.md) planejados. Pendências da E.6 preservadas.
+
 **E.6 · Bloco 7 (30a–30f) em fase-e.6.** Commit da E.5 `9446fd8` e merge `0abe9c9` publicados. Encontros por setor, combate em grupo, save v3 e comparação por F7 implementados. [Ensaios técnicos](DESEMPENHO.md#bloco-7) concluídos. Bloco 7 aprovado pelo autor. Permanecem abertos o registro das métricas [F7](../jogo/PROJETO.md#bloco-7), a investigação do pico da 24v e o balanceamento final de dificuldade. A política de reaparecimento dos inimigos naturais será revista com a progressão. Parada antes da F.
 
 **E.5 · Bloco 6 (29a–29f) implementado na fase-e.5.** E.4 publicada em `73765e5` e integrada à main em `a707e97`. O cajado conclui o ciclo automático em andamento ao soltar o botão. Áudio revisado com preparo silencioso, vento só ao errar e som único no lançamento dos projéteis. Compilação e ensaio isolado de recuo concluídos. [Aprovação visual e sonora pelo autor](../jogo/PROJETO.md#bloco-6) concluída. Parada antes do bloco 7.

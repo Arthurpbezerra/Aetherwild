@@ -65,6 +65,7 @@ public partial class Terreno : Node3D
         PrepararInteracao();
         PrepararBolsa();
         PrepararMissao();
+        PrepararHud();
         PrepararVila();
         camada.AddChild(ajuda);
         ajuda.Position = new Vector2(16,14);
@@ -263,6 +264,7 @@ public partial class Terreno : Node3D
         AtualizarContato();
         AtualizarMissao((float)delta);
         AtualizarInteracao((float)delta);
+        AtualizarHud();
     }
 
     internal void Mostrar(int index)
@@ -315,6 +317,8 @@ public partial class Terreno : Node3D
         if(vila!=null) z=vila.Amostrar(x,y).Topo;
         else while (z>0 && !Liquido.Solido(Mundo.Ler(x,y,z))) z--;
         rampa=0;
+        stamina=100;
+        descanso=0;
         esquiva.Reiniciar();
         PararCorte();
         leituraMira="";
@@ -410,6 +414,8 @@ public partial class Terreno : Node3D
             bool saltoLivre=pular && !esquiva.Ativa;
             Jogador.Avancar(direcao,saltoLivre,dt-trecho,Historico ? 6 : ritmo,subir || saltoLivre,mergulhar);
         }
+        AtualizarStamina(dt,correr && direcao!=D.Zero && Jogador.NoChao && !Jogador.Nadando &&
+            !esquiva.Ativa && V.DistanceSquared(anterior,Jogador.Posicao)>.00001f);
         if(ativoAntes!=Jogador.Nadando && !Automatico && atlas==null && vista<0 && Input.MouseMode==Input.MouseModeEnum.Captured)
             AtualizarAjuda();
         Fluxo.Planejar(Jogador.Posicao,Remover);
@@ -493,6 +499,7 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.U && !compararPassadas) IrAoEncontro();
             if (k.Keycode==Key.T && !compararPassadas) IrAoTreino();
             if (k.Keycode==Key.L && !k.Echo)AlternarEfeitos();
+            if (k.Keycode==Key.F1)atalhos=!atalhos;
             if (k.Keycode==Key.Y) AlternarAssistencia();
             if (k.Keycode==Key.N) AlternarDiagnostico();
             if (k.Keycode==Key.C && !corte.EmCurso)painelGolpes?.Proximo();

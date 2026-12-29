@@ -33,6 +33,8 @@ public partial class Terreno
 
         painelVida=new Label{Position=new(16,290),MouseFilter=Control.MouseFilterEnum.Ignore};
         painelVida.AddThemeConstantOverride("outline_size",5);
+        painelVida.AddThemeFontOverride("font",cedro);
+        painelVida.AddThemeFontSizeOverride("font_size",20);
         camada.AddChild(painelVida);
         ExibirEncontro();
     }
@@ -140,7 +142,9 @@ public partial class Terreno
         string info=perto?$"{RotuloInimigo(alvo!)} {alvo!.Vida.Exibida}/90  ·  {estado}":"U  Enfrentar Cascardo   ·   F7  Comparar";
         painelVida.Modulate=ferido?new Color("FF7062"):
             perto && alvo?.Acao==AcaoInseto.Preparo?new Color("FFD05C"):Colors.White;
-        string texto=$"Vida {vidaJogador.Exibida}/{Vida.MaximaJogador}  ·  {info}\n{EstadoDefesa()}   ·   L  Efeitos {efeitos}";
+        painelVida.Visible=atalhos || perto;
+        painelVida.Position=new(16,atalhos?300:105);
+        string texto=atalhos?$"{info}\n{EstadoDefesa()}   ·   L  Efeitos {efeitos}":info;
         if(painelVida.Text!=texto)painelVida.Text=texto;
     }
 }
