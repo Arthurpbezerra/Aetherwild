@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using Godot;
 using Cubetuzas.Figuras;
+using Cubetuzas.Exploracao;
 
 public partial class Laboratorio : Node3D
 {
@@ -45,14 +46,18 @@ public partial class Laboratorio : Node3D
 		for(int i=0;i<=quadro;i++)
 		{
 			bool nadando=modo==4 && i>=36 && i<180;
-			bool salto=modo==3 && i>=65 && i<110;
-			bool andando=modo==3 && i>=30 && i<180;
-			pose.Avancar(andando?4*dt:0,!salto,dt,salto?(87-i)*.005f:0);
+			bool salto=modo==3 && i>=65 && i<119;
+			bool queda=modo==9 && i>=45 && i<165;
+			float vertical=salto?10-22*(i-65)*dt:queda?-Math.Min(32,22*(i-44)*dt):0;
+			bool andando=modo==3 && i>=30 && i<180 || modo==9 && i<45;
+			pose.Avancar(andando?Corpo.Caminhada*dt:0,!salto && !queda,dt,vertical*dt);
 			agua.Avancar(nadando,nadando?3:0,i>=105 && i<135?-2:0,dt);
 		}
 		a.ExibirPassada(pose,agua);
 	}
-	private float Frequencia=>Golpes?1/CicloGolpe:modo.Selected==5?1f/3:Transicao?.25f:(Corrida?atual.Movimento.VelocidadeCorrida:4f)/(U*atual.Movimento.Comprimento);
+	private bool Defesas=>modo.Selected==8;
+	private const float CicloDefesa=2;
+	private float Frequencia=>Defesas?1/CicloDefesa:Golpes?1/CicloGolpe:modo.Selected==5?1f/3:Transicao?.25f:(Corrida?atual.Movimento.VelocidadeCorrida:Corpo.Caminhada)/(U*atual.Movimento.Comprimento);
 
 	// Reproduzir os mesmos comandos a 60 Hz, inclusive ao arrastar a barra para trás.
 	private static Passada Sequencia(Avatar a,int quadro)
@@ -66,13 +71,14 @@ public partial class Laboratorio : Node3D
 			bool shift=i>=75 && i<150;
 			rampa=a.CaminhadaAnterior?Mathf.MoveToward(rampa,shift?1:0,6*dt):Passada.Rampa(rampa,shift,dt);
 			float fator=a.CaminhadaAnterior?rampa:Passada.Suave(rampa);
-			pose.Avancar(andando?(4+((a.CaminhadaAnterior?8:pose.VelocidadeCorrida)-4)*fator)*dt:0,true,dt,0,fator);
+			pose.Avancar(andando?Mathf.Lerp(Corpo.Caminhada,a.CaminhadaAnterior?8:pose.VelocidadeCorrida,fator)*dt:0,true,dt,0,fator);
 		}
 		return pose;
 	}
 
 	private void Montar()
 	{
+		if(Defesas){fase=0;vista.Select(1);}
 		if(modo.Selected==6 || Vitrine)
 		{
 			classe.Selected=(int)Classe.Aventureiro+1;
@@ -84,7 +90,7 @@ public partial class Laboratorio : Node3D
 		if(!Golpes)painelGolpes.Painel.Hide();
 		espadaEsquerda.Visible=espadaDireita.Visible=Vitrine || Golpes;
 		foreach(var b in botoesTempo)b.Visible=!Vitrine && !Golpes;
-		dica.Text=Vitrine?"Escolha as duas espadas   ·   Arraste a barra para girar   ·   Setas para ajuste fino":
+		dica.Text=Defesas?"Resposta aos 0,62 s   ·   Espaço  Pausa   ·   Setas  Quadro   ·   Arraste para comparar as duas saídas":Vitrine?"Escolha as duas espadas   ·   Arraste a barra para girar   ·   Setas para ajuste fino":
 			Golpes?"Z  Ajustes   ·   C  Próximo golpe   ·   Espaço  Pausa   ·   Setas  Quadro   ·   Arraste para rever":
 			"Espaço para pausar   ·   Setas para avançar ou voltar um quadro   ·   Arraste a barra para examinar a passada";
 		Ajustar();
@@ -110,7 +116,7 @@ public partial class Laboratorio : Node3D
 		{
 			var kit=Equipamento.Inicial((Classe)(classe.Selected-1));
 			kit.Vestir(atual);
-			if(Comparando)kit.Vestir(anterior);
+			if(Comparando || Defesas)kit.Vestir(anterior);
 		}
 		trocar.Visible=ensaioAnterior && !Transicao;
 		trocar.Text="T   ·   Alternar passada";
@@ -125,7 +131,7 @@ public partial class Laboratorio : Node3D
 	private void AvancarTempo(float segundos)
 	{
 		if(Comparando)
-			faseReferencia=Mathf.PosMod(faseReferencia+segundos*(Corrida?8:4)/(U*anterior.Movimento.Comprimento),1);
+			faseReferencia=Mathf.PosMod(faseReferencia+segundos*(Corrida?8:Corpo.Caminhada)/(U*anterior.Movimento.Comprimento),1);
 		Mostrar(fase+segundos*Frequencia,true);
 	}
 
@@ -150,6 +156,7 @@ public partial class Laboratorio : Node3D
 		}
 		fase=Mathf.PosMod(ponto,1);
 		if(!continuo)faseReferencia=fase;
+		if(Defesas){MostrarDefesas();return;}
 		foreach(var a in new[]{anterior,atual})
 		{
 			if(modo.Selected==6)
@@ -161,9 +168,10 @@ public partial class Laboratorio : Node3D
 			else if(modo.Selected>=3) Especial(a,modo.Selected,(int)(fase*(modo.Selected==5?180:240)+.0001f));
 			else if(Transicao) a.ExibirPassada(Sequencia(a,(int)(fase*240+.0001f)));
 			else a.Amostrar(Comparando && a==anterior?faseReferencia:fase,Corrida);
-			float salto=modo.Selected==3?Math.Clamp((fase*240-65)/45,0,1):0;
+			float salto=modo.Selected==3?Math.Clamp((fase*240-65)/54,0,1):0;
 			var pos=(a==atual?Vector3.Right:Vector3.Left)*(Golpes?34:19)*U;
 			pos.Y=4*U*Mathf.Sin(Mathf.Pi*salto);
+			if(modo.Selected==9)pos.Y=4*U*(1-Mathf.Pow(Mathf.Clamp((fase*240-45)/120,0,1),2));
 			if(vista.Selected==3)
 			{
 				// Manter a câmera voltada para a mochila mesmo no mergulho.
@@ -183,7 +191,8 @@ public partial class Laboratorio : Node3D
 		}):Corrida?(fase%.5f>=atual.Movimento.Apoio?"Suspensão":"Apoio"):((int)(fase*4)) switch {
 			0=>"Apoio direito",1=>"Passagem esquerda",2=>"Apoio esquerdo",_=>"Passagem direita"};
 		int quadro=(int)(fase*240+.0001f);
-		if(modo.Selected==3) pose=quadro switch {<30=>"Repouso",<65=>"Impulso",<88=>"Subida",<110=>"Queda",<180=>"Pouso e caminhada",_=>"Repouso"};
+		if(modo.Selected==3) pose=quadro switch {<30=>"Repouso",<65=>"Caminhada",<72=>"Impulso",<89=>"Subida",<96=>"Ápice",<119=>"Queda",<133=>"Pouso",<180=>"Caminhada",_=>"Repouso"};
+		if(modo.Selected==9) pose=quadro switch {<45=>"Saída da borda",<165=>"Queda livre",<179=>"Pouso",_=>"Repouso"};
 		if(modo.Selected==4) pose=quadro switch {<36=>"Margem",<51=>"Recolhendo",<105=>"Natação",<135=>"Mergulho",<180=>"Natação",<195=>"Retomando",_=>"Margem"};
 		if(modo.Selected==5) pose="Respiração";
 		if(Golpes)
@@ -199,16 +208,40 @@ public partial class Laboratorio : Node3D
 			string Medida(Avatar a)
 			{
 				float ciclo=U*a.Movimento.Comprimento;
-				float v=Corrida?a.Movimento.VelocidadeCorrida:4;
+				float v=Corrida?a.Movimento.VelocidadeCorrida:Corpo.Caminhada;
 				return $"{a.Movimento.Nome}   ·   {v} bl/s   ·   {2*v/ciclo:F2} passos/s";
 			}
 			referencia.Text=Medida(anterior);
 			estado.Text=Medida(atual);
-			etapa.Text=$"A   {faseReferencia:P0}      /      {atual.Movimento.Nome}   {fase:P0}    ·    {pose}    ·    {(Corrida && atual.Movimento.Agil?"8 vs 11 blocos/s":Corrida?"8 blocos/s":"4 blocos/s")}";
+			etapa.Text=$"A   {faseReferencia:P0}      /      {atual.Movimento.Nome}   {fase:P0}    ·    {pose}    ·    {(Corrida && atual.Movimento.Agil?$"8 vs {Corpo.Corrida} blocos/s":Corrida?"8 blocos/s":$"{Corpo.Caminhada} blocos/s")}";
 			return;
 		}
 		etapa.Text=$"{pose}    ·    {fase*100:0.0}%";
-		estado.Text=modo.Text.ToUpperInvariant()+"   /   "+(classe.Selected>0?classe.Text:"ATUAL")+(!Transicao?(Corrida?$"   ·   {atual.Movimento.VelocidadeCorrida} bl/s":"   ·   4 bl/s"):"");
+		estado.Text=modo.Text.ToUpperInvariant()+"   /   "+(classe.Selected>0?classe.Text:"ATUAL")+(!Transicao?(Corrida?$"   ·   {atual.Movimento.VelocidadeCorrida} bl/s":$"   ·   {Corpo.Caminhada} bl/s"):"");
+	}
+
+	private void MostrarDefesas()
+	{
+		float t=fase*CicloDefesa;
+		float tempoAcao=t-.62f;
+		string Exibir(Avatar a,bool dash)
+		{
+			var passo=new PassoDefensivo(dash);
+			a.ExibirPassada(new Passada{Proporcao=a.Movimento.Proporcao});
+			a.PosarEsquiva(passo,tempoAcao);
+			float angulo=vista.Selected switch {0=>0,1=>Mathf.Pi/2,_=>Mathf.Pi};
+			a.Raiz.Rotation=new(0,angulo,0);
+			float d=passo.Percurso(tempoAcao);
+			a.Raiz.Position=Vector3.Right*(dash?34:-34)*U+a.Raiz.Basis.Z*(d-passo.Distancia/2);
+			return $"{(dash?"Dash":"Rolamento")}  ·  {d:0.00} bl  ·  {passo.Fase(tempoAcao)}";
+		}
+		referencia.Text=Exibir(anterior,false);
+		estado.Text=Exibir(atual,true);
+		string sinal=t<Cascardo.Aviso?"Preparo":t<Cascardo.Aviso+Cascardo.Janela?"INVESTIDA":"Recuperação";
+		etapa.Text=$"{t:0.00} s  ·  Cascardo  {sinal}  ·  Rolamento  0,45 s / pico {new PassoDefensivo(false).Pico:F1} bl/s  ·  Dash  0,18 s / pico {new PassoDefensivo(true).Pico:F1} bl/s";
+		sincronizando=true;
+		tempo.Value=fase*1000;
+		sincronizando=false;
 	}
 
 	private void Pausar(bool valor)
@@ -306,7 +339,7 @@ public partial class Laboratorio : Node3D
 		float escala=Math.Min(size.X/1152,size.Y/768);
 		tela.Scale=Vector2.One*escala;
 		tela.Position=(size-tela.Size*escala)/2;
-		float altura=Golpes?94:Vitrine?78:59.2f;
+		float altura=Defesas?92:Golpes?94:Vitrine?78:59.2f;
 		camera.Size=altura*U*size.Y/(768*escala);
 		camera.Position=new(0,altura*.25f*U,6);
 	}
@@ -327,7 +360,7 @@ public partial class Laboratorio : Node3D
 		Lista(modelo,40,224,Aparencia.Modelos.Select(m=>m.Nome).ToArray(),1,Montar);
 		Lista(classe,276,230,["Sem equipamento",..Enum.GetNames<Classe>()],3,Montar);
 		Lista(vista,518,158,["Frente","Perfil","Costas","Mochila"],1,()=>Mostrar(fase));
-		Lista(modo,688,236,["Caminhada","Corrida","Transições","Salto","Natação","Repouso","Corte de espada","Comparar espadas"],1,Montar);
+		Lista(modo,688,236,["Caminhada","Corrida","Transições","Salto","Natação","Repouso","Corte de espada","Comparar espadas","Esquiva × dash","Queda livre"],1,Montar);
 		Lista(ritmo,936,172,["0,1×","0,25×","0,5×","1×","1,5×"],2,()=>{});
 		Legenda(referencia,"ANTERIOR",104,129,400,16,"A5BACD");
 		Legenda(estado,"",648,129,400,16,"6AE3CB");

@@ -87,7 +87,7 @@ Concluída em `fase-d.4`. [24w](docs/etapas/D.4.md#24w) aprovada em `e9f7896`. 2
 
 ## Fase E · Combate em tempo real
 
-**Bloco 1.3 aprovado em `4eaf0f8`. Bloco 1.4 aprovado em `fase-e.1`.** [Validação visual do autor](jogo/PROJETO.md#bloco-14) concluída. A D.4 foi integrada à main em `e454c74`. [Testes da espada](jogo/PROJETO.md#bloco-1). **Bloco 2 aprovado em `fase-e.2` após merge da E.1 em `8d4191f`.** [Validação pelo F5](jogo/PROJETO.md#bloco-2) aprovada pelo autor. Bloco 3 não iniciado. Cada ficha contém os critérios de aceitação. Preservar a [locomoção aprovada](docs/etapas/D.4.md#24z1) e validar o primeiro corte antes de ampliar o combate.
+**Bloco 1.3 aprovado em `4eaf0f8`. Bloco 1.4 aprovado em `fase-e.1`.** [Validação visual do autor](jogo/PROJETO.md#bloco-14) concluída. A D.4 foi integrada à main em `e454c74`. [Testes da espada](jogo/PROJETO.md#bloco-1). **Bloco 2 aprovado em `fase-e.2` após merge da E.1 em `8d4191f`.** [Validação pelo F5](jogo/PROJETO.md#bloco-2) aprovada pelo autor. **Bloco 3 aprovado em `fase-e.3` após merge da E.2 em `c35b6ac`.** [Comparação do autor pelo F5 e F6](jogo/PROJETO.md#teste-de-esquiva) aprovada. Bloco 4 não iniciado. Cada ficha contém os critérios de aceitação. Preservar a [locomoção aprovada](docs/etapas/D.4.md#24z1) e validar o primeiro corte antes de ampliar o combate.
 
 O jogador poderá lutar durante a exploração, com mira livre, assistência leve em teste e mobilidade ajustada à arma. Clique esquerdo para ataque básico, direito para ação secundária e Q para rolamento. Ver [decisões e limites](docs/DECISOES.md#fase-e). O clique esquerdo já controla a espada. A ação secundária e o rolamento continuam planejados.
 

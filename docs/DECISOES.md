@@ -208,3 +208,7 @@ A pedido do autor, o treino voltou ao enquadramento da 1.3, a um bloco do alvo. 
 ## E.2 · Encontro local e compatibilidade
 
 O formato 2 mantém o gerador 3. VidaJogador aceita 1–100 e VidaCascardo aceita 0–90, com zero indicando derrota. O formato 1 fornece 100 e 90 por padrão. A primeira gravação sobre o legado guarda cópia .bak. Campos ausentes no formato 2 ou vida inválida bloqueiam a gravação. Não salvar temporizadores, golpes, empréstimos ou posição do inimigo. O posto deriva da vila e da paridade da semente. Reabrir reinicia a patrulha de um inimigo vivo. A derrota do jogador restaura 100 de vida no início sem desfazer o dano no inimigo. U permite repetir um encontro vencido sem prêmio.
+
+## E.3 · Esquiva experimental
+
+Q em solo seco segue a direção WASD relativa à câmera, ou a frente da câmera sem entrada. A direção fica fixa apenas durante o deslocamento. Na recuperação, WASD já permite mudar de direção e Shift mantém a corrida. Rolamento padrão, dash opcional em 7. Proteção desligada por padrão, alternável em 8 entre ações, válida de 50 ms inclusive até 170 ms exclusive. O inimigo consome o contato protegido uma vez. Recarga de 1,10 s entre inícios, incluindo recuperação. Q cancela preparação e recuperação da espada, nunca o fio ativo. Durante a ação não se inicia outro ataque, salto ou troca de espada. Sem fila, stamina, nova classe ou mudança no formato da partida. A escolha final depende da avaliação do autor.

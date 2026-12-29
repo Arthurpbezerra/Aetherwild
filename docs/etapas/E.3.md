@@ -1,6 +1,6 @@
 # E.3 · Esquiva e mobilidade
 
-**Planejamento aprovado. Implementação não iniciada.** Escolher a resposta defensiva diante de um ataque já observável.
+**27a–27e aprovadas na fase-e.3.** [Verificações técnicas](../DESEMPENHO.md#bloco-3) passaram. [Comparação pelo F5 e F6](../../jogo/PROJETO.md#teste-de-esquiva) aprovada com os ajustes de movimentação. Rolamento como padrão, dash e proteção opcionais para o ensaio. Sem decisão definitiva sobre a preferência.
 
 Entrada após [E.2](E.2.md). Consultar [roteiro](../../ROTEIRO-IA.md), [decisões](../DECISOES.md), [arquitetura](../ARQUITETURA.md) e [validação](../DESEMPENHO.md). Seguir os [blocos da fase E](../../ROTEIRO-IA.md#blocos-da-fase-e).
 

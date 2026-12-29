@@ -28,7 +28,8 @@ internal enum AcaoInseto { Patrulha, Perseguicao, Preparo, Golpe, Recuperacao, R
 
 internal sealed class Cascardo
 {
-    internal const int Maxima=90, Dano=25;
+    internal const int Maxima=90;
+    internal const int Dano=25;
     internal const float Aviso=.78f, Janela=.18f;
     internal readonly Vida Vida=new(Maxima);
     internal Vector3 Posicao {get;private set;}

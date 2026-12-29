@@ -943,3 +943,7 @@ Compilação .NET 8 sem avisos ou erros. Ensaio temporário sobre o assembly com
 Cópias de etapa-23/partida.json e etapa-24g/regressao/pet.json abriram com vida cheia. Gravação nova e migração com backup passaram. Releitura com 50/0 manteve os campos anteriores exceto a versão. Remover VidaJogador do formato 2 bloqueou a substituição e preservou os bytes. A validação do .NET ignora metadados internos de Nullable para ler equipamento opcional.
 
 Sem execução gráfica ou medição de FPS. [Roteiro do autor](../jogo/PROJETO.md#bloco-2) cobre poses, colisões reais, golpes em movimento, renascimento e reabertura no mundo.
+
+## Bloco 3
+
+Build .NET sem avisos nem erros. Ensaio C# temporário com Corpo compilado e as fontes de Esquiva e CorteEspada. Passaram 48 combinações de rolamento e dash a 30, 60 e 120 Hz em piso reto, diagonal, parede de um voxel, quina, degrau, queda, raso e água profunda. Em piso livre, erro de distância abaixo de 0,001 bloco. Velocidade média por passo dentro do pico teórico. Cinco instantes da espada leve em 70, 120, 190, 290 e 400 ms confirmaram as prioridades. Conferidos repetição, recarga e proteção aos 40, 100 e 180 ms. Sem medição gráfica. [Testes manuais](../jogo/PROJETO.md#teste-de-esquiva) com o autor.

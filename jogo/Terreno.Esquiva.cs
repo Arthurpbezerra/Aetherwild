@@ -1,0 +1,35 @@
+using System;
+using Cubetuzas.Exploracao;
+using Godot;
+using D=System.Numerics.Vector2;
+
+public partial class Terreno
+{
+    private readonly Esquiva esquiva=new();
+    private bool testarDash,testarProtecao;
+
+    private D DirecaoTeclas()
+    {
+        static int Tecla(Key k)=>Input.IsPhysicalKeyPressed(k)?1:0;
+        var frente=new D(-MathF.Sin(yaw),MathF.Cos(yaw));
+        return frente*(Tecla(Key.W)-Tecla(Key.S))+new D(frente.Y,-frente.X)*(Tecla(Key.D)-Tecla(Key.A));
+    }
+
+    private void Esquivar()
+    {
+        if(hostil==null || !Jogador.NoChao || Jogador.Imersao>0 || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
+        var d=DirecaoTeclas();
+        if(d==D.Zero)d=new(-MathF.Sin(yaw),MathF.Cos(yaw));
+        if(!esquiva.Iniciar(d,testarDash,testarProtecao,corte))return;
+        PararCorte();
+        salto=false;
+        resumoCorte="";
+    }
+
+    private string EstadoDefesa()
+    {
+        string fase=esquiva.Ativa?esquiva.Passo.Fase(esquiva.Tempo):
+            esquiva.Tempo<Esquiva.Intervalo?"Recarga":"Pronto";
+        return $"Q  {(testarDash?"Dash":"Rolamento")}  ·  {fase}  ·  7  Trocar  ·  8  Proteção {(testarProtecao?"sim":"não")}";
+    }
+}

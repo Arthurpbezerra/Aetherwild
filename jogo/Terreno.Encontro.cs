@@ -57,7 +57,7 @@ public partial class Terreno
             ultimoTotal=-1;
         }
         semDano+=dt;
-        if(hostil.Avancar(Mundo,Jogador.Posicao,dt))
+        if(hostil.Avancar(Mundo,Jogador.Posicao,dt) && !esquiva.Protegido)
         {
             semDano=curando=0;
             if(vidaJogador.Ferir(Cascardo.Dano))
@@ -103,7 +103,7 @@ public partial class Terreno
             perto?$"Cascardo {hostil.Vida.Atual}/90  ·  {estado}":"U  Enfrentar Cascardo";
         painelVida.Modulate=ferido?new Color("FF7062"):
             perto && hostil.Acao==AcaoInseto.Preparo?new Color("FFD05C"):Colors.White;
-        string texto=$"Vida {vidaJogador.Atual}/100  ·  {info}";
+        string texto=$"Vida {vidaJogador.Atual}/100  ·  {info}\n{EstadoDefesa()}";
         if(painelVida.Text!=texto)painelVida.Text=texto;
     }
 }
