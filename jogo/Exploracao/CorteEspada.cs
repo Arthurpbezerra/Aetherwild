@@ -72,7 +72,7 @@ internal sealed class CorteEspada
 
     // Um único boneco na E.1. Recortar o intervalo antes de varrer o fio em espaço de mundo.
     internal bool Atingir(float anterior,Lamina de,Lamina para,Vector3 peitoAntes,Vector3 peito,
-        Vector3 alvo,Func<int,int,int,bool> solido)
+        Vector3 alvo,Func<int,int,int,bool> solido,bool inseto=false)
     {
         float Inicio=Ritmo.Inicio,Fim=Ritmo.Fim;
         if(Acertou || anterior>=Fim || Tempo<Inicio || Tempo<=anterior)return false;
@@ -85,8 +85,14 @@ internal sealed class CorteEspada
         {
             float t=a+(b-a)*i/passos;
             var fio=de.Ate(para,t);
-            if(!Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.45f,-.45f,.57f),
-                alvo+new Vector3(.45f,.45f,1.63f),out float entrada) &&
+            float entrada;
+            if(inseto)
+            {
+                if(!Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.61f,-.61f,.18f),
+                    alvo+new Vector3(.61f,.61f,1.51f),out entrada))continue;
+            }
+            else if(!Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.45f,-.45f,.57f),
+                alvo+new Vector3(.45f,.45f,1.63f),out entrada) &&
                !Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.30f,-.30f,1.51f),
                 alvo+new Vector3(.30f,.30f,2.09f),out entrada))continue;
             var ponto=Vector3.Lerp(fio.Base,fio.Ponta,entrada);

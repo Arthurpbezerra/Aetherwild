@@ -935,3 +935,11 @@ Build .NET com zero avisos ou erros. Ensaio C# isolado da assistência com 126 c
 **Investigação de nitidez.** Cor.gdshader lê o quadro atual no nível zero. O brilho seletivo espalha luz de oito vizinhos em torno de regiões claras. Não foi encontrado histórico temporal, amostragem por velocidade ou desfoque de movimento configurado. O projeto usa Compatibility, MSAA selecionável e VSync desligado no arquivo de projeto. A câmera acompanha a posição na física e também gira nos eventos do mouse. A diferença de cadência pode gerar percepção de movimento irregular. Nem isso nem o brilho estão confirmados como causa.
 
 N exibe a dimensão do viewport, AA, brilho, VSync, frequência física, taxa de chamadas de processamento, pior intervalo e quantos quadros não tiveram novo passo físico na amostra de cerca de um segundo. Esse último número pode ser normal quando a taxa de renderização supera a da física. Não representa tempo de GPU ou quadros perdidos. Comparação visual em [rota constante](../jogo/PROJETO.md#bloco-14) pendente do autor.
+
+## Bloco 2
+
+Compilação .NET 8 sem avisos ou erros. Ensaio temporário sobre o assembly compilado com piso plano e passos de 1/60 s verificou limites de vida, cura, derrota única, perseguição, um acerto na janela, fuga durante preparo, parede, volta à patrulha e ausência de dano após derrota.
+
+Cópias de etapa-23/partida.json e etapa-24g/regressao/pet.json abriram com vida cheia. Gravação nova e migração com backup passaram. Releitura com 50/0 manteve os campos anteriores exceto a versão. Remover VidaJogador do formato 2 bloqueou a substituição e preservou os bytes. A validação do .NET ignora metadados internos de Nullable para ler equipamento opcional.
+
+Sem execução gráfica ou medição de FPS. [Roteiro do autor](../jogo/PROJETO.md#bloco-2) cobre poses, colisões reais, golpes em movimento, renascimento e reabertura no mundo.

@@ -158,9 +158,10 @@ public partial class Terreno
            Personagem.Natacao.Peso>0 || !corte.Iniciar(painelGolpes!.Ajuste.Calcular(espada.Dupla)))return;
         Personagem.RitmoGolpe=corte.Ritmo;
         origemCorte=Jogador.Posicao;
-        var d=alvoTreino-origemCorte;
-        bool livre=d.LengthSquared()<16 && Mundo.Residente((int)alvoTreino.X,(int)alvoTreino.Y) &&
-            Interacao.CaminhoLivre(Mundo,origemCorte+V.UnitZ,alvoTreino+V.UnitZ);
+        var alvo=AlvoProximo(origemCorte);
+        var d=alvo-origemCorte;
+        bool livre=d.LengthSquared()<16 && Mundo.Residente((int)alvo.X,(int)alvo.Y) &&
+            Interacao.CaminhoLivre(Mundo,origemCorte+V.UnitZ,alvo+V.UnitZ);
         var miraGolpe=MiraTreino.Calcular(assistencia,yaw+Mathf.Pi,d,livre);
         direcaoCorte=miraGolpe.Rumo;
         leituraMira=d.LengthSquared()>64?"":$"Desvio do golpe  {miraGolpe.Erro:0.#}° → {miraGolpe.Restante:0.#}°   {miraGolpe.Motivo}";
@@ -200,11 +201,18 @@ public partial class Terreno
                 golpe && corte.Tempo<corte.Ritmo.Fim?direcaoCorte:null);
             if(golpe)
             {
-                if(V.DistanceSquared(alvoTreino,ate)<16 &&
-                   corte.Atingir(antes,fio,Personagem.Fio(),de+V.UnitZ,ate+V.UnitZ,alvoTreino,Parede))
+                var alvo=AlvoProximo(ate);
+                bool inseto=alvo!=alvoTreino;
+                if(V.DistanceSquared(alvo,ate)<16 && (inseto || vidaTreino.Vivo) &&
+                   corte.Atingir(antes,fio,Personagem.Fio(),de+V.UnitZ,ate+V.UnitZ,alvo,Parede,inseto))
                 {
-                    acertos++;
-                    impacto=.19f;
+                    if(inseto)hostil!.Receber(DanoEspada);
+                    else
+                    {
+                        acertos++;
+                        impacto=.19f;
+                        if(vidaTreino.Ferir(DanoEspada))rearme=2;
+                    }
                 }
                 if(!corte.EmCurso)
                     resumoCorte=$"{(corte.Acertou?"Acerto":"Erro")}   ·   deslocamento {V.Distance(origemCorte,ate):0.00} bl";
@@ -233,7 +241,7 @@ public partial class Terreno
                 acertos==ultimoTotal && painelTreino.Text!=texto)return;
             (ultimaMira,ultimoEmprestimo,ultimaFase,ultimoTotal)=(assistencia,emprestada,fase,acertos);
             texto=$"{modelo.Titulo}   ·   X  Trocar   ·   Clique  Cortar   ·   Y  Mira {assistencia}\n"+
-                  $"C  {painelGolpes!.Nome}   ·   Z  Ajustes {painelGolpes.Ajuste.AttackSpeed:0.00}×   ·   Acertos {acertos}   ·   {fase}\n"+
+                  $"C  {painelGolpes!.Nome}   ·   Z  Ajustes {painelGolpes.Ajuste.AttackSpeed:0.00}×   ·   Alvo {vidaTreino.Atual}/90   ·   Acertos {acertos}   ·   {fase}\n"+
                   leituraMira;
         }
         if(painelTreino.Text!=texto)painelTreino.Text=texto;

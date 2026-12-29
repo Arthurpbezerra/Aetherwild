@@ -92,6 +92,7 @@ public partial class Terreno : Node3D
             PerfilVila();
         }
         PrepararTreino();
+        PrepararEncontro(salva);
         if(erroPartida!=null) AvisoPartida(erroPartida+" Arquivo preservado.");
         else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--gravar-23")>=0) ValidarAmizade();
@@ -245,6 +246,7 @@ public partial class Terreno : Node3D
         FinalizarGravacao();
         AtualizarVila((float)delta);
         AtualizarTreino((float)delta);
+        ExibirEncontro();
         AtualizarDiagnostico();
         AtualizarHorizonte();
         AtualizarContato();
@@ -307,6 +309,7 @@ public partial class Terreno : Node3D
         ultimaFase="posição";
         DevolverEspada();
         Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,z+1));
+        Jogador.Hostil=hostil;
         if(boneco!=null)Jogador.Boneco=alvoTreino;
         if(vila!=null && !Automatico) Jogador.Morador=Casa;
         SituarBrumelo(x,y);
@@ -390,6 +393,7 @@ public partial class Terreno : Node3D
         AvancarBrumelo((float)delta);
         Mover(frente*(Tecla(Key.W)-Tecla(Key.S))+direita*(Tecla(Key.D)-Tecla(Key.A)),salto,(float)delta,Input.IsPhysicalKeyPressed(Key.Shift),
             Input.IsPhysicalKeyPressed(Key.Space),Input.IsPhysicalKeyPressed(Key.Ctrl));
+        AvancarEncontro((float)delta);
         salto=false;
     }
 
@@ -422,6 +426,7 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.E && !Conversar()) Examinar();
             if (k.Keycode==Key.F) Coletar();
             if (k.Keycode==Key.G) Oferecer();
+            if (k.Keycode==Key.U && !compararPassadas) IrAoEncontro();
             if (k.Keycode==Key.T && !compararPassadas) IrAoTreino();
             if (k.Keycode==Key.X) AlternarEspada();
             if (k.Keycode==Key.Y) AlternarAssistencia();

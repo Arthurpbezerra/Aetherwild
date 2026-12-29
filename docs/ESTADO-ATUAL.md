@@ -1,6 +1,8 @@
 # Estado atual
 
-**Fase E · Bloco 1.4 aprovado na branch `fase-e.1`.** D.4 integrada à main em `e454c74`. [Planejamento](../ROTEIRO-IA.md#blocos-da-fase-e) publicado em `fd993d1`. Blocos 1 e 1.1 em `ef1e751`. O autor aprovou a modelagem e escolheu a espada A como inicial. 1.3 aprovado e registrado com a 1.2 em `4eaf0f8`. Ponto oculto e assistência desligada por padrão. [Mira e diagnóstico de nitidez](../jogo/PROJETO.md#bloco-14) aprovados pelo autor. Treino com o enquadramento da 1.3 restaurado. Revisão de visibilidade adiada pelo autor. Causa do borrão em aberto. Bloco 2 não iniciado.
+**E.2 · Bloco 2 aprovado na branch `fase-e.2`.** A E.1 foi publicada em `050c677` e integrada à main em `8d4191f`. [Encontro com o Cascardo](etapas/E.2.md) com vida, dano, patrulha, renascimento e partida formato 2. Compilação e ensaios isolados passaram. [Validação visual pelo autor](../jogo/PROJETO.md#bloco-2) aprovada.
+
+**E.1 · Bloco 1.4 aprovado.** D.4 integrada à main em `e454c74`. [Planejamento](../ROTEIRO-IA.md#blocos-da-fase-e) publicado em `fd993d1`. Blocos 1 e 1.1 em `ef1e751`. O autor aprovou a modelagem e escolheu a espada A como inicial. 1.3 aprovado e registrado com a 1.2 em `4eaf0f8`. Ponto oculto e assistência desligada por padrão. [Mira e diagnóstico de nitidez](../jogo/PROJETO.md#bloco-14) aprovados pelo autor. Treino com o enquadramento da 1.3 restaurado. Revisão de visibilidade adiada pelo autor. Causa do borrão em aberto.
 
 **Pendências mantidas.** Investigar o pico de desempenho da [24v](DESEMPENHO.md#24v) e conferir a possível sobreposição entre manga e punho com escudo na [caminhada A](etapas/D.4.md#24z1).
 

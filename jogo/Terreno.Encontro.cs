@@ -1,0 +1,109 @@
+using System;
+using Cubetuzas.Exploracao;
+using Cubetuzas.Figuras;
+using Godot;
+using V=System.Numerics.Vector3;
+
+public partial class Terreno
+{
+    private const int DanoEspada=30;
+    private readonly Vida vidaJogador=new(100),vidaTreino=new(90);
+    private float rearme,semDano,curando;
+    private Cascardo? hostil;
+    private CascardoVisual? carapaca;
+    private Label? painelVida;
+    private int LadoEncontro=>Semente%2==0?1:-1;
+
+    private V AlvoProximo(V p)=>hostil is {Vida.Vivo:true} h &&
+        V.DistanceSquared(p,h.Posicao)<V.DistanceSquared(p,alvoTreino)?h.Posicao:alvoTreino;
+
+    private void PrepararEncontro(Partida? salva)
+    {
+        if(vila==null || boneco==null)return;
+        var posto=vila.Ponto(13*LadoEncontro,0);
+        Jogador.Hostil=hostil=new Cascardo(posto,vila.Ponto(14*LadoEncontro,0)-posto);
+        vidaJogador.Restaurar(salva?.VidaJogador??100);
+        hostil.Repor(salva?.VidaCascardo??Cascardo.Maxima,Jogador.Posicao);
+        carapaca=new CascardoVisual();
+        AddChild(carapaca.Raiz);
+        painelVida=new Label{Position=new(16,290),MouseFilter=Control.MouseFilterEnum.Ignore};
+        painelVida.AddThemeConstantOverride("outline_size",5);
+        camada.AddChild(painelVida);
+        ExibirEncontro();
+    }
+
+    private void IrAoEncontro()
+    {
+        if(vila==null || hostil==null)return;
+        var (x,y)=vila.Celula(7*LadoEncontro,0);
+        terceira=true;
+        Posicionar(x,y,Mathf.Atan2(-LadoEncontro*vila.Dy,-LadoEncontro*vila.Dx));
+        hostil.Repor(hostil.Vida.Vivo?hostil.Vida.Atual:Cascardo.Maxima,Jogador.Posicao);
+        if(Equipado?.Direita!=ItemInicial.Espada)
+        {
+            Equipamento.Inicial(Classe.Aventureiro).Vestir(Personagem);
+            emprestada=true;
+            IluminarFigura(Personagem.Raiz);
+        }
+        Mostrar(-1);
+    }
+
+    private void AvancarEncontro(float dt)
+    {
+        if(hostil==null)return;
+        if(rearme>0 && (rearme-=dt)<=0)
+        {
+            vidaTreino.Restaurar(90);
+            ultimoTotal=-1;
+        }
+        semDano+=dt;
+        if(hostil.Avancar(Mundo,Jogador.Posicao,dt))
+        {
+            semDano=curando=0;
+            if(vidaJogador.Ferir(Cascardo.Dano))
+            {
+                terceira=true;
+                Reiniciar();
+                Mostrar(-1);
+                vidaJogador.Restaurar(100);
+                hostil.Repor(hostil.Vida.Atual,Jogador.Posicao);
+                resumoCorte="";
+                AvisoPartida("Você renasceu no início. Seus itens foram preservados.");
+            }
+        }
+        else if(semDano>=6 && vidaJogador.Atual<100 &&
+                (!hostil.Vida.Vivo || V.DistanceSquared(Jogador.Posicao,hostil.Posicao)>64))
+        {
+            curando+=dt;
+            if(curando>=1){vidaJogador.Curar(10);curando-=1;}
+        }
+    }
+
+    private void ExibirEncontro()
+    {
+        if(hostil==null || painelVida==null || carapaca==null)return;
+        var p=hostil.Posicao;
+        carapaca.Raiz.Visible=vista<0 && Mundo.Residente((int)p.X,(int)p.Y) &&
+            (hostil.Vida.Vivo || hostil.Tempo<.5f);
+        if(carapaca.Raiz.Visible)carapaca.Posar(hostil);
+        painelVida.Visible=PodeExaminar && menuGrafico is not {Visible:true};
+        if(!painelVida.Visible)return;
+        bool ferido=semDano<.4f && vidaJogador.Atual<100;
+        bool perto=V.DistanceSquared(p,Jogador.Posicao)<144;
+        string estado=hostil.Acao switch
+        {
+            AcaoInseto.Preparo=>"Preparando investida! Afaste-se",
+            AcaoInseto.Golpe=>"Investida",
+            AcaoInseto.Recuperacao=>"Recuperando",
+            AcaoInseto.Perseguicao=>"Perseguindo",
+            AcaoInseto.Retorno=>"Voltando",
+            _=>"Patrulha"
+        };
+        string info=!hostil.Vida.Vivo?"Cascardo derrotado  ·  U  Repetir":
+            perto?$"Cascardo {hostil.Vida.Atual}/90  ·  {estado}":"U  Enfrentar Cascardo";
+        painelVida.Modulate=ferido?new Color("FF7062"):
+            perto && hostil.Acao==AcaoInseto.Preparo?new Color("FFD05C"):Colors.White;
+        string texto=$"Vida {vidaJogador.Atual}/100  ·  {info}";
+        if(painelVida.Text!=texto)painelVida.Text=texto;
+    }
+}

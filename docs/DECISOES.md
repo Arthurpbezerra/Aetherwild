@@ -204,3 +204,7 @@ Os golpes são selecionados individualmente. Z edita um ajuste comum e C troca o
 Preservar o marcador branco/amarelo e o raio de interação. A opção de exibir o ponto começa desligada, assim como a assistência. Leve corrige metade do erro até 10° em cone de 26° para cada lado. Moderada corrige 90% até 30° em cone de 48° para cada lado. Limites comuns de 3,5 blocos de distância e 1 bloco de diferença vertical, com linha livre até o boneco. A assistência gira a direção inicial do golpe, sem travar a câmera, aumentar o alcance ou garantir acerto.
 
 A pedido do autor, o treino voltou ao enquadramento da 1.3, a um bloco do alvo. A câmera lateral e o atalho L foram retirados. Reavaliar a visibilidade apenas se atrapalhar a jogabilidade. O diagnóstico N também é temporário.
+
+## E.2 · Encontro local e compatibilidade
+
+O formato 2 mantém o gerador 3. VidaJogador aceita 1–100 e VidaCascardo aceita 0–90, com zero indicando derrota. O formato 1 fornece 100 e 90 por padrão. A primeira gravação sobre o legado guarda cópia .bak. Campos ausentes no formato 2 ou vida inválida bloqueiam a gravação. Não salvar temporizadores, golpes, empréstimos ou posição do inimigo. O posto deriva da vila e da paridade da semente. Reabrir reinicia a patrulha de um inimigo vivo. A derrota do jogador restaura 100 de vida no início sem desfazer o dano no inimigo. U permite repetir um encontro vencido sem prêmio.
