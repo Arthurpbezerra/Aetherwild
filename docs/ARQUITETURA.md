@@ -374,3 +374,7 @@ RitmoCorte.Mobilidade descreve a curva instantânea. TempoPerdido integra a redu
 ## E.4 · Disparos
 
 `Disparo` controla o ciclo. `Projetil` testa cada segmento até o alcance ou limite residente e escolhe o contato mais próximo entre voxels, boneco e Cascardo. O emissor não integra a lista de alvos. `Terreno.Disparo` verifica o caminho do peito à arma e direciona o tiro ao ponto da mira. `TiroVisual` fornece a origem na arma e compartilha as poses com o laboratório. O F6 não simula dano nem trajetória.
+
+## E.5 · Resposta de combate
+
+CorteEspada registra o contato aprovado. Terreno.Disparo apura a perda de vida depois da aplicação e encaminha o resultado a Terreno.Efeitos. O rastro guarda até 32 amostras do fio por até 75 ms. Partículas e textos reutilizam 36 cubos e oito rótulos. SonsCombate sintetiza oito amostras PCM na inicialização e alterna quatro canais. O laboratório compartilha Rastro, sem dano. Cascardo.Recuar usa o movimento validado do inimigo em passos de até 0,06 bloco, mantendo a direção anunciada.

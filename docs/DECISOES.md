@@ -231,8 +231,12 @@ O ataque limita a velocidade horizontal em terra pelo perfil, mantendo a intensi
 
 ## E.4 · Ataque contínuo
 
-Segurar repete o ataque respeitando a recuperação. Clique breve garante um disparo após o preparo. Soltar durante uma repetição ainda em preparo cancela essa carga. Esquiva, natação e menus interrompem a sequência. Modelos de treino compartilham atributos por tipo e ficam fora do salvamento. Valores provisórios até o ajuste de progressão.
+Segurar repete o ataque respeitando a recuperação. Clique breve garante um disparo após o preparo. Soltar durante uma repetição deixa o ataque em andamento completar preparo, disparo e recuperação, sem iniciar outro ciclo. Esquiva, natação e menus interrompem a sequência. Modelos de treino compartilham atributos por tipo e ficam fora do salvamento. Valores provisórios até o ajuste de progressão.
 
 ## E.4 · Revisão do arco
 
 O arco é exceção à repetição. Clique breve garante tiro mínimo após 0,30 s, mais 0,65 s permitem atingir força máxima. Manter a carga não dispara automaticamente. Mira central para arco e cajado, câmera mais alta para desobstruir o alvo e zoom manual só para o arco. Sem seleção automática. A referência local do Veloren separa arrow_shot básico de broadhead carregado. Escolhemos a carga no primário por preferência do autor.
+
+## E.5 · Comparação dos efeitos
+
+L alterna os modos por sessão. A pausa curta consome apenas tempo da simulação de exploração, sem alterar o relógio global ou bloquear menus. A vibração usa deslocamento temporário da câmera, preservando a órbita. O recuo físico continua em todos os modos. Vida segue inteira no HUD, dano flutuante reflete decimais efetivamente perdidos, inclusive no golpe final. Sem mudança de save. Bloco 6 e ajustes aprovados pelo autor.

@@ -9,13 +9,13 @@ internal sealed class Disparo
     internal float Tempo {get;private set;}=-1;
     internal bool Ativo=>Tempo>=0;
     internal float Carga {get;private set;}
-    private bool primeiro,solto;
+    private bool repeticao,solto;
 
     internal void Comecar(bool clique)
     {
         if(Ativo)return;
         Tempo=0;
-        primeiro=clique;
+        repeticao=!clique;
         Carga=0;
         solto=false;
     }
@@ -24,7 +24,7 @@ internal sealed class Disparo
     internal bool Avancar(PerfilDisparo perfil,bool segurando,float dt)
     {
         if(!Ativo)return false;
-        if(!primeiro && !segurando && !solto){Cancelar();return false;}
+        // A repetição já começou. Soltar impede apenas o próximo ciclo.
         Tempo+=dt;
         if(!solto && perfil==BalanceamentoCombate.Arco)
         {
@@ -36,7 +36,7 @@ internal sealed class Disparo
                 return false;
             }
         }
-        if(!solto && Tempo>=(segurando?perfil.Soltura:perfil.Preparo))
+        if(!solto && Tempo>=((repeticao || segurando)?perfil.Soltura:perfil.Preparo))
         {
             solto=true;
             Tempo=perfil.Soltura;

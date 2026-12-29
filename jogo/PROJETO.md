@@ -1189,3 +1189,13 @@ Eclipse, Presas e Geada medem aproximadamente 100%, 110% e 120% da altura padrã
 **F6** · Abra Laboratorio.tscn em **Ataques e combos**. N percorre os 36 pares de aparência e classe com o primeiro conjunto de cada classe. Escolha as variantes em Arsenal. L alterna repouso, caminhada e corrida. Em perfil a 0,25×, use Espaço e setas para conferir mãos, corda, flecha, gema e retorno nas proporções extremas. Confira também Natação com o seletor de classe. O voo e o impacto são avaliados no F5.
 
 **Ajustes** · Em [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs), Arco e Cajado usam o fator global de armas de 20%. Arco causa 4 a 7 por acerto conforme a carga (20 a 32 blocos/s em Terreno.Disparo.cs) a até 36 blocos, cajado 9 a até 28. São 13 acertos com carga completa e 10 com cajado no boneco de 90 PV. Modelos do mesmo tipo variam só no visual.
+
+## Bloco 6
+
+**F5 · L** alterna efeitos completos, reduzidos e desligados na sessão. Reduzidos mantém áudio, números e efeitos discretos, sem pausa nem vibração. Desligados mantém o HUD, as animações de combate e o recuo físico.
+
+1. Em **T**, abra **9** e compare adagas e Battleaxe. Acerte, erre e corte perto de uma parede. Confira rastro, sons e faíscas. Só o acerto deve tirar vida. Repita o mesmo golpe com L. Interrompa com Q durante o preparo.
+2. Em **U**, compare a investida com defesa frontal do Paladino (direito) e sem defesa. Veja se o aviso, a defesa e o impacto são distintos. Confira recuo perto de obstáculos e retorno da câmera. Segure o ataque com o cajado e solte no preparo do segundo tiro. Ele deve sair uma vez e a animação deve terminar sem iniciar o terceiro. Com arco ou cajado, confira som apenas no lançamento. O preparo do jogador é silencioso. Com lâminas, confira vento ao errar e apenas impacto ao acertar.
+3. Em **F6**, abra Laboratorio.tscn → Ataques e combos. Use Perfil, 0,25× e Espaço. Compare o rastro ao fio no corte ativo e troque a arma. O rastro deve sumir na recuperação. Som e dano são avaliados no F5.
+
+A pausa proposta vai de 25 a 60 ms conforme o peso em contatos a menos de quatro blocos. A vida fica arredondada. O dano exibido considera a vida restante e mantém as frações necessárias. Para ajustar, consulte Terreno.Efeitos.cs, Figuras/SonsCombate.cs e Exploracao/Cascardo.cs.
