@@ -1053,7 +1053,7 @@ Informe se o acerto acompanha a espada, qual mira prefere e qualquer falha obser
 
 Registro histórico. O bloco 1.3 substitui os tempos fixos.
 
-**F5**. Capture o cursor e pressione T para começar com a espada A na praça. Clique para cortar. Fora do golpe, X alterna C → B → E → F → equipamento da partida. T reinicia o treino e R volta ao início. Y alterna a assistência. Experimente o mesmo alvo parado, recuando e correndo. Confira um acerto por golpe e a recuperação da velocidade. No rio (6), escolha uma espada em terra e confira o recolhimento e a volta às mãos ao sair da água. No Paladino, as pesadas devem liberar a mão do escudo. A seleção de treino não altera os itens salvos.
+**F5**. Capture o cursor e pressione T para começar com a espada A na praça. Clique para cortar. X abre o arsenal para seleção direta. T reinicia o treino e R volta ao início. Y alterna a assistência. Experimente o mesmo alvo parado, recuando e correndo. Confira um acerto por golpe e a recuperação da velocidade. No rio (6), escolha uma espada em terra e confira o recolhimento e a volta às mãos ao sair da água. No Paladino, as pesadas devem liberar a mão do escudo. A seleção de treino não altera os itens salvos.
 
 **F6**. Abra `Laboratorio.tscn` e selecione **Corte de espada** em Movimento. Compare A e B nos seletores inferiores e depois troque o par. Observe Frente e Perfil a 0,25×. Espaço pausa e as setas avançam ou recuam um quadro. A barra percorre 1,6 s. Os dois golpes começam aos 200 ms. A e C ficam ativos de 390 a 560 ms, B, E e F de 540 a 800 ms. Observe os dois punhos no cabo, a trajetória da ponta e o retorno à caminhada. Informe a letra do modelo e o instante se notar algo estranho.
 
@@ -1061,7 +1061,7 @@ Registro histórico. O bloco 1.3 substitui os tempos fixos.
 
 **F6**. Abra `Laboratorio.tscn`, selecione **Movimento → Corte de espada** e compare A e B. Pressione C para alternar os seis movimentos ou Z para escolher um golpe e ajustar os fatores. A barra permite rever a trajetória. Espaço pausa e as setas avançam ou recuam um quadro. A velocidade no topo é só para reprodução. Use 1× para avaliar o ritmo real e 0,25× para conferir o fio. O ciclo se adapta à espada mais lenta.
 
-**F5**. Capture o cursor. T leva ao treino, X troca a espada, C muda o golpe fora de uma ação e clique esquerdo ataca. Z abre o mesmo painel. Feche com Z, Esc ou Fechar antes de atacar. Compare parado e em corrida. A mobilidade controla a fração de velocidade terrestre disponível durante o golpe.
+**F5**. Capture o cursor. T leva ao treino, X abre o arsenal, C muda o golpe manual fora de uma ação e clique esquerdo ataca. Z abre o mesmo painel. Feche com Z, Esc ou Fechar antes de atacar. Compare parado e em corrida. A mobilidade controla a fração de velocidade terrestre disponível durante o golpe.
 
 **Ajustes**. Attack Speed de 0,5× a 2,5×. Preparação, execução e recuperação de 0,5× a 2×. Tronco de 0 a 1,5× e mobilidade de 0 a 2×. O painel mostra o tempo total para cada empunhadura. Salvar transfere o golpe e os fatores para a próxima abertura de qualquer cena. Padrão restaura os valores da sessão. Use Padrão e Salvar para desfazer um ajuste persistente.
 
@@ -1079,9 +1079,9 @@ Como referência, a preparação horizontal caiu de 190 para 120 ms com uma mão
 
 Teste manual pelo F5 com uma partida de teste. P grava no arquivo da partida ativa.
 
-1. T leva ao boneco. Aproxime-se, mire e clique três vezes em golpes separados. A vida deve cair de 90 até zero e voltar após 2 s.
-2. U leva à rua lateral do Cascardo e empresta a espada A se necessário. Confira patas, chifre, escala e contato com o chão. Espere o casco ficar vermelho e recue com S. Compare com ficar parado e com cruzar o golpe em movimento. Cada investida tira no máximo 25 de vida.
-3. Atraia-o até uma parede e saia da rua. Verifique o retorno, a proteção de Nara e Brumelo e a cura longe do inimigo. Volte com U e deixe-o acertar quatro vezes com vida cheia. Confira controle, câmera, I, equipamento original, missão e pet no início.
+1. T leva ao boneco. Com a espada, três acertos devem reduzir a vida de 90 para 72. Ao chegar a zero, o alvo volta após 2 s.
+2. U leva à rua lateral do Cascardo e empresta a espada A se necessário. Confira patas, chifre, escala e contato com o chão. Espere o casco ficar vermelho e recue com S. Compare com ficar parado e com cruzar o golpe em movimento. Cada investida tira no máximo 5 de vida.
+3. Atraia-o até uma parede e saia da rua. Verifique o retorno, a proteção de Nara e Brumelo e a cura longe do inimigo. Volte com U e deixe-o acertar 20 vezes a partir da vida cheia, sem cura. Confira controle, câmera, I, equipamento original, missão e pet no início.
 4. Volte com U e ataque de perto. P após um acerto, aguarde a confirmação e reabra pelo F5. Confira vida e progresso antes de usar U. Derrote-o, salve e reabra. Ele deve continuar derrotado até U, que reinicia o encontro deliberadamente. A espada de empréstimo não é salva.
 
 O F6 continua com o laboratório de animação da E.1. O encontro ocorre no mundo pelo F5.
@@ -1092,12 +1092,17 @@ O F6 continua com o laboratório de animação da E.1. O encontro ocorre no mund
 
 Edite as constantes abaixo, salve e recompile antes de abrir o F5. O ajuste vale para partidas existentes e novas. Não precisa editar o JSON.
 
-| Quem ataca | Arquivo e nome para buscar com Ctrl+F | Dano | Acertos com vida cheia |
+| Quem ataca | Nome para buscar com Ctrl+F | Dano | Acertos com vida cheia |
 |---|---|---:|---|
-| Cascardo | [Exploracao/Cascardo.cs](Exploracao/Cascardo.cs) · `const int Dano` | 25 | 4 contra 100 |
-| Jogador | [Terreno.Encontro.cs](Terreno.Encontro.cs) · `const int DanoEspada` | 30 | 3 contra 90 |
+| Cascardo | DanoCascardo | 5 | 20 contra 100 |
+| Espada 1M | Espada | 6 | 15 contra 90 |
+| Espada 2M | EspadaGrande | 9 | 10 contra 90 |
+| Adagas | Adagas | 3,6 | 25 contra 90 |
+| Machado 1M | Machado | 7,5 | 12 contra 90 |
+| Machado 2M | Battleaxe | 12 | 8 contra 90 |
+| Espada com escudo | Escudo | 6 | 15 contra 90 |
 
-O Cascardo é o único inimigo atual. As cinco espadas e os seis golpes compartilham DanoEspada, inclusive no boneco. Ainda não há dano independente por arma. Use inteiros positivos. Para testar uma luta mais longa, experimente 20 no Cascardo (5 acertos) ou 25 na espada (4 acertos). Mude um valor por vez, com vida cheia e proteção desligada. Conte os golpes sem cura entre eles. Alterar a vida máxima envolve também a validação do salvamento.
+Todos ficam em [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs). O primeiro número de cada perfil é a base. Multiplique por `FatorDanoArmas` (0,2) para obter o dano final. Por exemplo, base 30 dá 6. O Cascardo usa o valor direto. [Vida.cs](Exploracao/Vida.cs) mantém precisão de 0,001. Conte golpes sem cura.
 
 ### Teste de esquiva
 
@@ -1124,3 +1129,63 @@ O salto em terra preserva a direção e a velocidade horizontal da decolagem at�
 ### Salto e queda livre
 
 No F5, pule parado e correndo, depois saia de uma borda sem usar Espaço. Observe os pés em alturas diferentes, a inclinação do tronco, o equilíbrio das mãos durante a descida e a flexão ao pousar. No F6 de Laboratorio.tscn, use Salto e Queda livre em Perfil a 0,25×. A prévia comprime a altura para caber na tela. Confira também as duas mãos segurando a espada larga.
+
+## Bloco 4
+
+### F5 · Combate corpo a corpo
+
+1. Pressione **T** para o boneco ou **U** para o Cascardo. Use **9** para abrir o arsenal. O empréstimo é temporário. R restaura o conjunto original. T e U preservam a arma corpo a corpo da classe e emprestam uma espada se necessário.
+2. Use cliques esquerdos separados. Clique de novo no fim do corte ou durante a recuperação. O sinal **+** indica um único comando reservado. Compare clicar cedo, repetir cliques e esperar mais de 0,33 s depois do fim. Interrompa com Q no preparo ou abra I. O próximo ataque deve voltar ao primeiro golpe.
+3. Compare alcance de perto e dando um passo atrás. Aventureiro faz dois cortes e uma estocada. Ladino alterna direita, esquerda, direita e esquerda. Guerreiro usa uma diagonal e um golpe vertical. Confira a volta à corrida com Shift.
+4. Paladino alterna dois cortes. Segure o botão direito de frente para a investida e confira o aviso de bloqueio e a vida. Vire o personagem de lado ou solte o botão para comparar. O arco frontal cobre 60° para cada lado. Clique esquerdo baixa o escudo e ataca. Se continuar segurando, a guarda retorna ao fim da ação.
+5. **0** alterna combo e golpe manual da espada. No manual, C troca o golpe. X também abre o arsenal e Z ajusta os tempos. Uma espada de duas mãos ocupa o lugar do escudo.
+
+### F6 · Inspeção visual
+
+Abra Laboratorio.tscn e escolha **Ataques e combos**. Selecione o conjunto no campo Arsenal. Compare repouso à esquerda com o ataque à direita em Perfil e Frente. Use 0,25×, Espaço e setas. Confira as mãos no cabo do machado, a alternância das adagas e o espaço entre manga e punho do Paladino nas seis aparências. Confira também Caminhada e Corrida com escudo. O laboratório exibe poses sem aplicar dano.
+
+## Bloco 4.1
+
+**F5** · Pressione **9** ou **X** em terra para abrir o arsenal. Escolha um modelo, arraste a barra para girar a prévia e use **Equipar para teste**. Esc cancela sem aplicar. T leva ao boneco e U ao Cascardo mantendo sua escolha. Use **Restaurar equipamento** ou R para devolver o empréstimo. O empréstimo não é salvo.
+
+**F6** · Abra Laboratorio.tscn, escolha **Ataques e combos** em Movimento e use o seletor **Arsenal** no lugar de Classe. Confira repouso à esquerda e sequência à direita. Use Perfil, 0,25× e setas. O modo Comparar espadas permanece disponível.
+
+- Espadas A e C fazem dois cortes e uma estocada. B, E e F fazem um arco amplo, uma diagonal inversa e uma finalização vertical.
+- Adagas Agulhas, Espinhos e Cristal alternam direita e esquerda. O terceiro ataque é ascendente e o quarto tem alcance maior.
+- Machados Trilha, Corvo e Aurora usam uma mão e três diagonais. Battleaxes Eclipse, Presas e Geada usam as duas mãos em três golpes amplos. Confira o alinhamento dos punhos e o contato do fio.
+- Escudos Torre, Carvalho e Sol acompanham a espada A. Teste dois cortes e a guarda frontal com o botão direito.
+
+### Ajuste fino
+
+Em [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs), cada perfil define base, velocidade, preparo, execução, recuperação, mobilidade, abertura da fila, pausa máxima e sequência. Velocidade maior encurta o golpe. Tempos em segundos. Mobilidade de 0,85 mantém 85% da velocidade no pico. Janela de 0,55 aceita o próximo comando a partir de 55% da execução. Os controles em Z multiplicam esses ajustes. Use os valores neutros de 1× para comparar o padrão. O arsenal mostra o tempo do primeiro golpe com os ajustes ativos.
+
+No refinamento do bloco 4.1, compare os arcos de espada e Battleaxe em Frente e Perfil. Confira se os escudos Torre, Carvalho e Sol cobrem o tronco sem atravessar a manga. A escala visual aumentou 44% em largura e altura, mantendo o cone de guarda. Os valores de dano e ritmo são provisórios até a avaliação da progressão.
+
+## Bloco 4.2
+
+**F5** · Em terra, abra o arsenal com 9. Para testar o padrão, deixe Mobilidade em 1× no painel Z. Mantenha W e depois Shift + W durante o combo. Compare as adagas e um Battleaxe. Os pés devem manter a passada e a velocidade deve voltar suavemente após o golpe.
+
+| Arma | Mobilidade mínima padrão | Corrida no golpe |
+|---|---:|---:|
+| Adagas | 100% | 13,75 bl/s |
+| Espada 1M | 90% | 12,38 bl/s |
+| Machado 1M ou espada com escudo | 85% | 11,69 bl/s |
+| Espada 2M | 75% | 10,31 bl/s |
+| Battleaxe | 65% | 8,94 bl/s |
+
+Equipe cada Battleaxe antes de apertar T. O treino começa a três blocos do boneco com essas armas. Compare o contato do fio perto e longe, inclusive no golpe vertical. O cabo sozinho não causa dano. Use U para experimentar contra o Cascardo.
+
+**F6** · Abra Laboratorio.tscn, escolha Ataques e combos e pressione L para alternar repouso, caminhada e corrida. À esquerda, observe a referência sem ataque. À direita, acompanhe a velocidade e a passada durante o combo. Use Perfil e 0,25× para conferir a mão de apoio e a folga da lâmina em relação ao chão.
+
+Eclipse, Presas e Geada medem aproximadamente 100%, 110% e 120% da altura padrão, do pomo ao topo da lâmina. Todos continuam causando 12 de dano.
+
+## Bloco 5
+
+**F5** · Use 9 para escolher Arco Freixo, Brasa ou Maré e T para treinar. Mire o + no boneco. Segure o esquerdo por vários segundos. A mira central fecha e fica verde ao completar a carga em 0,95 s. Solte para disparar uma única flecha. Compare com clique curto. Mantenha o direito para zoom de 75° a 45° e sensibilidade reduzida, com ou sem carga. Sem trava automática. Confira repetição mantendo o esquerdo com Cajado Prisma, Vulcão ou Boreal e uma arma corpo a corpo. Use V para conferir a mira em primeira pessoa.
+
+- Dispare junto a uma parede e depois em campo livre. Confira se o tiro sai da arma, para no obstáculo e acerta o Cascardo em U sem atravessar o cenário.
+- Interrompa o preparo com esquiva, menu e entrada na água. Confira se a carga desaparece e se um novo clique funciona ao voltar.
+
+**F6** · Abra Laboratorio.tscn em **Ataques e combos**. N percorre os 36 pares de aparência e classe com o primeiro conjunto de cada classe. Escolha as variantes em Arsenal. L alterna repouso, caminhada e corrida. Em perfil a 0,25×, use Espaço e setas para conferir mãos, corda, flecha, gema e retorno nas proporções extremas. Confira também Natação com o seletor de classe. O voo e o impacto são avaliados no F5.
+
+**Ajustes** · Em [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs), Arco e Cajado usam o fator global de armas de 20%. Arco causa 4 a 7 por acerto conforme a carga (20 a 32 blocos/s em Terreno.Disparo.cs) a até 36 blocos, cajado 9 a até 28. São 13 acertos com carga completa e 10 com cajado no boneco de 90 PV. Modelos do mesmo tipo variam só no visual.

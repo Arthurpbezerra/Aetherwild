@@ -1,0 +1,90 @@
+using System;
+using System.Numerics;
+using Cubetuzas.Voxels;
+
+namespace Cubetuzas.Exploracao;
+
+internal sealed class Disparo
+{
+    internal float Tempo {get;private set;}=-1;
+    internal bool Ativo=>Tempo>=0;
+    internal float Carga {get;private set;}
+    private bool primeiro,solto;
+
+    internal void Comecar(bool clique)
+    {
+        if(Ativo)return;
+        Tempo=0;
+        primeiro=clique;
+        Carga=0;
+        solto=false;
+    }
+    internal void Cancelar()=>Tempo=-1;
+
+    internal bool Avancar(PerfilDisparo perfil,bool segurando,float dt)
+    {
+        if(!Ativo)return false;
+        if(!primeiro && !segurando && !solto){Cancelar();return false;}
+        Tempo+=dt;
+        if(!solto && perfil==BalanceamentoCombate.Arco)
+        {
+            Carga=Math.Clamp((Tempo-perfil.Preparo)/perfil.Sustentacao,0,1);
+            if(segurando)
+            {
+                // Manter a última pose com a flecha encaixada, sem entrar no retorno.
+                Tempo=Math.Min(Tempo,MathF.BitDecrement(perfil.Soltura));
+                return false;
+            }
+        }
+        if(!solto && Tempo>=(segurando?perfil.Soltura:perfil.Preparo))
+        {
+            solto=true;
+            Tempo=perfil.Soltura;
+            return true;
+        }
+        if(Tempo>=perfil.Ciclo)Cancelar();
+        return false;
+    }
+}
+
+internal enum ContatoTiro { Livre, Parede, Boneco, Cascardo, Fim }
+
+internal sealed class Projetil(Vector3 origem,Vector3 direcao,PerfilDisparo perfil)
+{
+    internal Vector3 Posicao {get;private set;}=origem;
+    internal readonly float Dano=perfil.Dano;
+    private float restante=perfil.Alcance;
+
+    // A mira e o voo escolhem o primeiro contato no segmento inteiro do quadro.
+    internal static ContatoTiro Rastrear(Secoes mundo,Vector3 a,Vector3 b,Vector3 boneco,
+        Vector3? inimigo,out Vector3 ponto)
+    {
+        var d=b-a;
+        float comprimento=d.Length();
+        ponto=b;
+        if(comprimento<.00001f)return ContatoTiro.Livre;
+        var barreira=Interacao.Primeiro(mundo,a,d/comprimento,comprimento,true,true);
+        float menor=barreira is {} bloco?Vector3.Distance(a,bloco.Ponto)/comprimento:1.00001f;
+        var contato=barreira is null?ContatoTiro.Livre:ContatoTiro.Parede;
+        void Caixa(Vector3 centro,float raio,float baseZ,float topo,ContatoTiro alvo)
+        {
+            if(CorteEspada.Segmento(a,b,centro+new Vector3(-raio,-raio,baseZ),
+                centro+new Vector3(raio,raio,topo),out float t) && t<menor)
+                (menor,contato)=(t,alvo);
+        }
+        Caixa(boneco,.45f,.57f,1.63f,ContatoTiro.Boneco);
+        Caixa(boneco,.30f,1.51f,2.09f,ContatoTiro.Boneco);
+        if(inimigo is {} p)Caixa(p,.61f,.18f,1.51f,ContatoTiro.Cascardo);
+        ponto=a+d*Math.Min(1,menor);
+        return contato;
+    }
+
+    internal ContatoTiro Avancar(Secoes mundo,float dt,Vector3 boneco,Vector3? inimigo)
+    {
+        float passo=Math.Min(restante,perfil.Velocidade*dt);
+        var contato=Rastrear(mundo,Posicao,Posicao+direcao*passo,boneco,inimigo,out var fim);
+        Posicao=fim;
+        restante-=passo;
+        return contato==ContatoTiro.Livre && restante<=0?ContatoTiro.Fim:contato;
+    }
+}

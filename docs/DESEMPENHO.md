@@ -947,3 +947,27 @@ Sem execução gráfica ou medição de FPS. [Roteiro do autor](../jogo/PROJETO.
 ## Bloco 3
 
 Build .NET sem avisos nem erros. Ensaio C# temporário com Corpo compilado e as fontes de Esquiva e CorteEspada. Passaram 48 combinações de rolamento e dash a 30, 60 e 120 Hz em piso reto, diagonal, parede de um voxel, quina, degrau, queda, raso e água profunda. Em piso livre, erro de distância abaixo de 0,001 bloco. Velocidade média por passo dentro do pico teórico. Cinco instantes da espada leve em 70, 120, 190, 290 e 400 ms confirmaram as prioridades. Conferidos repetição, recarga e proteção aos 40, 100 e 180 ms. Sem medição gráfica. [Testes manuais](../jogo/PROJETO.md#teste-de-esquiva) com o autor.
+
+## Bloco 4
+
+Build .NET sem erros ou avisos. Ensaio temporário no assembly compilado confirmou a ordem dos quatro combos, a mão ativa, rejeição de entrada no início do preparo, reserva única após cliques repetidos, retorno ao primeiro golpe após pausa e limpeza por cancelamento. A verificação angular passou em 24 combinações de orientação e direção. Sem execução gráfica ou medição de desempenho. [Validação em jogo e laboratório pelo autor](../jogo/PROJETO.md#bloco-4).
+
+### Precisão do bloco 4
+
+Build sem avisos ou erros. Ensaio isolado em cópias de etapa-23/partida.json e etapa-24g/regressao/pet.json. Conferidos campos anteriores, gravação e releitura após o primeiro e último golpe, vida do jogador em 0,375 e derrota única aos 30, 50 e 20 contatos de espada, adaga e machado. Conferidos limite de cura, dano NaN ignorado e bloqueio de sobrescrita de arquivo inválido.
+
+### Bloco 4.1
+
+Compilação .NET sem erros ou avisos. Ensaio temporário com o assembly compilado verificou os 17 conjuntos, danos finais, etapas, mão ativa, janela de entrada e reinício da sequência. Foram amostradas 561 poses matemáticas do cabo ou da estocada, verificando posições finitas e determinantes das bases próximos de 1. Sem renderização ou medição de FPS. [Inspeção visual e contato em jogo pelo autor](../jogo/PROJETO.md#bloco-41).
+
+### Bloco 4.2
+
+Build .NET sem erros ou avisos. Verificação isolada dos seis perfis no golpe horizontal padrão a 30, 60 e 120 Hz. Conferidos limite de mobilidade e soma da redução integrada, com danos preservados. Comprimentos calculados de 99,76%, 110,08% e 120,40% da altura padrão. [Inspeção no Godot](../jogo/PROJETO.md#bloco-42) com o autor. Sem medição de FPS.
+
+## Bloco 5
+
+Build .NET sem restauração, zero erros e avisos. Ensaio temporário contra a DLL passou para arco e cajado com alvo, parede de um voxel em passo longo, origem bloqueada, saída da região e alcance máximo. Conferidos disparo único por ciclo com clique e retenção, cancelamento da repetição, 23 conjuntos, seis de distância, seis classes e seis aparências. A contagem não valida encaixes. F5, F6, repetição real de entrada e medições ficam com o autor.
+
+### Revisão do arco
+
+Build limpo. Ensaio na DLL a 60 Hz confirmou zero flechas durante cinco segundos de retenção, uma ao soltar, zero após cancelar e uma no clique curto. F5 e F6 pendentes com o autor.

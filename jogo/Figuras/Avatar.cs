@@ -110,6 +110,7 @@ internal sealed class Avatar
 	internal void Desarmar(bool esquerda)
 	{
 		int i=esquerda?1:0;
+		if(!esquerda)Tiro=null;
 		itens[i]?.Suporte.Free();
 		itens[i]=null;
 	}
@@ -197,16 +198,37 @@ internal sealed class Avatar
 	internal Espada? EspadaAtiva {get;set;}
 	internal float TempoCorte {get;set;}=-1;
 
+	internal TiroVisual? Tiro {get;set;}
+	internal float TempoTiro {get;set;}=-1;
+	internal float AnguloTiro {get;set;}
+	internal PerfilDisparo? PerfilTiro=>Arma switch {
+		ItemInicial.Arco=>BalanceamentoCombate.Arco,ItemInicial.Cajado=>BalanceamentoCombate.Cajado,_=>null
+	};
+	internal ModeloArma? ModeloTeste {get;set;}
+	internal bool Dupla=>EspadaAtiva?.Dupla==true || ModeloTeste?.Grande==true;
+	internal PerfilCombate Perfil=>BalanceamentoCombate.Obter(Arma,Escudo,Dupla);
+	internal ItemInicial? Arma=>itens[0]?.Tipo;
+	internal bool Escudo=>itens[1]?.Tipo==ItemInicial.Escudo;
+	internal bool Guarda {get;set;}
+	internal bool GolpeEsquerdo {get;set;}
+
 	internal Lamina Fio()
 	{
-		var modelo=EspadaAtiva!;
-		var t=EmpunhaduraD.GlobalTransform;
+		var t=(GolpeEsquerdo?EmpunhaduraE:EmpunhaduraD).GlobalTransform;
 		V Ponto(Vector3 local)
 		{
 			var p=t*local;
 			return new(p.X,-p.Z,p.Y);
 		}
-		return new(Ponto(modelo.BaseFio),Ponto(modelo.PontaFio));
+		// Arestas em coordenadas da grade esculpida em Equipamento.
+		if(Arma==ItemInicial.Machado)
+		{
+			int x=-(ModeloTeste?.Raio??7), y=ModeloTeste?.Centro??15, h=ModeloTeste?.Gume??5;
+			return new(Ponto(new Vector3(x,y-h,0)*ModeloArma.UnidadeMachado),Ponto(new Vector3(x,y+h,0)*ModeloArma.UnidadeMachado));
+		}
+		if(Arma==ItemInicial.Adaga)
+			return new(Ponto(new Vector3(0,6,0)*.43f),Ponto(new Vector3(0,ModeloTeste?.Ponta??18,0)*.43f));
+		return new(Ponto(EspadaAtiva!.BaseFio),Ponto(EspadaAtiva.PontaFio));
 	}
 
 	internal RitmoCorte RitmoGolpe { get;set; }=RitmoCorte.Leve;
@@ -300,11 +322,32 @@ internal sealed class Avatar
 		var peito=new Basis(Vector3.Right,Mathf.DegToRad((2+8*correr)*peso+(Movimento.Agil?15:5)*corrida+aereo*(16-9*Movimento.Queda)+11*pouso))*
 			new Basis(Vector3.Up,(.07f+.05f*correr)*peso*Mathf.Cos(fase));
 		var ritmo=RitmoGolpe;
-		bool dupla=EspadaAtiva?.Dupla==true;
+		bool machado=Arma==ItemInicial.Machado;
+		bool adagas=Arma==ItemInicial.Adaga;
+		bool dupla=Dupla;
 		float pesoCorte=ritmo.Peso(TempoCorte);
-		if(pesoCorte>0)peito=GestoEspada.Tronco(ritmo,TempoCorte,dupla)*peito;
-		var cabo=EspadaAtiva==null?Transform3D.Identity:
-			GestoEspada.Cabo(dupla,ritmo,TempoCorte,ar,Mathf.Cos(fase)*(peso+andar+corrida));
+		if(pesoCorte>0)
+		{
+			var gesto=GestoEspada.Tronco(ritmo,TempoCorte,dupla);
+			if(adagas)gesto=new Basis(Vector3.Up,(GolpeEsquerdo?-.32f:.32f)*pesoCorte)*gesto;
+			peito=gesto*peito;
+		}
+		var cabo=EspadaAtiva==null && !machado?Transform3D.Identity:
+			GestoEspada.Cabo(dupla,ritmo,TempoCorte,ar,Mathf.Cos(fase)*(peso+andar+corrida),machado);
+		if(machado)
+		{
+			// O fio do machado está no lado -X. A segunda mão fica antes da cabeça.
+			cabo.Basis*=new Basis(Vector3.Up,Mathf.Pi);
+			if(dupla)
+			{
+				var modeloMachado=ModeloTeste!;
+				// Pivô entre os punhos. Na batida, a mão de trás puxa o cabo.
+				cabo.Origin-=cabo.Basis.Y*(modeloMachado.SeparacaoMaos*.5f+.6f*pesoCorte);
+				float ponta=(modeloMachado.Centro+modeloMachado.Gume)*ModeloArma.UnidadeMachado;
+				float queda=ponta*Mathf.Min(0,cabo.Basis.Y.Y)-modeloMachado.Raio*ModeloArma.UnidadeMachado*Mathf.Abs(cabo.Basis.X.Y);
+				cabo.Origin.Y=Mathf.Max(cabo.Origin.Y,1-repouso[(int)Osso.Peito].Y-alto-queda);
+			}
+		}
 		cabo.Origin+=new Vector3(0,.85f,1.25f)*aereo*(1-pesoCorte);
 		var centro=repouso[(int)Osso.Peito];
 		this[Osso.Peito].Transform=new Transform3D(peito,centro+subida);
@@ -333,11 +376,35 @@ internal sealed class Avatar
 			var origem=repouso[(int)mao]+subida+trajeto;
 			var pose=new Transform3D(giro,origem);
 			bool direita=mao==Osso.MaoD;
-			if(EspadaAtiva!=null && (direita || dupla) && Natacao.Peso<1)
+			if(Tiro!=null && PerfilTiro is {} perfil && TempoTiro>=0 && Natacao.Peso==0 &&
+			   (direita || Arma==ItemInicial.Arco))
+			{
+				var alvo=Tiro.Punho(direita,TempoTiro,AnguloTiro);
+				alvo.Origin+=centro+subida;
+				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
+				float puxar=TiroVisual.Peso(perfil,TempoTiro);
+				pose=pose.InterpolateWith(alvo*encaixe.Transform.AffineInverse(),puxar);
+				this[ombro].Basis=rot.Slerp(peito*new Basis(Vector3.Right,-1.08f),puxar);
+			}
+			else if(!direita && Escudo && Guarda && Natacao.Peso==0)
+			{
+				var alvo=new Transform3D(Basis.Identity,centro+subida+new Vector3(1.9f,2.1f,7.5f));
+				pose=alvo*EmpunhaduraE.Transform.AffineInverse();
+				this[ombro].Basis=peito*new Basis(Vector3.Right,-1.05f);
+			}
+			else if(adagas && pesoCorte>0 && direita!=GolpeEsquerdo)
+			{
+				var alvo=GestoEspada.Estocar(ritmo,TempoCorte,!direita);
+				alvo.Origin+=centro+subida;
+				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
+				pose=pose.InterpolateWith(alvo*encaixe.Transform.AffineInverse(),pesoCorte);
+				this[ombro].Basis=rot.Slerp(peito*new Basis(Vector3.Right,-.81f),pesoCorte);
+			}
+			else if((machado || EspadaAtiva!=null) && (direita || dupla) && Natacao.Peso<1)
 			{
 				var alvo=cabo;
 				alvo.Origin+=centro+subida;
-				if(!direita)alvo.Origin-=cabo.Basis.Y*(Espada.Separacao*Espada.Unidade);
+				if(!direita)alvo.Origin+=cabo.Basis.Y*(machado?ModeloTeste!.SeparacaoMaos:-Espada.Separacao*Espada.Unidade);
 				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
 				var empunhar=alvo*encaixe.Transform.AffineInverse();
 				float firme=1-Passada.Suave(Natacao.Peso);
@@ -347,7 +414,7 @@ internal sealed class Avatar
 				var manga=new Basis(Vector3.Up,Mathf.Atan2(eixo.X,eixo.Z))*new Basis(Vector3.Right,-erguer);
 				this[ombro].Basis=rot.Slerp(manga,firme*(dupla?.72f:.30f+.48f*pesoCorte));
 			}
-			else if(!direita && pesoCorte>0)
+			else if(!direita && pesoCorte>0 && !adagas)
 			{
 				// A mão livre ou o escudo recua para abrir passagem à ponta.
 				var apoio=new Transform3D(new Basis(Vector3.Right,-.18f),centro+subida+new Vector3(9.2f,.4f,1.2f));
@@ -359,6 +426,7 @@ internal sealed class Avatar
 		}
 		Braco(Osso.OmbroD,Osso.MaoD,1);
 		Braco(Osso.OmbroE,Osso.MaoE,-1);
+		Tiro?.Atualizar(Natacao.Peso>0?-1:TempoTiro);
 		if(EspadaExibida is {} modelo)ExporCabo(modelo,centro+subida);
 	}
 }

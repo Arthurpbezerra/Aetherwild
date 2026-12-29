@@ -207,8 +207,32 @@ A pedido do autor, o treino voltou ao enquadramento da 1.3, a um bloco do alvo. 
 
 ## E.2 · Encontro local e compatibilidade
 
-O formato 2 mantém o gerador 3. VidaJogador aceita 1–100 e VidaCascardo aceita 0–90, com zero indicando derrota. O formato 1 fornece 100 e 90 por padrão. A primeira gravação sobre o legado guarda cópia .bak. Campos ausentes no formato 2 ou vida inválida bloqueiam a gravação. Não salvar temporizadores, golpes, empréstimos ou posição do inimigo. O posto deriva da vila e da paridade da semente. Reabrir reinicia a patrulha de um inimigo vivo. A derrota do jogador restaura 100 de vida no início sem desfazer o dano no inimigo. U permite repetir um encontro vencido sem prêmio.
+O formato 2 mantém o gerador 3. VidaJogador aceita valores positivos até 100 na precisão de combate e VidaCascardo aceita 0–90, com zero indicando derrota. O formato 1 fornece 100 e 90 por padrão. A primeira gravação sobre o legado guarda cópia .bak. Campos ausentes no formato 2 ou vida inválida bloqueiam a gravação. Não salvar temporizadores, golpes, empréstimos ou posição do inimigo. O posto deriva da vila e da paridade da semente. Reabrir reinicia a patrulha de um inimigo vivo. A derrota do jogador restaura 100 de vida no início sem desfazer o dano no inimigo. U permite repetir um encontro vencido sem prêmio.
 
 ## E.3 · Esquiva experimental
 
 Q em solo seco segue a direção WASD relativa à câmera, ou a frente da câmera sem entrada. A direção fica fixa apenas durante o deslocamento. Na recuperação, WASD já permite mudar de direção e Shift mantém a corrida. Rolamento padrão, dash opcional em 7. Proteção desligada por padrão, alternável em 8 entre ações, válida de 50 ms inclusive até 170 ms exclusive. O inimigo consome o contato protegido uma vez. Recarga de 1,10 s entre inícios, incluindo recuperação. Q cancela preparação e recuperação da espada, nunca o fio ativo. Durante a ação não se inicia outro ataque, salto ou troca de espada. Sem fila, stamina, nova classe ou mudança no formato da partida. A escolha final depende da avaliação do autor.
+
+## E.4 · Bloco 4
+
+O conjunto equipado define o combo. 9 empresta conjuntos sem mudar a classe ou a partida. 0 preserva o modo de espada manual. Janela de um comando a partir de 60% do intervalo ativo até o fim da recuperação. Pausa de 0,24 s após o término reinicia a sequência. Os tempos da adaga usam fator 0,68 e os do machado usam 1,22 sobre a base de duas mãos, com redução de mobilidade de pelo menos 85% no pico. Danos base de 30, 18 e 45 para espada, adaga e machado. Fator global de 0,2 nas armas. Dano do Cascardo ajustado separadamente para 5 (20% de 25). VidaCascardo aceita números decimais e continua lendo inteiros antigos. Versões anteriores podem rejeitar partidas com vida fracionária. Guarda frontal de 120° bloqueia o contato inteiro sem custo. Valores provisórios para avaliação do autor. Sem alteração no formato da partida.
+
+### Precisão de combate
+
+Vida, dano, cura e multiplicadores usam float. Resolução de 0,001 ponto, com empates arredondados para longe de zero. A cura não ressuscita. O formato 2 continua usando números JSON e aceita vidas inteiras ou fracionárias. O formato 1 começa com vida cheia. Clientes anteriores que exigem campos inteiros podem rejeitar frações.
+
+### Bloco 4.1
+
+O arsenal substitui a alternância por seleção direta em 9 ou X. O empréstimo persiste entre o treino e o encontro, sem alterar classe, inventário ou partida. O Guerreiro usa machado de uma mão por padrão. O Battleaxe é uma variante temporária. Mantido o fator global de 0,2. Os perfis separados de [BalanceamentoCombate.cs](../jogo/Exploracao/BalanceamentoCombate.cs) passam a definir dano, janelas e tempos no lugar dos valores do bloco 4. A geometria varia dentro da categoria, com o mesmo dano. Sem projéteis ou alterações no formato de salvamento.
+
+### Bloco 4.2
+
+O ataque limita a velocidade horizontal em terra pelo perfil, mantendo a intensidade da corrida na animação. Sem mudança de dano, tempo dos golpes, salvamento ou janelas de combo. Os três Battleaxes compartilham o perfil, mas o alcance depende da geometria. O equilíbrio final será avaliado com a progressão.
+
+## E.4 · Ataque contínuo
+
+Segurar repete o ataque respeitando a recuperação. Clique breve garante um disparo após o preparo. Soltar durante uma repetição ainda em preparo cancela essa carga. Esquiva, natação e menus interrompem a sequência. Modelos de treino compartilham atributos por tipo e ficam fora do salvamento. Valores provisórios até o ajuste de progressão.
+
+## E.4 · Revisão do arco
+
+O arco é exceção à repetição. Clique breve garante tiro mínimo após 0,30 s, mais 0,65 s permitem atingir força máxima. Manter a carga não dispara automaticamente. Mira central para arco e cajado, câmera mais alta para desobstruir o alvo e zoom manual só para o arco. Sem seleção automática. A referência local do Veloren separa arrow_shot básico de broadhead carregado. Escolhemos a carga no primário por preferência do autor.

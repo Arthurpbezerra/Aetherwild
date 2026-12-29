@@ -8,6 +8,20 @@ using V=System.Numerics.Vector3;
 public partial class Terreno
 {
     private readonly CorteEspada corte=new();
+    private readonly Combo combo=new();
+    private bool manual;
+    private bool CorpoACorpo=>Personagem.Arma is ItemInicial.Espada or ItemInicial.Adaga or ItemInicial.Machado;
+    private float DanoAtual=>Personagem.Perfil.Dano;
+
+    private void AtualizarGuarda()
+    {
+        bool ativa=Personagem.Escudo && !esquiva.Ativa && !corte.EmCurso && !Jogador.Nadando &&
+            Personagem.Natacao.Peso==0 && Input.IsMouseButtonPressed(MouseButton.Right);
+        if(ativa==Personagem.Guarda)return;
+        Personagem.Guarda=ativa;
+        if(ativa){combo.Limpar();resumoCorte="";}
+        ultimaFase="guarda";
+    }
     private PainelGolpes? painelGolpes;
     private bool EditandoGolpe=>painelGolpes?.Aberto==true;
 
@@ -98,15 +112,15 @@ public partial class Terreno
     private void IrAoTreino()
     {
         if(boneco==null || vila==null)return;
-        var (x,y)=vila.Celula(3,-1);
-        Posicionar(x,y,Mathf.Atan2(-vila.Dx,vila.Dy));
-        if(Equipado?.Direita!=ItemInicial.Espada)
+        var (x,y)=vila.Celula(3,Distancia?-8:Personagem.ModeloTeste?.Grande==true?-3:-1);
+        Posicionar(x,y,Mathf.Atan2(-vila.Dx,vila.Dy),manterArma:true);
+        if(!CorpoACorpo && !Distancia)
         {
             Equipamento.Inicial(Classe.Aventureiro).Vestir(Personagem);
             emprestada=true;
         }
         terceira=true;
-        pitch=-.94f;
+        pitch=Distancia?-.16f:-.94f;
         leituraMira="";
         ultimaFase="treino";
         IluminarFigura(Personagem.Raiz);
@@ -115,7 +129,7 @@ public partial class Terreno
         acertos=0;
     }
 
-    private void DevolverEspada()
+    private void DevolverEquipamento()
     {
         if(!emprestada)return;
         emprestada=false;
@@ -127,35 +141,21 @@ public partial class Terreno
         else
         {
             Personagem.EspadaAtiva=null;
+            Personagem.ModeloTeste=null;
             Personagem.Desarmar(false);
+            Personagem.Desarmar(true);
+            Personagem.PosarPunho(true,null);
             Personagem.PosarPunho(false,null);
         }
     }
 
-    private void AlternarEspada()
-    {
-        if(esquiva.Ativa || boneco==null || Jogador.Nadando || Personagem.Natacao.Peso>0 || corte.EmCurso)return;
-        var modelos=Espada.Catalogo;
-        int i=Personagem.EspadaAtiva is {} atual ? Array.IndexOf(modelos,atual)+1 : 0;
-        if(i==modelos.Length)DevolverEspada();
-        else
-        {
-            var kit=Equipado is {Direita:ItemInicial.Espada} equipado ? equipado : Equipamento.Inicial(Classe.Aventureiro);
-            kit.Vestir(Personagem,modelos[i]);
-            emprestada=true;
-            IluminarFigura(Personagem.Raiz);
-        }
-        Personagem.Reaplicar();
-        terceira=true;
-        AtualizarCamera();
-        resumoCorte="";
-        ultimaFase="troca";
-    }
-
     private void IniciarCorte()
     {
-        if(esquiva.Ativa || boneco==null || Personagem.EspadaAtiva is not {} espada || Jogador.Nadando ||
-           Personagem.Natacao.Peso>0 || !corte.Iniciar(painelGolpes!.Ajuste.Calcular(espada.Dupla)))return;
+        if(esquiva.Ativa || boneco==null || !CorpoACorpo || Personagem.Arma is not {} arma || Jogador.Nadando ||
+           Personagem.Natacao.Peso>0 || !combo.Solicitar(corte,arma,Personagem.Escudo,
+               Personagem.Dupla,painelGolpes!.Ajuste,manual && arma==ItemInicial.Espada))return;
+        Personagem.Guarda=false;
+        Personagem.GolpeEsquerdo=combo.Esquerda;
         Personagem.RitmoGolpe=corte.Ritmo;
         origemCorte=Jogador.Posicao;
         var alvo=AlvoProximo(origemCorte);
@@ -170,7 +170,12 @@ public partial class Terreno
 
     private void PararCorte()
     {
-        if(!corte.EmCurso)return;
+        combo.Limpar();
+        segurandoAtaque=false;
+        if(!corte.EmCurso && !Personagem.Guarda && !disparo.Ativo)return;
+        disparo.Cancelar();
+        Personagem.TempoTiro=-1;
+        Personagem.Guarda=false;
         corte.Cancelar();
         Personagem.TempoCorte=-1;
         Personagem.Reaplicar();
@@ -198,7 +203,7 @@ public partial class Terreno
             Personagem.TempoCorte=corte.EmCurso?corte.Tempo:-1;
             Personagem.Raiz.Position=MalhaGodot.World(ate);
             Personagem.Avancar(ate-de,Jogador.NoChao,dt/passos,intensidade,Jogador.Nadando,Jogador.Vertical,
-                golpe && corte.Tempo<corte.Ritmo.Fim?direcaoCorte:null);
+                Personagem.Guarda?yaw+Mathf.Pi:golpe && corte.Tempo<corte.Ritmo.Fim?direcaoCorte:null);
             if(golpe)
             {
                 var alvo=AlvoProximo(ate);
@@ -206,25 +211,20 @@ public partial class Terreno
                 if(V.DistanceSquared(alvo,ate)<16 && (inseto || vidaTreino.Vivo) &&
                    corte.Atingir(antes,fio,Personagem.Fio(),de+V.UnitZ,ate+V.UnitZ,alvo,Parede,inseto))
                 {
-                    if(inseto)hostil!.Receber(DanoEspada);
-                    else
-                    {
-                        acertos++;
-                        impacto=.19f;
-                        if(vidaTreino.Ferir(DanoEspada))rearme=2;
-                    }
+                    Acertar(inseto?ContatoTiro.Cascardo:ContatoTiro.Boneco,DanoAtual);
                 }
                 if(!corte.EmCurso)
                     resumoCorte=$"{(corte.Acertou?"Acerto":"Erro")}   ·   deslocamento {V.Distance(origemCorte,ate):0.00} bl";
             }
             de=ate;
         }
+        if(!corte.EmCurso && combo.Atualizar(dt))IniciarCorte();
     }
 
     private void AtualizarTreino(float dt)
     {
         if(boneco==null || painelTreino==null)return;
-        if(!PodeExaminar || menuGrafico is {Visible:true})PararCorte();
+        if(!PodeExaminar || EditandoGolpe || menuGrafico is {Visible:true})PararCorte();
         boneco.Visible=vista<0 && Mundo.Residente((int)alvoTreino.X,(int)alvoTreino.Y);
         painelTreino.Visible=PodeExaminar && menuGrafico is not {Visible:true} && !Jogador.Nadando;
         if(impacto>0)
@@ -233,15 +233,28 @@ public partial class Terreno
             tecidoAlvo!.AlbedoColor=impacto>0?new Color("FFF8CA"):new Color("BE4330");
         }
         if(!painelTreino.Visible)return;
-        string texto="T  Treino de espada   ·   X  Modelos   ·   Z  Ajustes";
-        if(Personagem.EspadaAtiva is {} modelo)
+        string texto="T  Treino   ·   9  Arsenal   ·   Z  Ajustes";
+        if(Personagem.PerfilTiro is {} perfil)
         {
-            string fase=corte.EmCurso?corte.Ritmo.Fase(corte.Tempo):resumoCorte;
+            string fase=!disparo.Ativo?"Pronto":disparo.Tempo<perfil.Preparo?"Preparando":
+                disparo.Tempo<perfil.Soltura?"Mirando":"Recuperação";
+            if(ArcoEquipado && disparo.Ativo && disparo.Tempo<perfil.Soltura)
+                fase=$"Carga {disparo.Carga:0%}";
+            string comando=ArcoEquipado?"Solte para disparar   ·   Direito  Zoom":"Segure para repetir";
+            texto=$"{Personagem.ModeloTeste?.Nome??Personagem.Arma.ToString()}   ·   9  Arsenal   ·   {comando}   ·   {fase}\n"+
+                  $"Alcance {perfil.Alcance} bl   ·   Alvo {vidaTreino.Exibida}/90   ·   Acertos {acertos}";
+        }
+        else if(CorpoACorpo)
+        {
+            string fase=Personagem.Guarda?"Guarda frontal":corte.EmCurso?
+                $"{combo.Etapa} · {(Personagem.Dupla?"2 mãos":combo.Esquerda?"E":"D")} · {corte.Ritmo.Fase(corte.Tempo)}{(combo.Pendente?" +":"")}":resumoCorte;
             if(assistencia==ultimaMira && emprestada==ultimoEmprestimo && fase==ultimaFase &&
                 acertos==ultimoTotal && painelTreino.Text!=texto)return;
             (ultimaMira,ultimoEmprestimo,ultimaFase,ultimoTotal)=(assistencia,emprestada,fase,acertos);
-            texto=$"{modelo.Titulo}   ·   X  Trocar   ·   Clique  Cortar   ·   Y  Mira {assistencia}\n"+
-                  $"C  {painelGolpes!.Nome}   ·   Z  Ajustes {painelGolpes.Ajuste.AttackSpeed:0.00}×   ·   Alvo {vidaTreino.Atual}/90   ·   Acertos {acertos}   ·   {fase}\n"+
+            string nome=Personagem.ModeloTeste?.Nome??Personagem.EspadaAtiva?.Titulo??(Personagem.Arma==ItemInicial.Adaga?"Adagas":"Machado");
+            string modo=Personagem.EspadaAtiva==null?"Combo":manual?$"0  Manual · C  {painelGolpes!.Nome}":"0  Combo";
+            texto=$"{nome}   ·   9  Arsenal   ·   Clique  Atacar{(Personagem.Escudo?"   ·   Direito  Guarda":"")}   ·   Y  Mira {assistencia}\n"+
+                  $"{modo}   ·   Z  {painelGolpes!.Ajuste.AttackSpeed:0.00}×   ·   Alvo {vidaTreino.Exibida}/90   ·   Acertos {acertos}   ·   {fase}\n"+
                   leituraMira;
         }
         if(painelTreino.Text!=texto)painelTreino.Text=texto;

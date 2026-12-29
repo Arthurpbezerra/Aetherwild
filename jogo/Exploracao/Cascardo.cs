@@ -4,32 +4,11 @@ using Cubetuzas.Voxels;
 
 namespace Cubetuzas.Exploracao;
 
-internal sealed class Vida
-{
-    private readonly int maxima;
-    internal int Atual {get; private set;}
-    internal Vida(int limite)=>maxima=Atual=limite;
-    internal bool Vivo=>Atual>0;
-    internal void Restaurar(int valor)=>Atual=Math.Clamp(valor,0,maxima);
-    internal void Curar(int valor)
-    {
-        if(Vivo && valor>0) Atual+=Math.Min(maxima-Atual,valor);
-    }
-    // Só o golpe que cruza o zero sinaliza a derrota.
-    internal bool Ferir(int dano)
-    {
-        if(!Vivo || dano<=0)return false;
-        Atual=Math.Max(0,Atual-dano);
-        return !Vivo;
-    }
-}
-
 internal enum AcaoInseto { Patrulha, Perseguicao, Preparo, Golpe, Recuperacao, Retorno, Derrotado }
 
 internal sealed class Cascardo
 {
-    internal const int Maxima=90;
-    internal const int Dano=25;
+    internal const float Maxima=90f;
     internal const float Aviso=.78f, Janela=.18f;
     internal readonly Vida Vida=new(Maxima);
     internal Vector3 Posicao {get;private set;}
@@ -47,7 +26,7 @@ internal sealed class Cascardo
         eixo=Frente=rua;
     }
 
-    internal void Repor(int vida,Vector3 jogador)
+    internal void Repor(float vida,Vector3 jogador)
     {
         Vida.Restaurar(vida);
         Posicao=Vector3.DistanceSquared(origem,jogador)<1 ? origem+eixo*2 : origem;
@@ -56,7 +35,7 @@ internal sealed class Cascardo
         if(!Vida.Vivo)Tempo=1;
     }
 
-    internal void Receber(int dano)
+    internal void Receber(float dano)
     {
         if(!Vida.Vivo)return;
         Impacto=.16f;

@@ -5,6 +5,7 @@ namespace Cubetuzas.Figuras;
 // Uma instância por item. Todas as poses são absolutas para permitir retroceder no laboratório.
 internal sealed class Porte(ItemInicial tipo,Marker3D mao,Node3D suporte,bool esquerda)
 {
+    internal ItemInicial Tipo=>tipo;
     internal Node3D Suporte=>suporte;
     private readonly Transform3D pegada=mao.Transform;
 
@@ -30,7 +31,7 @@ internal sealed class Porte(ItemInicial tipo,Marker3D mao,Node3D suporte,bool es
         alvo.Y=alvo.Y*.55f+.22f*andar+.55f*correr;
         alvo.X+=(esquerda?1:-1)*(.32f*andar+.65f*correr);
         // D mantém a postura de caminhada da referência A.
-        float guarda=variante==VariantePassada.Agil?0:andar;
+        float guarda=andar;
         // Ensaio B/C: abrir a guarda no ponto em que o punho se aproxima da manga.
         if(tipo==ItemInicial.Escudo && variante!=VariantePassada.Atual)
         {

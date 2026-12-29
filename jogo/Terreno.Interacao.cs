@@ -19,6 +19,7 @@ public partial class Terreno
     private void PrepararInteracao()
     {
         camada.AddChild(mira);
+        mira.Draw+=DesenharMira;
         mira.AddThemeFontSizeOverride("font_size",23);
         mira.AddThemeConstantOverride("outline_size",5);
         camada.AddChild(faixa);
@@ -35,8 +36,27 @@ public partial class Terreno
         mira.Hide();
     }
 
+    private void DesenharMira()
+    {
+        if(mira.Text!="")return;
+        var centro=mira.Size/2;
+        float carga=ArcoEquipado && disparo.Ativo && disparo.Tempo<BalanceamentoCombate.Arco.Soltura?disparo.Carga:0;
+        var cor=carga>=1?new Color("64FFCE"):Colors.White;
+        float raio=10-5*carga;
+        for(int i=0;i<4;i++)
+        {
+            var d=Vector2.Right.Rotated(i*Mathf.Pi/2);
+            var a=centro+d*raio;
+            var b=a+d*5;
+            mira.DrawLine(a,b,Colors.Black,4,true);
+            mira.DrawLine(a,b,cor,2,true);
+        }
+        mira.DrawCircle(centro,2,Colors.Black);
+        mira.DrawCircle(centro,1,cor);
+    }
+
     private Vector2 CentroMira()=>GetViewport().GetVisibleRect().Size*
-        new Vector2(terceira && Personagem.Raiz.Visible ? .62f : .5f,.5f);
+        new Vector2(!PodeMirar && terceira && Personagem.Raiz.Visible ? .62f : .5f,.5f);
 
     private Alvo? Selecionar()
     {
@@ -79,9 +99,12 @@ public partial class Terreno
         }
         var tamanho=GetViewport().GetVisibleRect().Size;
         mira.Position=CentroMira()-mira.Size/2;
-        mira.Visible=exibirPonto;
+        bool mirar=PodeMirar;
+        mira.Text=mirar?"":"•";
+        if(mirar && ArcoEquipado && disparo.Ativo)mira.QueueRedraw();
+        mira.Visible=mirar || exibirPonto;
         var alvo=Selecionar();
-        mira.Modulate=alvo.HasValue?new Color("FFCF75"):Colors.White;
+        mira.Modulate=!mirar && alvo.HasValue?new Color("FFCF75"):Colors.White;
         duracao=Mathf.Max(0,duracao-dt);
         faixa.Visible=duracao>0 || alvo.HasValue;
         if(!faixa.Visible && !PodeConversar()) return;

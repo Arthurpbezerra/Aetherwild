@@ -31,7 +31,7 @@ internal static class Interacao
     }
 
     // Percorrer as faces da grade em ordem de distância, sem saltar voxels finos.
-    private static Alvo? Primeiro(Secoes mundo,Vector3 p,Vector3 d,float limite,bool ignorarTufos=false)
+    internal static Alvo? Primeiro(Secoes mundo,Vector3 p,Vector3 d,float limite,bool ignorarTufos=false,bool pararNaBorda=false)
     {
         int x=(int)MathF.Floor(p.X),y=(int)MathF.Floor(p.Y),z=(int)MathF.Floor(p.Z);
         static float Passo(float v)=>v==0?float.PositiveInfinity:1/MathF.Abs(v);
@@ -40,7 +40,7 @@ internal static class Interacao
         float tx=Face(x,p.X,d.X),ty=Face(y,p.Y,d.Y),tz=Face(z,p.Z,d.Z);
         for(float t=0;t<=limite;)
         {
-            if(!mundo.Residente(x,y)) return null;
+            if(!mundo.Residente(x,y)) return pararNaBorda?new Alvo(x,y,z,0,p+t*d):null;
             byte id=mundo.Ler(x,y,z);
             if(ignorarTufos?Liquido.Bloqueia(id):Liquido.Solido(id)) return new(x,y,z,id,p+t*d);
             t=Math.Min(tx,Math.Min(ty,tz));
