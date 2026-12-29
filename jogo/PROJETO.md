@@ -1210,3 +1210,51 @@ A pausa proposta vai de 25 a 60 ms conforme o peso em contatos a menos de quatro
 4. No mundo aberto, procure Cascardos fora da zona segura. Fira um, afaste-se e volte. Confira mapa M, água, inventário I e pet. Salve com **P**, espere a confirmação e reabra com F5. Confira posição, progresso e vida. Só os encontros naturais persistem por grupo. O primeiro salvamento de uma partida antiga cria backup e converte para v3.
 
 **Ajustes** · [Distribuição](Exploracao/Bandos.cs), [intervalo e encontro](Terreno.Encontro.cs), [dano e ritmo](Exploracao/BalanceamentoCombate.cs), [perseguição e investida](Exploracao/Cascardo.cs). Balanceamento final pendente.
+
+## Bloco 8
+
+No F5, confira as duas barras no alto à esquerda e a missão à direita. Use F1 para mostrar e ocultar controles, guia da vila e treino. Mire no chão e use E para conferir somente o nome do material.
+
+1. Corra com Shift + W e use Q. Observe o gasto e a recuperação da barra verde. É uma prévia visual, sem restrição de movimento.
+2. Use U, receba dano e afaste-se para testar a cura. Compare os números da vida e o preenchimento vermelho.
+3. Alterne V, mapa M, inventário I e gráficos F3. Redimensione a janela. Confira acentos, legibilidade e se o HUD volta sem sobreposição.
+
+[Tipografia](../docs/arte/cedro-pixel.png) · [Código do HUD](Terreno.Hud.cs). A missão e os identificadores estão no bloco 9. Menus ficam para o bloco 10.
+
+## Bloco 9
+
+1. No F5, use **Tab** para expandir e recolher a missão no centro esquerdo. Confira a distância e a redução de opacidade em combate. F1 alterna a ajuda e oculta os rótulos de jogo.
+2. Com **U**, acerte o Cascardo. Confira o nome acima da barra verde e a redução proporcional a cada golpe. Com **F7**, avance até o grupo de três e confira se cada barra reflete apenas a vida do respectivo alvo. Teste paredes, distância e derrota.
+3. Aproxime-se de Nara e do Brumelo. Confira nomes, marcadores e dicas de **E** para conversar, **F** para colher e **G** para oferecer a fruta. Verifique a missão depois do vínculo. Abra e feche mapa e bolsa para conferir o retorno do HUD.
+
+## Bloco 10
+
+Bloco 10 aprovado pelo autor. Para regressão, repetir em janela menor e maximizada, observando textos longos, acentos e foco.
+
+- **F5 · I** — confira nome, equipamento, ícones e quantidades. Consuma o último item de uma pilha, confira o foco e volte com Esc. Teste Salvar se quiser atualizar a partida.
+- **F5 · T e depois 9 ou X** — filtre as seis famílias, gire a prévia e cancele. Reabra, equipe para teste e restaure o equipamento. Confira os ajustes em Z e o retorno ao treino.
+- **F5 · F3** — navegue com Tab, setas e Enter. Aplique uma preferência, reabra e confira. Feche e confirme que o controle do personagem voltou.
+- **F6** — abra `Criacao.tscn` e `Laboratorio.tscn` separadamente. Confira nome longo, escolha de classe, controles de animação e ajustes de golpe.
+
+## Experimento de escala do Modelo D
+
+Abra `EstudoEscala.tscn` com F6 e gire com as setas esquerda e direita. A é o original, B reduz todos os eixos à metade, C preserva metade do volume original da cabeça sobre o corpo reduzido e D usa metade do volume da cabeça de B. Apenas B reduz altura e largura totais exatamente à metade. A cena é isolada do F5.
+
+## Escala do mundo
+
+O F5 inicia no D aprovado. Corpo a 75%, cabeça compacta, mãos a 80% e equipamentos a 100%. F4 em repouso alterna D → B → A → D somente na sessão. T e 9 permitem conferir as armas. A primeira pessoa e a interação usam os olhos a 1,24 bloco. A velocidade e a linha de flutuação do jogador foram preservadas.
+
+Abra `EscalaMundo.tscn` pelo F6. Use 1 para os seis modelos, 2 para jogador, Nara, Brumelo e Cascardo e 3 para os móveis. Os valores são alturas visuais aproximadas do chão ao topo das caixas das malhas em repouso, incluindo cabelo, orelhas e chifre. A altura da cadeira inclui o encosto e a da cama inclui a cabeceira.
+
+| Referência | Blocos |
+|---|---|
+| Aventureiro, Patrulheiro, Ladino | 1,54 · 1,64 · 1,67 |
+| Mago, Guerreiro, Paladino | 1,74 · 1,22 · 1,41 |
+| Nara, Brumelo, Cascardo | 1,67 · 1,11 · 1,48 |
+| Cadeira, mesa, cama, estante (01) | 1,31 · 0,89 · 1,00 · 2,00 |
+
+Ajustes aprovados pelo autor. Valores aproximados calculados pelas escalas. A caixa do jogador mede 1,55 de altura por 0,51 de largura e profundidade para todas as aparências. F4 altera apenas a apresentação. A ocupação dos móveis no mundo é arredondada para blocos inteiros.
+
+## Ajuste de escala do mundo
+
+No F5, atravesse um vão de dois blocos, pule sob o teto e confira V, interação e natação. Observe o Brumelo antes e depois de oferecer a fruta. Entre nas casas, contorne as cadeiras e confira o topo da estante. No F6, use EscalaMundo.tscn com 2 e 3.

@@ -7,8 +7,10 @@ namespace Cubetuzas.Exploracao;
 // Posição dos pés na simulação, com Z vertical. Caixa alinhada aos voxels.
 public sealed class Corpo
 {
-    public const float Altura = (float)(Escalas.AlturaFigura * Escalas.VoxelFigura);
-    private const float Raio = .34f;
+    // Mesmo volume jogável para as aparências. Cabelo e acessórios não bloqueiam passagens.
+    public const float Altura=1.55f, Olhos=1.24f;
+    internal const float Raio=.34f*Escalas.PorteD;
+    private readonly float alturaFisica,raioFisico,linhaFisica;
     private readonly Secoes mundo;
     public Vector3 Posicao { get; private set; }
     public float Vertical { get; private set; }
@@ -17,8 +19,13 @@ public sealed class Corpo
     public const float LinhaAgua=1.1f;
     public bool NoChao { get; private set; }
 
-    public Corpo(Secoes dados, Vector3 inicio)
+    public Corpo(Secoes dados, Vector3 inicio):this(dados,inicio,Altura,Raio,LinhaAgua) {}
+
+    internal Corpo(Secoes dados,Vector3 inicio,float altura,float raio,float linha)
     {
+        alturaFisica=altura;
+        raioFisico=raio;
+        linhaFisica=linha;
         mundo = dados;
         if (Ocupado(inicio)) throw new ArgumentException("Início dentro de bloco");
         Posicao = inicio;
@@ -28,11 +35,11 @@ public sealed class Corpo
 
     private bool Ocupado(Vector3 p)
     {
-        for (int y=(int)MathF.Floor(p.Y-Raio); y < p.Y+Raio; y++)
-        for (int x=(int)MathF.Floor(p.X-Raio); x < p.X+Raio; x++)
+        for (int y=(int)MathF.Floor(p.Y-raioFisico); y < p.Y+raioFisico; y++)
+        for (int x=(int)MathF.Floor(p.X-raioFisico); x < p.X+raioFisico; x++)
         {
             if (!mundo.Residente(x,y)) return true;
-            for (int z=(int)MathF.Floor(p.Z); z < p.Z+Altura; z++)
+            for (int z=(int)MathF.Floor(p.Z); z < p.Z+alturaFisica; z++)
                 if (Liquido.Bloqueia(mundo.Ler(x,y,z))) return true;
         }
         return false;
@@ -69,19 +76,19 @@ public sealed class Corpo
     {
         var alvo=Posicao+delta;
         if(Hostis!=null)foreach(var h in Hostis)
-        if(h.Vida.Vivo && alvo.Z<h.Posicao.Z+1.5f && alvo.Z+Altura>h.Posicao.Z &&
-            Vector2.DistanceSquared(new(alvo.X,alvo.Y),new(h.Posicao.X,h.Posicao.Y))<.94f &&
+        if(h.Vida.Vivo && alvo.Z<h.Posicao.Z+1.5f && alvo.Z+alturaFisica>h.Posicao.Z &&
+            Vector2.DistanceSquared(new(alvo.X,alvo.Y),new(h.Posicao.X,h.Posicao.Y))<(.63f+Raio)*(.63f+Raio) &&
             Vector3.DistanceSquared(alvo,h.Posicao)<Vector3.DistanceSquared(Posicao,h.Posicao)) return;
-        if(Boneco is {} b && alvo.Z<b.Z+2 && alvo.Z+Altura>b.Z &&
-            Math.Abs(alvo.X-b.X)<.73f && Math.Abs(alvo.Y-b.Y)<.73f &&
+        if(Boneco is {} b && alvo.Z<b.Z+2 && alvo.Z+alturaFisica>b.Z &&
+            Math.Abs(alvo.X-b.X)<.39f+Raio && Math.Abs(alvo.Y-b.Y)<.39f+Raio &&
             Vector3.DistanceSquared(alvo,b)<Vector3.DistanceSquared(Posicao,b)) return;
-        if(Morador is {} npc && alvo.Z<npc.Z+Altura && alvo.Z+Altura>npc.Z &&
-            Math.Abs(alvo.X-npc.X)<.76f && Math.Abs(alvo.Y-npc.Y)<.76f &&
+        if(Morador is {} npc && alvo.Z<npc.Z+1.67f && alvo.Z+alturaFisica>npc.Z &&
+            Math.Abs(alvo.X-npc.X)<.42f*Escalas.PorteD+Raio && Math.Abs(alvo.Y-npc.Y)<.42f*Escalas.PorteD+Raio &&
             Vector3.DistanceSquared(alvo,npc)<Vector3.DistanceSquared(Posicao,npc)) return;
         if(Animal is {} animal && animal.Encosta(alvo) &&
             Vector3.DistanceSquared(alvo,animal.Posicao)<Vector3.DistanceSquared(Posicao,animal.Posicao)) return;
         if (!Ocupado(alvo)) Posicao=alvo;
-        else if(Nadando && Imersao<=LinhaAgua+.15f)
+        else if(Nadando && Imersao<=linhaFisica+.15f)
         {
             // A margem pode estar no nível da água ou, com Espaço, um bloco acima.
             for(int extra=Imersao>1 ? -1 : 0;extra<=(subir?1:0);extra++)
@@ -131,9 +138,9 @@ public sealed class Corpo
             if(Nadando)
             {
                 float alvoVertical=mergulhar ? -3.5f :
-                    Math.Clamp((Imersao-LinhaAgua)*(subir?8:5),-3,subir?5:2.5f);
+                    Math.Clamp((Imersao-linhaFisica)*(subir?8:5),-3,subir?5:2.5f);
                 Vertical+=(alvoVertical-Vertical)*(1-MathF.Exp(-18*t));
-                if(!mergulhar && Math.Abs(Imersao-LinhaAgua)<.001f && Math.Abs(Vertical)<.01f)
+                if(!mergulhar && Math.Abs(Imersao-linhaFisica)<.001f && Math.Abs(Vertical)<.01f)
                     Vertical=0;
             }
             else Vertical=Math.Max(-32,Vertical-22*t);
@@ -142,7 +149,7 @@ public sealed class Corpo
             if (Ocupado(alvo))
             {
                 NoChao=Vertical<0;
-                alvo.Z=NoChao ? MathF.Floor(Posicao.Z) : MathF.Ceiling(Posicao.Z+Altura)-Altura;
+                alvo.Z=NoChao ? MathF.Floor(Posicao.Z) : MathF.Ceiling(Posicao.Z+alturaFisica)-alturaFisica;
                 Vertical=0;
             }
             Posicao=alvo;

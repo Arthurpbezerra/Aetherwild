@@ -83,7 +83,7 @@ public partial class Terreno
             await Par("rosto");
             terceira=false;
             AtualizarCamera();
-            var olho=Jogador.Posicao+V.UnitZ*1.4f;
+            var olho=Jogador.Posicao+V.UnitZ*Cubetuzas.Exploracao.Corpo.Olhos;
             var fruta=lotes.Values.SelectMany(l=>l.Itens).Where(i=>i.Tipo=="Bush_Berry")
                 .OrderBy(i=>V.Distance(i.Posicao,olho)).First().Posicao+V.UnitZ*1.3f;
             var delta=fruta-olho;

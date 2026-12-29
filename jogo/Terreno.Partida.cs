@@ -83,8 +83,8 @@ public partial class Terreno
                 try { _=new Corpo(Mundo,pos); return pos; }
                 catch(ArgumentException){return vila.Ponto(0,0);}
             }
-            for(int x=(int)(pos.X-.34f);x<=pos.X+.34f;x++)
-            for(int y=(int)(pos.Y-.34f);y<=pos.Y+.34f;y++)
+            for(int x=(int)(pos.X-Corpo.Raio);x<=pos.X+Corpo.Raio;x++)
+            for(int y=(int)(pos.Y-Corpo.Raio);y<=pos.Y+Corpo.Raio;y++)
                 if(vila.Reservado(x,y)) return vila.Ponto(0,0);
             return pos;
         }
@@ -134,7 +134,6 @@ public partial class Terreno
     {
         if(BolsaAberta) { avisoBolsa.Text=texto; return; }
         leitura.Text=texto;
-        materialExibido=0;
         duracao=4;
         AtualizarInteracao(0);
     }

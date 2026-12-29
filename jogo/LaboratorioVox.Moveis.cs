@@ -66,7 +66,7 @@ public partial class LaboratorioVox
                 var tempo=Stopwatch.GetElapsedTime(inicio).TotalMilliseconds;
                 var mesh=modelo.Mesh;
                 var tamanho=new Vector3(x,z,y)/16;
-                var fisico=tipo=="Bed"?new Vector3(2,1,3):tamanho;
+                var fisico=tamanho*new Vector3(1,tipo is "Bed" or "Bookshelf"?.8f:.75f,1);
                 if(mesh==null || mesh.GetSurfaceCount()!=1 || !figura.Raiz.Visible ||
                     mesh.GetMeta("grade").AsVector3I()!=new Vector3I(x,y,z) ||
                     mesh.GetMeta("escala").AsInt32()!=16 || mesh.GetAabb().Size!=tamanho ||

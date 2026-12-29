@@ -246,3 +246,23 @@ L alterna os modos por sessão. A pausa curta consome apenas tempo da simulaçã
 Valores experimentais. Por setor de 32 × 32 há 75% de chance de tentar um encontro em solo elegível. Floresta e selva admitem até três, pradaria, savana e taiga até dois, areia e neve até um. Sem postos a menos de 26 blocos do início ou 38 da praça. U ativa o adversário individual existente. F7 usa inimigos temporários e não grava a vida deles. O jogador continua sujeito a dano e derrota.
 
 Formato 3 mantém o gerador 3, a vida do encontro individual e o progresso atual. Registra a vida dos inimigos naturais feridos ou derrotados por ID. Ao retornar, sobreviventes retomam a patrulha no posto, sem persistir pose ou perseguição. Não há reaparecimento automático de derrotados. Rejeitar ID duplicado ou fora do mapa e vida inválida. Mudanças futuras na identificação dos postos exigem revisão de compatibilidade. Preferências gráficas continuam separadas.
+
+## E.7 · Bloco 8
+
+A barra de vida lê a vida do jogador. A stamina de 0 a 100 serve para avaliar o HUD. Correr em solo consome 10/s e uma esquiva aceita consome 20. Após 0,6 s, recupera 20/s. Zerar não bloqueia ações. O valor reinicia no reposicionamento e não integra a partida v3. Parâmetros sujeitos à revisão na F. F1 mantém os atalhos de teste disponíveis sem ocupar a exploração.
+
+## E.7 · Bloco 9
+
+Tab abre e recolhe os detalhes da missão. J permanece no estilo gráfico. O título fica no centro esquerdo e o resumo diminui para 48% de opacidade em combate. O nome exibido é definido por criatura ou NPC. Cascardo é o nome padrão dessa espécie. Nara e Brumelo são protegidos e não têm atributo de vida de combate. Exibir neles nome e marcador quando aplicável. Sem alteração no salvamento.
+
+## E.7 · Bloco 10
+
+Os menus usam Cedro Pixel e superfícies neutras sobre o cenário. O filtro do arsenal atua só na prévia do treino. Trocar a família seleciona o primeiro modelo compatível quando necessário. O empréstimo depende de confirmação. Formatos de save e preferências preservados.
+
+## Porte D aprovado
+
+O D compacto passa a ser o padrão humanoide, incluindo Nara. O porte temporário do F4 não é gravado. Sem migração de saves ou alteração de escala global. Revisão de criaturas e móveis registrada abaixo.
+
+## Ajuste de escala do mundo
+
+Caixa única para todas as aparências, independente de cabelo e espécie. Brumelo a 75% com medidas próprias ao seguir. Redução vertical dos móveis mantendo a planta, inclusive a cama de 2 × 3. Estante ocupa dois níveis. Sem mudança no formato de save, nas construções ou nos monstros.

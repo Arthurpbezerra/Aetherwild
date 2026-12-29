@@ -115,7 +115,8 @@ public partial class Terreno
             for(int i=0;i<2;i++)
             {
                 var pe=figura[i==0?Osso.PeD:Osso.PeE].GlobalPosition;
-                Apoio(inicio+i,pe,pe.Y-2f*(float)Escalas.VoxelFigura,.72f);
+                var escala=figura.Raiz.Scale.Y;
+                Apoio(inicio+i,pe,pe.Y-2f*(float)Escalas.VoxelFigura*escala,.72f*escala);
             }
         }
         foreach(var apoio in apoios)apoio.Visible=false;
@@ -123,6 +124,6 @@ public partial class Terreno
         if(Jogador.NoChao && !Jogador.Nadando)Pes(Personagem,0);
         if(nara!=null)Pes(nara,2);
         if(figuraAnimal?.Raiz.Visible==true && animal!=null)
-            Apoio(4,figuraAnimal.Raiz.GlobalPosition,animal.Posicao.Z,1.05f);
+            Apoio(4,figuraAnimal.Raiz.GlobalPosition,animal.Posicao.Z,1.05f*Escalas.PorteBrumelo);
     }
 }

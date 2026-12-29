@@ -382,3 +382,23 @@ CorteEspada registra o contato aprovado. Terreno.Disparo apura a perda de vida d
 ## E.6 · Encontros
 
 Exploracao/Bandos calcula os postos sem cenas, usando a malha lógica residente e a superfície da coluna. O ID é o índice linear do setor vezes três mais a vaga. Terreno.Bandos revisa a vizinhança de 3 × 3 setores a cada 0,35 s, registra vida ao descarregar e reutiliza os modelos de Cascardo. Corpo, mira, ataques e projéteis consultam a mesma lista. CorteEspada limpa os IDs atingidos a cada novo golpe. A simulação não depende do efeito visual. O arquivo recebe uma cópia ordenada dos estados antes da gravação assíncrona.
+
+## E.7 · HUD
+
+Terreno.Hud centraliza tipografia, layout e desenho dos dois indicadores na camada existente. O desenho é invalidado quando muda o inteiro exibido. A fonte [Cedro Pixel](../jogo/Assets/HUD/CedroPixel.ttf) é um recurso local. O [gerador](../ferramentas/fonte_cedro.py) usa Python e fontTools somente para editar a tipografia. O jogo carrega o TTF diretamente pelo Godot.
+
+## E.7 · Bloco 9
+
+Terreno.Rotulos projeta as posições pela câmera e desenha nomes individuais na camada do HUD. A barra lê Vida.Fracao, independente do arredondamento numérico. Os rótulos são filtrados por distância, visibilidade, setor e linha de visão. Há limite de deslocamento vertical para evitar associar um nome ao vizinho. Em aglomerações, rótulos sem espaço podem ficar ocultos. Terreno.Amizade controla o resumo e os detalhes. Terreno.Interacao dá prioridade às mensagens temporárias, depois conversa, oferta, coleta e exame.
+
+## E.7 · Bloco 10
+
+`jogo/MenuCedro.cs` reúne a fonte do HUD, paleta, tema dos controles, ícones e centralização dos painéis de inventário, arsenal e gráficos. Cada tela mantém seus eventos e estado. A criação e o laboratório preservam a escala própria.
+
+## Porte D aprovado
+
+Avatar usa PorteVisual.CompactoD por padrão e preserva as escalas independentes de mão e arma. A física do jogador é independente da grade visual. EscalaMundo mede malhas em repouso, sem alterar colisões.
+
+## Ajuste de escala do mundo
+
+Corpo usa altura física e raio por instância. O jogador usa 1,55 e 0,255. CorpoPet define as medidas do seguidor. Escalas.EscalaVertical orienta os lotes e as cenas de comparação, preservando as malhas VOX de origem e a base dos objetos.

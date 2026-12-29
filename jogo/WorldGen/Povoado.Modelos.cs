@@ -118,7 +118,7 @@ internal sealed partial class Povoado
             {
                 P("Lantern_Amber",2,s*3,5,1);
                 P("Bookshelf_Wood",acabamento,s*2.5f,fundo-1);
-                Ocupar(s*2,fundo-1,3);Ocupar(s*3,fundo-1,3);
+                Ocupar(s*2,fundo-1,2);Ocupar(s*3,fundo-1,2);
             }
         }
         else
@@ -126,7 +126,7 @@ internal sealed partial class Povoado
             P("Bed_Wood",acabamento,1.5f-r,fundo-2);
             for(int x=1-r;x<=2-r;x++)for(int y=fundo-3;y<fundo;y++)Ocupar(x,y,1);
             P("Bookshelf_Wood",acabamento,r-1.5f,fundo-1);
-            Ocupar(r-1,fundo-1,3);Ocupar(r-2,fundo-1,3);
+            Ocupar(r-1,fundo-1,2);Ocupar(r-2,fundo-1,2);
         }
         P("Table_Wood",acabamento,r-1.25f,2,0,quarto);
         for(int y=1;y<=3;y++)Ocupar(r-1,y,1);

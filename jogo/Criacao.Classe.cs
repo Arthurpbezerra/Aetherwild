@@ -57,7 +57,7 @@ public partial class Criacao
     {
         classe=nova;
         foreach(var (c,b) in opcoes)
-            Estilo(b,c==classe?"195154":"23394D",c==classe?Verde:Tinta,c==classe?Verde:"");
+            Estilo(b,c==classe?"24533D":"323934",c==classe?Verde:Tinta,c==classe?Verde:"");
         Equipamento.Inicial(classe).Vestir(previa);
         vitrine.RenderTargetUpdateMode=SubViewport.UpdateMode.Once;
     }

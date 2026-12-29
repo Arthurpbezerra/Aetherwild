@@ -4,7 +4,7 @@ O alvo técnico é **Godot 4 .NET com C#**. Este documento organiza o trabalho f
 
 ## Ordem de execução
 
-Nas fases A a D.4, cada identificador representa uma entrega independente. Na fase E, usar os [onze blocos](#blocos-da-fase-e). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
+Nas fases A a D.4, cada identificador representa uma entrega independente. Na fase E, usar os [blocos](#blocos-da-fase-e). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
 
 | Ficha | Sequência |
 |---|---|
@@ -23,6 +23,7 @@ Nas fases A a D.4, cada identificador representa uma entrega independente. Na fa
 | [E.4 · Combos e armas das seis classes](docs/etapas/E.4.md) | 28a → 28b → 28c → 28d → 28e → 4.1 → 4.2 → 28f → 28g → 28h → 28i |
 | [E.5 · Sensação de combate e efeitos](docs/etapas/E.5.md) | 29a → 29b → 29c → 29d → 29e → 29f |
 | [E.6 · Integração e validação](docs/etapas/E.6.md) | 30a → 30b → 30c → 30d → 30e → 30f |
+| [E.7 · Interface e HUD](docs/etapas/E.7.md) | Blocos 8 → 9 → 10 |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
@@ -93,7 +94,7 @@ O jogador poderá lutar durante a exploração, com mira livre, assistência lev
 
 ### Blocos da fase E
 
-As 38 etapas originais continuam em sete entregas principais. Os quatro refinamentos da E.1 levam o total a onze blocos. Um pedido de bloco autoriza todas as etapas do intervalo em ordem, com uma validação integrada e uma única pausa para avaliação ao final. Não iniciar o bloco seguinte sem pedido. Se surgir um impedimento real, registrar até onde foi possível avançar.
+A fase E reúne dez blocos principais e os refinamentos intermediários da E.1 e da E.4. Um pedido de bloco autoriza todas as etapas do intervalo em ordem, com uma validação integrada e uma única pausa para avaliação ao final. Não iniciar o bloco seguinte sem pedido. Se surgir um impedimento real, registrar até onde foi possível avançar.
 
 | Bloco | Ficha | Etapas | Entrega | O que avaliar |
 |---|---|---|---|---|
@@ -110,6 +111,9 @@ As 38 etapas originais continuam em sete entregas principais. Os quatro refiname
 | 5 | [E.4](docs/etapas/E.4.md) | 28f–28i | Projéteis e integração das seis classes | [Validar disparos, ataque contínuo e 36 combinações](jogo/PROJETO.md#bloco-5). |
 | 6 | [E.5](docs/etapas/E.5.md) | 29a–29f | Impacto, efeitos e som | Comparar o mesmo encontro com e sem efeitos e avaliar a legibilidade. |
 | 7 | [E.6](docs/etapas/E.6.md) | 30a–30f | Mundo, desempenho e validação final | Enfrentar grupos, reabrir partidas e revisar métricas e pendências antes da F. |
+| 8 | [E.7](docs/etapas/E.7.md) | HUD | Cedro Pixel, vida, stamina e limpeza da tela | [Avaliar pelo F5](jogo/PROJETO.md#bloco-8). |
+| 9 | [E.7](docs/etapas/E.7.md) | Mundo | Missão compacta e expandida, inimigos, NPCs e interação | Conferir distância, oclusão, grupos e clareza. |
+| 10 | [E.7](docs/etapas/E.7.md) | Menus | Inventário, arsenal e padronização visual | Conferir legibilidade, foco e navegação. |
 
 Usar os critérios da ficha como lista de verificação. Testar cada dependência quando ficar pronta e reutilizar resultados válidos dentro do bloco. Consolidar documentação, evidências e relatório no fechamento. Corrigir falhas antes de avançar sobre o sistema afetado. Após a 28e, os blocos 4.1 e 4.2 refinam somente o combate corpo a corpo. A matriz completa da 28i fica no bloco 5.
 
@@ -198,6 +202,10 @@ Consolidar o combate no mundo procedural e medir o custo antes da progressão.
 | 30d | Desempenho |
 | 30e | Controles e balanceamento |
 | 30f | Validação final |
+
+### E.7 · Interface e HUD
+
+[Design aprovado](docs/etapas/E.7.md). Bloco 8 aprovado em `fase-e.7`. Commit local `684ba07`. [Bloco 9](jogo/PROJETO.md#bloco-9) aprovado. Commit local `2b6a116`. [Bloco 10](jogo/PROJETO.md#bloco-10) e ajustes de escala aprovados. E.7 concluída. Reservar XP, mana e habilidades para a fase F.
 
 ## Direção proposta após a fase E
 

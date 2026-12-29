@@ -31,6 +31,7 @@ public partial class Terreno
         PararCorte();
         salto=false;
         painelGolpes.Painel.Visible=!EditandoGolpe;
+        if(EditandoGolpe)PosicionarAjustes();
         Capturar(!EditandoGolpe);
     }
 
@@ -38,9 +39,12 @@ public partial class Terreno
     {
         if(painelGolpes==null)return;
         var janela=GetViewport().GetVisibleRect().Size;
-        float escala=Math.Min(1,Math.Min(janela.X/320,janela.Y/480));
-        painelGolpes.Painel.Scale=Vector2.One*escala;
-        painelGolpes.Painel.Position=new Vector2(janela.X-310*escala,Math.Max(8,(janela.Y-440*escala)/2));
+        var painel=painelGolpes.Painel;
+        var tam=painel.GetCombinedMinimumSize();
+        float escala=Math.Min(1,Math.Min(janela.X/(tam.X+32),janela.Y/(tam.Y+32)));
+        painel.Size=tam;
+        painel.Scale=Vector2.One*escala;
+        painel.Position=new Vector2(janela.X-(tam.X+16)*escala,(janela.Y-tam.Y*escala)/2);
     }
     private Node3D? boneco;
     private Label? painelTreino;
@@ -253,7 +257,7 @@ public partial class Terreno
         if(boneco==null || painelTreino==null)return;
         if(!PodeExaminar || EditandoGolpe || menuGrafico is {Visible:true})PararCorte();
         boneco.Visible=vista<0 && Mundo.Residente((int)alvoTreino.X,(int)alvoTreino.Y);
-        painelTreino.Visible=PodeExaminar && menuGrafico is not {Visible:true} && !Jogador.Nadando;
+        painelTreino.Visible=atalhos && PodeExaminar && menuGrafico is not {Visible:true} && !Jogador.Nadando;
         if(impacto>0)
         {
             impacto=Math.Max(0,impacto-dt);

@@ -148,7 +148,10 @@ public partial class LaboratorioVox : Node3D
             if(m==null || !m.HasMeta("grade")) throw new System.IO.InvalidDataException("Compile o projeto, ative Aetherwild VOX no editor e reimporte.");
             PrepararNatureza(nome,m);
             modelo.Mesh=m;
-            var b=m.GetAabb();
+            var tipo=System.IO.Path.GetFileNameWithoutExtension(nome);
+            float vertical=tipo.EndsWith("_01") || tipo.EndsWith("_02") ? Escalas.EscalaVertical(tipo[..^3]) : 1;
+            modelo.Scale=new Vector3(1,vertical,1);
+            var b=new Transform3D(Basis.FromScale(modelo.Scale),Vector3.Zero)*m.GetAabb();
             cama=nome.StartsWith("res://Assets/Furniture/Bed_Wood_",StringComparison.Ordinal);
             var limite=cama?new Aabb(b.Position,new Vector3(b.Size.X,1,b.Size.Z)):b;
             colisao.Shape=new BoxShape3D{Size=limite.Size};

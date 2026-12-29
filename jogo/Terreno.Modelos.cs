@@ -83,7 +83,8 @@ public partial class Terreno
             string nome=Arquivo(item);
             if(!grupos.TryGetValue(nome,out var lista))grupos[nome]=lista=new();
             var pos=MalhaGodot.World(item.Posicao);
-            lista.Add(new Transform3D(new Basis(Vector3.Up,item.Giro).Scaled(Vector3.One*item.Escala),pos));
+            var escala=new Vector3(1,Escalas.EscalaVertical(item.Tipo),1)*item.Escala;
+            lista.Add(new Transform3D(new Basis(Vector3.Up,item.Giro).Scaled(escala),pos));
             if(!distante && item.Tipo=="Lantern_Amber")
                 raiz.AddChild(new OmniLight3D{Position=pos+Vector3.Up*.57f,LightEnergy=1.55f,
                     LightColor=new Color("FFB84E"),OmniRange=3.4f,

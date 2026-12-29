@@ -57,10 +57,10 @@ public partial class Terreno
             });
             var b=new Brumelo(dados,new(7,5,2),new(13,5,2));
             for(int i=0;i<18;i++) b.Avancar(new(25,5,2),.25f);
-            Verificar(b.Posicao.X is >9 and <9.35f && Brumelo.Livre(dados,b.Posicao),caso);
+            Verificar(b.Posicao.X is >9 and <9.51f && Brumelo.Livre(dados,b.Posicao),caso);
             var jogador=new Corpo(dados,new(6,5,2)){Animal=b};
             for(int i=0;i<60;i++) jogador.Avancar(System.Numerics.Vector2.UnitX,false,1f/60);
-            Verificar(jogador.Posicao.X>8 && jogador.Posicao.X<=b.Posicao.X-.95f,"Contato lateral");
+            Verificar(jogador.Posicao.X>8 && jogador.Posicao.X<=b.Posicao.X-Brumelo.Contato,"Contato lateral");
         }
         GD.Print("PASS parede, água, precipício, teto e contato lateral");
     }

@@ -12,13 +12,19 @@ public partial class Terreno
     private Label? guia;
     private V Casa=>vila!.Ponto(0,16);
 
-    private void PrepararVila()
+    internal static ModeloD VisualNara()
     {
-        if(vila==null || Automatico) return;
         var visual=new Aparencia(Especie.Vareli,CorpoVisual.Regular,Corte.Coque,BarbaVisual.Nenhuma,
             2,4,1,RoupaVisual.Faixa).Montar();
         visual.Mochila=false;
-        nara=new Avatar(visual:visual,iluminado:luzVibrante);
+        return visual;
+    }
+
+    private void PrepararVila()
+    {
+        if(vila==null || Automatico) return;
+        var visual=VisualNara();
+        nara=new Avatar(visual:visual,iluminado:luzVibrante){Nome="Nara"};
         nara.Raiz.Position=MalhaGodot.World(Casa);
         nara.Reiniciar(Mathf.Atan2(-vila.Dx,vila.Dy));
         IluminarFigura(nara.Raiz);
@@ -48,7 +54,6 @@ public partial class Terreno
             : Bolsa.Quantidade(Recurso.Fruta)>0?"Nara  ·  Ofereça a fruta com G perto do Brumelo."
             :"Nara  ·  Colha uma fruta com F para o Brumelo da clareira.";
         duracao=5;
-        materialExibido=0;
         AtualizarInteracao(0);
         return true;
     }
@@ -59,7 +64,7 @@ public partial class Terreno
         var delta=Casa-Jogador.Posicao;
         nara.Raiz.Visible=Mundo.Residente((int)Casa.X,(int)Casa.Y);
         if(nara.Raiz.Visible && PodeExaminar) nara.Avancar(V.Zero,true,dt);
-        guia.Visible=PodeExaminar;
+        guia.Visible=atalhos && PodeExaminar;
         if(!guia.Visible) return;
         float angulo=Mathf.Wrap(Mathf.Atan2(-delta.X,delta.Y)-yaw,-Mathf.Pi,Mathf.Pi);
         string seta=Mathf.Abs(angulo)<.13f?"↑":angulo>0?"←":"→";

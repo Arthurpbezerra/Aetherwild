@@ -152,7 +152,7 @@ public partial class Estudo24a : Node3D
             var cam=new Camera3D{Environment=new Godot.Environment{
                 BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new("142337")}};
             AddChild(cam);
-            var d=new Avatar();
+            var d=new Avatar(porte:Avatar.PorteVisual.Original);
             AddChild(d.Raiz);
             var estreita=Objeto(Cama(16,1),16);
             var simples=Objeto(Cama(8),8);

@@ -125,24 +125,15 @@ public partial class Terreno
 
     private void CriarMenuGrafico()
     {
-        menuGrafico=new ColorRect{Color=new Color("081727aa")};
+        menuGrafico=new ColorRect();
         camada.AddChild(menuGrafico);
-        menuGrafico.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
-        var centro=new CenterContainer();
-        menuGrafico.AddChild(centro);
-        centro.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
-        var painel=new PanelContainer();
-        centro.AddChild(painel);
-        painel.AddThemeStyleboxOverride("panel",new StyleBoxFlat{
-            BgColor=new Color("112339"),BorderColor=new Color("438d90"),BorderWidthTop=3,
-            CornerRadiusTopLeft=12,CornerRadiusTopRight=12,CornerRadiusBottomLeft=12,CornerRadiusBottomRight=12,
-            ContentMarginLeft=26,ContentMarginRight=26,ContentMarginTop=20,ContentMarginBottom=22});
+        var painel=MenuCedro.Abrir(menuGrafico);
         var coluna=new VBoxContainer();
         painel.AddChild(coluna);
         coluna.AddThemeConstantOverride("separation",6);
         var titulo=new Label{Text="Gráficos e mira"};
-        titulo.AddThemeFontSizeOverride("font_size",24);
-        titulo.AddThemeColorOverride("font_color",new Color("ffdc94"));
+        titulo.AddThemeFontSizeOverride("font_size",32);
+        titulo.AddThemeColorOverride("font_color",new Color(MenuCedro.Destaque));
         coluna.AddChild(titulo);
         var grade=new GridContainer{Columns=2};
         grade.AddThemeConstantOverride("h_separation",36);
@@ -175,8 +166,9 @@ public partial class Terreno
         grade.AddChild(new Label{Text="Assistência de mira"});
         foreach(string nome in modosMira)assistenciaMenu.AddItem(nome);
         grade.AddChild(assistenciaMenu);
-        mensagemGrafica=new Label();
-        mensagemGrafica.AddThemeColorOverride("font_color",new Color("aadad9"));
+        mensagemGrafica=new Label{CustomMinimumSize=new(524,40),AutowrapMode=TextServer.AutowrapMode.WordSmart};
+        mensagemGrafica.AddThemeFontSizeOverride("font_size",18);
+        mensagemGrafica.AddThemeColorOverride("font_color",new Color(MenuCedro.Secundario));
         coluna.AddChild(mensagemGrafica);
         var botoes=new HBoxContainer();
         coluna.AddChild(botoes);
@@ -206,7 +198,7 @@ public partial class Terreno
             FecharGraficos();
             if(mudouDistancia)AvisarAlcance();
         });
-        aplicarGrafico.AddThemeColorOverride("font_color",new Color("ffdc94"));
+        MenuCedro.Principal(aplicarGrafico);
     }
 
     private void AvisarAlcance()=>AvisoPartida(

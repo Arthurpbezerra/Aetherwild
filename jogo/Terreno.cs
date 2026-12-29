@@ -65,6 +65,7 @@ public partial class Terreno : Node3D
         PrepararInteracao();
         PrepararBolsa();
         PrepararMissao();
+        PrepararHud();
         PrepararVila();
         camada.AddChild(ajuda);
         ajuda.Position = new Vector2(16,14);
@@ -263,6 +264,7 @@ public partial class Terreno : Node3D
         AtualizarContato();
         AtualizarMissao((float)delta);
         AtualizarInteracao((float)delta);
+        AtualizarHud();
     }
 
     internal void Mostrar(int index)
@@ -315,6 +317,8 @@ public partial class Terreno : Node3D
         if(vila!=null) z=vila.Amostrar(x,y).Topo;
         else while (z>0 && !Liquido.Solido(Mundo.Ler(x,y,z))) z--;
         rampa=0;
+        stamina=100;
+        descanso=0;
         esquiva.Reiniciar();
         PararCorte();
         leituraMira="";
@@ -345,13 +349,13 @@ public partial class Terreno : Node3D
         AtualizarFoco(dt);
         camera.Rotation=new Vector3(pitch,yaw,0);
         var pes=Jogador.Posicao;
-        float imersao=Mathf.SmoothStep(1.2f,2.5f,Jogador.Imersao);
+        float imersao=Mathf.SmoothStep(Corpo.LinhaAgua+.1f,Corpo.Altura,Jogador.Imersao);
         mergulhoCamera=Mathf.MoveToward(mergulhoCamera,imersao,dt*5);
         if(!terceira)
         {
             Personagem.Raiz.Visible=false;
             // Na descida, manter os olhos dentro do volume livre do corpo.
-            float olhos=Math.Min(orbita.Altura+1.93f-.36f*mergulhoCamera,pes.Z+Corpo.Altura-.16f);
+            float olhos=Math.Min(orbita.Altura+Corpo.Olhos-.18f*mergulhoCamera,pes.Z+Corpo.Altura-.16f);
             camera.Position=MalhaGodot.World(new V(pes.X,pes.Y,olhos));
             AtualizarVisao(dt);
             return;
@@ -410,6 +414,8 @@ public partial class Terreno : Node3D
             bool saltoLivre=pular && !esquiva.Ativa;
             Jogador.Avancar(direcao,saltoLivre,dt-trecho,Historico ? 6 : ritmo,subir || saltoLivre,mergulhar);
         }
+        AtualizarStamina(dt,correr && direcao!=D.Zero && Jogador.NoChao && !Jogador.Nadando &&
+            !esquiva.Ativa && V.DistanceSquared(anterior,Jogador.Posicao)>.00001f);
         if(ativoAntes!=Jogador.Nadando && !Automatico && atlas==null && vista<0 && Input.MouseMode==Input.MouseModeEnum.Captured)
             AtualizarAjuda();
         Fluxo.Planejar(Jogador.Posicao,Remover);
@@ -493,6 +499,31 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.U && !compararPassadas) IrAoEncontro();
             if (k.Keycode==Key.T && !compararPassadas) IrAoTreino();
             if (k.Keycode==Key.L && !k.Echo)AlternarEfeitos();
+            if(k.Keycode==Key.F4 && !FiguraAnterior)
+            {
+                GetViewport().SetInputAsHandled();
+                if(corte.EmCurso || disparo.Ativo || esquiva.Ativa)
+                {
+                    AvisoPartida("F4   ·   Aguarde o fim do movimento");
+                    return;
+                }
+                var porte=Personagem.EscalaVisual switch
+                {
+                    Avatar.PorteVisual.Original=>Avatar.PorteVisual.CompactoD,
+                    Avatar.PorteVisual.CompactoD=>Avatar.PorteVisual.MiniaturaB,
+                    _=>Avatar.PorteVisual.Original
+                };
+                Personagem.AplicarPorte(porte);
+                Personagem.Reaplicar();
+                AvisoPartida(porte switch
+                {
+                    Avatar.PorteVisual.CompactoD=>"F4   ·   D   Compacto 75%",
+                    Avatar.PorteVisual.MiniaturaB=>"F4   ·   B   Miniatura 75%",
+                    _=>"F4   ·   A   Original"
+                });
+                return;
+            }
+            if (k.Keycode==Key.F1)atalhos=!atalhos;
             if (k.Keycode==Key.Y) AlternarAssistencia();
             if (k.Keycode==Key.N) AlternarDiagnostico();
             if (k.Keycode==Key.C && !corte.EmCurso)painelGolpes?.Proximo();
@@ -567,6 +598,13 @@ public partial class Terreno : Node3D
         if(BolsaAberta)
         {
             if(key.Keycode is Key.I or Key.Escape) AbrirBolsa(false);
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if(key.Keycode==Key.Tab && PodeExaminar && animal!=null)
+        {
+            detalharMissao=!detalharMissao;
+            atalhos=false;
             GetViewport().SetInputAsHandled();
             return;
         }

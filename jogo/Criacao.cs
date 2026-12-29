@@ -6,7 +6,7 @@ using Cubetuzas.Figuras;
 
 public partial class Criacao : Control
 {
-    private const string Fundo="0D1826",Painel="162739",Tinta="F4F6EE",Suave="ABBDCB",Ouro="FFCD77",Verde="64E0CA";
+    private const string Fundo=MenuCedro.Fundo,Painel=MenuCedro.Superficie,Tinta=MenuCedro.Texto,Suave=MenuCedro.Secundario,Ouro=MenuCedro.Destaque,Verde=MenuCedro.Ativo;
     private readonly Control pagina=new(){Size=new(1152,768)};
     private readonly SubViewport vitrine=new(){Size=new(500,424),TransparentBg=true,OwnWorld3D=true,RenderTargetUpdateMode=SubViewport.UpdateMode.Once};
     private readonly Camera3D camera=new(){Position=new(0,1.28f,3),Projection=Camera3D.ProjectionType.Orthogonal,Size=3.05f};
@@ -27,7 +27,9 @@ public partial class Criacao : Control
     private static StyleBoxFlat Caixa(string cor,string borda="",int raio=8)
     {
         var estilo=new StyleBoxFlat{BgColor=new Color(cor)};
-        estilo.SetCornerRadiusAll(raio);
+        estilo.SetCornerRadiusAll(System.Math.Min(raio,3));
+        estilo.CornerDetail=1;
+        estilo.AntiAliasing=false;
         if(borda!="") { estilo.BorderColor=new Color(borda); estilo.SetBorderWidthAll(2); }
         return estilo;
     }
@@ -69,7 +71,7 @@ public partial class Criacao : Control
     {
         var b=new Button{Text=texto,MouseDefaultCursorShape=CursorShape.PointingHand,FocusMode=FocusModeEnum.None};
         b.AddThemeFontSizeOverride("font_size",16);
-        Estilo(b,"23394D",Tinta);
+        Estilo(b,"323934",Tinta);
         b.Pressed+=()=>{nome.ReleaseFocus();acao();};
         return Colocar(b,x,y,largura,altura);
     }
@@ -124,7 +126,7 @@ public partial class Criacao : Control
     {
         foreach(var acao in atualizar) acao();
         for(int i=0;i<abas.Count;i++)
-            Estilo(abas[i],modelo==i-1?Verde:"1D3246",modelo==i-1?Fundo:Tinta);
+            Estilo(abas[i],modelo==i-1?Verde:"323934",modelo==i-1?Fundo:Tinta);
         titulo.Text=modelo<0?"Criação manual":Aparencia.Modelos[modelo].Nome+
             (visual==Aparencia.Modelos[modelo].Visual?"":"  ·  editado");
         previa?.Raiz.Free();
@@ -144,7 +146,7 @@ public partial class Criacao : Control
     {
         vitrine.RenderTargetUpdateMode=SubViewport.UpdateMode.Once;
         camera.Size=Math.Clamp(camera.Size+passo,1.65f,3.05f);
-        camera.Position=new(0,1.28f+(3.05f-camera.Size)*.33f,3);
+        camera.Position=new(0,1.28f-(3.05f-camera.Size)*.04f,3);
         foreach(var p in plataforma) p.Visible=camera.Size>=3.04f;
     }
 
@@ -205,7 +207,7 @@ public partial class Criacao : Control
         Bloco(558,163,558,578,Painel);
         Texto("Nome",590,178,100,15);
         nome.AddThemeFontSizeOverride("font_size",18);
-        var campo=Caixa("0D1D2C");
+        var campo=Caixa("121613");
         campo.ContentMarginLeft=14;
         nome.AddThemeStyleboxOverride("normal",campo);
         nome.AddThemeStyleboxOverride("focus",Caixa("00000000",Verde));
@@ -283,6 +285,7 @@ public partial class Criacao : Control
     {
         RenderingServer.SetDefaultClearColor(new Color(Fundo));
         MouseFilter=MouseFilterEnum.Ignore;
+        pagina.Theme=MenuCedro.Tema(16);
         AddChild(pagina);
         Colocar(new ColorRect{Color=new(Fundo)},0,0,1152,768);
         MontarTela();
