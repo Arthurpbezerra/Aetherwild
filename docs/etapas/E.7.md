@@ -10,10 +10,10 @@ Aceitação pelo F5. Conferir leitura e acentos, barras durante corrida, esquiva
 
 ## Bloco 9 · Missões e identificação no mundo
 
-Aprovado pelo autor. [Guia F5](../../jogo/PROJETO.md#bloco-9). Tab alterna resumo e detalhes a 35% da altura à esquerda. O resumo perde opacidade em combate. Nomes vêm das entidades. A barra verde representa a fração individual de vida de combate. Identificar espécie e vida sobre inimigos, nome sobre NPCs, indicador de missão e dicas contextuais. Respeitar distância, oclusão, coleta e conversa. Conferir grupos, sobreposição, pet e linha de visão. Nível depende da futura fase F.
+Aprovado pelo autor. [Guia F5](../../jogo/PROJETO.md#bloco-9). Tab alterna resumo e detalhes a 35% da altura à esquerda. O resumo perde opacidade em combate. Nomes vêm das entidades. A barra verde representa a fração individual de vida de combate. Identificar espécie e vida sobre inimigos, nome sobre NPCs, indicador de missão e dicas contextuais. Respeitar distância, oclusão, coleta e conversa. Conferir grupos, sobreposição, pet e linha de visão. Níveis de inimigos naturais integrados em F.1.
 
 ## Bloco 10 · Menus
 
 Implementado em fase-e.7. Inventário com ícones, arsenal com filtro por família e prévia 3D, gráficos, treino, criação e laboratório com tema Cedro. Compilação limpa. Bloco 10 e ajustes de escala aprovados pelo autor. Para regressão, verificar foco, textos, redimensionamento, preferências e retorno ao jogo pelo [guia](../../jogo/PROJETO.md#bloco-10). [Fase F](../../ROTEIRO-IA.md#blocos-da-fase-f) planejada.
 
-XP, mana, barra de habilidades e custos definitivos de recursos estão planejados para a F.
+XP entregue em F.1. Mana, barra de habilidades e custos de recursos permanecem planejados.

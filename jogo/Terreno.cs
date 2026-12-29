@@ -443,6 +443,7 @@ public partial class Terreno : Node3D
             if(delta<.000001)return;
         }
         if(segurandoAtaque)ComandarAtaque(false);
+        tempoXp=Math.Max(0,tempoXp-(float)delta);
         AtualizarGuarda();
         AvancarBrumelo((float)delta);
         Mover(DirecaoTeclas(),salto,(float)delta,Input.IsPhysicalKeyPressed(Key.Shift),

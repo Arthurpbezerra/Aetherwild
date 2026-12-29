@@ -23,11 +23,16 @@ public partial class Terreno
 
     private void PrepararEncontro(Partida? salva)
     {
+        progressao.Receber(salva?.Experiencia??0);
         if(vila==null || boneco==null)return;
         var posto=vila.Ponto(13*LadoEncontro,0);
         Jogador.Hostis=inimigos;
         hostil=new Cascardo(posto,vila.Ponto(14*LadoEncontro,0)-posto){Vizinhos=inimigos};
-        if(salva?.Grupos is {} grupos)foreach(var g in grupos)feridos[g.Id]=g.Vida;
+        if(salva?.Grupos is {} grupos)foreach(var g in grupos)
+        {
+            feridos[g.Id]=g.Vida;
+            if(g.Vida==0)retornos[g.Id]=g.Restante??Progressao.Intervalo;
+        }
         vidaJogador.Restaurar(salva?.VidaJogador??Vida.MaximaJogador);
         hostil.Repor(salva?.VidaCascardo??Cascardo.Maxima,Jogador.Posicao);
 

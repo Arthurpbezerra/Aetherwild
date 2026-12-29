@@ -12,9 +12,9 @@ namespace Cubetuzas.Exploracao;
 internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vector3 Posicao,
     float Yaw,float Pitch,bool Terceira,string Nome,Aparencia? Visual,Classe? Classe,
     Equipamento? Equipado,int Frutas,int Ervas,Fonte[] Colhidas,bool Encontrou,Vector3? Pet,bool FalouComNara=false,
-    float VidaJogador=Vida.MaximaJogador,float VidaCascardo=Cascardo.Maxima,EstadoBando[]? Grupos=null)
+    float VidaJogador=Vida.MaximaJogador,float VidaCascardo=Cascardo.Maxima,EstadoBando[]? Grupos=null,int Experiencia=0)
 {
-    internal const int Versao=3,VersaoGerador=3;
+    internal const int Versao=4,VersaoGerador=3;
     private const int Lado=Escalas.Mapa*Escalas.BlocosPorCelula;
     private static readonly JsonSerializerOptions Opcoes=new()
     {
@@ -25,7 +25,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
         {
             Modifiers={info=>{
                 if(info.Kind==JsonTypeInfoKind.Object && Nullable.GetUnderlyingType(info.Type)==null)
-                    foreach(var campo in info.Properties) campo.IsRequired=campo.Name is not (nameof(FalouComNara) or nameof(VidaJogador) or nameof(VidaCascardo) or nameof(Grupos));
+                    foreach(var campo in info.Properties) campo.IsRequired=campo.Name is not (nameof(FalouComNara) or nameof(VidaJogador) or nameof(VidaCascardo) or nameof(Grupos) or nameof(Experiencia) or nameof(EstadoBando.Restante));
             }}
         }
     };
@@ -35,10 +35,14 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
 
     private void Validar()
     {
-        if(Formato is not (1 or 2 or Versao) || Gerador is not (1 or 2 or VersaoGerador))
+        if(Formato is not (1 or 2 or 3 or Versao) || Gerador is not (1 or 2 or VersaoGerador))
             throw new InvalidDataException("Versão de partida ou gerador incompatível.");
-        if(Formato==3 && Grupos==null || Grupos!=null &&
-           (Grupos.Any(g=>(uint)g.Id>=Bandos.Setores*Bandos.Setores*3 || !Vida.Valida(g.Vida,Cascardo.Maxima,true)) ||
+        if(Experiencia<0 || Experiencia>Progressao.Teto || Formato<4 && Experiencia!=0)
+            throw new InvalidDataException("Experiência fora dos limites.");
+        if(Formato>=3 && Grupos==null || Grupos!=null &&
+           (Grupos.Any(g=>(uint)g.Id>=Bandos.Setores*Bandos.Setores*3 || !Vida.Valida(g.Vida,Cascardo.Maxima,true) ||
+                g.Restante is double r && (!double.IsFinite(r) || r<0 || r>Progressao.Intervalo || g.Vida>0 || Formato<4) ||
+                Formato>=4 && g.Vida==0 && g.Restante==null) ||
             Grupos.DistinctBy(g=>g.Id).Count()!=Grupos.Length))
             throw new InvalidDataException("Dados de encontro inválidos.");
         if(!Vida.Valida(VidaJogador,Vida.MaximaJogador,false) || !Vida.Valida(VidaCascardo,Cascardo.Maxima,true))
@@ -71,9 +75,10 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
             if(raiz.ValueKind!=JsonValueKind.Object ||
                 !raiz.TryGetProperty("Formato",out var formato) || !raiz.TryGetProperty("Gerador",out var gerador) ||
                 formato.ValueKind!=JsonValueKind.Number || gerador.ValueKind!=JsonValueKind.Number ||
-                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f is not (1 or 2 or Versao) || g is not (1 or 2 or VersaoGerador) ||
+                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f is not (1 or 2 or 3 or Versao) || g is not (1 or 2 or VersaoGerador) ||
                 (f>=2)!=raiz.TryGetProperty(nameof(VidaJogador),out _) ||
-                (f==3)!=raiz.TryGetProperty(nameof(Grupos),out _) ||
+                (f>=3)!=raiz.TryGetProperty(nameof(Grupos),out _) ||
+                (f>=4)!=raiz.TryGetProperty(nameof(Experiencia),out _) ||
                 (f>=2)!=raiz.TryGetProperty(nameof(VidaCascardo),out _) ||
                 g>=2 && !raiz.TryGetProperty(nameof(FalouComNara),out _))
                 throw new InvalidDataException("Versão de partida ou gerador incompatível.");
@@ -94,7 +99,8 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
         {
             using(var arquivo=new FileStream(temp,FileMode.CreateNew,FileAccess.Write))
             {
-                JsonSerializer.Serialize(arquivo,this with {Formato=Versao,Grupos=Grupos??[]},Opcoes);
+                JsonSerializer.Serialize(arquivo,this with {Formato=Versao,Grupos=Grupos?.Select(g=>
+                    g.Vida==0 && g.Restante==null?g with {Restante=Progressao.Intervalo}:g).ToArray()??[]},Opcoes);
                 arquivo.Flush(true);
             }
             if(Ler(temp)?.Id!=Id) throw new IOException("Falha ao verificar gravação.");

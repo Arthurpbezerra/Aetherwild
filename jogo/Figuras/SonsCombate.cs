@@ -3,7 +3,7 @@ using System;
 
 namespace Cubetuzas.Figuras;
 
-internal enum Som { Vento, Corte, Corda, Magia, Acerto, Pedra, Defesa, Alerta }
+internal enum Som { Vento, Corte, Corda, Magia, Acerto, Pedra, Defesa, Alerta, Nivel }
 
 // Efeitos curtos sintetizados uma vez. Quatro vozes com teto de amplitude por voz.
 internal sealed class SonsCombate
@@ -36,6 +36,7 @@ internal sealed class SonsCombate
             Som.Vento=>(0,0,1f,160),Som.Corte=>(1350,190,.96f,148),
             Som.Corda=>(610,170,.28f,135),Som.Magia=>(980,310,.12f,245),
             Som.Acerto=>(160,48,.41f,126),Som.Pedra=>(410,110,.83f,86),
+            Som.Nivel=>(490,1540,.015f,420),
             Som.Defesa=>(1320,1240,.16f,280),_=>(112,242,.26f,340)};
         const int taxa=24000;
         var bytes=new byte[2*ms*taxa/1000];

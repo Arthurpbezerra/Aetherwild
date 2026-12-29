@@ -94,7 +94,7 @@ Concluída em `fase-d.4`. [24w](docs/etapas/D.4.md#24w) aprovada em `e9f7896`. 2
 
 ## Fase E · Combate em tempo real
 
-**Bloco 1.3 aprovado em `4eaf0f8`. Bloco 1.4 aprovado em `fase-e.1`.** [Validação visual do autor](jogo/PROJETO.md#bloco-14) concluída. A D.4 foi integrada à main em `e454c74`. [Testes da espada](jogo/PROJETO.md#bloco-1). **Bloco 2 aprovado em `fase-e.2` após merge da E.1 em `8d4191f`.** [Validação pelo F5](jogo/PROJETO.md#bloco-2) aprovada pelo autor. **Bloco 3 aprovado em `fase-e.3` após merge da E.2 em `c35b6ac`.** [Comparação do autor pelo F5 e F6](jogo/PROJETO.md#teste-de-esquiva) aprovada. **Blocos 4, 4.1 e 4.2 aprovados na fase-e.4.** [Avaliação visual da mobilidade e dos Battleaxes](jogo/PROJETO.md#bloco-42) aprovada. Bloco 5 e ajustes aprovados pelo autor em `fase-e.4`. E.4 integrada à main em `a707e97`. [Bloco 6](jogo/PROJETO.md#bloco-6) aprovado em `fase-e.5`. E.5 integrada em `0abe9c9`. [Bloco 7](jogo/PROJETO.md#bloco-7) aprovado pelo autor em `fase-e.6`. [Métricas e pico da 24v](docs/DESEMPENHO.md#bloco-7) permanecem em aberto. Fase F não iniciada. Cada ficha contém os critérios de aceitação. Preservar a [locomoção aprovada](docs/etapas/D.4.md#24z1) e validar o primeiro corte antes de ampliar o combate.
+**Bloco 1.3 aprovado em `4eaf0f8`. Bloco 1.4 aprovado em `fase-e.1`.** [Validação visual do autor](jogo/PROJETO.md#bloco-14) concluída. A D.4 foi integrada à main em `e454c74`. [Testes da espada](jogo/PROJETO.md#bloco-1). **Bloco 2 aprovado em `fase-e.2` após merge da E.1 em `8d4191f`.** [Validação pelo F5](jogo/PROJETO.md#bloco-2) aprovada pelo autor. **Bloco 3 aprovado em `fase-e.3` após merge da E.2 em `c35b6ac`.** [Comparação do autor pelo F5 e F6](jogo/PROJETO.md#teste-de-esquiva) aprovada. **Blocos 4, 4.1 e 4.2 aprovados na fase-e.4.** [Avaliação visual da mobilidade e dos Battleaxes](jogo/PROJETO.md#bloco-42) aprovada. Bloco 5 e ajustes aprovados pelo autor em `fase-e.4`. E.4 integrada à main em `a707e97`. [Bloco 6](jogo/PROJETO.md#bloco-6) aprovado em `fase-e.5`. E.5 integrada em `0abe9c9`. [Bloco 7](jogo/PROJETO.md#bloco-7) aprovado pelo autor em `fase-e.6`. [Métricas e pico da 24v](docs/DESEMPENHO.md#bloco-7) permanecem em aberto. Cada ficha contém os critérios de aceitação. Preservar a [locomoção aprovada](docs/etapas/D.4.md#24z1) e validar o primeiro corte antes de ampliar o combate.
 
 O jogador poderá lutar durante a exploração, com mira livre, assistência leve em teste e mobilidade ajustada à arma. Clique esquerdo para ataque básico, direito para ação secundária e Q para rolamento. Ver [decisões e limites](docs/DECISOES.md#fase-e). O clique esquerdo já controla a espada. A ação secundária e o rolamento continuam planejados.
 
@@ -215,7 +215,7 @@ Consolidar o combate no mundo procedural e medir o custo antes da progressão.
 
 ## Fase F · Progressão e habilidades
 
-Planejamento aprovado. Implementação pendente. O combate continua em tempo real, a aparência permanece livre, a arma determina o ataque básico e a classe define as habilidades e seus requisitos de equipamento.
+[Bloco 1 implementado](jogo/PROJETO.md#f1--experiência-e-níveis) em `fase-f.1`, aprovado pelo autor. Blocos 2 a 6 pendentes. O combate continua em tempo real, a aparência permanece livre, a arma determina o ataque básico e a classe define as habilidades e seus requisitos de equipamento.
 
 ### Blocos da fase F
 

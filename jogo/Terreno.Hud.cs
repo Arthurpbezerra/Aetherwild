@@ -1,11 +1,28 @@
 using Godot;
+using Cubetuzas.Figuras;
 using System;
 using Cubetuzas.Exploracao;
 
 public partial class Terreno
 {
-    private readonly Control barras=new(){Size=new(304,78),Position=new(16,16),
+    private readonly Control barras=new(){Size=new(334,112),Position=new(16,16),
         MouseFilter=Control.MouseFilterEnum.Ignore,Visible=false};
+    private readonly Progressao progressao=new();
+    private readonly Label avisoXp=new(){HorizontalAlignment=HorizontalAlignment.Center,
+        MouseFilter=Control.MouseFilterEnum.Ignore,Visible=false};
+    private float tempoXp;
+    private void Premiar(int pontos)
+    {
+        int nivel=progressao.Nivel;
+        int ganho=progressao.Receber(pontos);
+        if(ganho==0)return;
+        bool subiu=progressao.Nivel>nivel;
+        barras.QueueRedraw();
+        tempoXp=subiu?3:1.6f;
+        avisoXp.Text=subiu?$"Nível {progressao.Nivel}   ·   +{ganho} XP":$"+{ganho} XP";
+        avisoXp.AddThemeFontSizeOverride("font_size",subiu?32:22);
+        if(subiu)SomDe(Som.Nivel);
+    }
     private Font cedro=null!;
     private bool atalhos;
     private float stamina=100, descanso;
@@ -21,6 +38,11 @@ public partial class Terreno
         camada.AddChild(rotulos);
         rotulos.Draw+=DesenharRotulos;
         camada.AddChild(barras);
+        camada.AddChild(avisoXp);
+        avisoXp.AddThemeFontOverride("font",cedro);
+        avisoXp.AddThemeColorOverride("font_color",new Color(MenuCedro.Destaque));
+        avisoXp.AddThemeColorOverride("font_outline_color",new Color("101010DC"));
+        avisoXp.AddThemeConstantOverride("outline_size",4);
         barras.Draw+=DesenharBarras;
         foreach(var label in new[]{tituloMissao,objetivo,comandoMissao,leitura})
         {
@@ -58,12 +80,19 @@ public partial class Terreno
         bool jogo=PodeExaminar && !EditandoGolpe && !ArsenalAberto && menuGrafico is not {Visible:true};
         var tela=GetViewport().GetVisibleRect().Size;
         barras.Visible=jogo;
+        avisoXp.Visible=jogo && tempoXp>0;
+        if(avisoXp.Visible)
+        {
+            avisoXp.Size=new(tela.X,44);
+            avisoXp.Position=new(0,Mathf.Round(tela.Y*.19f+tempoXp*6));
+            avisoXp.Modulate=new Color(1,1,1,Mathf.Min(1,tempoXp*2));
+        }
         rotulos.Size=tela;
         rotulos.Visible=jogo && !atalhos;
         if(rotulos.Visible)rotulos.QueueRedraw();
         ajuda.Visible=!Automatico && !BolsaAberta && atlas==null && !ArsenalAberto && !EditandoGolpe &&
             menuGrafico is not {Visible:true} && (vista>=0 || !jogo || atalhos);
-        ajuda.Position=new(16,jogo?105:14);
+        ajuda.Position=new(16,jogo?136:14);
         ajuda.Size=new(Math.Max(100,tela.X-32),0);
         if(!jogo)
         {
@@ -119,5 +148,18 @@ public partial class Terreno
         }
         Barra(0,vidaHud,(int)Vida.MaximaJogador,true);
         Barra(40,staminaHud,100,false);
+        int custo=Progressao.Custo(progressao.Nivel);
+        int cheio=progressao.Maximo?151:151*progressao.Parcial/custo;
+        Caixa(42,90,155,11,new Color("101010DC"));
+        Caixa(44,92,151,7,new Color("494949C0"));
+        if(cheio>0)Caixa(44,92,cheio,7,new Color(MenuCedro.Destaque));
+        void TextoXp(int x,string texto)
+        {
+            var pos=new Vector2(x,102);
+            barras.DrawStringOutline(cedro,pos,texto,HorizontalAlignment.Left,-1,18,3,new Color("101010DC"));
+            barras.DrawString(cedro,pos,texto,HorizontalAlignment.Left,-1,18,Colors.White);
+        }
+        TextoXp(1,$"N{progressao.Nivel}");
+        TextoXp(204,progressao.Maximo?"XP MÁX":$"{progressao.Parcial}/{custo} XP");
     }
 }

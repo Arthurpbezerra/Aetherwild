@@ -1259,9 +1259,9 @@ Ajustes aprovados pelo autor. Valores aproximados calculados pelas escalas. A ca
 
 No F5, atravesse um vão de dois blocos, pule sob o teto e confira V, interação e natação. Observe o Brumelo antes e depois de oferecer a fruta. Entre nas casas, contorne as cadeiras e confira o topo da estante. No F6, use EscalaMundo.tscn com 2 e 3.
 
-## Fase F · Guia previsto
+## Fase F · Guia por bloco
 
-[Planejamento aprovado](../ROTEIRO-IA.md#blocos-da-fase-f). As funções abaixo ainda serão implementadas. Os atalhos atuais continuam válidos.
+[Planejamento aprovado](../ROTEIRO-IA.md#blocos-da-fase-f). F.1 disponível. Demais blocos planejados. Os atalhos atuais continuam válidos.
 
 | Bloco | Conferência do autor após a entrega |
 |---|---|
@@ -1273,3 +1273,13 @@ No F5, atravesse um vão de dois blocos, pule sob o teto e confira V, interaçã
 | F.6 | Conferir interface e progressão no F5 e comparar classes pelo laboratório F6. |
 
 Atualizar os comandos e caminhos de balanceamento ao concluir cada bloco. Não há novo atalho disponível nesta revisão.
+
+## F.1 · Experiência e níveis
+
+Ajustes em [Progressao.cs](Exploracao/Progressao.cs) e [Bandos.cs](Exploracao/Bandos.cs). Nível 1 com 0/100 XP. Cada próximo patamar custa mais 25. O nível 20 fecha a barra em 6.175 XP acumulados. A morte mantém XP. A identificação N indica nível do jogador. O nível natural usa a distância do centro do setor ao início em faixas de 56 blocos e dificuldade de terreno de 1 a 3. Nesta entrega, o nível determina o prêmio, sem alterar dano ou vida.
+
+1. **F5** — confira a barra âmbar sob a stamina. Se ainda não tiver o pet, colete fruta com F e ofereça com G. Confira +100 XP, aviso e som de nível com efeitos ativos. Saves com pet mantêm o vínculo e começam sem XP retroativo.
+2. Explore fora da vila. Derrote um Cascardo natural com nível visível. Espere 25 XP no nível 1 e mais 5 por nível adicional. T, U e F7 não rendem XP.
+3. Salve com P e reabra pelo F5. Confira XP, missão e ausência do derrotado. O posto pode voltar após 120 s de simulação e a partir de 18 blocos de distância horizontal, com espaço livre. Fechar o jogo não desconta o tempo. Confira o mesmo nível no retorno e a preservação do XP ao morrer.
+
+Verificação técnica isolada dentro de jogo após compilar — `& $godot --headless res://TesteProgressao.tscn`. Usa arquivo temporário na pasta .godot.

@@ -35,6 +35,7 @@ public partial class Terreno
         {
             encontrou=true;
             celebracao=5;
+            Premiar(Progressao.PremioBrumelo);
             Jogador.Animal=null;
             leitura.Text="−1 fruta    ·    O Brumelo agora acompanha você!";
         }
