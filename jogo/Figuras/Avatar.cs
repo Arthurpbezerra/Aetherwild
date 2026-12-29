@@ -213,6 +213,28 @@ internal sealed class Avatar
 
 	internal void Reaplicar()=>Aplicar();
 
+	// Aplicar após a pose normal. O próximo Aplicar restaura a base sem girar a câmera.
+	internal void PosarEsquiva(PassoDefensivo passo,float tempo)
+	{
+		if(legado || tempo<=0 || tempo>=passo.Fim)return;
+		float u=passo.Fracao(tempo);
+		float saida=Mathf.Clamp((tempo-passo.Duracao)/passo.Recuperacao,0,1);
+		float peso=Mathf.SmoothStep(0,1,Mathf.Min(1,u*4))*(1-Mathf.SmoothStep(0,1,saida));
+		float giro=passo.Dash?.68f*peso:Mathf.Tau*u*u*(3-2*u);
+		float dobra=passo.Dash?0:Mathf.Sin(u*Mathf.Pi);
+		var eixo=new Basis(Vector3.Right,giro);
+		var centro=Vector3.Up*12;
+		var escala=new Vector3(1,1-.27f*dobra,1);
+		var pose=eixo*Basis.FromScale(escala);
+		float y=12-1.5f*dobra+(passo.Dash?12*(Mathf.Cos(giro)-1)+2*Mathf.Sin(giro):0);
+		corpo.Transform=new Transform3D(pose,(Vector3.Up*y-pose*centro)).Scaled(Vector3.One*(float)Escalas.VoxelFigura);
+		foreach(var mao in new[]{Osso.MaoE,Osso.MaoD})
+		{
+			var no=this[mao];
+			no.Position=no.Position.Lerp(new(no.Position.X*.68f,10,passo.Dash?-5:5),peso);
+		}
+	}
+
 	private void Aplicar()
 	{
 		var d=Movimento.Pe(false);
@@ -227,6 +249,15 @@ internal sealed class Avatar
 			corpo.Transform=new Transform3D(rotacao.Scaled(Vector3.One*unidade),
 				(pivo-rotacao*pivo+Vector3.Up*(.32f*Natacao.Peso*Mathf.Sin(Natacao.Fase)))*unidade);
 		}
+		float aereo=Movimento.Aereo*(1-Natacao.Peso);
+		float pouso=Movimento.Pouso*(1-Natacao.Peso);
+		Vector3 NoAr(Vector3 pe,bool esquerda)
+		{
+			var alvo=Movimento.PeAereo(esquerda);
+			return pe.Lerp(new Vector3(alvo.X,alvo.Y,alvo.Z),aereo);
+		}
+		direito=NoAr(direito,false);
+		esquerdo=NoAr(esquerdo,true);
 		float peso=Movimento.Peso;
 		float fase=Movimento.Fase*Mathf.Tau;
 		float ar=Mathf.Sin(Movimento.Tempo*Mathf.Tau/3)*(1-peso);
@@ -241,6 +272,7 @@ internal sealed class Avatar
 		float recuo=2.3f*andar*Movimento.Proporcao*Mathf.Pow(Mathf.Sin(fase),2);
 		if(Movimento.Fase<.5f) esquerdo.Z-=recuo;
 		else direito.Z-=recuo;
+		alto-=1.1f*pouso+.35f*aereo;
 		var subida=Vector3.Up*alto;
 		this[Osso.PeD].Position=repouso[(int)Osso.PeD]+direito;
 		this[Osso.PeE].Position=repouso[(int)Osso.PeE]+esquerdo;
@@ -248,7 +280,7 @@ internal sealed class Avatar
 		float Bota(Osso id,bool esquerda,ref Vector3 deslocamento)
 		{
 			if(legado) return 0;
-			float angulo=(andar+corrida)*Movimento.Inclinacao(esquerda);
+			float angulo=Mathf.Lerp((andar+corrida)*Movimento.Inclinacao(esquerda),Movimento.BotaAerea(esquerda),aereo);
 			var giro=new Basis(Vector3.Right,angulo);
 			var apoio=new Vector3(0,-2,angulo<0?-2.5f:3.5f);
 			var tornozelo=Vector3.Up;
@@ -265,7 +297,7 @@ internal sealed class Avatar
 		calca.SetShaderParameter("pe_e",esquerdo);
 		calca.SetShaderParameter("quadril",alto);
 		float correr=Movimento.Corrida;
-		var peito=new Basis(Vector3.Right,Mathf.DegToRad((2+8*correr)*peso+(Movimento.Agil?15:5)*corrida))*
+		var peito=new Basis(Vector3.Right,Mathf.DegToRad((2+8*correr)*peso+(Movimento.Agil?15:5)*corrida+aereo*(16-9*Movimento.Queda)+11*pouso))*
 			new Basis(Vector3.Up,(.07f+.05f*correr)*peso*Mathf.Cos(fase));
 		var ritmo=RitmoGolpe;
 		bool dupla=EspadaAtiva?.Dupla==true;
@@ -273,15 +305,16 @@ internal sealed class Avatar
 		if(pesoCorte>0)peito=GestoEspada.Tronco(ritmo,TempoCorte,dupla)*peito;
 		var cabo=EspadaAtiva==null?Transform3D.Identity:
 			GestoEspada.Cabo(dupla,ritmo,TempoCorte,ar,Mathf.Cos(fase)*(peso+andar+corrida));
+		cabo.Origin+=new Vector3(0,.85f,1.25f)*aereo*(1-pesoCorte);
 		var centro=repouso[(int)Osso.Peito];
 		this[Osso.Peito].Transform=new Transform3D(peito,centro+subida);
 		this[Osso.Cabeca].Position=centro+subida+peito*(repouso[(int)Osso.Cabeca]-centro);
-		this[Osso.Cabeca].Rotation=new Vector3(.024f*ar-.65f*Natacao.Angulo,.028f*peso*Mathf.Cos(fase),0);
+		this[Osso.Cabeca].Rotation=new Vector3(.024f*ar-.65f*Natacao.Angulo+.14f*aereo*(2*Movimento.Queda-1)+.08f*pouso,.028f*peso*Mathf.Cos(fase),0);
 
 		void Braco(Osso ombro,Osso mao,float sentido)
 		{
 			var pos=centro+subida+peito*(repouso[(int)ombro]-centro);
-			var rot=peito*new Basis(Vector3.Right,sentido*((legado?.52f:.10f+.09f*correr)*peso+.29f*andar+.38f*corrida)*Mathf.Cos(fase)+.035f*ar);
+			var rot=peito*new Basis(Vector3.Right,sentido*((legado?.52f:.10f+.09f*correr)*peso+.29f*andar+.38f*corrida)*Mathf.Cos(fase)+.035f*ar+Movimento.BracoAereo(mao==Osso.MaoE)*(1-Natacao.Peso));
 			this[ombro].Transform=new Transform3D(rot,pos);
 			if(legado)
 			{

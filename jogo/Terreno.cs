@@ -304,6 +304,7 @@ public partial class Terreno : Node3D
         if(vila!=null) z=vila.Amostrar(x,y).Topo;
         else while (z>0 && !Liquido.Solido(Mundo.Ler(x,y,z))) z--;
         rampa=0;
+        esquiva.Reiniciar();
         PararCorte();
         leituraMira="";
         ultimaFase="posição";
@@ -360,26 +361,49 @@ public partial class Terreno : Node3D
     private float rampa;
     private static bool Ensaio24y=>Array.IndexOf(OS.GetCmdlineUserArgs(),"--24y")>=0;
     private bool compararPassadas;
-    internal float Velocidade=>Mathf.Lerp(Corpo.Caminhada,Jogador.Imersao>0?Corpo.LimiteSaltoAgua:Personagem.Movimento.VelocidadeCorrida,Cubetuzas.Figuras.Passada.Suave(rampa));
+    internal float Velocidade=>Jogador.Imersao>0
+        ? Mathf.Lerp(Corpo.BaseAgua,Corpo.LimiteAgua,PassadaSuave)
+        : Mathf.Lerp(Corpo.Caminhada,Personagem.Movimento.VelocidadeCorrida,PassadaSuave);
+    private float PassadaSuave=>Cubetuzas.Figuras.Passada.Suave(rampa);
     internal void Mover(D direcao,bool pular,float dt,bool correr=false,bool subir=false,bool mergulhar=false)
     {
         bool ativoAntes=Jogador.Nadando;
         var anterior=Jogador.Posicao;
         if(Jogador.NoChao || Jogador.Nadando)
             rampa=Cubetuzas.Figuras.Passada.Rampa(rampa,correr && direcao!=D.Zero,dt);
-        float intensidade=Cubetuzas.Figuras.Passada.Suave(rampa);
-        float ritmo=pular ? Mathf.Lerp(Corpo.Caminhada,Corpo.LimiteSaltoAgua,intensidade) : Velocidade;
+        float intensidade=PassadaSuave;
+        float ritmo=Velocidade;
         if(corte.EmCurso)
         {
             float peso=corte.Ritmo.Peso(corte.Tempo+dt*.5f);
             ritmo*=1-corte.Ritmo.Reducao*peso;
             intensidade*=1-peso;
         }
-        Jogador.Avancar(direcao,pular,dt,Historico ? 6 : ritmo,subir || pular,mergulhar);
+        // A recuperação restringe ações, mas já permite andar e mudar de direção.
+        float trecho=Math.Clamp(esquiva.Passo.Duracao-esquiva.Tempo,0,dt);
+        float percurso=esquiva.Avancar(dt);
+        if(trecho>0)
+        {
+            Jogador.Avancar(esquiva.Direcao,false,trecho,percurso/trecho,esquivando:true);
+            anterior=Jogador.Posicao;
+            if(!Jogador.NoChao || Jogador.Imersao>0)esquiva.Interromper();
+        }
+        if(dt>trecho)
+        {
+            bool saltoLivre=pular && !esquiva.Ativa;
+            Jogador.Avancar(direcao,saltoLivre,dt-trecho,Historico ? 6 : ritmo,subir || saltoLivre,mergulhar);
+        }
         if(ativoAntes!=Jogador.Nadando && !Automatico && atlas==null && vista<0 && Input.MouseMode==Input.MouseModeEnum.Captured)
             AtualizarAjuda();
         Fluxo.Planejar(Jogador.Posicao,Remover);
+        // A distância da esquiva não conta como uma passada.
         AnimarJogador(anterior,dt,intensidade);
+        if(esquiva.Ativa)
+        {
+            if(esquiva.Tempo<esquiva.Passo.Duracao)
+                Personagem.Raiz.Rotation=new(0,Mathf.Atan2(esquiva.Direcao.X,-esquiva.Direcao.Y),0);
+            Personagem.PosarEsquiva(esquiva.Passo,esquiva.Tempo);
+        }
         orbita.Acompanhar(Jogador.Posicao.Z,dt);
         AtualizarCamera(dt);
     }
@@ -387,11 +411,8 @@ public partial class Terreno : Node3D
     public override void _PhysicsProcess(double delta)
     {
         if (menuGrafico is {Visible:true} || BolsaAberta || atlas!=null || Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
-        static int Tecla(Key k) => Input.IsPhysicalKeyPressed(k) ? 1 : 0;
-        var frente=new D(-MathF.Sin(yaw),MathF.Cos(yaw));
-        var direita=new D(frente.Y,-frente.X);
         AvancarBrumelo((float)delta);
-        Mover(frente*(Tecla(Key.W)-Tecla(Key.S))+direita*(Tecla(Key.D)-Tecla(Key.A)),salto,(float)delta,Input.IsPhysicalKeyPressed(Key.Shift),
+        Mover(DirecaoTeclas(),salto,(float)delta,Input.IsPhysicalKeyPressed(Key.Shift),
             Input.IsPhysicalKeyPressed(Key.Space),Input.IsPhysicalKeyPressed(Key.Ctrl));
         AvancarEncontro((float)delta);
         salto=false;
@@ -423,6 +444,9 @@ public partial class Terreno : Node3D
         if (e is InputEventKey {Pressed:true,Echo:false} k)
         {
             if (k.Keycode==Key.Escape) { salto=false; Capturar(false); }
+            if (k.Keycode==Key.Q) Esquivar();
+            if (k.Keycode==Key.Key7 && !esquiva.Ativa)testarDash=!testarDash;
+            if (k.Keycode==Key.Key8 && !esquiva.Ativa)testarProtecao=!testarProtecao;
             if (k.Keycode==Key.E && !Conversar()) Examinar();
             if (k.Keycode==Key.F) Coletar();
             if (k.Keycode==Key.G) Oferecer();

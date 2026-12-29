@@ -28,7 +28,7 @@ public partial class Terreno
     private void AvancarBrumelo(float dt)
     {
         if(animal==null || figuraAnimal==null) return;
-        if(animal.Amigo && Jogador.NoChao) animal.Reagrupar(Jogador.Posicao);
+        if(animal.Amigo && Jogador.NoChao && !esquiva.Ativa) animal.Reagrupar(Jogador.Posicao);
         bool ativo=V.DistanceSquared(Jogador.Posicao,animal.Posicao)<32*32 &&
             (animal.Amigo || Brumelo.Livre(Mundo,animal.Posicao));
         figuraAnimal.Raiz.Visible=ativo;

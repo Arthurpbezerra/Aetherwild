@@ -34,7 +34,7 @@ public partial class Terreno
             corpo.Avancar(D.UnitX,true,PassoTeste,v);
             Verificar(!corpo.NoChao,"Impulsão");
             for(int i=1;i<30;i++) corpo.Avancar(D.Zero,false,PassoTeste);
-            Verificar(Math.Abs(corpo.Posicao.X-inicio.X-Math.Min(v,Corpo.LimiteSaltoAgua)/2)<.002f,"Impulso horizontal");
+            Verificar(Math.Abs(corpo.Posicao.X-inicio.X-v/2)<.002f,"Impulso horizontal");
             for(int i=0;i<60;i++) corpo.Avancar(D.Zero,false,PassoTeste);
             Verificar(corpo.NoChao && corpo.Posicao.Z==1,"Pouso");
             for(int i=0;i<300;i++) corpo.Avancar(D.UnitX,false,PassoTeste,v);

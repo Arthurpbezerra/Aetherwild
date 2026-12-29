@@ -1085,3 +1085,42 @@ Teste manual pelo F5 com uma partida de teste. P grava no arquivo da partida ati
 4. Volte com U e ataque de perto. P após um acerto, aguarde a confirmação e reabra pelo F5. Confira vida e progresso antes de usar U. Derrote-o, salve e reabra. Ele deve continuar derrotado até U, que reinicia o encontro deliberadamente. A espada de empréstimo não é salva.
 
 O F6 continua com o laboratório de animação da E.1. O encontro ocorre no mundo pelo F5.
+
+## Bloco 3
+
+### Onde ajustar o dano
+
+Edite as constantes abaixo, salve e recompile antes de abrir o F5. O ajuste vale para partidas existentes e novas. Não precisa editar o JSON.
+
+| Quem ataca | Arquivo e nome para buscar com Ctrl+F | Dano | Acertos com vida cheia |
+|---|---|---:|---|
+| Cascardo | [Exploracao/Cascardo.cs](Exploracao/Cascardo.cs) · `const int Dano` | 25 | 4 contra 100 |
+| Jogador | [Terreno.Encontro.cs](Terreno.Encontro.cs) · `const int DanoEspada` | 30 | 3 contra 90 |
+
+O Cascardo é o único inimigo atual. As cinco espadas e os seis golpes compartilham DanoEspada, inclusive no boneco. Ainda não há dano independente por arma. Use inteiros positivos. Para testar uma luta mais longa, experimente 20 no Cascardo (5 acertos) ou 25 na espada (4 acertos). Mude um valor por vez, com vida cheia e proteção desligada. Conte os golpes sem cura entre eles. Alterar a vida máxima envolve também a validação do salvamento.
+
+### Teste de esquiva
+
+1. Abra [Laboratorio.tscn](Laboratorio.tscn) e pressione F6. Em Movimento escolha **Esquiva × dash**. Use Perfil, 0,25×, Espaço e setas. Os dois respondem aos 0,62 s do preparo, 0,16 s antes da investida. A faixa mostra o tempo do Cascardo, sem simular dano. Compare a leitura da pose, distância e retorno ao controle.
+2. F5, U e Q. Sem WASD, Q segue a frente da câmera. Mantenha W ou Shift + W ao usar Q. Ao terminar o deslocamento, a passada deve continuar sem pausa durante a recuperação. Troque W por D no meio da esquiva para conferir a saída lateral. Solte WASD para parar. Use 7 fora da ação para comparar o dash no mesmo encontro. U reposiciona o inimigo e conserva a vida restante se ele estiver vivo.
+3. Compare sair da linha de ataque com usar Q contra uma parede. A tecla 8 alterna a proteção experimental. Sem ela, receber um golpe dentro do alcance continua possível. Tente Q no preparo, no corte ativo e na recuperação da espada. Repita Q para conferir a recarga.
+4. Confira câmera, pés, equipamento e pet junto a uma quina, degrau, rampa, queda e margem. Ao entrar na água profunda deve começar a natação normal. Para comparar, anote qual ação pareceu mais legível e se a saída demorou demais.
+
+| Ação | Distância livre | Movimento | Pico | Recuperação |
+|---|---:|---:|---:|---:|
+| Rolamento | 4 bl | 0,45 s | 13,33 bl/s | 0,18 s |
+| Dash | 3,5 bl | 0,18 s | 29,17 bl/s | 0,26 s |
+
+Parâmetros de tempo e distância em [Exploracao/Esquiva.cs](Exploracao/Esquiva.cs). 7 e 8 são controles de comparação da sessão, sem efeito permanente nas classes.
+
+### Onde ajustar a velocidade
+
+Em [Exploracao/Corpo.cs](Exploracao/Corpo.cs), altere `Caminhada` e recompile. A corrida padrão usa `Caminhada × MultiplicadorCorrida`. Com 5 e 2,75, são 13,75 blocos/s. Para mudar apenas a corrida, ajuste o multiplicador. A referência histórica do laboratório continua em 8 blocos/s. A água tem base própria.
+
+No F5, mantenha W e alterne Shift. No F6, confira Caminhada, Corrida e Transições em Laboratorio.tscn.
+
+O salto em terra preserva a direção e a velocidade horizontal da decolagem até o pouso, mesmo soltando Shift e WASD no ar. Teste no F5 com W + Shift e depois Espaço em terreno plano. A altura do salto permanece igual. O limite de 8 blocos/s se aplica apenas à base de movimento na água.
+
+### Salto e queda livre
+
+No F5, pule parado e correndo, depois saia de uma borda sem usar Espaço. Observe os pés em alturas diferentes, a inclinação do tronco, o equilíbrio das mãos durante a descida e a flexão ao pousar. No F6 de Laboratorio.tscn, use Salto e Queda livre em Perfil a 0,25×. A prévia comprime a altura para caber na tela. Confira também as duas mãos segurando a espada larga.

@@ -134,7 +134,7 @@ public partial class Terreno
 
     private void AlternarEspada()
     {
-        if(boneco==null || Jogador.Nadando || Personagem.Natacao.Peso>0 || corte.EmCurso)return;
+        if(esquiva.Ativa || boneco==null || Jogador.Nadando || Personagem.Natacao.Peso>0 || corte.EmCurso)return;
         var modelos=Espada.Catalogo;
         int i=Personagem.EspadaAtiva is {} atual ? Array.IndexOf(modelos,atual)+1 : 0;
         if(i==modelos.Length)DevolverEspada();
@@ -154,7 +154,7 @@ public partial class Terreno
 
     private void IniciarCorte()
     {
-        if(boneco==null || Personagem.EspadaAtiva is not {} espada || Jogador.Nadando ||
+        if(esquiva.Ativa || boneco==null || Personagem.EspadaAtiva is not {} espada || Jogador.Nadando ||
            Personagem.Natacao.Peso>0 || !corte.Iniciar(painelGolpes!.Ajuste.Calcular(espada.Dupla)))return;
         Personagem.RitmoGolpe=corte.Ritmo;
         origemCorte=Jogador.Posicao;

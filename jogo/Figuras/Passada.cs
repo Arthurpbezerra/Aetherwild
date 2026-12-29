@@ -43,22 +43,49 @@ public sealed class Passada
     public float Peso { get; private set; }
     public float Tempo { get; private set; }
 
-    private Vector3 gesto;
-    private float voo, impacto;
+    private float voo, intensidadePouso, tempoPouso, lider=1;
+    internal float Aereo {get;private set;}
+    internal float Queda {get;private set;}
+    internal float Pouso {get;private set;}
+    private float Oscilacao=>MathF.Sin(voo*6)*Queda;
+    private float Lado(bool esquerda)=>(esquerda?-1:1)*lider;
 
-    // O degrau mantém o contato com o piso. Só o tempo no ar arma o pouso.
     private void Salto(float dz,bool chao,float dt)
     {
-        if(chao && voo>0) impacto=Math.Min(1,voo/.22f);
-        voo=chao?0:voo+dt;
-        impacto=Math.Max(0,impacto-dt*5);
-        Vector3 alvo;
-        if(chao) alvo=new Vector3(.25f,-.76f,.68f)*impacto;
-        else if(dz<=0) alvo=new Vector3(1.12f,.5f,-.52f);
-        else if(voo<.09f) alvo=new Vector3(.32f,-.54f,-1.12f);
-        else alvo=new Vector3(.75f,.4f,1.28f);
-        gesto=Vector3.Lerp(gesto,alvo,1-MathF.Exp(-dt*18));
+        if(!chao)
+        {
+            // Preservar o pé que ia à frente ao perder o apoio.
+            if(voo==0)lider=Pe(false).Z>=Pe(true).Z?1:-1;
+            voo+=dt;
+            Pouso=intensidadePouso=0;
+            Aereo=Suave(Math.Min(1,voo/.14f));
+            float descida=dt>0?Math.Clamp(.5f-dz/dt/8,0,1):0;
+            Queda+=(descida-Queda)*(1-MathF.Exp(-dt*16));
+        }
+        else
+        {
+            if(voo>0)
+            {
+                intensidadePouso=Math.Min(1,voo/.32f);
+                tempoPouso=0;
+            }
+            voo=0;
+            tempoPouso+=dt;
+            Pouso=intensidadePouso*MathF.Sin(MathF.PI*Math.Min(1,tempoPouso/.22f));
+            Aereo=Math.Max(0,Aereo-dt/.11f);
+            if(Aereo==0)Queda=0;
+        }
     }
+
+    internal Vector3 PeAereo(bool esquerda)
+    {
+        float lado=Lado(esquerda);
+        float altura=1.75f+lado*.75f-Queda*(1.05f+lado*.35f)+lado*.22f*Oscilacao;
+        return new Vector3(esquerda?.28f:-.28f,altura,lado*(2.5f-.95f*Queda+.28f*Oscilacao)-.35f);
+    }
+
+    internal float BotaAerea(bool esquerda)=>.16f-.26f*Lado(esquerda)+.1f*Queda;
+    internal float BracoAereo(bool esquerda)=>Aereo*(.2f+.48f*Lado(esquerda)+.09f*Oscilacao);
 
     public Vector3 Mao(bool esquerda)
     {
@@ -66,8 +93,13 @@ public sealed class Passada
         float passo=lado*MathF.Cos(Fase*MathF.Tau)*Peso;
         float respirar=MathF.Sin(Tempo*MathF.Tau/3)*(1-Peso);
         float arco=passo*passo;
-        var delta=gesto+new Vector3(.24f*arco,(.38f+.44f*Corrida)*arco+.08f*respirar,
+        var delta=new Vector3(.24f*arco,(.38f+.44f*Corrida)*arco+.08f*respirar,
             (1.9f+1.35f*Corrida)*passo+.12f*respirar);
+        // Braços em oposição às pernas. Na queda, mãos à frente e abaixo dos ombros.
+        float oposto=-Lado(esquerda);
+        var alvo=new Vector3(.45f+.8f*Queda,1.1f+.8f*oposto+.38f*Oscilacao,
+            1.1f+oposto*(2.5f-1.2f*Queda)+Queda);
+        delta=Vector3.Lerp(delta,alvo,Aereo);
         delta.X*=lado;
         return delta;
     }
