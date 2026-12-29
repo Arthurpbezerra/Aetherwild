@@ -384,7 +384,7 @@ public partial class Terreno : Node3D
     private bool compararPassadas;
     internal float Velocidade=>Jogador.Imersao>0
         ? Mathf.Lerp(Corpo.BaseAgua,Corpo.LimiteAgua,PassadaSuave)
-        : Mathf.Lerp(Corpo.Caminhada,Personagem.Movimento.VelocidadeCorrida,PassadaSuave);
+        : Mathf.Lerp(Corpo.Caminhada,Personagem.Movimento.VelocidadeCorrida,PassadaSuave)*atributos.Agilidade;
     private float PassadaSuave=>Cubetuzas.Figuras.Passada.Suave(rampa);
     internal void Mover(D direcao,bool pular,float dt,bool correr=false,bool subir=false,bool mergulhar=false)
     {

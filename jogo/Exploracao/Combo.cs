@@ -27,7 +27,7 @@ internal sealed class Combo
     }
 
     // Um clique no fim da ação reserva somente o próximo golpe.
-    internal bool Solicitar(CorteEspada corte,ItemInicial arma,bool escudo,bool dupla,AjusteGolpe ajuste,bool manual)
+    internal bool Solicitar(CorteEspada corte,ItemInicial arma,bool escudo,bool dupla,AjusteGolpe ajuste,bool manual,float multiplicador=1)
     {
         if(arma is not (ItemInicial.Adaga or ItemInicial.Machado or ItemInicial.Espada))return false;
         var perfil=BalanceamentoCombate.Obter(arma,escudo,dupla);
@@ -39,7 +39,7 @@ internal sealed class Combo
         }
         int i=manual?0:Etapa%perfil.Serie.Length;
         var ataque=ajuste with {Tipo=manual?ajuste.Tipo:perfil.Serie[i]};
-        var ritmo=perfil.Calcular(ataque);
+        var ritmo=perfil.Calcular(ataque,multiplicador);
         tolerancia=perfil.Pausa;
         if(!corte.Iniciar(ritmo))return false;
         Etapa=i+1;

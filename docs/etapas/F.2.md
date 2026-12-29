@@ -1,6 +1,6 @@
 # F.2 · Atributos e estatísticas
 
-**Bloco 2 · Planejamento aprovado, implementação pendente.** [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-f) · [Visão do jogo](../VISAO-DO-JOGO.md) · [Validação](../DESEMPENHO.md#fase-f)
+**Bloco 2 · Implementado em `fase-f.2`, aprovado pelo autor. [Guia](../../jogo/PROJETO.md#f2--atributos).** [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-f) · [Visão do jogo](../VISAO-DO-JOGO.md) · [Validação](../DESEMPENHO.md#fase-f)
 
 Combinar identidade da classe e decisões individuais de desenvolvimento.
 

@@ -72,6 +72,7 @@ public partial class Terreno
     {
         if(ArcoEquipado)perfil=perfil with {Base=Mathf.Lerp(20,perfil.Base,disparo.Carga),
             Velocidade=Mathf.Lerp(20,perfil.Velocidade,disparo.Carga)};
+        perfil=perfil with {Base=perfil.Base*(ArcoEquipado?atributos.Fisico:atributos.Magico)};
         SomDe(ArcoEquipado?Som.Corda:Som.Magia);
         var inicio=Simular(Personagem.Tiro!.Origem);
         var peito=Jogador.Posicao+V.UnitZ*1.2f;
@@ -106,7 +107,7 @@ public partial class Terreno
             tiros.RemoveAt(i);
         }
         if(!disparo.Ativo || Personagem.PerfilTiro is not {} perfil)return;
-        bool soltar=disparo.Avancar(perfil,segurandoAtaque,dt);
+        bool soltar=disparo.Avancar(perfil,segurandoAtaque,dt*atributos.Ritmo);
         Personagem.TempoTiro=disparo.Tempo;
         var raio=camera.ProjectRayNormal(CentroMira());
         Personagem.AnguloTiro=Mathf.Clamp(Mathf.Asin(raio.Y),-.85f,.85f);

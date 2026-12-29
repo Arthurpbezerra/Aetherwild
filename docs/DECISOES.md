@@ -277,3 +277,7 @@ Caixa única para todas as aparências, independente de cabelo e espécie. Brume
 ## F.1 · Valores iniciais para avaliação
 
 Primeiro nível custa 100 XP, incremento de 25, missão do Brumelo vale 100 e o Cascardo natural concede 25 + 5 por nível acima do primeiro. Teto 20 com barra cheia. Dificuldade regional modifica nível e recompensa, preservando o combate atual. Intervalo inicial de 120 s ativos e distância segura de 18 blocos. Sem prêmio retroativo em saves antigos ou XP de treino. Formato 4, gerador 3, backup anterior na primeira conversão.
+
+## F.2 · Parâmetros de avaliação
+
+Dois pontos automáticos e dois livres por nível após o primeiro. Distribuição e fórmulas no [guia](../jogo/PROJETO.md#f2--atributos). Confirmar investimentos é uma ação distinta de salvar. Aumentar Vitalidade preserva a quantidade de vida perdida. A retomada conserva a vida absoluta gravada. Sem consumo novo de recursos ou habilidades.

@@ -17,6 +17,7 @@ public partial class Terreno
         int ganho=progressao.Receber(pontos);
         if(ganho==0)return;
         bool subiu=progressao.Nivel>nivel;
+        if(subiu)RecalcularAtributos();
         barras.QueueRedraw();
         tempoXp=subiu?3:1.6f;
         avisoXp.Text=subiu?$"Nível {progressao.Nivel}   ·   +{ganho} XP":$"+{ganho} XP";
@@ -146,7 +147,7 @@ public partial class Terreno
             barras.DrawStringOutline(cedro,pos,valor,HorizontalAlignment.Right,89,24,3,new Color("101010DC"));
             barras.DrawString(cedro,pos,valor,HorizontalAlignment.Right,89,24,Colors.White);
         }
-        Barra(0,vidaHud,(int)Vida.MaximaJogador,true);
+        Barra(0,vidaHud,(int)vidaJogador.Maxima,true);
         Barra(40,staminaHud,100,false);
         int custo=Progressao.Custo(progressao.Nivel);
         int cheio=progressao.Maximo?151:151*progressao.Parcial/custo;

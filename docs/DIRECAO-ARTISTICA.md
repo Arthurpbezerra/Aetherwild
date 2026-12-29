@@ -300,3 +300,7 @@ Manter Cedro Pixel, HUD transparente, vida vermelha e stamina verde. Integrar ma
 ## F.1 · Experiência
 
 Faixa âmbar abaixo da stamina com nível e progresso. No teto, preencher a barra e indicar XP máximo. Ganhos sobem e desaparecem. A evolução ganha destaque e um efeito sonoro curto. Exibir nível junto ao nome dos inimigos naturais, preservando a barra individual de vida.
+
+## F.2 · Ficha de atributos
+
+A ficha ao lado do inventário usa o tema Cedro. Destacar pontos livres e incrementos em prévia, separar a confirmação da gravação e identificar mana e stamina como capacidades. O HUD de exploração continua compacto.

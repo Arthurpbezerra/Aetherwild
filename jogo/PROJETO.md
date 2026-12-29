@@ -1261,7 +1261,7 @@ No F5, atravesse um vão de dois blocos, pule sob o teto e confira V, interaçã
 
 ## Fase F · Guia por bloco
 
-[Planejamento aprovado](../ROTEIRO-IA.md#blocos-da-fase-f). F.1 disponível. Demais blocos planejados. Os atalhos atuais continuam válidos.
+[Planejamento aprovado](../ROTEIRO-IA.md#blocos-da-fase-f). F.1 e F.2 disponíveis. Demais blocos planejados. Os atalhos atuais continuam válidos.
 
 | Bloco | Conferência do autor após a entrega |
 |---|---|
@@ -1283,3 +1283,24 @@ Ajustes em [Progressao.cs](Exploracao/Progressao.cs) e [Bandos.cs](Exploracao/Ba
 3. Salve com P e reabra pelo F5. Confira XP, missão e ausência do derrotado. O posto pode voltar após 120 s de simulação e a partir de 18 blocos de distância horizontal, com espaço livre. Fechar o jogo não desconta o tempo. Confira o mesmo nível no retorno e a preservação do XP ao morrer.
 
 Verificação técnica isolada dentro de jogo após compilar — `& $godot --headless res://TesteProgressao.tscn`. Usa arquivo temporário na pasta .godot.
+
+## F.2 · Atributos
+
+**I** abre o inventário e a ficha de atributos. Cada nível após o primeiro dá dois pontos livres e aumenta dois atributos da classe em um ponto cada. O atributo principal começa em 5, o secundário em 4 e os demais em 1.
+
+| Classe | Principal | Secundário |
+|---|---|---|
+| Aventureiro | Vitalidade | Força |
+| Guerreiro | Força | Vitalidade |
+| Patrulheiro | Destreza | Força |
+| Ladino | Destreza | Resistência |
+| Mago | Inteligência | Destreza |
+| Paladino | Resistência | Vitalidade |
+
+Na exploração sem classe, os bônus iniciais são zero e os aumentos automáticos vão para Vitalidade e Força. A aparência e a arma de treino não mudam a classe.
+
+**Ajustes** em [Atributos.cs](Exploracao/Atributos.cs). Cada ponto de Vitalidade acrescenta 4 de vida. Força acrescenta 2% do dano físico base, inclusive arco. Inteligência acrescenta 2% do dano de cajado e 5 de mana máxima. Destreza acrescenta 0,3% ao movimento terrestre e 1% ao ritmo de ataque. O multiplicador de ataque combina com o ajuste Z e mantém os limites de [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs). Resistência acrescenta 3 de stamina máxima e multiplica o dano recebido por 100 dividido por (100 + Resistência). Capacidades partem de 100. A barra de stamina continua experimental até F.3.
+
+1. **F5** — com ao menos um nível ganho, abra I, use +1 e confira os bônus. Desfazer prévia ou fechar descarta os pontos ainda não confirmados. A confirmação é definitiva na partida em curso. Use P para salvar e reabra pelo F5. Saves antigos recebem todo o saldo correspondente ao nível.
+2. **T e 9** — compare o dano no treino antes e depois de trocar e reequipar a mesma arma. Confira a vida máxima no HUD e o ritmo de ataque com Z.
+3. **F6 em Criacao.tscn** — compare duas classes na mesma aparência e a mesma classe em duas aparências. Entre no mundo e abra I. Não é preciso salvar sobre a partida principal.

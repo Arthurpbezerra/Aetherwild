@@ -17,9 +17,12 @@ public partial class Terreno
     {
         camada.AddChild(cortina);
         var painel=MenuCedro.Abrir(cortina);
-        painel.CustomMinimumSize=new(512,0);
-        var coluna=new VBoxContainer();
-        painel.AddChild(coluna);
+        var conteudo=new HBoxContainer();
+        conteudo.AddThemeConstantOverride("separation",18);
+        painel.AddChild(conteudo);
+        var coluna=new VBoxContainer{CustomMinimumSize=new(464,0)};
+        conteudo.AddChild(coluna);
+        PrepararAtributos(conteudo);
         coluna.AddThemeConstantOverride("separation",14);
         void Texto(Label l,string s,int tamanho,string cor)
         {
@@ -98,6 +101,8 @@ public partial class Terreno
         if(abrir)
         {
             Input.MouseMode=Input.MouseModeEnum.Visible;
+            previaPontos=investidos;
+            ExibirAtributos();
             AtualizarBolsa("Use F em arbustos ou tufos de grama para coletar.");
             fecharBolsa.GrabFocus();
             AtualizarInteracao(0);

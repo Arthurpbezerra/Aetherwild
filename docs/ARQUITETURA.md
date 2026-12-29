@@ -407,4 +407,10 @@ Corpo usa altura física e raio por instância. O jogador usa 1,55 e 0,255. Corp
 
 Separar regras de progressão, atributos, recursos e habilidades das cenas e da geração. A simulação valida ações e concede XP. HUD e laboratório consultam esse estado. Conservar a precisão decimal centralizada do combate. Recalcular bônus a partir das escolhas persistidas.
 
-A F.1 grava formato 4 e mantém o gerador 3. Lê formatos 1–3 com XP inicial zero. Progressao deriva nível e saldo da experiência acumulada. A conquista do pet só premia a transição bem-sucedida. A morte natural registra o prazo pelo ID do posto antes de creditar XP. Terreno.Bandos mantém prazos em tempo simulado e EstadoBando grava o tempo restante. No formato 3, mortos sem prazo recebem o intervalo integral. As evoluções posteriores do save devem ler as entregas anteriores da F.
+A F.1 introduziu o formato 4 e manteve o gerador 3. Lê formatos 1–3 com XP inicial zero. Progressao deriva nível e saldo da experiência acumulada. A conquista do pet só premia a transição bem-sucedida. A morte natural registra o prazo pelo ID do posto antes de creditar XP. Terreno.Bandos mantém prazos em tempo simulado e EstadoBando grava o tempo restante. No formato 3, mortos sem prazo recebem o intervalo integral. As evoluções posteriores do save devem ler as entregas anteriores da F.
+
+## F.2 · Atributos e save v5
+
+Pontos valida investimentos contra o nível derivado da XP. Atributos calcula os totais a partir da classe, nível e pontos confirmados. Recalcular ao entrar, subir de nível e confirmar. A arma fornece a base, sem alterar a ficha. O projétil captura dano ao sair. O ritmo multiplica o ajuste de ataque corpo a corpo e avança o relógio local do disparo. Vida permanece quantizada em milésimos.
+
+Formato 5 com gerador 3. Investidos contém os cinco inteiros livres gastos. Os formatos 1 a 4 começam com gastos zerados. Validar saldo e vida contra o máximo aplicável. Sem persistir prévia, valores derivados ou modificadores de equipamento.

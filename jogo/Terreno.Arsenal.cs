@@ -85,13 +85,13 @@ public partial class Terreno
             if(m.Disparo is {} tiro)
             {
                 dados.Text=m.Classe==Classe.Patrulheiro
-                    ? $"Dano máximo  {tiro.Dano:0.###}   ·   Alcance  {tiro.Alcance} bl\nCarga total  {tiro.Soltura:0.00} s\nSolte para disparar"
-                    : $"Dano  {tiro.Dano:0.###}   ·   Alcance  {tiro.Alcance} bl\nCiclo automático  {tiro.Ciclo:0.00} s";
+                    ? $"Dano máximo  {tiro.Dano*atributos.Fisico:0.##}   ·   Alcance  {tiro.Alcance} bl\nCarga total  {tiro.Soltura/atributos.Ritmo:0.00} s\nSolte para disparar"
+                    : $"Dano  {tiro.Dano*atributos.Magico:0.##}   ·   Alcance  {tiro.Alcance} bl\nCiclo automático  {tiro.Ciclo/atributos.Ritmo:0.00} s";
                 return;
             }
             var perfil=m.Perfil;
-            var ritmo=perfil.Calcular(painelGolpes!.Ajuste with {Tipo=perfil.Serie[0]});
-            dados.Text=$"Dano  {perfil.Dano:0.###}   ·   Mobilidade  {1-ritmo.Reducao:P0}\n{perfil.Serie.Length} golpes   ·   Primeiro  {ritmo.Duracao:0.00} s";
+            var ritmo=perfil.Calcular(painelGolpes!.Ajuste with {Tipo=perfil.Serie[0]},atributos.Ritmo);
+            dados.Text=$"Dano  {perfil.Dano*atributos.Fisico:0.##}   ·   Mobilidade  {1-ritmo.Reducao:P0}\n{perfil.Serie.Length} golpes   ·   Primeiro  {ritmo.Duracao:0.00} s";
         }
         Button Botao(string texto,Action acao)
         {
