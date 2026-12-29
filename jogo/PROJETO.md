@@ -1066,3 +1066,11 @@ Registro histórico. O bloco 1.3 substitui os tempos fixos.
 **Ajustes**. Attack Speed de 0,5× a 2,5×. Preparação, execução e recuperação de 0,5× a 2×. Tronco de 0 a 1,5× e mobilidade de 0 a 2×. O painel mostra o tempo total para cada empunhadura. Salvar transfere o golpe e os fatores para a próxima abertura de qualquer cena. Padrão restaura os valores da sessão. Use Padrão e Salvar para desfazer um ajuste persistente.
 
 Como referência, a preparação horizontal caiu de 190 para 120 ms com uma mão e de 340 para 210 ms com duas. O golpe horizontal completo dura 530 ou 840 ms a 1×. A 2× dura 265 ou 420 ms. Informe modelo, golpe e ajustes preferidos ou o instante em que perceber um problema.
+
+## Bloco 1.4
+
+**F5 · treino.** T posiciona o jogador a um bloco do alvo com a câmera normal de treino. V mantém a troca de perspectiva e R retorna ao início. Use C para escolher estocada. Mire um pouco de lado e clique sem mover o mouse entre as tentativas. Y alterna Desligada, Leve e Moderada. Compare o desvio em graus mostrado após cada golpe. Em linha reta, a correção deve ser zero.
+
+**F3 · preferências.** Ponto de interação e Assistência de mira começam desligados. Verifique E em um arbusto com o ponto oculto. Ative o ponto, aplique, reabra o projeto e confira a preferência. Use F3 para ocultá-lo novamente. Y salva o nível de assistência automaticamente.
+
+**F5 · nitidez.** Pressione R, depois N. Mantenha a resolução e o zoom. Gire parado e corra em linha reta. Repita após alternar o brilho com B no estilo Vibrante. Se persistir, compare o mesmo trecho com antisserrilhamento desligado no F3, mantendo o restante igual. Restaure as opções originais. N fecha o diagnóstico. Informe se o borrão aparece no giro, na corrida ou em ambos, e se alguma opção fez diferença. Não é necessário enviar capturas. F6 não mudou.

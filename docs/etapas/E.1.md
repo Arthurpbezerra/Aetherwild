@@ -1,6 +1,6 @@
 # E.1 · Fundação do combate
 
-**Bloco 1.1 aprovado. Bloco 1.3 em validação pelo autor. Bloco 1.4 apenas planejado.** Validar um corte de espada contra um boneco antes de criar inimigos.
+**Bloco 1.1 aprovado. Bloco 1.3 aprovado. Bloco 1.4 aprovado pelo autor.** Validar um corte de espada contra um boneco antes de criar inimigos.
 
 Entrada após [D.4](D.4.md). Consultar [roteiro](../../ROTEIRO-IA.md), [decisões](../DECISOES.md), [arquitetura](../ARQUITETURA.md) e [validação](../DESEMPENHO.md). Seguir os [blocos da fase E](../../ROTEIRO-IA.md#blocos-da-fase-e).
 
@@ -57,10 +57,18 @@ A é a espada inicial do Aventureiro e do Paladino. A e C usam corte lateral com
 Implementado em `fase-e.1`. O autor identificou que a face larga parecia atingir o alvo e a preparação era lenta. A nova orientação acompanha o plano do golpe. A e C usam uma mão, B, E e F usam duas. Há dois horizontais opostos, diagonal descendente, diagonal ascendente, vertical e estocada. Sem combos ou habilidades.
 
 - **Aceitação técnica.** Verificar fio, tempo total, contato único e obstáculos nos cinco modelos. [Resultados](../DESEMPENHO.md#bloco-13).
-- **Aceitação pelo autor.** [F5 e F6](../../jogo/PROJETO.md#bloco-13) pendentes. Comparar as empunhaduras, confirmar se o fio conduz o corte e se a preparação responde sem travar. Conferir a saída do golpe, os ajustes salvos e a mobilidade na exploração. Parar antes do bloco 1.4.
+- **Aceitação pelo autor.** [F5 e F6](../../jogo/PROJETO.md#bloco-13) aprovados pelo autor. Comparar as empunhaduras, confirmar se o fio conduz o corte e se a preparação responde sem travar. Conferir a saída do golpe, os ajustes salvos e a mobilidade na exploração. Parar antes do bloco 1.4.
 
 ## Bloco 1.4
 
-Planejado, sem implementação. Ocultar por padrão o ponto de interação branco ou amarelo, preservando o código, a seleção de objetos, a coleta e as conversas. Permitir reativação persistente pelo F3. Separar a visibilidade do ponto da assistência de combate. Comparar assistência desligada por padrão, leve e moderada, registrando direção antes e depois ao mirar fora do centro do boneco, à distância e atrás de obstáculos.
+Critérios de aceitação. Ocultar por padrão o ponto de interação branco ou amarelo, preservando o código, a seleção de objetos, a coleta e as conversas. Permitir reativação persistente pelo F3. Separar a visibilidade do ponto da assistência de combate. Comparar assistência desligada por padrão, leve e moderada, registrando direção antes e depois ao mirar fora do centro do boneco, à distância e atrás de obstáculos.
 
 Investigar perda de nitidez durante órbita e corrida em rota e resolução constantes. Isolar brilho seletivo, antisserrilhamento, resolução, cadência dos quadros e sincronização da câmera. Não presumir motion blur. Se confirmado um efeito de desfoque, expor controle persistente e reversível em F3, desligado por padrão. Validar as opções após reabrir o jogo e parar antes do bloco 2.
+
+### Entrega da 1.4
+
+O ponto de interação ficou oculto, com reativação pelo F3. A assistência é independente e pode ser alternada com Y. O painel do treino registra o desvio angular antes e depois do último golpe. T usa o enquadramento da 1.3 e R retorna ao início.
+
+[Compilação e ensaio técnico](../DESEMPENHO.md#bloco-14) passaram. [Testes do autor](../../jogo/PROJETO.md#bloco-14) pendentes para persistência, visibilidade do golpe, interações, assistência e borrão. Não foi identificado efeito temporal de desfoque. Sem alterações no shader ou no bloco 2.
+
+E.1 aprovada. A causa do borrão continua em aberto e a revisão da visibilidade ficou adiada.

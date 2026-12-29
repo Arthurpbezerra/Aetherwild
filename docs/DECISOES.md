@@ -198,3 +198,9 @@ A substitui a malha do item Espada sem alterar os identificadores salvos. O trei
 ## Bloco 1.3
 
 Os golpes são selecionados individualmente. Z edita um ajuste comum e C troca o movimento. Attack Speed altera a preparação, a janela ativa e a recuperação da espada. A velocidade de reprodução do laboratório continua independente. Nenhuma mudança no arquivo de partida, na mira ou na renderização. A solicitação de esconder o ponto sem remover o recurso está registrada no [bloco 1.4](etapas/E.1.md#bloco-14).
+
+## Bloco 1.4
+
+Preservar o marcador branco/amarelo e o raio de interação. A opção de exibir o ponto começa desligada, assim como a assistência. Leve corrige metade do erro até 10° em cone de 26° para cada lado. Moderada corrige 90% até 30° em cone de 48° para cada lado. Limites comuns de 3,5 blocos de distância e 1 bloco de diferença vertical, com linha livre até o boneco. A assistência gira a direção inicial do golpe, sem travar a câmera, aumentar o alcance ou garantir acerto.
+
+A pedido do autor, o treino voltou ao enquadramento da 1.3, a um bloco do alvo. A câmera lateral e o atalho L foram retirados. Reavaliar a visibilidade apenas se atrapalhar a jogabilidade. O diagnóstico N também é temporário.

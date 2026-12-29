@@ -927,3 +927,11 @@ Compilação do projeto .NET sem erros ou avisos. Ensaio isolado com o cálculo 
 ## Bloco 1.3
 
 Build .NET sem erros ou avisos. Ensaio C# isolado com as cinco geometrias, seis golpes, Attack Speed 0,5×, 1× e 2,5×, simulação a 30, 60 e 144 Hz. Em cada combinação, contato único a 1 e 1,8 bloco, erro a 4 e bloqueio por parede a 2. 1.080/1.080 casos passaram com centro fixo. Também foram conferidos o tempo inversamente proporcional à velocidade e o movimento da ponta no plano da lâmina em nove amostras internas por janela. Sem medições gráficas ou execução das cenas. A avaliação visual, a persistência no Godot e o alcance em deslocamento ficam com o autor.
+
+## Bloco 1.4
+
+Build .NET com zero avisos ou erros. Ensaio C# isolado da assistência com 126 casos aprovados. Três níveis, dois lados, rumos de 0° e ±175° e sete situações por combinação, incluindo bloqueio informado, desnível, distância e passagem por ±180°. Com erro de 20° a dois blocos em linha livre, o desvio restante foi 20°, 10° e 2°. O teste não executou a cena nem mediu acertos visuais.
+
+**Investigação de nitidez.** Cor.gdshader lê o quadro atual no nível zero. O brilho seletivo espalha luz de oito vizinhos em torno de regiões claras. Não foi encontrado histórico temporal, amostragem por velocidade ou desfoque de movimento configurado. O projeto usa Compatibility, MSAA selecionável e VSync desligado no arquivo de projeto. A câmera acompanha a posição na física e também gira nos eventos do mouse. A diferença de cadência pode gerar percepção de movimento irregular. Nem isso nem o brilho estão confirmados como causa.
+
+N exibe a dimensão do viewport, AA, brilho, VSync, frequência física, taxa de chamadas de processamento, pior intervalo e quantos quadros não tiveram novo passo físico na amostra de cerca de um segundo. Esse último número pode ser normal quando a taxa de renderização supera a da física. Não representa tempo de GPU ou quadros perdidos. Comparação visual em [rota constante](../jogo/PROJETO.md#bloco-14) pendente do autor.

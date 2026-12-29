@@ -79,7 +79,7 @@ public partial class Terreno
         }
         var tamanho=GetViewport().GetVisibleRect().Size;
         mira.Position=CentroMira()-mira.Size/2;
-        mira.Show();
+        mira.Visible=exibirPonto;
         var alvo=Selecionar();
         mira.Modulate=alvo.HasValue?new Color("FFCF75"):Colors.White;
         duracao=Mathf.Max(0,duracao-dt);

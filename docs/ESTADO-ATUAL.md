@@ -1,6 +1,6 @@
 # Estado atual
 
-**Fase E · Bloco 1.3 implementado na branch `fase-e.1`.** D.4 integrada à main em `e454c74`. [Planejamento](../ROTEIRO-IA.md#blocos-da-fase-e) publicado em `fd993d1`. Blocos 1 e 1.1 em `ef1e751`. O autor aprovou a modelagem e escolheu a espada A como inicial. [Seis golpes e ajustes](../jogo/PROJETO.md#bloco-13) nas cinco espadas. Compilação e [verificação técnica](DESEMPENHO.md#bloco-13) passaram. Avaliação visual pelo autor pendente. [1.4](etapas/E.1.md#bloco-14) apenas planejado. Bloco 2 não iniciado.
+**Fase E · Bloco 1.4 aprovado na branch `fase-e.1`.** D.4 integrada à main em `e454c74`. [Planejamento](../ROTEIRO-IA.md#blocos-da-fase-e) publicado em `fd993d1`. Blocos 1 e 1.1 em `ef1e751`. O autor aprovou a modelagem e escolheu a espada A como inicial. 1.3 aprovado e registrado com a 1.2 em `4eaf0f8`. Ponto oculto e assistência desligada por padrão. [Mira e diagnóstico de nitidez](../jogo/PROJETO.md#bloco-14) aprovados pelo autor. Treino com o enquadramento da 1.3 restaurado. Revisão de visibilidade adiada pelo autor. Causa do borrão em aberto. Bloco 2 não iniciado.
 
 **Pendências mantidas.** Investigar o pico de desempenho da [24v](DESEMPENHO.md#24v) e conferir a possível sobreposição entre manga e punho com escudo na [caminhada A](etapas/D.4.md#24z1).
 

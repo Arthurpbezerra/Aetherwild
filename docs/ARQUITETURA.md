@@ -342,3 +342,9 @@ O segmento de acerto usa os limites da lâmina no catálogo e a transformação 
 AjusteGolpe.Calcular compõe os tempos base por empunhadura com o tipo, multiplicadores de fase e o inverso de AttackSpeed. Um fator adicional permite efeitos futuros sem alterar a configuração do usuário. A velocidade efetiva fica limitada a 0,5–3×. A ação captura o ritmo no início. A pose usa o mesmo relógio que o teste do fio. GestoEspada.Cabo orienta o eixo X da lâmina na tangente do arco e o eixo Y ao longo do cabo. A estocada translada a ponta em linha reta. A subdivisão do golpe amostra o movimento entre passos de física sem reaplicar o deslocamento ao jogador.
 
 PainelGolpes compartilha os controles entre as cenas. Salvar escreve somente `user://treino-espadas.cfg`. O laboratório reproduz o gesto no lugar. A redução da velocidade terrestre é observável no F5.
+
+## Bloco 1.4
+
+A seção interface em `user://graficos.cfg` guarda ponto e assistencia fora dos seis valores do perfil gráfico. Configuração antiga sem essas chaves começa com ambos desligados. Aplicar salva os dois valores e Y grava a assistência ao alternar. A seleção de objetos ainda usa CentroMira mesmo com a marca oculta.
+
+MiraTreino calcula a diferença angular pelo menor arco. Terreno fornece distância e visibilidade e aplica a correção ao golpe. A câmera acompanha o rumo normal também no treino. O diagnóstico amostra o intervalo real entre chamadas de _Process somente quando solicitado.

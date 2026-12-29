@@ -245,6 +245,7 @@ public partial class Terreno : Node3D
         FinalizarGravacao();
         AtualizarVila((float)delta);
         AtualizarTreino((float)delta);
+        AtualizarDiagnostico();
         AtualizarHorizonte();
         AtualizarContato();
         AtualizarMissao((float)delta);
@@ -302,6 +303,8 @@ public partial class Terreno : Node3D
         else while (z>0 && !Liquido.Solido(Mundo.Ler(x,y,z))) z--;
         rampa=0;
         PararCorte();
+        leituraMira="";
+        ultimaFase="posição";
         DevolverEspada();
         Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,z+1));
         if(boneco!=null)Jogador.Boneco=alvoTreino;
@@ -421,7 +424,8 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.G) Oferecer();
             if (k.Keycode==Key.T && !compararPassadas) IrAoTreino();
             if (k.Keycode==Key.X) AlternarEspada();
-            if (k.Keycode==Key.Y) assistencia=!assistencia;
+            if (k.Keycode==Key.Y) AlternarAssistencia();
+            if (k.Keycode==Key.N) AlternarDiagnostico();
             if (k.Keycode==Key.C && !corte.EmCurso)painelGolpes?.Proximo();
             if (k.Keycode==Key.Z)
             {

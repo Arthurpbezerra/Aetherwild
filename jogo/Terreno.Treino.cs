@@ -32,9 +32,25 @@ public partial class Terreno
     private Label? painelTreino;
     private StandardMaterial3D? tecidoAlvo;
     private V alvoTreino,origemCorte;
-    private bool emprestada,assistencia=true;
+    private bool emprestada;
+    private string leituraMira="";
+
+    private void DefinirAssistencia(Assistencia nivel)
+    {
+        assistencia=nivel;
+        leituraMira=resumoCorte="";
+        ultimaFase="alteração de mira";
+    }
+
+    private void AlternarAssistencia()
+    {
+        DefinirAssistencia((Assistencia)(((int)assistencia+1)%modosMira.Length));
+        if(!GravarGraficos(ValoresGraficos()))AvisoPartida("Ajuste de mira apenas nesta sessão.");
+    }
+
     private int acertos,ultimoTotal=-1;
-    private bool ultimaMira,ultimoEmprestimo;
+    private Assistencia ultimaMira;
+    private bool ultimoEmprestimo;
     private string ultimaFase="";
     private float direcaoCorte,impacto;
     private string resumoCorte="";
@@ -91,6 +107,8 @@ public partial class Terreno
         }
         terceira=true;
         pitch=-.94f;
+        leituraMira="";
+        ultimaFase="treino";
         IluminarFigura(Personagem.Raiz);
         Mostrar(-1);
         resumoCorte="";
@@ -140,15 +158,13 @@ public partial class Terreno
            Personagem.Natacao.Peso>0 || !corte.Iniciar(painelGolpes!.Ajuste.Calcular(espada.Dupla)))return;
         Personagem.RitmoGolpe=corte.Ritmo;
         origemCorte=Jogador.Posicao;
-        direcaoCorte=yaw+Mathf.Pi;
         var d=alvoTreino-origemCorte;
-        if(assistencia && d.LengthSquared()<9 && Math.Abs(d.Z)<1 &&
-           Interacao.CaminhoLivre(Mundo,origemCorte+V.UnitZ,alvoTreino+V.UnitZ))
-        {
-            float alvo=Mathf.Atan2(d.X,-d.Y);
-            if(Math.Abs(Mathf.AngleDifference(direcaoCorte,alvo))<.42f)
-                direcaoCorte=Mathf.RotateToward(direcaoCorte,alvo,.14f);
-        }
+        bool livre=d.LengthSquared()<16 && Mundo.Residente((int)alvoTreino.X,(int)alvoTreino.Y) &&
+            Interacao.CaminhoLivre(Mundo,origemCorte+V.UnitZ,alvoTreino+V.UnitZ);
+        var miraGolpe=MiraTreino.Calcular(assistencia,yaw+Mathf.Pi,d,livre);
+        direcaoCorte=miraGolpe.Rumo;
+        leituraMira=d.LengthSquared()>64?"":$"Desvio do golpe  {miraGolpe.Erro:0.#}° → {miraGolpe.Restante:0.#}°   {miraGolpe.Motivo}";
+        ultimaFase="início";
     }
 
     private void PararCorte()
@@ -216,8 +232,9 @@ public partial class Terreno
             if(assistencia==ultimaMira && emprestada==ultimoEmprestimo && fase==ultimaFase &&
                 acertos==ultimoTotal && painelTreino.Text!=texto)return;
             (ultimaMira,ultimoEmprestimo,ultimaFase,ultimoTotal)=(assistencia,emprestada,fase,acertos);
-            texto=$"{modelo.Titulo}   ·   X  Trocar   ·   Clique  Cortar   ·   Y  Mira {(assistencia?"assistida":"livre")}\n"+
-                  $"C  {painelGolpes!.Nome}   ·   Z  Ajustes {painelGolpes.Ajuste.AttackSpeed:0.00}×   ·   Acertos {acertos}   ·   {fase}";
+            texto=$"{modelo.Titulo}   ·   X  Trocar   ·   Clique  Cortar   ·   Y  Mira {assistencia}\n"+
+                  $"C  {painelGolpes!.Nome}   ·   Z  Ajustes {painelGolpes.Ajuste.AttackSpeed:0.00}×   ·   Acertos {acertos}   ·   {fase}\n"+
+                  leituraMira;
         }
         if(painelTreino.Text!=texto)painelTreino.Text=texto;
     }
