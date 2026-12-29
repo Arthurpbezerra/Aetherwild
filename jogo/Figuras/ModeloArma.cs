@@ -18,8 +18,17 @@ internal sealed record ModeloArma(string Nome,Classe Classe,int Estilo=0,bool Gr
         new("Battleaxe · Geada",Classe.Guerreiro,2,true),
         new("Escudo · Torre",Classe.Paladino),
         new("Escudo · Carvalho",Classe.Paladino,1),
-        new("Escudo · Sol",Classe.Paladino,2)
+        new("Escudo · Sol",Classe.Paladino,2),
+        new("Arco · Freixo",Classe.Patrulheiro),
+        new("Arco · Brasa",Classe.Patrulheiro,1),
+        new("Arco · Maré",Classe.Patrulheiro,2),
+        new("Cajado · Prisma",Classe.Mago),
+        new("Cajado · Vulcão",Classe.Mago,1),
+        new("Cajado · Boreal",Classe.Mago,2)
     ];
+    internal PerfilDisparo? Disparo=>Classe switch {
+        Classe.Patrulheiro=>BalanceamentoCombate.Arco, Classe.Mago=>BalanceamentoCombate.Cajado,_=>null
+    };
     internal bool Dupla=>Grande || Lamina?.Dupla==true;
     internal PerfilCombate Perfil=>BalanceamentoCombate.Obter(Equipamento.Inicial(Classe).Direita,Classe==Classe.Paladino,Dupla);
     internal void Vestir(Avatar a)=>Equipamento.Inicial(Classe).Vestir(a,Lamina,this);

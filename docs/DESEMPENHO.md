@@ -963,3 +963,11 @@ Compilação .NET sem erros ou avisos. Ensaio temporário com o assembly compila
 ### Bloco 4.2
 
 Build .NET sem erros ou avisos. Verificação isolada dos seis perfis no golpe horizontal padrão a 30, 60 e 120 Hz. Conferidos limite de mobilidade e soma da redução integrada, com danos preservados. Comprimentos calculados de 99,76%, 110,08% e 120,40% da altura padrão. [Inspeção no Godot](../jogo/PROJETO.md#bloco-42) com o autor. Sem medição de FPS.
+
+## Bloco 5
+
+Build .NET sem restauração, zero erros e avisos. Ensaio temporário contra a DLL passou para arco e cajado com alvo, parede de um voxel em passo longo, origem bloqueada, saída da região e alcance máximo. Conferidos disparo único por ciclo com clique e retenção, cancelamento da repetição, 23 conjuntos, seis de distância, seis classes e seis aparências. A contagem não valida encaixes. F5, F6, repetição real de entrada e medições ficam com o autor.
+
+### Revisão do arco
+
+Build limpo. Ensaio na DLL a 60 Hz confirmou zero flechas durante cinco segundos de retenção, uma ao soltar, zero após cancelar e uma no clique curto. F5 e F6 pendentes com o autor.

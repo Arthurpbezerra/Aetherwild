@@ -129,7 +129,7 @@ internal sealed class CorteEspada
         return false;
     }
 
-    private static bool Segmento(Vector3 a,Vector3 b,Vector3 min,Vector3 max,out float entrada)
+    internal static bool Segmento(Vector3 a,Vector3 b,Vector3 min,Vector3 max,out float entrada)
     {
         entrada=0;
         float saida=1;

@@ -112,15 +112,15 @@ public partial class Terreno
     private void IrAoTreino()
     {
         if(boneco==null || vila==null)return;
-        var (x,y)=vila.Celula(3,Personagem.ModeloTeste?.Grande==true?-3:-1);
+        var (x,y)=vila.Celula(3,Distancia?-8:Personagem.ModeloTeste?.Grande==true?-3:-1);
         Posicionar(x,y,Mathf.Atan2(-vila.Dx,vila.Dy),manterArma:true);
-        if(!CorpoACorpo)
+        if(!CorpoACorpo && !Distancia)
         {
             Equipamento.Inicial(Classe.Aventureiro).Vestir(Personagem);
             emprestada=true;
         }
         terceira=true;
-        pitch=-.94f;
+        pitch=Distancia?-.16f:-.94f;
         leituraMira="";
         ultimaFase="treino";
         IluminarFigura(Personagem.Raiz);
@@ -171,7 +171,10 @@ public partial class Terreno
     private void PararCorte()
     {
         combo.Limpar();
-        if(!corte.EmCurso && !Personagem.Guarda)return;
+        segurandoAtaque=false;
+        if(!corte.EmCurso && !Personagem.Guarda && !disparo.Ativo)return;
+        disparo.Cancelar();
+        Personagem.TempoTiro=-1;
         Personagem.Guarda=false;
         corte.Cancelar();
         Personagem.TempoCorte=-1;
@@ -208,13 +211,7 @@ public partial class Terreno
                 if(V.DistanceSquared(alvo,ate)<16 && (inseto || vidaTreino.Vivo) &&
                    corte.Atingir(antes,fio,Personagem.Fio(),de+V.UnitZ,ate+V.UnitZ,alvo,Parede,inseto))
                 {
-                    if(inseto)hostil!.Receber(DanoAtual);
-                    else
-                    {
-                        acertos++;
-                        impacto=.19f;
-                        if(vidaTreino.Ferir(DanoAtual))rearme=2;
-                    }
+                    Acertar(inseto?ContatoTiro.Cascardo:ContatoTiro.Boneco,DanoAtual);
                 }
                 if(!corte.EmCurso)
                     resumoCorte=$"{(corte.Acertou?"Acerto":"Erro")}   ·   deslocamento {V.Distance(origemCorte,ate):0.00} bl";
@@ -237,7 +234,17 @@ public partial class Terreno
         }
         if(!painelTreino.Visible)return;
         string texto="T  Treino   ·   9  Arsenal   ·   Z  Ajustes";
-        if(CorpoACorpo)
+        if(Personagem.PerfilTiro is {} perfil)
+        {
+            string fase=!disparo.Ativo?"Pronto":disparo.Tempo<perfil.Preparo?"Preparando":
+                disparo.Tempo<perfil.Soltura?"Mirando":"Recuperação";
+            if(ArcoEquipado && disparo.Ativo && disparo.Tempo<perfil.Soltura)
+                fase=$"Carga {disparo.Carga:0%}";
+            string comando=ArcoEquipado?"Solte para disparar   ·   Direito  Zoom":"Segure para repetir";
+            texto=$"{Personagem.ModeloTeste?.Nome??Personagem.Arma.ToString()}   ·   9  Arsenal   ·   {comando}   ·   {fase}\n"+
+                  $"Alcance {perfil.Alcance} bl   ·   Alvo {vidaTreino.Exibida}/90   ·   Acertos {acertos}";
+        }
+        else if(CorpoACorpo)
         {
             string fase=Personagem.Guarda?"Guarda frontal":corte.EmCurso?
                 $"{combo.Etapa} · {(Personagem.Dupla?"2 mãos":combo.Esquerda?"E":"D")} · {corte.Ritmo.Fase(corte.Tempo)}{(combo.Pendente?" +":"")}":resumoCorte;
@@ -247,7 +254,7 @@ public partial class Terreno
             string nome=Personagem.ModeloTeste?.Nome??Personagem.EspadaAtiva?.Titulo??(Personagem.Arma==ItemInicial.Adaga?"Adagas":"Machado");
             string modo=Personagem.EspadaAtiva==null?"Combo":manual?$"0  Manual · C  {painelGolpes!.Nome}":"0  Combo";
             texto=$"{nome}   ·   9  Arsenal   ·   Clique  Atacar{(Personagem.Escudo?"   ·   Direito  Guarda":"")}   ·   Y  Mira {assistencia}\n"+
-                  $"{modo}   ·   Z  {painelGolpes!.Ajuste.AttackSpeed:0.00}×   ·   Alvo {vidaTreino.Atual:0.###}/90   ·   Acertos {acertos}   ·   {fase}\n"+
+                  $"{modo}   ·   Z  {painelGolpes!.Ajuste.AttackSpeed:0.00}×   ·   Alvo {vidaTreino.Exibida}/90   ·   Acertos {acertos}   ·   {fase}\n"+
                   leituraMira;
         }
         if(painelTreino.Text!=texto)painelTreino.Text=texto;

@@ -87,7 +87,7 @@ Concluída em `fase-d.4`. [24w](docs/etapas/D.4.md#24w) aprovada em `e9f7896`. 2
 
 ## Fase E · Combate em tempo real
 
-**Bloco 1.3 aprovado em `4eaf0f8`. Bloco 1.4 aprovado em `fase-e.1`.** [Validação visual do autor](jogo/PROJETO.md#bloco-14) concluída. A D.4 foi integrada à main em `e454c74`. [Testes da espada](jogo/PROJETO.md#bloco-1). **Bloco 2 aprovado em `fase-e.2` após merge da E.1 em `8d4191f`.** [Validação pelo F5](jogo/PROJETO.md#bloco-2) aprovada pelo autor. **Bloco 3 aprovado em `fase-e.3` após merge da E.2 em `c35b6ac`.** [Comparação do autor pelo F5 e F6](jogo/PROJETO.md#teste-de-esquiva) aprovada. **Blocos 4, 4.1 e 4.2 aprovados na fase-e.4.** [Avaliação visual da mobilidade e dos Battleaxes](jogo/PROJETO.md#bloco-42) aprovada. Bloco 5 não iniciado. Cada ficha contém os critérios de aceitação. Preservar a [locomoção aprovada](docs/etapas/D.4.md#24z1) e validar o primeiro corte antes de ampliar o combate.
+**Bloco 1.3 aprovado em `4eaf0f8`. Bloco 1.4 aprovado em `fase-e.1`.** [Validação visual do autor](jogo/PROJETO.md#bloco-14) concluída. A D.4 foi integrada à main em `e454c74`. [Testes da espada](jogo/PROJETO.md#bloco-1). **Bloco 2 aprovado em `fase-e.2` após merge da E.1 em `8d4191f`.** [Validação pelo F5](jogo/PROJETO.md#bloco-2) aprovada pelo autor. **Bloco 3 aprovado em `fase-e.3` após merge da E.2 em `c35b6ac`.** [Comparação do autor pelo F5 e F6](jogo/PROJETO.md#teste-de-esquiva) aprovada. **Blocos 4, 4.1 e 4.2 aprovados na fase-e.4.** [Avaliação visual da mobilidade e dos Battleaxes](jogo/PROJETO.md#bloco-42) aprovada. Bloco 5 e ajustes aprovados pelo autor em `fase-e.4`. Bloco 6 não iniciado. Cada ficha contém os critérios de aceitação. Preservar a [locomoção aprovada](docs/etapas/D.4.md#24z1) e validar o primeiro corte antes de ampliar o combate.
 
 O jogador poderá lutar durante a exploração, com mira livre, assistência leve em teste e mobilidade ajustada à arma. Clique esquerdo para ataque básico, direito para ação secundária e Q para rolamento. Ver [decisões e limites](docs/DECISOES.md#fase-e). O clique esquerdo já controla a espada. A ação secundária e o rolamento continuam planejados.
 
@@ -107,7 +107,7 @@ As 38 etapas originais continuam em sete entregas principais. Os quatro refiname
 | 4 | [E.4](docs/etapas/E.4.md) | 28a–28e | Combos, armas corpo a corpo e guarda | Comparar espada, adagas, machado e escudo. |
 | 4.1 | [E.4](docs/etapas/E.4.md#bloco-41) | Após 28e | Arsenal e balanceamento | Selecionar modelos e comparar combos de uma e duas mãos. |
 | 4.2 | [E.4](docs/etapas/E.4.md#bloco-42) | Após 4.1 | Mobilidade e Battleaxes | Manter a passada ao atacar e conferir empunhadura e alcance dos três machados grandes. |
-| 5 | [E.4](docs/etapas/E.4.md) | 28f–28i | Projéteis e integração das seis classes | Testar arco e cajado e conferir as 36 combinações no laboratório. |
+| 5 | [E.4](docs/etapas/E.4.md) | 28f–28i | Projéteis e integração das seis classes | [Validar disparos, ataque contínuo e 36 combinações](jogo/PROJETO.md#bloco-5). |
 | 6 | [E.5](docs/etapas/E.5.md) | 29a–29f | Impacto, efeitos e som | Comparar o mesmo encontro com e sem efeitos e avaliar a legibilidade. |
 | 7 | [E.6](docs/etapas/E.6.md) | 30a–30f | Mundo, desempenho e validação final | Enfrentar grupos, reabrir partidas e revisar métricas e pendências antes da F. |
 

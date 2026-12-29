@@ -94,7 +94,7 @@ public partial class Laboratorio : Node3D
 	private void PrepararCombo()
 	{
 		serie.Clear();
-		cicloCombo=.95f;
+		cicloCombo=.95f+(atual.PerfilTiro?.Ciclo??0);
 		fase=0;
 		var combo=new Combo();
 		var corte=new CorteEspada();
@@ -106,12 +106,21 @@ public partial class Laboratorio : Node3D
 			corte.Avancar(corte.Ritmo.Duracao);
 		}
 		referencia.Text="REPOUSO";
-		estado.Text=arsenal.Text.ToUpperInvariant();
+		estado.Text=$"{IndicePar+1}/36   ·   {arsenal.Text.ToUpperInvariant()}";
 	}
+
+	private int IndicePar=>modelo.Selected*6+(int)ModeloArma.Catalogo[arsenal.Selected].Classe;
 
 	private void PosarCombo()
 	{
 		float t=fase*cicloCombo-.6f;
+		if(atual.PerfilTiro is {} p)
+		{
+			atual.TempoTiro=t>=0 && t<p.Ciclo?t:-1;
+			etapa.Text=atual.TempoTiro<0?"Repouso":t<p.Preparo?"Preparar":t<p.Soltura?"Sustentar":
+				t<p.Soltura+.07f?"Soltar":"Retornar";
+			return;
+		}
 		atual.Guarda=atual.Escudo && t<0;
 		atual.TempoCorte=-1;
 		etapa.Text=atual.Guarda?"Guarda frontal":"Repouso";
@@ -169,7 +178,7 @@ public partial class Laboratorio : Node3D
 		if(!Golpes)painelGolpes.Painel.Hide();
 		espadaEsquerda.Visible=espadaDireita.Visible=Vitrine || Golpes;
 		foreach(var b in botoesTempo)b.Visible=!Vitrine && !Golpes;
-		dica.Text=Combos?"L  Repouso / caminhada / corrida   ·   Espaço  Pausa   ·   Setas  Quadro":Defesas?"Resposta aos 0,62 s   ·   Espaço  Pausa   ·   Setas  Quadro   ·   Arraste para comparar as duas saídas":Vitrine?"Escolha as duas espadas   ·   Arraste a barra para girar   ·   Setas para ajuste fino":
+		dica.Text=Combos?"N  Próximo par   ·   L  Movimento   ·   Espaço  Pausa   ·   Setas  Quadro":Defesas?"Resposta aos 0,62 s   ·   Espaço  Pausa   ·   Setas  Quadro   ·   Arraste para comparar as duas saídas":Vitrine?"Escolha as duas espadas   ·   Arraste a barra para girar   ·   Setas para ajuste fino":
 			Golpes?"Z  Ajustes   ·   C  Próximo golpe   ·   Espaço  Pausa   ·   Setas  Quadro   ·   Arraste para rever":
 			"Espaço para pausar   ·   Setas para avançar ou voltar um quadro   ·   Arraste a barra para examinar a passada";
 		Ajustar();
@@ -353,6 +362,14 @@ public partial class Laboratorio : Node3D
 	public override void _UnhandledKeyInput(InputEvent e)
 	{
 		if(e is not InputEventKey {Pressed:true} k) return;
+		if(Combos && !k.Echo && k.Keycode==Key.N)
+		{
+			int par=(IndicePar+1)%36;
+			modelo.Select(par/6);
+			arsenal.Select(Array.FindIndex(ModeloArma.Catalogo,m=>(int)m.Classe==par%6));
+			Montar();
+			return;
+		}
 		if(Combos && !k.Echo && k.Keycode==Key.L)
 		{
 			marchaCombo=(marchaCombo+1)%3;
@@ -457,7 +474,7 @@ public partial class Laboratorio : Node3D
 		Lista(arsenal,276,230,ModeloArma.Catalogo.Select(m=>m.Nome).ToArray(),0,Montar);
 		arsenal.FitToLongestItem=false;
 		Lista(vista,518,158,["Frente","Perfil","Costas","Mochila"],1,()=>Mostrar(fase));
-		Lista(modo,688,236,["Caminhada","Corrida","Transições","Salto","Natação","Repouso","Corte de espada","Comparar espadas","Esquiva × dash","Queda livre","Combo corpo a corpo"],1,Montar);
+		Lista(modo,688,236,["Caminhada","Corrida","Transições","Salto","Natação","Repouso","Corte de espada","Comparar espadas","Esquiva × dash","Queda livre","Ataques e combos"],1,Montar);
 		Lista(ritmo,936,172,["0,1×","0,25×","0,5×","1×","1,5×"],2,()=>{});
 		Legenda(referencia,"ANTERIOR",104,129,400,16,"A5BACD");
 		Legenda(estado,"",648,129,400,16,"6AE3CB");

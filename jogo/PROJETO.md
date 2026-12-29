@@ -1142,13 +1142,13 @@ No F5, pule parado e correndo, depois saia de uma borda sem usar Espaço. Observ
 
 ### F6 · Inspeção visual
 
-Abra Laboratorio.tscn e escolha **Combo corpo a corpo**. Selecione o conjunto no campo Arsenal. Compare repouso à esquerda com o ataque à direita em Perfil e Frente. Use 0,25×, Espaço e setas. Confira as mãos no cabo do machado, a alternância das adagas e o espaço entre manga e punho do Paladino nas seis aparências. Confira também Caminhada e Corrida com escudo. O laboratório exibe poses sem aplicar dano.
+Abra Laboratorio.tscn e escolha **Ataques e combos**. Selecione o conjunto no campo Arsenal. Compare repouso à esquerda com o ataque à direita em Perfil e Frente. Use 0,25×, Espaço e setas. Confira as mãos no cabo do machado, a alternância das adagas e o espaço entre manga e punho do Paladino nas seis aparências. Confira também Caminhada e Corrida com escudo. O laboratório exibe poses sem aplicar dano.
 
 ## Bloco 4.1
 
 **F5** · Pressione **9** ou **X** em terra para abrir o arsenal. Escolha um modelo, arraste a barra para girar a prévia e use **Equipar para teste**. Esc cancela sem aplicar. T leva ao boneco e U ao Cascardo mantendo sua escolha. Use **Restaurar equipamento** ou R para devolver o empréstimo. O empréstimo não é salvo.
 
-**F6** · Abra Laboratorio.tscn, escolha **Combo corpo a corpo** em Movimento e use o seletor **Arsenal** no lugar de Classe. Confira repouso à esquerda e sequência à direita. Use Perfil, 0,25× e setas. O modo Comparar espadas permanece disponível.
+**F6** · Abra Laboratorio.tscn, escolha **Ataques e combos** em Movimento e use o seletor **Arsenal** no lugar de Classe. Confira repouso à esquerda e sequência à direita. Use Perfil, 0,25× e setas. O modo Comparar espadas permanece disponível.
 
 - Espadas A e C fazem dois cortes e uma estocada. B, E e F fazem um arco amplo, uma diagonal inversa e uma finalização vertical.
 - Adagas Agulhas, Espinhos e Cristal alternam direita e esquerda. O terceiro ataque é ascendente e o quarto tem alcance maior.
@@ -1175,6 +1175,17 @@ No refinamento do bloco 4.1, compare os arcos de espada e Battleaxe em Frente e 
 
 Equipe cada Battleaxe antes de apertar T. O treino começa a três blocos do boneco com essas armas. Compare o contato do fio perto e longe, inclusive no golpe vertical. O cabo sozinho não causa dano. Use U para experimentar contra o Cascardo.
 
-**F6** · Abra Laboratorio.tscn, escolha Combo corpo a corpo e pressione L para alternar repouso, caminhada e corrida. À esquerda, observe a referência sem ataque. À direita, acompanhe a velocidade e a passada durante o combo. Use Perfil e 0,25× para conferir a mão de apoio e a folga da lâmina em relação ao chão.
+**F6** · Abra Laboratorio.tscn, escolha Ataques e combos e pressione L para alternar repouso, caminhada e corrida. À esquerda, observe a referência sem ataque. À direita, acompanhe a velocidade e a passada durante o combo. Use Perfil e 0,25× para conferir a mão de apoio e a folga da lâmina em relação ao chão.
 
 Eclipse, Presas e Geada medem aproximadamente 100%, 110% e 120% da altura padrão, do pomo ao topo da lâmina. Todos continuam causando 12 de dano.
+
+## Bloco 5
+
+**F5** · Use 9 para escolher Arco Freixo, Brasa ou Maré e T para treinar. Mire o + no boneco. Segure o esquerdo por vários segundos. A mira central fecha e fica verde ao completar a carga em 0,95 s. Solte para disparar uma única flecha. Compare com clique curto. Mantenha o direito para zoom de 75° a 45° e sensibilidade reduzida, com ou sem carga. Sem trava automática. Confira repetição mantendo o esquerdo com Cajado Prisma, Vulcão ou Boreal e uma arma corpo a corpo. Use V para conferir a mira em primeira pessoa.
+
+- Dispare junto a uma parede e depois em campo livre. Confira se o tiro sai da arma, para no obstáculo e acerta o Cascardo em U sem atravessar o cenário.
+- Interrompa o preparo com esquiva, menu e entrada na água. Confira se a carga desaparece e se um novo clique funciona ao voltar.
+
+**F6** · Abra Laboratorio.tscn em **Ataques e combos**. N percorre os 36 pares de aparência e classe com o primeiro conjunto de cada classe. Escolha as variantes em Arsenal. L alterna repouso, caminhada e corrida. Em perfil a 0,25×, use Espaço e setas para conferir mãos, corda, flecha, gema e retorno nas proporções extremas. Confira também Natação com o seletor de classe. O voo e o impacto são avaliados no F5.
+
+**Ajustes** · Em [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs), Arco e Cajado usam o fator global de armas de 20%. Arco causa 4 a 7 por acerto conforme a carga (20 a 32 blocos/s em Terreno.Disparo.cs) a até 36 blocos, cajado 9 a até 28. São 13 acertos com carga completa e 10 com cajado no boneco de 90 PV. Modelos do mesmo tipo variam só no visual.

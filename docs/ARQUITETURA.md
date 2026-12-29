@@ -370,3 +370,7 @@ ModeloArma reúne as variantes de ensaio sem estender o enum serializado. Equipa
 ### Bloco 4.2
 
 RitmoCorte.Mobilidade descreve a curva instantânea. TempoPerdido integra a redução na preparação, contato e recuperação. Terreno usa a diferença entre amostras e o laboratório recompõe a fase da passada pela distância integrada. ModeloArma fornece centro, raio, gume, escala e separação das mãos. Equipamento e Avatar compartilham as medidas para malha e contato. O ajuste vertical do cabo considera o piso local, sem consulta adicional ao terreno.
+
+## E.4 · Disparos
+
+`Disparo` controla o ciclo. `Projetil` testa cada segmento até o alcance ou limite residente e escolhe o contato mais próximo entre voxels, boneco e Cascardo. O emissor não integra a lista de alvos. `Terreno.Disparo` verifica o caminho do peito à arma e direciona o tiro ao ponto da mira. `TiroVisual` fornece a origem na arma e compartilha as poses com o laboratório. O F6 não simula dano nem trajetória.

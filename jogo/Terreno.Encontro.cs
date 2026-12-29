@@ -37,8 +37,9 @@ public partial class Terreno
         var (x,y)=vila.Celula(7*LadoEncontro,0);
         terceira=true;
         Posicionar(x,y,Mathf.Atan2(-LadoEncontro*vila.Dy,-LadoEncontro*vila.Dx),manterArma:true);
+        if(Distancia)pitch=-.27f;
         hostil.Repor(hostil.Vida.Vivo?hostil.Vida.Atual:Cascardo.Maxima,Jogador.Posicao);
-        if(!CorpoACorpo)
+        if(!CorpoACorpo && !Distancia)
         {
             Equipamento.Inicial(Classe.Aventureiro).Vestir(Personagem);
             emprestada=true;
@@ -104,10 +105,10 @@ public partial class Terreno
             _=>"Patrulha"
         };
         string info=!hostil.Vida.Vivo?"Cascardo derrotado  ·  U  Repetir":
-            perto?$"Cascardo {hostil.Vida.Atual:0.###}/90  ·  {estado}":"U  Enfrentar Cascardo";
+            perto?$"Cascardo {hostil.Vida.Exibida}/90  ·  {estado}":"U  Enfrentar Cascardo";
         painelVida.Modulate=ferido?new Color("FF7062"):
             perto && hostil.Acao==AcaoInseto.Preparo?new Color("FFD05C"):Colors.White;
-        string texto=$"Vida {vidaJogador.Atual:0.###}/{Vida.MaximaJogador}  ·  {info}\n{EstadoDefesa()}";
+        string texto=$"Vida {vidaJogador.Exibida}/{Vida.MaximaJogador}  ·  {info}\n{EstadoDefesa()}";
         if(painelVida.Text!=texto)painelVida.Text=texto;
     }
 }

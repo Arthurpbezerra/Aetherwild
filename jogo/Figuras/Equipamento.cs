@@ -32,7 +32,7 @@ internal readonly record struct Equipamento(ItemInicial Direita,ItemInicial? Esq
         avatar.EspadaAtiva=espada;
         avatar.ModeloTeste=variante;
         avatar.GolpeEsquerdo=avatar.Guarda=false;
-        avatar.TempoCorte=-1;
+        avatar.TempoCorte=avatar.TempoTiro=-1;
         void Mao(Marker3D ponto,ItemInicial? item,bool esquerda)
         {
             avatar.Desarmar(esquerda);
@@ -41,6 +41,8 @@ internal readonly record struct Equipamento(ItemInicial Direita,ItemInicial? Esq
             var suporte=new Node3D{Name="Item"};
             ponto.AddChild(suporte);
             suporte.AddChild(tipo==ItemInicial.Espada?espada!.Criar():Esculpir(tipo,variante));
+            if(tipo is ItemInicial.Arco or ItemInicial.Cajado)
+                avatar.Tiro=new TiroVisual(suporte,tipo==ItemInicial.Arco,variante?.Estilo??0);
             avatar.Equipar(esquerda,new Porte(tipo,ponto,suporte,esquerda));
         }
         Mao(avatar.EmpunhaduraD,Direita,false);
@@ -115,25 +117,34 @@ internal readonly record struct Equipamento(ItemInicial Direita,ItemInicial? Esq
                 break;
             case ItemInicial.Arco:
                 Bloco(-1,-1,-4,2,2,8,1);
-                for(int i=0;i<10;i++)
+                int altura=TiroVisual.Altura(estilo), curva=TiroVisual.Curva(estilo);
+                for(int i=3;i<altura;i++)
                 {
-                    int x=i*i/9;
-                    foreach(int z in new[]{3+i,-4-i})
-                        Bloco(x-1,-1,z,i>5?3:2,2,1,i is 0 or 9?(byte)3:(byte)2);
+                    int x=(i-3)*(i-3)*curva/((altura-4)*(altura-4));
+                    foreach(int z in new[]{i,-i-1})
+                    {
+                        Bloco(x-1,-1,z,3,2,1,i==altura-1?(byte)3:(byte)2);
+                        if(estilo==1 && i>=6 && i<=9)Bloco(x-3,-1,z,2,2,1,4);
+                        if(estilo==2)Bloco(x-2,-1,z,1,2,1,5);
+                    }
                 }
-                Bloco(9,0,-12,1,1,24,5);
-                foreach(int z in new[]{-7,5}) Bloco(-1,-2,z,3,4,2,3);
+                foreach(int z in new[]{-7,5})Bloco(-1,-2,z,3,4,2,3);
+                foreach(int z in new[]{-6,5})Bloco(-2,-1,z,1,2,1,7);
                 break;
             case ItemInicial.Cajado:
-                Bloco(-1,-1,-10,2,2,27,1);
-                Bloco(-1,-1,-10,2,2,2,3);
-                Bloco(-2,-2,5,4,4,1,3);
-                Bloco(-2,-2,12,4,4,2,3);
-                Bloco(-4,-1,15,8,2,2,3);
-                foreach(int x in new[]{-5,3}) Bloco(x,-1,16,2,2,5,3);
-                Bloco(-2,-2,17,4,4,7,7);
-                Bloco(-1,-2,23,2,4,2,6);
-                Bloco(-1,-3,19,1,1,4,6);
+                int gema=TiroVisual.Gema(estilo);
+                Bloco(-1,-1,-10,2,2,gema+7,1);
+                foreach(int z in new[]{-10,5,gema-8})Bloco(-2,-2,z,4,4,2,3);
+                Bloco(-4,-1,gema-5,8,2,2,3);
+                foreach(int x in new[]{-5,3})
+                {
+                    Bloco(x,-1,gema-4,2,2,estilo==1?9:5,estilo==1?(byte)4:(byte)3);
+                    if(estilo==2)Bloco(x,-1,gema,2,2,4,5);
+                }
+                if(estilo==2)Bloco(-4,-1,gema+4,8,2,1,3);
+                Bloco(-2,-2,gema-3,4,4,6,7);
+                Bloco(-1,-2,gema+3,2,4,1,6);
+                Bloco(-1,-3,gema-1,1,1,4,6);
                 break;
             case ItemInicial.Machado:
                 int centro=variante?.Centro??15, raio=variante?.Raio??7, gume=variante?.Gume??5;
@@ -191,6 +202,7 @@ internal readonly record struct Equipamento(ItemInicial Direita,ItemInicial? Esq
         // Ampliar o painel do escudo em torno da pega, preservando a profundidade.
         var escala=tipo switch {
             ItemInicial.Escudo=>new Vector3(.62f,.62f,.43f),
+            ItemInicial.Arco=>TiroVisual.EscalaArco,
             ItemInicial.Machado=>Vector3.One*ModeloArma.UnidadeMachado,
             _=>Vector3.One*.43f
         };

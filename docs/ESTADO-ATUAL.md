@@ -1,6 +1,6 @@
 # Estado atual
 
-**E.4 · Blocos 4, 4.1 e 4.2 aprovados na fase-e.4.** Passada preservada nos golpes e três Battleaxes remodelados. Compilação e ensaio de mobilidade concluídos. [F5 e F6](../jogo/PROJETO.md#bloco-42) com o autor. Dano e tempo dos golpes preservados. Bloco 5 não iniciado.
+**E.4 · Bloco 5 e ajustes aprovados pelo autor em `fase-e.4`. Bloco 6 não iniciado.** [Guia](../jogo/PROJETO.md#bloco-5). Vida no HUD arredondada para inteiros, com mínimo de 1 enquanto vivo. Cálculos e saves mantêm decimais. Arcos 51% mais altos e 16% mais largos, com corda ajustada. Mira central à distância, zoom do arco com o direito e uma flecha ao soltar o esquerdo. Cajado e corpo a corpo mantêm repetição. Arsenal com 23 conjuntos. Compilação e lógica isolada aprovadas. Blocos 4 a 4.2 aprovados pelo autor no commit local `89dddbc`.
 
 **E.4 · Bloco 4.1 implementado em `fase-e.4`.** Arsenal temporário com 17 conjuntos, seis perfis de combate e seleção direta pelo F5 e F6. [Guia e ajustes](../jogo/PROJETO.md#bloco-41). Compilação e ensaios de lógica concluídos. Arcos ampliados, com ênfase em duas mãos. Escudos 44% maiores em largura e altura. Aprovado pelo autor. Balanceamento final reservado à progressão. Parar antes do bloco 5.
 

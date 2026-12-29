@@ -8,6 +8,7 @@ internal sealed class Vida
     private readonly float maxima;
     internal float Atual {get;private set;}
     internal bool Vivo=>Atual>0;
+    internal int Exibida=>Vivo?Math.Max(1,(int)MathF.Round(Atual,MidpointRounding.AwayFromZero)):0;
 
     // Uma única resolução para dano, cura e restauração. Evita resíduos após golpes repetidos.
     private static float Quantizar(float valor)=>MathF.Round(valor,3,MidpointRounding.AwayFromZero);

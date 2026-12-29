@@ -1,0 +1,103 @@
+using System;
+using System.Collections.Generic;
+using Cubetuzas.Exploracao;
+using Cubetuzas.Figuras;
+using Godot;
+using V=System.Numerics.Vector3;
+
+public partial class Terreno
+{
+    private readonly Disparo disparo=new();
+    private readonly List<(Projetil Tiro,Node3D Visual)> tiros=new();
+    private bool segurandoAtaque;
+    private bool ArcoEquipado=>Personagem?.Arma==ItemInicial.Arco;
+    private float foco,alturaMira;
+    private bool PodeMirar=>Distancia && !Jogador.Nadando && Personagem.Natacao.Peso==0;
+
+    private void AtualizarFoco(float dt)
+    {
+        bool mirar=PodeMirar && PodeExaminar && !esquiva.Ativa && !ArsenalAberto && !EditandoGolpe;
+        bool zoom=mirar && ArcoEquipado && Input.IsMouseButtonPressed(MouseButton.Right);
+        foco=Mathf.MoveToward(foco,zoom?1:0,dt*6);
+        camera.Fov=Mathf.Lerp(75,45,Mathf.SmoothStep(0,1,foco));
+        alturaMira=Mathf.MoveToward(alturaMira,PodeMirar?1.2f:0,dt*6);
+    }
+    private bool Distancia=>Personagem.PerfilTiro!=null;
+    private V? InimigoVivo=>hostil is {Vida.Vivo:true}?hostil.Posicao:null;
+
+    private void ComandarAtaque(bool clique)
+    {
+        if(boneco==null || esquiva.Ativa || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
+        if(clique)segurandoAtaque=true;
+        if(Distancia)
+        {
+            if(clique || !ArcoEquipado)disparo.Comecar(clique);
+        }
+        else if(clique || !corte.EmCurso)IniciarCorte();
+    }
+
+    private void LimparTiros()
+    {
+        foreach(var par in tiros)par.Visual.QueueFree();
+        tiros.Clear();
+    }
+
+    private void Acertar(ContatoTiro contato,float dano)
+    {
+        if(contato==ContatoTiro.Cascardo)hostil?.Receber(dano);
+        if(contato==ContatoTiro.Boneco && vidaTreino.Vivo)
+        {
+            acertos++;
+            impacto=.19f;
+            if(vidaTreino.Ferir(dano))rearme=2;
+        }
+    }
+
+    private static V Simular(Vector3 p)=>new(p.X,-p.Z,p.Y);
+
+    private void Lancar(PerfilDisparo perfil)
+    {
+        if(ArcoEquipado)perfil=perfil with {Base=Mathf.Lerp(20,perfil.Base,disparo.Carga),
+            Velocidade=Mathf.Lerp(20,perfil.Velocidade,disparo.Carga)};
+        var inicio=Simular(Personagem.Tiro!.Origem);
+        var peito=Jogador.Posicao+V.UnitZ*1.2f;
+        // A arma pode passar visualmente da parede ao ser erguida.
+        var bloqueio=Projetil.Rastrear(Mundo,peito,inicio,alvoTreino,InimigoVivo,out _);
+        if(bloqueio!=ContatoTiro.Livre){Acertar(bloqueio,perfil.Dano);return;}
+        var olho=Simular(camera.Position);
+        var raio=Simular(camera.ProjectRayNormal(CentroMira()));
+        Projetil.Rastrear(Mundo,olho,olho+raio*(perfil.Alcance+V.Distance(olho,inicio)),alvoTreino,InimigoVivo,out var alvo);
+        var delta=alvo-inicio;
+        if(V.Dot(delta,raio)<=.001f)return;
+        var direcao=V.Normalize(delta);
+        bool arco=Personagem.Arma==ItemInicial.Arco;
+        var visual=TiroVisual.Criar(arco,Personagem.ModeloTeste?.Estilo??0,true);
+        AddChild(visual);
+        var eixo=MalhaGodot.World(direcao);
+        visual.Basis=Basis.LookingAt(eixo,Math.Abs(eixo.Y)>.99f?Vector3.Right:Vector3.Up,true);
+        visual.Position=MalhaGodot.World(inicio);
+        tiros.Add((new Projetil(inicio,direcao,perfil),visual));
+    }
+
+    private void AvancarTiros(float dt)
+    {
+        for(int i=tiros.Count-1;i>=0;i--)
+        {
+            var (tiro,visual)=tiros[i];
+            var contato=tiro.Avancar(Mundo,dt,alvoTreino,InimigoVivo);
+            visual.Position=MalhaGodot.World(tiro.Posicao);
+            if(contato==ContatoTiro.Livre)continue;
+            Acertar(contato,tiro.Dano);
+            visual.QueueFree();
+            tiros.RemoveAt(i);
+        }
+        if(!disparo.Ativo || Personagem.PerfilTiro is not {} perfil)return;
+        bool soltar=disparo.Avancar(perfil,segurandoAtaque,dt);
+        Personagem.TempoTiro=disparo.Tempo;
+        var raio=camera.ProjectRayNormal(CentroMira());
+        Personagem.AnguloTiro=Mathf.Clamp(Mathf.Asin(raio.Y),-.85f,.85f);
+        Personagem.Raiz.Rotation=new(0,Mathf.Atan2(raio.X,raio.Z),0);
+        Personagem.Reaplicar();
+        if(soltar)Lancar(perfil);
+    }
+}

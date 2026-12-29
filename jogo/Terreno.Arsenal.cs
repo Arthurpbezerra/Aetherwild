@@ -75,13 +75,18 @@ public partial class Terreno
             m.Vestir(previa);
             previa.Reaplicar();
             titulo.Text=m.Nome;
+            if(m.Disparo is {} tiro)
+            {
+                dados.Text=$"Dano  {tiro.Dano:0.###}   ·   Alcance  {tiro.Alcance} bl\nCiclo automático  {tiro.Ciclo:0.00} s";
+                return;
+            }
             var perfil=m.Perfil;
             var ritmo=perfil.Calcular(painelGolpes!.Ajuste with {Tipo=perfil.Serie[0]});
             dados.Text=$"Dano  {perfil.Dano:0.###}   ·   Mobilidade  {1-ritmo.Reducao:P0}\n{perfil.Serie.Length} golpes   ·   Primeiro  {ritmo.Duracao:0.00} s";
         }
         Button Botao(string texto,Action acao)
         {
-            var b=new Button{Text=texto,CustomMinimumSize=new(190,33),FocusMode=Control.FocusModeEnum.None,
+            var b=new Button{Text=texto,CustomMinimumSize=new(190,30),FocusMode=Control.FocusModeEnum.None,
                 MouseDefaultCursorShape=Control.CursorShape.PointingHand};
             b.AddThemeFontSizeOverride("font_size",14);
             b.Pressed+=acao;

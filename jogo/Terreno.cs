@@ -308,6 +308,7 @@ public partial class Terreno : Node3D
         PararCorte();
         leituraMira="";
         ultimaFase="posição";
+        LimparTiros();
         if(!manterArma)DevolverEquipamento();
         Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,z+1));
         Jogador.Hostil=hostil;
@@ -328,6 +329,7 @@ public partial class Terreno : Node3D
 
     private void AtualizarCamera(float dt=0)
     {
+        AtualizarFoco(dt);
         camera.Rotation=new Vector3(pitch,yaw,0);
         var pes=Jogador.Posicao;
         float imersao=Mathf.SmoothStep(1.2f,2.5f,Jogador.Imersao);
@@ -342,6 +344,8 @@ public partial class Terreno : Node3D
             return;
         }
         var alvo=new V(pes.X,pes.Y,orbita.Altura+1.25f-.22f*mergulhoCamera);
+        if(alturaMira>0 && Interacao.CaminhoLivre(Mundo,alvo,alvo+V.UnitZ*(alturaMira+.17f)))
+            alvo.Z+=alturaMira;
         var eixo=camera.Basis.Z;
         float distancia=orbita.Resolver(Mundo,alvo,new V(eixo.X,-eixo.Z,eixo.Y),dt);
         // Aproximar no mergulho sem reescrever o zoom nem ultrapassar a colisão.
@@ -411,10 +415,13 @@ public partial class Terreno : Node3D
     public override void _PhysicsProcess(double delta)
     {
         if (menuGrafico is {Visible:true} || BolsaAberta || atlas!=null || Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
+        if(!Input.IsMouseButtonPressed(MouseButton.Left))segurandoAtaque=false;
+        if(segurandoAtaque)ComandarAtaque(false);
         AtualizarGuarda();
         AvancarBrumelo((float)delta);
         Mover(DirecaoTeclas(),salto,(float)delta,Input.IsPhysicalKeyPressed(Key.Shift),
             Input.IsPhysicalKeyPressed(Key.Space),Input.IsPhysicalKeyPressed(Key.Ctrl));
+        AvancarTiros((float)delta);
         AvancarEncontro((float)delta);
         salto=false;
     }
@@ -423,10 +430,11 @@ public partial class Terreno : Node3D
     {
         if (menuGrafico is {Visible:true} || BolsaAberta || atlas!=null || Automatico || vista>=0) return;
         if(EditandoGolpe || ArsenalAberto)return;
-        if (e is InputEventMouseButton {Pressed:true,ButtonIndex:MouseButton.Left})
+        if (e is InputEventMouseButton {ButtonIndex:MouseButton.Left} botao)
         {
+            if(!botao.Pressed){segurandoAtaque=false;return;}
             if(Input.MouseMode!=Input.MouseModeEnum.Captured)Capturar(true);
-            else IniciarCorte();
+            else ComandarAtaque(true);
             return;
         }
         if (Input.MouseMode!=Input.MouseModeEnum.Captured) return;
@@ -438,8 +446,9 @@ public partial class Terreno : Node3D
         }
         if (e is InputEventMouseMotion m)
         {
-            yaw-=m.Relative.X*.0025f;
-            pitch=Math.Clamp(pitch-m.Relative.Y*.0025f,-1.56f,1.56f);
+            float sensibilidade=.0025f*Mathf.Tan(Mathf.DegToRad(camera.Fov/2))/Mathf.Tan(Mathf.DegToRad(37.5f));
+            yaw-=m.Relative.X*sensibilidade;
+            pitch=Math.Clamp(pitch-m.Relative.Y*sensibilidade,-1.56f,1.56f);
             AtualizarCamera();
         }
         if (e is InputEventKey {Pressed:true,Echo:false} k)
@@ -478,6 +487,7 @@ public partial class Terreno : Node3D
     {
         if (what==NotificationApplicationFocusOut && atlas==null && !Automatico && IsNodeReady() && vista<0)
         {
+            if(Personagem!=null)PararCorte();
             salto=false;
             Capturar(false);
         }

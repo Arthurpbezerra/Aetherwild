@@ -1,6 +1,6 @@
 # E.4 · Combos e armas das seis classes
 
-**Blocos 4, 4.1 e 4.2 aprovados pelo autor.** [Guia F5 e F6](../../jogo/PROJETO.md#bloco-4) e [verificações técnicas](../DESEMPENHO.md#bloco-4). Bloco 5 não iniciado.
+**Blocos 4, 4.1 e 4.2 aprovados pelo autor.** [Guia F5 e F6](../../jogo/PROJETO.md#bloco-4) e [verificações técnicas](../DESEMPENHO.md#bloco-4). Bloco 5 e ajustes aprovados pelo autor em `fase-e.4`. Bloco 6 não iniciado.
 
 Entrada após [E.3](E.3.md). Consultar [roteiro](../../ROTEIRO-IA.md), [decisões](../DECISOES.md), [arquitetura](../ARQUITETURA.md) e [validação](../DESEMPENHO.md). Seguir os [blocos da fase E](../../ROTEIRO-IA.md#blocos-da-fase-e).
 
@@ -36,3 +36,7 @@ Validar a prévia, a troca direta, o cancelamento, a restauração e a continuid
 ## Bloco 4.2
 
 Os seis perfis preservam a marcha ao atacar. A comparação no laboratório inclui locomoção com e sem golpes. Eclipse, Presas e Geada usam cabos longos, lâminas maiores e duas mãos mais afastadas. Confirmar visualmente transições, apoio no cabo, contato no alvo e recolhimento ao nadar. Preservar danos e deixar o balanceamento final para a progressão. Parar antes da 28f.
+
+## Entrega 28f–28i
+
+O arsenal tem 23 conjuntos. Três arcos e três cajados compartilham a trajetória por segmento. A animação do Patrulheiro move corda e flecha e a do Mago concentra a carga na gema. O esquerdo mantido carrega o arco até soltar e repete ataques das outras armas. Direito aproxima com o arco. F6 exibe um ciclo representativo com soltura programada. [Roteiro do autor](../../jogo/PROJETO.md#bloco-5) para aceitar a integração. [Ensaios isolados](../DESEMPENHO.md#bloco-5).

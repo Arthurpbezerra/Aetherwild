@@ -19,8 +19,18 @@ internal sealed record PerfilCombate(float Base,float Velocidade,float Preparo,f
     }
 }
 
+internal sealed record PerfilDisparo(float Base,float Preparo,float Sustentacao,float Retorno,float Velocidade,float Alcance)
+{
+    internal float Dano=>Base*BalanceamentoCombate.FatorDanoArmas;
+    internal float Soltura=>Preparo+Sustentacao;
+    internal float Ciclo=>Soltura+Retorno;
+}
+
 internal static class BalanceamentoCombate
 {
+    // Dano base, preparo, sustentação, retorno, blocos por segundo, alcance.
+    internal static readonly PerfilDisparo Arco=new(35,.30f,.65f,.27f,32,36);
+    internal static readonly PerfilDisparo Cajado=new(45,.36f,.08f,.40f,21,28);
     internal const float DanoCascardo=5f;
     internal const float FatorDanoArmas=.2f;
     internal const float MeioArcoGuarda=60;

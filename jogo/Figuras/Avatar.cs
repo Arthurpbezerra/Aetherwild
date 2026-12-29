@@ -110,6 +110,7 @@ internal sealed class Avatar
 	internal void Desarmar(bool esquerda)
 	{
 		int i=esquerda?1:0;
+		if(!esquerda)Tiro=null;
 		itens[i]?.Suporte.Free();
 		itens[i]=null;
 	}
@@ -197,6 +198,12 @@ internal sealed class Avatar
 	internal Espada? EspadaAtiva {get;set;}
 	internal float TempoCorte {get;set;}=-1;
 
+	internal TiroVisual? Tiro {get;set;}
+	internal float TempoTiro {get;set;}=-1;
+	internal float AnguloTiro {get;set;}
+	internal PerfilDisparo? PerfilTiro=>Arma switch {
+		ItemInicial.Arco=>BalanceamentoCombate.Arco,ItemInicial.Cajado=>BalanceamentoCombate.Cajado,_=>null
+	};
 	internal ModeloArma? ModeloTeste {get;set;}
 	internal bool Dupla=>EspadaAtiva?.Dupla==true || ModeloTeste?.Grande==true;
 	internal PerfilCombate Perfil=>BalanceamentoCombate.Obter(Arma,Escudo,Dupla);
@@ -369,7 +376,17 @@ internal sealed class Avatar
 			var origem=repouso[(int)mao]+subida+trajeto;
 			var pose=new Transform3D(giro,origem);
 			bool direita=mao==Osso.MaoD;
-			if(!direita && Escudo && Guarda && Natacao.Peso==0)
+			if(Tiro!=null && PerfilTiro is {} perfil && TempoTiro>=0 && Natacao.Peso==0 &&
+			   (direita || Arma==ItemInicial.Arco))
+			{
+				var alvo=Tiro.Punho(direita,TempoTiro,AnguloTiro);
+				alvo.Origin+=centro+subida;
+				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
+				float puxar=TiroVisual.Peso(perfil,TempoTiro);
+				pose=pose.InterpolateWith(alvo*encaixe.Transform.AffineInverse(),puxar);
+				this[ombro].Basis=rot.Slerp(peito*new Basis(Vector3.Right,-1.08f),puxar);
+			}
+			else if(!direita && Escudo && Guarda && Natacao.Peso==0)
 			{
 				var alvo=new Transform3D(Basis.Identity,centro+subida+new Vector3(1.9f,2.1f,7.5f));
 				pose=alvo*EmpunhaduraE.Transform.AffineInverse();
@@ -409,6 +426,7 @@ internal sealed class Avatar
 		}
 		Braco(Osso.OmbroD,Osso.MaoD,1);
 		Braco(Osso.OmbroE,Osso.MaoE,-1);
+		Tiro?.Atualizar(Natacao.Peso>0?-1:TempoTiro);
 		if(EspadaExibida is {} modelo)ExporCabo(modelo,centro+subida);
 	}
 }

@@ -228,3 +228,11 @@ O arsenal substitui a alternância por seleção direta em 9 ou X. O empréstimo
 ### Bloco 4.2
 
 O ataque limita a velocidade horizontal em terra pelo perfil, mantendo a intensidade da corrida na animação. Sem mudança de dano, tempo dos golpes, salvamento ou janelas de combo. Os três Battleaxes compartilham o perfil, mas o alcance depende da geometria. O equilíbrio final será avaliado com a progressão.
+
+## E.4 · Ataque contínuo
+
+Segurar repete o ataque respeitando a recuperação. Clique breve garante um disparo após o preparo. Soltar durante uma repetição ainda em preparo cancela essa carga. Esquiva, natação e menus interrompem a sequência. Modelos de treino compartilham atributos por tipo e ficam fora do salvamento. Valores provisórios até o ajuste de progressão.
+
+## E.4 · Revisão do arco
+
+O arco é exceção à repetição. Clique breve garante tiro mínimo após 0,30 s, mais 0,65 s permitem atingir força máxima. Manter a carga não dispara automaticamente. Mira central para arco e cajado, câmera mais alta para desobstruir o alvo e zoom manual só para o arco. Sem seleção automática. A referência local do Veloren separa arrow_shot básico de broadhead carregado. Escolhemos a carga no primário por preferência do autor.
