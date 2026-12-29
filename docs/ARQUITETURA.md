@@ -351,8 +351,22 @@ MiraTreino calcula a diferença angular pelo menor arco. Terreno fornece distân
 
 ## E.2 · Encontro
 
-Exploracao/Cascardo.cs mantém Vida e a máquina de estados em coordenadas da simulação. O inseto usa a consulta de piso livre de Brumelo e o traçado de Interacao, sem compartilhar o comportamento do pet. Corpo testa aproximação horizontal. CorteEspada usa a caixa do alvo mais próximo e a mesma varredura do fio contra obstáculos. Terreno.Encontro atualiza o encontro no passo de física da exploração após o jogador. Figuras/CascardoVisual apenas representa a pose. Partida persiste a vida de ambos.
+Exploracao/Cascardo.cs mantém a máquina de estados em coordenadas da simulação. O inseto usa a consulta de piso livre de Brumelo e o traçado de Interacao, sem compartilhar o comportamento do pet. Corpo testa aproximação horizontal. CorteEspada usa a caixa do alvo mais próximo e a mesma varredura do fio contra obstáculos. Terreno.Encontro atualiza o encontro no passo de física da exploração após o jogador. Figuras/CascardoVisual apenas representa a pose. Partida persiste a vida de ambos.
 
 ## E.3 · Movimento defensivo
 
 PassoDefensivo compartilha a curva cúbica e os tempos entre o laboratório e a exploração. Esquiva captura direção, variante e proteção. Terreno fornece a diferença de percurso por quadro a Corpo, que subdivide deslocamentos em até 0,25 bloco e interrompe o avanço ao perder o apoio ou entrar na água. Avatar aplica a pose ao nó visual interno. O giro não altera câmera, caixa física ou impulso do salto. O Brumelo continua seguindo sem reagrupar durante a ação. O estado é transitório.
+
+## E.4 · Bloco 4
+
+Exploracao/Combo.cs controla ordem, mão ativa, reserva de entrada e ângulo da guarda. CorteEspada mantém o relógio e um único contato por ação. Avatar.Fio transforma a lâmina da mão ativa ou a aresta do machado para a simulação. Os dois punhos do machado derivam do mesmo cabo. Terreno.Treino integra o clique, a troca temporária e os cancelamentos. Terreno.Encontro testa o atacante contra a orientação do avatar após a verificação de contato do Cascardo. Laboratorio reconstrói a sequência com as mesmas regras, sem física ou dano.
+
+Atributos de combate usam float. Exploracao/Vida.cs concentra limites, arredondamento a três casas, tratamento de valores não finitos e sinalização única de derrota. Partida valida os campos pela mesma regra e preserva a fração do jogador e do inimigo. Inventário e contagens continuam inteiros.
+
+## E.4 · Arsenal de treino
+
+ModeloArma reúne as variantes de ensaio sem estender o enum serializado. Equipamento constrói as peças e informa o modelo ao Avatar para calcular a aresta ou ponta ativa. GestoEspada.Estocar orienta cada adaga na direção do avanço. O painel em Terreno.Arsenal usa um SubViewport isolado para prévia e só aplica o empréstimo ao confirmar. A exploração e o laboratório usam o mesmo catálogo, Combo e PerfilCombate. O modo manual de espada permanece separado.
+
+### Bloco 4.2
+
+RitmoCorte.Mobilidade descreve a curva instantânea. TempoPerdido integra a redução na preparação, contato e recuperação. Terreno usa a diferença entre amostras e o laboratório recompõe a fase da passada pela distância integrada. ModeloArma fornece centro, raio, gume, escala e separação das mãos. Equipamento e Avatar compartilham as medidas para malha e contato. O ajuste vertical do cabo considera o piso local, sem consulta adicional ao terreno.

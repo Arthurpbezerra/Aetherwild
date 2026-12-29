@@ -2,7 +2,7 @@
 
 **26a–26f aprovadas na fase-e.2.** [Ensaios técnicos](../DESEMPENHO.md#bloco-2) aprovados. [Testes visuais e integração pelo F5](../../jogo/PROJETO.md#bloco-2) aprovados pelo autor.
 
-O Cascardo patrulha a rua lateral a 13 blocos do centro. Detecta o jogador a até 6 blocos do posto com linha de visão. Prepara por 0,78 s, ataca por 0,18 s com direção fixa e recupera por 1,1 s. Alcance de 2,05 blocos e dano de 25. A espada tira 30 por contato válido. O jogador recupera 10 por segundo após 6 s sem dano, a mais de 8 blocos ou após vencer. O boneco rearma em 2 s. [Persistência e repetição](../DECISOES.md#e2--encontro-local-e-compatibilidade).
+O Cascardo patrulha a rua lateral a 13 blocos do centro. Detecta o jogador a até 6 blocos do posto com linha de visão. Prepara por 0,78 s, ataca por 0,18 s com direção fixa e recupera por 1,1 s. Alcance de 2,05 blocos e dano de 5 após o ajuste da E.4. A espada tira 6 por contato válido. O jogador recupera 10 por segundo após 6 s sem dano, a mais de 8 blocos ou após vencer. O boneco rearma em 2 s. [Persistência e repetição](../DECISOES.md#e2--encontro-local-e-compatibilidade).
 
 Entrada após [E.1](E.1.md). Consultar [roteiro](../../ROTEIRO-IA.md), [decisões](../DECISOES.md), [arquitetura](../ARQUITETURA.md) e [validação](../DESEMPENHO.md). Seguir os [blocos da fase E](../../ROTEIRO-IA.md#blocos-da-fase-e).
 

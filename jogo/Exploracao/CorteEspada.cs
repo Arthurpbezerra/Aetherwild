@@ -8,7 +8,7 @@ internal readonly record struct Lamina(Vector3 Base,Vector3 Ponta)
     internal Lamina Ate(Lamina outra,float t)=>new(Vector3.Lerp(Base,outra.Base,t),Vector3.Lerp(Ponta,outra.Ponta,t));
 }
 
-internal enum Golpe { HorizontalDireito, HorizontalEsquerdo, Descendente, Ascendente, Vertical, Estocada }
+internal enum Golpe { HorizontalDireito, HorizontalEsquerdo, Descendente, Ascendente, Vertical, Estocada, DiagonalInversa, PontaAlta, PontaLonga }
 
 // Capturar uma cópia dos parâmetros ao iniciar a ação. Modificadores futuros
 // multiplicam AttackSpeed sem modificar os valores salvos ou o relógio do jogo.
@@ -17,17 +17,8 @@ internal readonly record struct AjusteGolpe(Golpe Tipo,float AttackSpeed,float P
 {
     internal static readonly AjusteGolpe Padrao=new(Golpe.HorizontalDireito,1,1,1,1,1,1);
 
-    internal RitmoCorte Calcular(bool dupla,float multiplicador=1)
-    {
-        float velocidade=Math.Clamp(AttackSpeed*multiplicador,.5f,3f);
-        float fator=Tipo switch {Golpe.Vertical=>1.12f,Golpe.Estocada=>.86f,
-            Golpe.Ascendente=>1.05f,_=>1f};
-        float inicio=(dupla?.21f:.12f)*Preparo*fator/velocidade;
-        float fim=inicio+(dupla?.26f:.17f)*Execucao*fator/velocidade;
-        float duracao=fim+(dupla?.37f:.24f)*Recuperacao*fator/velocidade;
-        float mobilidade=Math.Clamp((dupla?.23f:.49f)*Mobilidade,0,1);
-        return new(inicio,fim,duracao,1-mobilidade,Tipo,Corpo);
-    }
+    internal RitmoCorte Calcular(bool dupla,float multiplicador=1)=>
+        (dupla?BalanceamentoCombate.EspadaGrande:BalanceamentoCombate.Espada).Calcular(this,multiplicador);
 }
 
 internal readonly record struct RitmoCorte(float Inicio,float Fim,float Duracao,float Reducao,Golpe Tipo,float Corpo)
@@ -36,6 +27,25 @@ internal readonly record struct RitmoCorte(float Inicio,float Fim,float Duracao,
 
     internal string Fase(float t)=>t<0 || t>=Duracao?"Repouso":
         t<Inicio?"Preparação":t<Fim?"Corte ativo":"Recuperação";
+
+    // A passada desacelera suavemente, independentemente da pose dos punhos.
+    internal float Mobilidade(float t)
+    {
+        float u=Math.Clamp(Math.Min(t/Inicio,(Duracao-t)/(Duracao-Fim)),0,1);
+        return 1-Reducao*u*u*(3-2*u);
+    }
+
+    // Integral da redução suave para amostragem direta no laboratório.
+    internal float TempoPerdido(float t)
+    {
+        static float Integral(float u)=>u*u*u*(1-.5f*u);
+        if(t<=0)return 0;
+        float entrada=Inicio*Integral(Math.Clamp(t/Inicio,0,1));
+        float ativo=Math.Clamp(t-Inicio,0,Fim-Inicio);
+        float volta=Duracao-Fim;
+        float saida=volta*(.5f-Integral(Math.Clamp((Duracao-t)/volta,0,1)));
+        return Reducao*(entrada+ativo+saida);
+    }
 
     internal float Peso(float t)
     {

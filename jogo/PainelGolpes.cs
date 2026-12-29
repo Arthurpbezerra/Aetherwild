@@ -31,7 +31,7 @@ internal sealed class PainelGolpes
         var caixa=new VBoxContainer();
         caixa.AddThemeConstantOverride("separation",3);
         Painel.AddChild(caixa);
-        var titulo=new Label{Text="TREINO   /   ESPADAS",Modulate=new Color("FFD385")};
+        var titulo=new Label{Text="TREINO   /   COMBATE",Modulate=new Color("FFD385")};
         caixa.AddChild(titulo);
         foreach(string nome in Nomes)seletor.AddItem(nome);
         seletor.FocusMode=Control.FocusModeEnum.None;
@@ -85,7 +85,7 @@ internal sealed class PainelGolpes
         float V(int i)=>(float)barras[i].Value;
         Ajuste=new((Golpe)seletor.Selected,V(0),V(1),V(2),V(3),V(4),V(5));
         for(int i=0;i<barras.Length;i++)valores[i].Text=$"{V(i):0.00}×";
-        resumo.Text=$"1 mão  {Ajuste.Calcular(false).Duracao*1000:0} ms   /   2 mãos  {Ajuste.Calcular(true).Duracao*1000:0} ms";
+        resumo.Text=$"Espada 1M  {Ajuste.Calcular(false).Duracao*1000:0} ms   /   2 mãos  {Ajuste.Calcular(true).Duracao*1000:0} ms";
         if(avisar)atualizar();
     }
 

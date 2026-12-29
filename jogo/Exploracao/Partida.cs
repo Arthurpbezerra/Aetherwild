@@ -12,7 +12,7 @@ namespace Cubetuzas.Exploracao;
 internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vector3 Posicao,
     float Yaw,float Pitch,bool Terceira,string Nome,Aparencia? Visual,Classe? Classe,
     Equipamento? Equipado,int Frutas,int Ervas,Fonte[] Colhidas,bool Encontrou,Vector3? Pet,bool FalouComNara=false,
-    int VidaJogador=100,int VidaCascardo=Cascardo.Maxima)
+    float VidaJogador=Vida.MaximaJogador,float VidaCascardo=Cascardo.Maxima)
 {
     internal const int Versao=2,VersaoGerador=3;
     private const int Lado=Escalas.Mapa*Escalas.BlocosPorCelula;
@@ -37,7 +37,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
     {
         if(Formato is not (1 or Versao) || Gerador is not (1 or 2 or VersaoGerador))
             throw new InvalidDataException("Versão de partida ou gerador incompatível.");
-        if(VidaJogador is <1 or >100 || VidaCascardo is <0 or >Cascardo.Maxima)
+        if(!Vida.Valida(VidaJogador,Vida.MaximaJogador,false) || !Vida.Valida(VidaCascardo,Cascardo.Maxima,true))
             throw new InvalidDataException("Vida fora dos limites.");
         if(Id==Guid.Empty || Nome==null || !Dentro(Posicao) || !float.IsFinite(Yaw) || Math.Abs(Pitch)>1.56f ||
             Pet is {} pet && (!Encontrou || !Dentro(pet)) ||

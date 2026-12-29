@@ -6,8 +6,7 @@ using V=System.Numerics.Vector3;
 
 public partial class Terreno
 {
-    private const int DanoEspada=30;
-    private readonly Vida vidaJogador=new(100),vidaTreino=new(90);
+    private readonly Vida vidaJogador=new(Vida.MaximaJogador),vidaTreino=new(90);
     private float rearme,semDano,curando;
     private Cascardo? hostil;
     private CascardoVisual? carapaca;
@@ -22,7 +21,7 @@ public partial class Terreno
         if(vila==null || boneco==null)return;
         var posto=vila.Ponto(13*LadoEncontro,0);
         Jogador.Hostil=hostil=new Cascardo(posto,vila.Ponto(14*LadoEncontro,0)-posto);
-        vidaJogador.Restaurar(salva?.VidaJogador??100);
+        vidaJogador.Restaurar(salva?.VidaJogador??Vida.MaximaJogador);
         hostil.Repor(salva?.VidaCascardo??Cascardo.Maxima,Jogador.Posicao);
         carapaca=new CascardoVisual();
         AddChild(carapaca.Raiz);
@@ -37,9 +36,9 @@ public partial class Terreno
         if(vila==null || hostil==null)return;
         var (x,y)=vila.Celula(7*LadoEncontro,0);
         terceira=true;
-        Posicionar(x,y,Mathf.Atan2(-LadoEncontro*vila.Dy,-LadoEncontro*vila.Dx));
+        Posicionar(x,y,Mathf.Atan2(-LadoEncontro*vila.Dy,-LadoEncontro*vila.Dx),manterArma:true);
         hostil.Repor(hostil.Vida.Vivo?hostil.Vida.Atual:Cascardo.Maxima,Jogador.Posicao);
-        if(Equipado?.Direita!=ItemInicial.Espada)
+        if(!CorpoACorpo)
         {
             Equipamento.Inicial(Classe.Aventureiro).Vestir(Personagem);
             emprestada=true;
@@ -59,19 +58,24 @@ public partial class Terreno
         semDano+=dt;
         if(hostil.Avancar(Mundo,Jogador.Posicao,dt) && !esquiva.Protegido)
         {
+            if(Personagem.Guarda && Combo.Frontal(hostil.Posicao-Jogador.Posicao,Personagem.Raiz.Rotation.Y-Mathf.Pi))
+            {
+                AvisoPartida("Bloqueio frontal");
+                return;
+            }
             semDano=curando=0;
-            if(vidaJogador.Ferir(Cascardo.Dano))
+            if(vidaJogador.Ferir(BalanceamentoCombate.DanoCascardo))
             {
                 terceira=true;
                 Reiniciar();
                 Mostrar(-1);
-                vidaJogador.Restaurar(100);
+                vidaJogador.Restaurar(Vida.MaximaJogador);
                 hostil.Repor(hostil.Vida.Atual,Jogador.Posicao);
                 resumoCorte="";
                 AvisoPartida("Você renasceu no início. Seus itens foram preservados.");
             }
         }
-        else if(semDano>=6 && vidaJogador.Atual<100 &&
+        else if(semDano>=6 && vidaJogador.Atual<Vida.MaximaJogador &&
                 (!hostil.Vida.Vivo || V.DistanceSquared(Jogador.Posicao,hostil.Posicao)>64))
         {
             curando+=dt;
@@ -88,7 +92,7 @@ public partial class Terreno
         if(carapaca.Raiz.Visible)carapaca.Posar(hostil);
         painelVida.Visible=PodeExaminar && menuGrafico is not {Visible:true};
         if(!painelVida.Visible)return;
-        bool ferido=semDano<.4f && vidaJogador.Atual<100;
+        bool ferido=semDano<.4f && vidaJogador.Atual<Vida.MaximaJogador;
         bool perto=V.DistanceSquared(p,Jogador.Posicao)<144;
         string estado=hostil.Acao switch
         {
@@ -100,10 +104,10 @@ public partial class Terreno
             _=>"Patrulha"
         };
         string info=!hostil.Vida.Vivo?"Cascardo derrotado  ·  U  Repetir":
-            perto?$"Cascardo {hostil.Vida.Atual}/90  ·  {estado}":"U  Enfrentar Cascardo";
+            perto?$"Cascardo {hostil.Vida.Atual:0.###}/90  ·  {estado}":"U  Enfrentar Cascardo";
         painelVida.Modulate=ferido?new Color("FF7062"):
             perto && hostil.Acao==AcaoInseto.Preparo?new Color("FFD05C"):Colors.White;
-        string texto=$"Vida {vidaJogador.Atual}/100  ·  {info}\n{EstadoDefesa()}";
+        string texto=$"Vida {vidaJogador.Atual:0.###}/{Vida.MaximaJogador}  ·  {info}\n{EstadoDefesa()}";
         if(painelVida.Text!=texto)painelVida.Text=texto;
     }
 }
