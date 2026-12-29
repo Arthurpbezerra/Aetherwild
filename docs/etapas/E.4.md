@@ -1,6 +1,6 @@
 # E.4 · Combos e armas das seis classes
 
-**Blocos 4, 4.1 e 4.2 aprovados pelo autor.** [Guia F5 e F6](../../jogo/PROJETO.md#bloco-4) e [verificações técnicas](../DESEMPENHO.md#bloco-4). Bloco 5 e ajustes aprovados pelo autor em `fase-e.4`. Bloco 6 não iniciado.
+**Blocos 4, 4.1 e 4.2 aprovados pelo autor.** [Guia F5 e F6](../../jogo/PROJETO.md#bloco-4) e [verificações técnicas](../DESEMPENHO.md#bloco-4). Bloco 5 e ajustes aprovados pelo autor em `fase-e.4`. Integrada em `a707e97`. Continuação em [E.5](E.5.md).
 
 Entrada após [E.3](E.3.md). Consultar [roteiro](../../ROTEIRO-IA.md), [decisões](../DECISOES.md), [arquitetura](../ARQUITETURA.md) e [validação](../DESEMPENHO.md). Seguir os [blocos da fase E](../../ROTEIRO-IA.md#blocos-da-fase-e).
 

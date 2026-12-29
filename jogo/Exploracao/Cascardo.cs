@@ -103,6 +103,16 @@ internal sealed class Cascardo
         return false;
     }
 
+    // Mesmas restrições da patrulha. Preservar a direção da investida já anunciada.
+    internal void Recuar(Secoes mundo,Vector3 jogador,float peso)
+    {
+        var frente=Frente;
+        var destino=Posicao+(Posicao-jogador);
+        for(float falta=.28f*peso;falta>0;falta-=.06f)
+            if(!Mover(mundo,destino,jogador,Math.Min(.06f,falta)))break;
+        Frente=frente;
+    }
+
     private bool Mover(Secoes mundo,Vector3 destino,Vector3 jogador,float passo)
     {
         var d=destino-Posicao;

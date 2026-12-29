@@ -93,6 +93,7 @@ public partial class Terreno : Node3D
         }
         PrepararTreino();
         PrepararEncontro(salva);
+        if(boneco!=null)PrepararEfeitos();
         if(erroPartida!=null) AvisoPartida(erroPartida+" Arquivo preservado.");
         else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--gravar-23")>=0) ValidarAmizade();
@@ -247,6 +248,7 @@ public partial class Terreno : Node3D
         AtualizarVila((float)delta);
         AtualizarTreino((float)delta);
         ExibirEncontro();
+        ExibirEfeitos((float)delta);
         AtualizarDiagnostico();
         AtualizarHorizonte();
         AtualizarContato();
@@ -309,6 +311,7 @@ public partial class Terreno : Node3D
         leituraMira="";
         ultimaFase="posição";
         LimparTiros();
+        LimparEfeitos();
         if(!manterArma)DevolverEquipamento();
         Jogador=new Corpo(Mundo,new V(x+.5f,y+.5f,z+1));
         Jogador.Hostil=hostil;
@@ -416,6 +419,13 @@ public partial class Terreno : Node3D
     {
         if (menuGrafico is {Visible:true} || BolsaAberta || atlas!=null || Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
         if(!Input.IsMouseButtonPressed(MouseButton.Left))segurandoAtaque=false;
+        if(pausaImpacto>0)
+        {
+            float pausa=Math.Min(pausaImpacto,(float)delta);
+            pausaImpacto-=pausa;
+            delta-=pausa;
+            if(delta<.000001)return;
+        }
         if(segurandoAtaque)ComandarAtaque(false);
         AtualizarGuarda();
         AvancarBrumelo((float)delta);
@@ -469,6 +479,7 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.G) Oferecer();
             if (k.Keycode==Key.U && !compararPassadas) IrAoEncontro();
             if (k.Keycode==Key.T && !compararPassadas) IrAoTreino();
+            if (k.Keycode==Key.L && !k.Echo)AlternarEfeitos();
             if (k.Keycode==Key.Y) AlternarAssistencia();
             if (k.Keycode==Key.N) AlternarDiagnostico();
             if (k.Keycode==Key.C && !corte.EmCurso)painelGolpes?.Proximo();

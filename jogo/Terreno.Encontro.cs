@@ -57,15 +57,23 @@ public partial class Terreno
             ultimoTotal=-1;
         }
         semDano+=dt;
-        if(hostil.Avancar(Mundo,Jogador.Posicao,dt) && !esquiva.Protegido)
+        var anterior=hostil.Acao;
+        bool contato=hostil.Avancar(Mundo,Jogador.Posicao,dt);
+        if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Preparo)SomDe(Som.Alerta);
+        if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Golpe)SomDe(Som.Corte,.9f);
+        if(contato && !esquiva.Protegido)
         {
             if(Personagem.Guarda && Combo.Frontal(hostil.Posicao-Jogador.Posicao,Personagem.Raiz.Rotation.Y-Mathf.Pi))
             {
+                Resposta(Som.Defesa,Jogador.Posicao+V.UnitZ+-hostil.Frente*.6f,.65f);
                 AvisoPartida("Bloqueio frontal");
                 return;
             }
             semDano=curando=0;
-            if(vidaJogador.Ferir(BalanceamentoCombate.DanoCascardo))
+            float antes=vidaJogador.Atual;
+            bool morreu=vidaJogador.Ferir(BalanceamentoCombate.DanoCascardo);
+            Resposta(Som.Acerto,Jogador.Posicao+V.UnitZ,.85f,"Você",antes-vidaJogador.Atual);
+            if(morreu)
             {
                 terceira=true;
                 Reiniciar();
@@ -90,11 +98,11 @@ public partial class Terreno
         var p=hostil.Posicao;
         carapaca.Raiz.Visible=vista<0 && Mundo.Residente((int)p.X,(int)p.Y) &&
             (hostil.Vida.Vivo || hostil.Tempo<.5f);
-        if(carapaca.Raiz.Visible)carapaca.Posar(hostil);
+        if(carapaca.Raiz.Visible)carapaca.Posar(hostil,ComEfeito);
         painelVida.Visible=PodeExaminar && menuGrafico is not {Visible:true};
         if(!painelVida.Visible)return;
         bool ferido=semDano<.4f && vidaJogador.Atual<Vida.MaximaJogador;
-        bool perto=V.DistanceSquared(p,Jogador.Posicao)<144;
+        bool perto=V.DistanceSquared(p,Jogador.Posicao)<(Distancia?1600:144);
         string estado=hostil.Acao switch
         {
             AcaoInseto.Preparo=>"Preparando investida! Afaste-se",
@@ -108,7 +116,7 @@ public partial class Terreno
             perto?$"Cascardo {hostil.Vida.Exibida}/90  ·  {estado}":"U  Enfrentar Cascardo";
         painelVida.Modulate=ferido?new Color("FF7062"):
             perto && hostil.Acao==AcaoInseto.Preparo?new Color("FFD05C"):Colors.White;
-        string texto=$"Vida {vidaJogador.Exibida}/{Vida.MaximaJogador}  ·  {info}\n{EstadoDefesa()}";
+        string texto=$"Vida {vidaJogador.Exibida}/{Vida.MaximaJogador}  ·  {info}\n{EstadoDefesa()}   ·   L  Efeitos {efeitos}";
         if(painelVida.Text!=texto)painelVida.Text=texto;
     }
 }

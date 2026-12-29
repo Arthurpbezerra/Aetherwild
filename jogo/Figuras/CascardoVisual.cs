@@ -40,7 +40,7 @@ internal sealed class CascardoVisual
         Bloco(casco,new(0,.78f,.33f),new(.12f,.12f,.15f),cobre);
     }
 
-    internal void Posar(Cascardo h)
+    internal void Posar(Cascardo h,bool efeitos=true)
     {
         Raiz.Position=MalhaGodot.World(h.Posicao);
         Raiz.Rotation=new(0,Mathf.Atan2(h.Frente.X,-h.Frente.Y),0);
@@ -51,8 +51,8 @@ internal sealed class CascardoVisual
         bool marcha=h.Acao is AcaoInseto.Patrulha or AcaoInseto.Perseguicao or AcaoInseto.Retorno;
         float passo=marcha?Mathf.Sin(h.Tempo*(h.Acao==AcaoInseto.Patrulha?9:19)):0;
         casco.Position=new(0,.64f+.04f*Mathf.Abs(passo)-.14f*carga-.25f*queda,.52f*golpe-.12f*carga);
-        casco.Rotation=new(-.36f*carga+.32f*golpe-h.Impacto,0,queda*1.55f);
-        quitina.AlbedoColor=h.Impacto>0?Colors.White:aviso?new Color("DF5128"):new Color("137778");
+        casco.Rotation=new(-.36f*carga+.32f*golpe-(efeitos?h.Impacto:0),0,queda*1.55f);
+        quitina.AlbedoColor=efeitos && h.Impacto>0?Colors.White:aviso?new Color("DF5128"):new Color("137778");
         for(int i=0;i<patas.Length;i++)
         {
             float levantar=Mathf.Max(0,i%2==0?passo:-passo);

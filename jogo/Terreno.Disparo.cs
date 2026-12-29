@@ -31,7 +31,10 @@ public partial class Terreno
         if(clique)segurandoAtaque=true;
         if(Distancia)
         {
-            if(clique || !ArcoEquipado)disparo.Comecar(clique);
+            if(!disparo.Ativo && (clique || !ArcoEquipado))
+            {
+                disparo.Comecar(clique);
+            }
         }
         else if(clique || !corte.EmCurso)IniciarCorte();
     }
@@ -42,14 +45,23 @@ public partial class Terreno
         tiros.Clear();
     }
 
-    private void Acertar(ContatoTiro contato,float dano)
+    private void Acertar(ContatoTiro contato,float dano,V ponto,float peso=.45f,bool projetil=false)
     {
-        if(contato==ContatoTiro.Cascardo)hostil?.Receber(dano);
+        if(contato==ContatoTiro.Parede && Mundo.Residente((int)ponto.X,(int)ponto.Y))Resposta(Som.Pedra,ponto,peso,soar:!projetil);
+        if(contato==ContatoTiro.Cascardo && hostil is {Vida.Vivo:true})
+        {
+            float antes=hostil.Vida.Atual;
+            hostil.Receber(dano);
+            Resposta(Som.Acerto,ponto,peso,"Cascardo",antes-hostil.Vida.Atual,soar:!projetil);
+            if(hostil.Vida.Vivo)hostil.Recuar(Mundo,Jogador.Posicao,peso);
+        }
         if(contato==ContatoTiro.Boneco && vidaTreino.Vivo)
         {
             acertos++;
             impacto=.19f;
+            float antes=vidaTreino.Atual;
             if(vidaTreino.Ferir(dano))rearme=2;
+            Resposta(Som.Acerto,ponto,peso,"Treino",antes-vidaTreino.Atual,soar:!projetil);
         }
     }
 
@@ -59,11 +71,12 @@ public partial class Terreno
     {
         if(ArcoEquipado)perfil=perfil with {Base=Mathf.Lerp(20,perfil.Base,disparo.Carga),
             Velocidade=Mathf.Lerp(20,perfil.Velocidade,disparo.Carga)};
+        SomDe(ArcoEquipado?Som.Corda:Som.Magia);
         var inicio=Simular(Personagem.Tiro!.Origem);
         var peito=Jogador.Posicao+V.UnitZ*1.2f;
         // A arma pode passar visualmente da parede ao ser erguida.
-        var bloqueio=Projetil.Rastrear(Mundo,peito,inicio,alvoTreino,InimigoVivo,out _);
-        if(bloqueio!=ContatoTiro.Livre){Acertar(bloqueio,perfil.Dano);return;}
+        var bloqueio=Projetil.Rastrear(Mundo,peito,inicio,alvoTreino,InimigoVivo,out var obstaculo);
+        if(bloqueio!=ContatoTiro.Livre){Acertar(bloqueio,perfil.Dano,obstaculo,projetil:true);return;}
         var olho=Simular(camera.Position);
         var raio=Simular(camera.ProjectRayNormal(CentroMira()));
         Projetil.Rastrear(Mundo,olho,olho+raio*(perfil.Alcance+V.Distance(olho,inicio)),alvoTreino,InimigoVivo,out var alvo);
@@ -87,7 +100,7 @@ public partial class Terreno
             var contato=tiro.Avancar(Mundo,dt,alvoTreino,InimigoVivo);
             visual.Position=MalhaGodot.World(tiro.Posicao);
             if(contato==ContatoTiro.Livre)continue;
-            Acertar(contato,tiro.Dano);
+            Acertar(contato,tiro.Dano,tiro.Posicao,projetil:true);
             visual.QueueFree();
             tiros.RemoveAt(i);
         }

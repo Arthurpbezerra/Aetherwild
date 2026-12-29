@@ -156,6 +156,7 @@ public partial class Terreno
                Personagem.Dupla,painelGolpes!.Ajuste,manual && arma==ItemInicial.Espada))return;
         Personagem.Guarda=false;
         Personagem.GolpeEsquerdo=combo.Esquerda;
+        tocouParede=false;
         Personagem.RitmoGolpe=corte.Ritmo;
         origemCorte=Jogador.Posicao;
         var alvo=AlvoProximo(origemCorte);
@@ -172,6 +173,7 @@ public partial class Terreno
     {
         combo.Limpar();
         segurandoAtaque=false;
+        trilha?.Limpar();
         if(!corte.EmCurso && !Personagem.Guarda && !disparo.Ativo)return;
         disparo.Cancelar();
         Personagem.TempoTiro=-1;
@@ -206,13 +208,35 @@ public partial class Terreno
                 Personagem.Guarda?yaw+Mathf.Pi:golpe && corte.Tempo<corte.Ritmo.Fim?direcaoCorte:null);
             if(golpe)
             {
+                var atual=Personagem.Fio();
+                bool ativo=corte.Tempo>=corte.Ritmo.Inicio && antes<corte.Ritmo.Fim;
+                if(ativo && ComEfeito)
+                {
+                    float inicio=Math.Max(antes,corte.Ritmo.Inicio), fim=Math.Min(corte.Tempo,corte.Ritmo.Fim);
+                    float intervalo=Math.Max(.000001f,corte.Tempo-antes);
+                    trilha?.Amostrar(fio.Ate(atual,(inicio-antes)/intervalo),inicio);
+                    trilha?.Amostrar(fio.Ate(atual,(fim-antes)/intervalo),fim);
+                }
+                else trilha?.Limpar();
                 var alvo=AlvoProximo(ate);
                 bool inseto=alvo!=alvoTreino;
                 if(V.DistanceSquared(alvo,ate)<16 && (inseto || vidaTreino.Vivo) &&
-                   corte.Atingir(antes,fio,Personagem.Fio(),de+V.UnitZ,ate+V.UnitZ,alvo,Parede,inseto))
+                   corte.Atingir(antes,fio,atual,de+V.UnitZ,ate+V.UnitZ,alvo,Parede,inseto))
                 {
-                    Acertar(inseto?ContatoTiro.Cascardo:ContatoTiro.Boneco,DanoAtual);
+                    Acertar(inseto?ContatoTiro.Cascardo:ContatoTiro.Boneco,DanoAtual,corte.Contato,PesoArma);
                 }
+                else if(ativo && ComEfeito && !tocouParede && !corte.Acertou)
+                {
+                    var d=atual.Ponta-atual.Base;
+                    if(d.LengthSquared()>.00001f && Interacao.Primeiro(Mundo,atual.Base,V.Normalize(d),d.Length(),true) is {} parede)
+                    {
+                        tocouParede=true;
+                        Resposta(Som.Pedra,parede.Ponto,.4f);
+                    }
+                }
+                // Só ao fechar a janela sabemos que a lâmina passou no ar.
+                if(antes<corte.Ritmo.Fim && corte.Tempo>=corte.Ritmo.Fim && !tocouParede && !corte.Acertou)
+                    SomDe(Som.Vento,PesoArma);
                 if(!corte.EmCurso)
                     resumoCorte=$"{(corte.Acertou?"Acerto":"Erro")}   ·   deslocamento {V.Distance(origemCorte,ate):0.00} bl";
             }
@@ -230,7 +254,7 @@ public partial class Terreno
         if(impacto>0)
         {
             impacto=Math.Max(0,impacto-dt);
-            tecidoAlvo!.AlbedoColor=impacto>0?new Color("FFF8CA"):new Color("BE4330");
+            tecidoAlvo!.AlbedoColor=ComEfeito && impacto>0?new Color("FFF8CA"):new Color("BE4330");
         }
         if(!painelTreino.Visible)return;
         string texto="T  Treino   ·   9  Arsenal   ·   Z  Ajustes";

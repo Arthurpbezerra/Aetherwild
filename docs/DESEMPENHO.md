@@ -971,3 +971,7 @@ Build .NET sem restauração, zero erros e avisos. Ensaio temporário contra a D
 ### Revisão do arco
 
 Build limpo. Ensaio na DLL a 60 Hz confirmou zero flechas durante cinco segundos de retenção, uma ao soltar, zero após cancelar e uma no clique curto. F5 e F6 pendentes com o autor.
+
+## Bloco 6
+
+Compilação .NET sem restauração, zero avisos e erros. Ensaio isolado da DLL com Cascardo a X=10,31 em piso plano, eixo Y, jogador a X=8. Deslocamento de 0,0616 e 0,28 bloco nos extremos leve e pesado. Com parede ou falta de piso a partir de X=11, deslocamento zero. Frente preservada nos quatro casos. Sem execução gráfica, medição de quadros ou audição. [Comparação curta](../jogo/PROJETO.md#bloco-6) delegada ao autor.

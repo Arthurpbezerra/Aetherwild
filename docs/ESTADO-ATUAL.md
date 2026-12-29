@@ -1,6 +1,8 @@
 # Estado atual
 
-**E.4 · Bloco 5 e ajustes aprovados pelo autor em `fase-e.4`. Bloco 6 não iniciado.** [Guia](../jogo/PROJETO.md#bloco-5). Vida no HUD arredondada para inteiros, com mínimo de 1 enquanto vivo. Cálculos e saves mantêm decimais. Arcos 51% mais altos e 16% mais largos, com corda ajustada. Mira central à distância, zoom do arco com o direito e uma flecha ao soltar o esquerdo. Cajado e corpo a corpo mantêm repetição. Arsenal com 23 conjuntos. Compilação e lógica isolada aprovadas. Blocos 4 a 4.2 aprovados pelo autor no commit local `89dddbc`.
+**E.5 · Bloco 6 (29a–29f) implementado na fase-e.5.** E.4 publicada em `73765e5` e integrada à main em `a707e97`. O cajado conclui o ciclo automático em andamento ao soltar o botão. Áudio revisado com preparo silencioso, vento só ao errar e som único no lançamento dos projéteis. Compilação e ensaio isolado de recuo concluídos. [Aprovação visual e sonora pelo autor](../jogo/PROJETO.md#bloco-6) concluída. Parada antes do bloco 7.
+
+**E.4 · Bloco 5 e ajustes aprovados pelo autor em `fase-e.4`. Merge publicado na main.** [Guia](../jogo/PROJETO.md#bloco-5). Vida no HUD arredondada para inteiros, com mínimo de 1 enquanto vivo. Cálculos e saves mantêm decimais. Arcos 51% mais altos e 16% mais largos, com corda ajustada. Mira central à distância, zoom do arco com o direito e uma flecha ao soltar o esquerdo. Cajado e corpo a corpo mantêm repetição. Arsenal com 23 conjuntos. Compilação e lógica isolada aprovadas. Blocos 4 a 4.2 aprovados pelo autor no commit local `89dddbc`.
 
 **E.4 · Bloco 4.1 implementado em `fase-e.4`.** Arsenal temporário com 17 conjuntos, seis perfis de combate e seleção direta pelo F5 e F6. [Guia e ajustes](../jogo/PROJETO.md#bloco-41). Compilação e ensaios de lógica concluídos. Arcos ampliados, com ênfase em duas mãos. Escudos 44% maiores em largura e altura. Aprovado pelo autor. Balanceamento final reservado à progressão. Parar antes do bloco 5.
 

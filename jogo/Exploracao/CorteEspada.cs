@@ -69,6 +69,8 @@ internal sealed class CorteEspada
     internal bool EmCurso=>Tempo<Ritmo.Duracao;
     internal bool Acertou {get;private set;}
 
+    internal Vector3 Contato {get;private set;}
+
     internal bool Iniciar(RitmoCorte ritmo)
     {
         if(EmCurso)return false;
@@ -109,6 +111,7 @@ internal sealed class CorteEspada
             var origem=Vector3.Lerp(peitoAntes,peito,t);
             if(Bloqueado(origem,fio.Base,solido) || Bloqueado(fio.Base,ponto,solido) ||
                Bloqueado(origem,ponto,solido))continue;
+            Contato=ponto;
             Acertou=true;
             return true;
         }

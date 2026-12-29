@@ -57,6 +57,7 @@ public partial class Laboratorio : Node3D
 	}
 	private readonly OptionButton arsenal=new();
 	private readonly Label tituloClasse=new();
+	private Rastro? rastro;
 	private bool Combos=>modo.Selected==10;
 	private readonly System.Collections.Generic.List<(RitmoCorte Ritmo,bool Esquerda)> serie=new();
 	private float cicloCombo;
@@ -163,6 +164,7 @@ public partial class Laboratorio : Node3D
 
 	private void Montar()
 	{
+		rastro?.Limpar();
 		classe.Visible=!Combos;
 		arsenal.Visible=Combos;
 		tituloClasse.Text=Combos?"ARSENAL":"CLASSE";
@@ -282,7 +284,17 @@ public partial class Laboratorio : Node3D
 		sincronizando=true;
 		tempo.Value=fase*1000;
 		sincronizando=false;
-		if(Combos)return;
+		if(Combos)
+		{
+			if(atual.TempoCorte>=atual.RitmoGolpe.Inicio && atual.TempoCorte<atual.RitmoGolpe.Fim)
+			{
+				rastro??=new Rastro(this);
+				rastro.Amostrar(atual.Fio(),atual.TempoCorte);
+				rastro.Desenhar(.62f);
+			}
+			else rastro?.Limpar();
+			return;
+		}
 		string pose=Transicao?((int)(fase*240) switch {
 			<30=>"Repouso", <75=>"Caminhada", <90=>"Acelerando", <150=>"Corrida",
 			<165=>"Desacelerando", <210=>"Caminhada", _=>"Parada"
