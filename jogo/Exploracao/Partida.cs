@@ -11,9 +11,10 @@ namespace Cubetuzas.Exploracao;
 
 internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vector3 Posicao,
     float Yaw,float Pitch,bool Terceira,string Nome,Aparencia? Visual,Classe? Classe,
-    Equipamento? Equipado,int Frutas,int Ervas,Fonte[] Colhidas,bool Encontrou,Vector3? Pet,bool FalouComNara=false)
+    Equipamento? Equipado,int Frutas,int Ervas,Fonte[] Colhidas,bool Encontrou,Vector3? Pet,bool FalouComNara=false,
+    int VidaJogador=100,int VidaCascardo=Cascardo.Maxima)
 {
-    internal const int Versao=1,VersaoGerador=3;
+    internal const int Versao=2,VersaoGerador=3;
     private const int Lado=Escalas.Mapa*Escalas.BlocosPorCelula;
     private static readonly JsonSerializerOptions Opcoes=new()
     {
@@ -23,8 +24,8 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
         TypeInfoResolver=new DefaultJsonTypeInfoResolver
         {
             Modifiers={info=>{
-                if(info.Kind==JsonTypeInfoKind.Object)
-                    foreach(var campo in info.Properties) campo.IsRequired=campo.Name!=nameof(FalouComNara);
+                if(info.Kind==JsonTypeInfoKind.Object && Nullable.GetUnderlyingType(info.Type)==null)
+                    foreach(var campo in info.Properties) campo.IsRequired=campo.Name is not (nameof(FalouComNara) or nameof(VidaJogador) or nameof(VidaCascardo));
             }}
         }
     };
@@ -34,8 +35,10 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
 
     private void Validar()
     {
-        if(Formato!=Versao || Gerador is not (1 or 2 or VersaoGerador))
+        if(Formato is not (1 or Versao) || Gerador is not (1 or 2 or VersaoGerador))
             throw new InvalidDataException("Versão de partida ou gerador incompatível.");
+        if(VidaJogador is <1 or >100 || VidaCascardo is <0 or >Cascardo.Maxima)
+            throw new InvalidDataException("Vida fora dos limites.");
         if(Id==Guid.Empty || Nome==null || !Dentro(Posicao) || !float.IsFinite(Yaw) || Math.Abs(Pitch)>1.56f ||
             Pet is {} pet && (!Encontrou || !Dentro(pet)) ||
             Visual==null != (Classe==null) || Classe.HasValue!=Equipado.HasValue ||
@@ -64,7 +67,9 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
             if(raiz.ValueKind!=JsonValueKind.Object ||
                 !raiz.TryGetProperty("Formato",out var formato) || !raiz.TryGetProperty("Gerador",out var gerador) ||
                 formato.ValueKind!=JsonValueKind.Number || gerador.ValueKind!=JsonValueKind.Number ||
-                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f!=Versao || g is not (1 or 2 or VersaoGerador) ||
+                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f is not (1 or Versao) || g is not (1 or 2 or VersaoGerador) ||
+                (f==2)!=raiz.TryGetProperty(nameof(VidaJogador),out _) ||
+                (f==2)!=raiz.TryGetProperty(nameof(VidaCascardo),out _) ||
                 g>=2 && !raiz.TryGetProperty(nameof(FalouComNara),out _))
                 throw new InvalidDataException("Versão de partida ou gerador incompatível.");
             var dados=raiz.Deserialize<Partida>(Opcoes)??throw new InvalidDataException("Partida vazia.");
@@ -84,11 +89,12 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
         {
             using(var arquivo=new FileStream(temp,FileMode.CreateNew,FileAccess.Write))
             {
-                JsonSerializer.Serialize(arquivo,this,Opcoes);
+                JsonSerializer.Serialize(arquivo,this with {Formato=Versao},Opcoes);
                 arquivo.Flush(true);
             }
             if(Ler(temp)?.Id!=Id) throw new IOException("Falha ao verificar gravação.");
-            if(anterior.HasValue && Ler(caminho) is {Gerador:<VersaoGerador} antiga)
+            if(anterior.HasValue && Ler(caminho) is {} antiga &&
+                (antiga.Gerador<VersaoGerador || antiga.Formato<Versao))
                 File.Copy(caminho,caminho+"."+Guid.NewGuid().ToString("N")+$".v{antiga.Gerador}.bak",false);
             File.Move(temp,caminho,anterior.HasValue);
         }

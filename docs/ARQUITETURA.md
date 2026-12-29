@@ -348,3 +348,7 @@ PainelGolpes compartilha os controles entre as cenas. Salvar escreve somente `us
 A seção interface em `user://graficos.cfg` guarda ponto e assistencia fora dos seis valores do perfil gráfico. Configuração antiga sem essas chaves começa com ambos desligados. Aplicar salva os dois valores e Y grava a assistência ao alternar. A seleção de objetos ainda usa CentroMira mesmo com a marca oculta.
 
 MiraTreino calcula a diferença angular pelo menor arco. Terreno fornece distância e visibilidade e aplica a correção ao golpe. A câmera acompanha o rumo normal também no treino. O diagnóstico amostra o intervalo real entre chamadas de _Process somente quando solicitado.
+
+## E.2 · Encontro
+
+Exploracao/Cascardo.cs mantém Vida e a máquina de estados em coordenadas da simulação. O inseto usa a consulta de piso livre de Brumelo e o traçado de Interacao, sem compartilhar o comportamento do pet. Corpo testa aproximação horizontal. CorteEspada usa a caixa do alvo mais próximo e a mesma varredura do fio contra obstáculos. Terreno.Encontro atualiza o encontro no passo de física da exploração após o jogador. Figuras/CascardoVisual apenas representa a pose. Partida persiste a vida de ambos.

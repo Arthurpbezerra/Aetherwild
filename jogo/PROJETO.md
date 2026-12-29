@@ -1074,3 +1074,14 @@ Como referência, a preparação horizontal caiu de 190 para 120 ms com uma mão
 **F3 · preferências.** Ponto de interação e Assistência de mira começam desligados. Verifique E em um arbusto com o ponto oculto. Ative o ponto, aplique, reabra o projeto e confira a preferência. Use F3 para ocultá-lo novamente. Y salva o nível de assistência automaticamente.
 
 **F5 · nitidez.** Pressione R, depois N. Mantenha a resolução e o zoom. Gire parado e corra em linha reta. Repita após alternar o brilho com B no estilo Vibrante. Se persistir, compare o mesmo trecho com antisserrilhamento desligado no F3, mantendo o restante igual. Restaure as opções originais. N fecha o diagnóstico. Informe se o borrão aparece no giro, na corrida ou em ambos, e se alguma opção fez diferença. Não é necessário enviar capturas. F6 não mudou.
+
+## Bloco 2
+
+Teste manual pelo F5 com uma partida de teste. P grava no arquivo da partida ativa.
+
+1. T leva ao boneco. Aproxime-se, mire e clique três vezes em golpes separados. A vida deve cair de 90 até zero e voltar após 2 s.
+2. U leva à rua lateral do Cascardo e empresta a espada A se necessário. Confira patas, chifre, escala e contato com o chão. Espere o casco ficar vermelho e recue com S. Compare com ficar parado e com cruzar o golpe em movimento. Cada investida tira no máximo 25 de vida.
+3. Atraia-o até uma parede e saia da rua. Verifique o retorno, a proteção de Nara e Brumelo e a cura longe do inimigo. Volte com U e deixe-o acertar quatro vezes com vida cheia. Confira controle, câmera, I, equipamento original, missão e pet no início.
+4. Volte com U e ataque de perto. P após um acerto, aguarde a confirmação e reabra pelo F5. Confira vida e progresso antes de usar U. Derrote-o, salve e reabra. Ele deve continuar derrotado até U, que reinicia o encontro deliberadamente. A espada de empréstimo não é salva.
+
+O F6 continua com o laboratório de animação da E.1. O encontro ocorre no mundo pelo F5.
