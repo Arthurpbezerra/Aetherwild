@@ -66,13 +66,13 @@ internal sealed class TiroVisual
         return (Curva(estilo)+.5f)*EscalaArco.X+(3.2f+2.4f*carga)*Peso(p,t)*Mathf.Clamp((p.Soltura+.07f-t)/.07f,0,1);
     }
 
-    internal Transform3D Punho(bool direita,float t,float angulo)
+    internal Transform3D Punho(bool direita,float t,float angulo,float escala=1)
     {
         var eixo=new Basis(Vector3.Right,-angulo);
         if(!arco)return new(eixo*new Basis(Vector3.Right,1.11f),new Vector3(-4,2,6));
         var mao=new Vector3(-1,4,0)+eixo*new Vector3(0,0,11);
         if(direita)return new(eixo*new Basis(Vector3.Up,Mathf.Pi/2),mao);
-        return new(eixo,mao+eixo*new Vector3(0,.65f,-Puxada(t)));
+        return new(eixo,mao+eixo*new Vector3(0,.65f,-Puxada(t))*escala);
     }
 
     internal void Atualizar(float t)

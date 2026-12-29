@@ -29,9 +29,9 @@ public partial class Terreno
         foreach(var h in proximos)
             Exibir(h.Nome,h.Posicao,1.64f,h.Vida.Fracao);
         if(nara?.Raiz.Visible==true)
-            Exibir(nara.Nome,Casa,2.3f,marcador:!falouComNara && animal?.Amigo!=true);
+            Exibir(nara.Nome,Casa,2.3f*nara.Raiz.Scale.Y,marcador:!falouComNara && animal?.Amigo!=true);
         if(animal!=null && figuraAnimal?.Raiz.Visible==true)
-            Exibir(animal.Nome,animal.Posicao,1.5f,marcador:!animal.Amigo);
+            Exibir(animal.Nome,animal.Posicao,1.5f*Escalas.PorteBrumelo,marcador:!animal.Amigo);
 
         void Exibir(string nome,V pes,float altura,float? vida=null,bool marcador=false)
         {

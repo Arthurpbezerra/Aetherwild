@@ -205,7 +205,7 @@ Consolidar o combate no mundo procedural e medir o custo antes da progressão.
 
 ### E.7 · Interface e HUD
 
-[Design aprovado](docs/etapas/E.7.md). Bloco 8 aprovado em `fase-e.7`. Commit local `684ba07`. [Bloco 9](jogo/PROJETO.md#bloco-9) aprovado. Bloco 10 planejado. Reservar XP, mana e habilidades para a fase F.
+[Design aprovado](docs/etapas/E.7.md). Bloco 8 aprovado em `fase-e.7`. Commit local `684ba07`. [Bloco 9](jogo/PROJETO.md#bloco-9) aprovado. Commit local `2b6a116`. [Bloco 10](jogo/PROJETO.md#bloco-10) e ajustes de escala aprovados. E.7 concluída. Reservar XP, mana e habilidades para a fase F.
 
 ## Direção proposta após a fase E
 

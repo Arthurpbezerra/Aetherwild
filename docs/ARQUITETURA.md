@@ -390,3 +390,15 @@ Terreno.Hud centraliza tipografia, layout e desenho dos dois indicadores na cama
 ## E.7 · Bloco 9
 
 Terreno.Rotulos projeta as posições pela câmera e desenha nomes individuais na camada do HUD. A barra lê Vida.Fracao, independente do arredondamento numérico. Os rótulos são filtrados por distância, visibilidade, setor e linha de visão. Há limite de deslocamento vertical para evitar associar um nome ao vizinho. Em aglomerações, rótulos sem espaço podem ficar ocultos. Terreno.Amizade controla o resumo e os detalhes. Terreno.Interacao dá prioridade às mensagens temporárias, depois conversa, oferta, coleta e exame.
+
+## E.7 · Bloco 10
+
+`jogo/MenuCedro.cs` reúne a fonte do HUD, paleta, tema dos controles, ícones e centralização dos painéis de inventário, arsenal e gráficos. Cada tela mantém seus eventos e estado. A criação e o laboratório preservam a escala própria.
+
+## Porte D aprovado
+
+Avatar usa PorteVisual.CompactoD por padrão e preserva as escalas independentes de mão e arma. A física do jogador é independente da grade visual. EscalaMundo mede malhas em repouso, sem alterar colisões.
+
+## Ajuste de escala do mundo
+
+Corpo usa altura física e raio por instância. O jogador usa 1,55 e 0,255. CorpoPet define as medidas do seguidor. Escalas.EscalaVertical orienta os lotes e as cenas de comparação, preservando as malhas VOX de origem e a base dos objetos.

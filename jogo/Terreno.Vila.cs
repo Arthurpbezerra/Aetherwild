@@ -12,12 +12,18 @@ public partial class Terreno
     private Label? guia;
     private V Casa=>vila!.Ponto(0,16);
 
-    private void PrepararVila()
+    internal static ModeloD VisualNara()
     {
-        if(vila==null || Automatico) return;
         var visual=new Aparencia(Especie.Vareli,CorpoVisual.Regular,Corte.Coque,BarbaVisual.Nenhuma,
             2,4,1,RoupaVisual.Faixa).Montar();
         visual.Mochila=false;
+        return visual;
+    }
+
+    private void PrepararVila()
+    {
+        if(vila==null || Automatico) return;
+        var visual=VisualNara();
         nara=new Avatar(visual:visual,iluminado:luzVibrante){Nome="Nara"};
         nara.Raiz.Position=MalhaGodot.World(Casa);
         nara.Reiniciar(Mathf.Atan2(-vila.Dx,vila.Dy));

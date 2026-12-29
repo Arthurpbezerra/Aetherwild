@@ -349,13 +349,13 @@ public partial class Terreno : Node3D
         AtualizarFoco(dt);
         camera.Rotation=new Vector3(pitch,yaw,0);
         var pes=Jogador.Posicao;
-        float imersao=Mathf.SmoothStep(1.2f,2.5f,Jogador.Imersao);
+        float imersao=Mathf.SmoothStep(Corpo.LinhaAgua+.1f,Corpo.Altura,Jogador.Imersao);
         mergulhoCamera=Mathf.MoveToward(mergulhoCamera,imersao,dt*5);
         if(!terceira)
         {
             Personagem.Raiz.Visible=false;
             // Na descida, manter os olhos dentro do volume livre do corpo.
-            float olhos=Math.Min(orbita.Altura+1.93f-.36f*mergulhoCamera,pes.Z+Corpo.Altura-.16f);
+            float olhos=Math.Min(orbita.Altura+Corpo.Olhos-.18f*mergulhoCamera,pes.Z+Corpo.Altura-.16f);
             camera.Position=MalhaGodot.World(new V(pes.X,pes.Y,olhos));
             AtualizarVisao(dt);
             return;
@@ -499,6 +499,30 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.U && !compararPassadas) IrAoEncontro();
             if (k.Keycode==Key.T && !compararPassadas) IrAoTreino();
             if (k.Keycode==Key.L && !k.Echo)AlternarEfeitos();
+            if(k.Keycode==Key.F4 && !FiguraAnterior)
+            {
+                GetViewport().SetInputAsHandled();
+                if(corte.EmCurso || disparo.Ativo || esquiva.Ativa)
+                {
+                    AvisoPartida("F4   ·   Aguarde o fim do movimento");
+                    return;
+                }
+                var porte=Personagem.EscalaVisual switch
+                {
+                    Avatar.PorteVisual.Original=>Avatar.PorteVisual.CompactoD,
+                    Avatar.PorteVisual.CompactoD=>Avatar.PorteVisual.MiniaturaB,
+                    _=>Avatar.PorteVisual.Original
+                };
+                Personagem.AplicarPorte(porte);
+                Personagem.Reaplicar();
+                AvisoPartida(porte switch
+                {
+                    Avatar.PorteVisual.CompactoD=>"F4   ·   D   Compacto 75%",
+                    Avatar.PorteVisual.MiniaturaB=>"F4   ·   B   Miniatura 75%",
+                    _=>"F4   ·   A   Original"
+                });
+                return;
+            }
             if (k.Keycode==Key.F1)atalhos=!atalhos;
             if (k.Keycode==Key.Y) AlternarAssistencia();
             if (k.Keycode==Key.N) AlternarDiagnostico();

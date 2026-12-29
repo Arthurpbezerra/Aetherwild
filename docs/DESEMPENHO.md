@@ -993,3 +993,7 @@ Compilação Debug sem restauração, zero erros e avisos. Verificação do TTF 
 ## Bloco 9
 
 Build .NET Debug sem restauração, zero erros e avisos. Ensaio na DLL verificou vida cheia, metade, 0,4 de 90 e zero sem afetar outro alvo de 120 PV. Avaliação visual de posicionamento, oclusão e grupos reservada ao autor.
+
+## E.7 · Bloco 10
+
+Build .NET sem erros ou avisos. Painéis centrais se ajustam ao conteúdo e à janela por eventos. Testes visuais e medições em execução ficam com o autor. Sem novos números de desempenho.

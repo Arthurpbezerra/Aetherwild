@@ -8,6 +8,9 @@ internal enum Comportamento { Repouso, Passeio, Alerta, Fuga }
 
 internal sealed class Brumelo
 {
+    internal const float Altura=1.48f*Escalas.PorteBrumelo;
+    internal const float Contato=Corpo.Raio+.61f*Escalas.PorteBrumelo;
+    private Corpo CorpoPet(Vector3 p)=>new(mundo,p,Altura,.34f*Escalas.PorteBrumelo,Corpo.LinhaAgua*Escalas.PorteBrumelo);
     internal string Nome {get;init;}="Brumelo";
     private readonly Secoes mundo;
     private readonly Vector3 inicio,fim;
@@ -32,7 +35,7 @@ internal sealed class Brumelo
     // O animal terrestre só pisa em superfícies contínuas, secas e na mesma altura.
     internal static bool Livre(Secoes dados,Vector3 p)
     {
-        const float raio=.66f;
+        const float raio=.66f*Escalas.PorteBrumelo;
         int z=(int)p.Z;
         for(int x=(int)MathF.Floor(p.X-raio);x<p.X+raio;x++)
         for(int y=(int)MathF.Floor(p.Y-raio);y<p.Y+raio;y++)
@@ -63,18 +66,18 @@ internal sealed class Brumelo
         return null;
     }
 
-    internal bool Encosta(Vector3 p)=>p.Z<Posicao.Z+1.45f && p.Z+Corpo.Altura>Posicao.Z &&
-        MathF.Abs(p.X-Posicao.X)<.95f && MathF.Abs(p.Y-Posicao.Y)<.95f;
+    internal bool Encosta(Vector3 p)=>p.Z<Posicao.Z+Altura && p.Z+Corpo.Altura>Posicao.Z &&
+        MathF.Abs(p.X-Posicao.X)<Contato && MathF.Abs(p.Y-Posicao.Y)<Contato;
 
     private Corpo? seguidor;
     private float travado,proximaBusca;
     internal bool Amigo=>seguidor!=null;
     internal bool Perto(Vector3 jogador)=>Vector3.DistanceSquared(jogador,Posicao)<=3.2f*3.2f &&
-        Interacao.CaminhoLivre(mundo,jogador+Vector3.UnitZ*1.4f,Posicao+Vector3.UnitZ*.9f);
+        Interacao.CaminhoLivre(mundo,jogador+Vector3.UnitZ*Corpo.Olhos,Posicao+Vector3.UnitZ*(.9f*Escalas.PorteBrumelo));
 
     internal void RestaurarVinculo(Vector3 p)
     {
-        seguidor=new Corpo(mundo,p);
+        seguidor=CorpoPet(p);
         Posicao=p;
         Estado=Comportamento.Repouso;
     }
@@ -82,7 +85,7 @@ internal sealed class Brumelo
     internal bool Alimentar(Vector3 jogador,Inventario bolsa)
     {
         if(Amigo || !Perto(jogador) || bolsa.Quantidade(Recurso.Fruta)<1) return false;
-        var corpo=new Corpo(mundo,Posicao);
+        var corpo=CorpoPet(Posicao);
         if(!bolsa.Consumir(Recurso.Fruta)) return false;
         seguidor=corpo;
         Estado=Comportamento.Repouso;
@@ -117,7 +120,7 @@ internal sealed class Brumelo
             var p=new Vector3(MathF.Floor(jogador.X)+x+.5f,MathF.Floor(jogador.Y)+y+.5f,MathF.Round(jogador.Z));
             if(!Livre(mundo,p) || Liquido.Bloqueia(mundo.Ler((int)p.X,(int)p.Y,(int)p.Z+2)) ||
                 !Interacao.CaminhoLivre(mundo,jogador+Vector3.UnitZ,p+Vector3.UnitZ)) continue;
-            seguidor=new Corpo(mundo,p);
+            seguidor=CorpoPet(p);
             Posicao=p;
             travado=0;
             return;

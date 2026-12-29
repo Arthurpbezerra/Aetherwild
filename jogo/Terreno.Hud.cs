@@ -17,7 +17,7 @@ public partial class Terreno
 
     private void PrepararHud()
     {
-        cedro=GD.Load<FontFile>("res://Assets/HUD/CedroPixel.ttf") ?? ThemeDB.FallbackFont;
+        cedro=MenuCedro.Fonte;
         camada.AddChild(rotulos);
         rotulos.Draw+=DesenharRotulos;
         camada.AddChild(barras);

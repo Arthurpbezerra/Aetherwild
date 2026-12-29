@@ -59,7 +59,7 @@ public partial class Terreno
     private Alvo? Selecionar()
     {
         static V Sim(Vector3 p)=>new(p.X,-p.Z,p.Y);
-        return Interacao.Selecionar(Mundo,Jogador.Posicao+V.UnitZ*1.4f,
+        return Interacao.Selecionar(Mundo,Jogador.Posicao+V.UnitZ*Cubetuzas.Exploracao.Corpo.Olhos,
             Sim(camera.Position),Sim(camera.ProjectRayNormal(CentroMira())));
     }
 

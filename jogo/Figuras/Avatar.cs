@@ -7,6 +7,19 @@ using V=System.Numerics.Vector3;
 internal sealed class Avatar
 {
 	internal string Nome {get;init;}=string.Empty;
+	internal enum PorteVisual { Original, CompactoD, MiniaturaB }
+	private const float EscalaCompacta=Escalas.PorteD, EscalaMao=.80f;
+	internal float CompensacaoPunho=>EscalaVisual==PorteVisual.Original?1f:1f/EscalaCompacta;
+	internal PorteVisual EscalaVisual {get;private set;}
+	internal void AplicarPorte(PorteVisual porte)
+	{
+		if(legado)return;
+		EscalaVisual=porte;
+		AjustarMao(false);
+		AjustarMao(true);
+		Raiz.Scale=Vector3.One*(porte==PorteVisual.Original?1f:EscalaCompacta);
+		this[Osso.Cabeca].Scale=Vector3.One*(porte==PorteVisual.CompactoD?Mathf.Pow(.5f,1f/3):1f);
+	}
 	public readonly Node3D Raiz=new() { Name="Personagem" };
 	private readonly Node3D[] nos=new Node3D[9];
 	private readonly Vector3[] repouso=new Vector3[9];
@@ -43,7 +56,7 @@ internal sealed class Avatar
 		return ponto;
 	}
 
-	public Avatar(bool anterior=false,ModeloD? visual=null,bool iluminado=false)
+	public Avatar(bool anterior=false,ModeloD? visual=null,bool iluminado=false,PorteVisual porte=PorteVisual.CompactoD)
 	{
 		calca=new() { Shader=GD.Load<Shader>(iluminado?"res://Figuras/CalcaSol.gdshader":"res://Figuras/Calca.gdshader") };
 		legado=anterior;
@@ -52,6 +65,7 @@ internal sealed class Avatar
 			visual??=new();
 			Movimento=new Passada{Proporcao=1+.04f*visual.DeltaPerna};
 			MontarD(visual);
+			AplicarPorte(porte);
 			Aplicar();
 			return;
 		}
@@ -121,14 +135,22 @@ internal sealed class Avatar
 
 	internal void PosarPunho(bool esquerda,Transform3D? pose)
 	{
-		var mao=this[esquerda?Osso.MaoE:Osso.MaoD].GetChild<Node3D>(0);
 		var marcador=esquerda?EmpunhaduraE:EmpunhaduraD;
 		var original=esquerda?punhoE:punhoD;
 		// Repartir sempre do repouso, sem acumular rotações ao trocar de classe.
 		marcador.Transform=pose??new Transform3D(original.Basis.Orthonormalized(),Vector3.Zero);
-		mao.Transform=pose.HasValue
-			? marcador.Transform*new Transform3D(original.Basis.Orthonormalized().Inverse(),Vector3.Zero)*original
-			: original;
+		AjustarMao(esquerda);
+	}
+
+	private void AjustarMao(bool esquerda)
+	{
+		// Só a geometria da mão encolhe em torno da pegada. A arma é irmã da mão.
+		var mao=this[esquerda?Osso.MaoE:Osso.MaoD].GetChild<Node3D>(0);
+		var marcador=esquerda?EmpunhaduraE:EmpunhaduraD;
+		var original=esquerda?punhoE:punhoD;
+		float tamanho=EscalaVisual==PorteVisual.Original?1f:EscalaMao;
+		var local=original.Basis.Orthonormalized().Inverse().Scaled(Vector3.One*tamanho);
+		mao.Transform=marcador.Transform*new Transform3D(local,Vector3.Zero)*original;
 	}
 
 	private void MontarD(ModeloD modelo)
@@ -269,8 +291,10 @@ internal sealed class Avatar
 			var rotacao=new Basis(Vector3.Right,Natacao.Angulo)*new Basis(Vector3.Up,Natacao.Rolagem);
 			var pivo=Vector3.Up*12;
 			float unidade=(float)Escalas.VoxelFigura;
+			// Na superfície, manter o pivô do nado na altura física de flutuação.
+			float flutuar=12*(CompensacaoPunho-1)*Natacao.Peso;
 			corpo.Transform=new Transform3D(rotacao.Scaled(Vector3.One*unidade),
-				(pivo-rotacao*pivo+Vector3.Up*(.32f*Natacao.Peso*Mathf.Sin(Natacao.Fase)))*unidade);
+				(pivo-rotacao*pivo+Vector3.Up*(flutuar+.32f*Natacao.Peso*Mathf.Sin(Natacao.Fase)))*unidade);
 		}
 		float aereo=Movimento.Aereo*(1-Natacao.Peso);
 		float pouso=Movimento.Pouso*(1-Natacao.Peso);
@@ -343,10 +367,10 @@ internal sealed class Avatar
 			{
 				var modeloMachado=ModeloTeste!;
 				// Pivô entre os punhos. Na batida, a mão de trás puxa o cabo.
-				cabo.Origin-=cabo.Basis.Y*(modeloMachado.SeparacaoMaos*.5f+.6f*pesoCorte);
+				cabo.Origin-=cabo.Basis.Y*CompensacaoPunho*(modeloMachado.SeparacaoMaos*.5f+.6f*pesoCorte);
 				float ponta=(modeloMachado.Centro+modeloMachado.Gume)*ModeloArma.UnidadeMachado;
 				float queda=ponta*Mathf.Min(0,cabo.Basis.Y.Y)-modeloMachado.Raio*ModeloArma.UnidadeMachado*Mathf.Abs(cabo.Basis.X.Y);
-				cabo.Origin.Y=Mathf.Max(cabo.Origin.Y,1-repouso[(int)Osso.Peito].Y-alto-queda);
+				cabo.Origin.Y=Mathf.Max(cabo.Origin.Y,1-repouso[(int)Osso.Peito].Y-alto-queda*CompensacaoPunho);
 			}
 		}
 		cabo.Origin+=new Vector3(0,.85f,1.25f)*aereo*(1-pesoCorte);
@@ -380,7 +404,7 @@ internal sealed class Avatar
 			if(Tiro!=null && PerfilTiro is {} perfil && TempoTiro>=0 && Natacao.Peso==0 &&
 			   (direita || Arma==ItemInicial.Arco))
 			{
-				var alvo=Tiro.Punho(direita,TempoTiro,AnguloTiro);
+				var alvo=Tiro.Punho(direita,TempoTiro,AnguloTiro,CompensacaoPunho);
 				alvo.Origin+=centro+subida;
 				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
 				float puxar=TiroVisual.Peso(perfil,TempoTiro);
@@ -405,7 +429,7 @@ internal sealed class Avatar
 			{
 				var alvo=cabo;
 				alvo.Origin+=centro+subida;
-				if(!direita)alvo.Origin+=cabo.Basis.Y*(machado?ModeloTeste!.SeparacaoMaos:-Espada.Separacao*Espada.Unidade);
+				if(!direita)alvo.Origin+=cabo.Basis.Y*CompensacaoPunho*(machado?ModeloTeste!.SeparacaoMaos:-Espada.Separacao*Espada.Unidade);
 				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
 				var empunhar=alvo*encaixe.Transform.AffineInverse();
 				float firme=1-Passada.Suave(Natacao.Peso);
@@ -421,6 +445,13 @@ internal sealed class Avatar
 				var apoio=new Transform3D(new Basis(Vector3.Right,-.18f),centro+subida+new Vector3(9.2f,.4f,1.2f));
 				pose=pose.InterpolateWith(apoio,pesoCorte);
 				this[ombro].Basis=rot.Slerp(peito*new Basis(Vector3.Right,-.32f),pesoCorte);
+			}
+			// Ampliar em torno da empunhadura para preservar o ponto de contato.
+			if(EscalaVisual!=PorteVisual.Original)
+			{
+				var pivoMao=(direita?EmpunhaduraD:EmpunhaduraE).Position;
+				pose.Origin+=pose.Basis*pivoMao*(1-CompensacaoPunho);
+				pose.Basis=pose.Basis.Scaled(Vector3.One*CompensacaoPunho);
 			}
 			this[mao].Transform=pose;
 			item?.Recolher(this,mao,Natacao.Peso);

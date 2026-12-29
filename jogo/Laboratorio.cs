@@ -408,15 +408,6 @@ public partial class Laboratorio : Node3D
 		}
 	}
 
-	private static StyleBoxFlat Caixa(string cor)
-	{
-		var caixa=new StyleBoxFlat{BgColor=new Color(cor)};
-		caixa.SetCornerRadiusAll(7);
-		caixa.ContentMarginLeft=12;
-		caixa.ContentMarginRight=12;
-		return caixa;
-	}
-
 	private void Item(Control c,int x,int y,int w,int h)
 	{
 		tela.AddChild(c);
@@ -425,8 +416,6 @@ public partial class Laboratorio : Node3D
 		c.FocusMode=Control.FocusModeEnum.None;
 		if(c is Button b)
 		{
-			b.AddThemeStyleboxOverride("normal",Caixa("263F56"));
-			b.AddThemeStyleboxOverride("hover",Caixa("34546D"));
 			b.MouseDefaultCursorShape=Control.CursorShape.PointingHand;
 		}
 	}
@@ -470,7 +459,8 @@ public partial class Laboratorio : Node3D
 
 	public override void _Ready()
 	{
-		RenderingServer.SetDefaultClearColor(new Color("112235"));
+		RenderingServer.SetDefaultClearColor(new Color(MenuCedro.Fundo));
+		tela.Theme=MenuCedro.Tema(16);
 		AddChild(camera);
 		var camada=new CanvasLayer();
 		AddChild(camada);

@@ -7,7 +7,7 @@ namespace Cubetuzas.Figuras;
 
 internal sealed class BrumeloVisual
 {
-    internal readonly Node3D Raiz=new(){Name="Brumelo",Scale=Vector3.One*.082f};
+    internal readonly Node3D Raiz=new(){Name="Brumelo",Scale=Vector3.One*(.082f*Escalas.PorteBrumelo)};
     private readonly Node3D dorso,cabeca,cauda,lenco;
     private readonly Node3D[] patas=new Node3D[4],orelhas=new Node3D[2];
 

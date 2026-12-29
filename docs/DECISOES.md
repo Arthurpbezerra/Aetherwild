@@ -254,3 +254,15 @@ A barra de vida lê a vida do jogador. A stamina de 0 a 100 serve para avaliar o
 ## E.7 · Bloco 9
 
 Tab abre e recolhe os detalhes da missão. J permanece no estilo gráfico. O título fica no centro esquerdo e o resumo diminui para 48% de opacidade em combate. O nome exibido é definido por criatura ou NPC. Cascardo é o nome padrão dessa espécie. Nara e Brumelo são protegidos e não têm atributo de vida de combate. Exibir neles nome e marcador quando aplicável. Sem alteração no salvamento.
+
+## E.7 · Bloco 10
+
+Os menus usam Cedro Pixel e superfícies neutras sobre o cenário. O filtro do arsenal atua só na prévia do treino. Trocar a família seleciona o primeiro modelo compatível quando necessário. O empréstimo depende de confirmação. Formatos de save e preferências preservados.
+
+## Porte D aprovado
+
+O D compacto passa a ser o padrão humanoide, incluindo Nara. O porte temporário do F4 não é gravado. Sem migração de saves ou alteração de escala global. Revisão de criaturas e móveis registrada abaixo.
+
+## Ajuste de escala do mundo
+
+Caixa única para todas as aparências, independente de cabelo e espécie. Brumelo a 75% com medidas próprias ao seguir. Redução vertical dos móveis mantendo a planta, inclusive a cama de 2 × 3. Estante ocupa dois níveis. Sem mudança no formato de save, nas construções ou nos monstros.

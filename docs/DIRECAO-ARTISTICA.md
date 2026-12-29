@@ -280,3 +280,15 @@ A [vista lateral](../jogo/testes/etapa-24pq/lado.png) mostra as fachadas com vig
 ## E.7 · HUD
 
 [Espécime tipográfico](arte/cedro-pixel.png). Cedro Pixel usa uma grade de sete linhas nas maiúsculas, acentos em português e algarismos tabulares. O manifesto pt-BR do Veloren associa Alkhemikal e HaxrCorp a papéis tipográficos, com escala por idioma. O código de barras e rótulos sobre personagens usa a segunda fonte. Aetherwild utiliza desenho próprio, sem importar esses arquivos. HUD transparente aprovado com contorno escuro nos textos e ícones. Coração vermelho e raio amarelo diferenciam os indicadores sem depender da cor do preenchimento.
+
+## E.7 · Bloco 10
+
+Menus com Cedro Pixel, títulos âmbar, textos marfim e verde para seleção e ação principal. Painéis em carvão e cantos pixelados. O HUD de exploração continua transparente.
+
+## Porte D aprovado
+
+Corpo a 75%, mãos a 80% e armas a 100% da referência A. A cabeça recebe adicionalmente o fator linear ∛0,5 em cada eixo em relação a B. Preservar as diferenças entre espécies. Usar EscalaMundo.tscn para comparar com NPC, pet, inimigo e móveis.
+
+## Ajuste de escala do mundo
+
+Brumelo a 75% em todos os eixos. Cadeira e mesa a 75% da altura, cama e estante a 80%. Largura e profundidade preservadas.

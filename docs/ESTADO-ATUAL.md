@@ -1,6 +1,6 @@
 # Estado atual
 
-**E.7 · Bloco 8 implementado em fase-e.7**, criada da main em `49417d4`. [Cedro Pixel](arte/cedro-pixel.png), vida, stamina visual e F1. Aprovada a variante transparente, sem painéis azuis e bordas douradas. Build limpo. [Bloco 8 e ajustes](../jogo/PROJETO.md#bloco-8) aprovados. Commit local `684ba07`. [Bloco 9](../jogo/PROJETO.md#bloco-9) implementado com missão à esquerda, Tab, dicas contextuais e identificação individual no mundo. Compilação e ensaio de vida concluídos. Bloco 9 aprovado pelo autor. Bloco 10 não iniciado. Pendências da E.6 preservadas.
+**E.7 · Bloco 8 implementado em fase-e.7**, criada da main em `49417d4`. [Cedro Pixel](arte/cedro-pixel.png), vida, stamina visual e F1. Aprovada a variante transparente, sem painéis azuis e bordas douradas. Build limpo. [Bloco 8 e ajustes](../jogo/PROJETO.md#bloco-8) aprovados. Commit local `684ba07`. [Bloco 9](../jogo/PROJETO.md#bloco-9) implementado com missão à esquerda, Tab, dicas contextuais e identificação individual no mundo. Compilação e ensaio de vida concluídos. Bloco 9 aprovado e registrado em `2b6a116`. [Bloco 10](../jogo/PROJETO.md#bloco-10) implementado em fase-e.7 com tema Cedro, inventário, arsenal e menus. Build limpo. Bloco 10 e ajustes de escala aprovados pelo autor. E.7 concluída. Fase F em revisão, sem implementação. Pendências da E.6 preservadas.
 
 **E.6 · Bloco 7 (30a–30f) em fase-e.6.** Commit da E.5 `9446fd8` e merge `0abe9c9` publicados. Encontros por setor, combate em grupo, save v3 e comparação por F7 implementados. [Ensaios técnicos](DESEMPENHO.md#bloco-7) concluídos. Bloco 7 aprovado pelo autor. Permanecem abertos o registro das métricas [F7](../jogo/PROJETO.md#bloco-7), a investigação do pico da 24v e o balanceamento final de dificuldade. A política de reaparecimento dos inimigos naturais será revista com a progressão. Parada antes da F.
 
@@ -103,3 +103,7 @@ Ao encerrar uma etapa, atualizar o resumo acima e acrescentar uma linha. Incluir
 | 24m | [Cor e brilho seletivo](etapas/D.2.md#24m--validação) | [Triagem](DESEMPENHO.md#24m--cor-e-brilho) | B alterna brilho, J compara as cores. | Aprovada pelo autor (`e917ee8`). |
 | 24n | [Opções gráficas](etapas/D.2.md#24n--validação) | [Medições](DESEMPENHO.md#24n--msaa) | F3 abre as opções persistentes. MSAA 2× por padrão. | Aprovada pelo autor (`ab836dd`). |
 | 24o | [Perfis gráficos](etapas/D.2.md#24o--validação) | [Medições](DESEMPENHO.md#24o--perfis) | F3, quatro perfis e personalização. Pendências visuais na vila e na água distante. | Aprovada pelo autor. Fase E não iniciada. |
+
+## Experimento de escala do Modelo D
+
+Porte D compacto aprovado como padrão para as seis aparências, criação manual e Nara. F4 temporário alterna D → B → A → D. Build limpo e medidas verificadas no Godot. [Comparação F6](../jogo/PROJETO.md#escala-do-mundo) aprovada pelo autor. Brumelo a 75%, móveis mais baixos e colisão comum do jogador de 1,55 × 0,51 × 0,51. Monstros e construções preservados. Ajuste compilado sem avisos e aprovado pelo autor. O [estudo anterior](arte/estudo-escala.png) é histórico.

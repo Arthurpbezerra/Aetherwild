@@ -24,14 +24,12 @@ internal sealed class PainelGolpes
     internal PainelGolpes(Action mudou,Action fechar)
     {
         atualizar=mudou;
-        var fundo=new StyleBoxFlat{BgColor=new Color("102133FA"),ContentMarginLeft=14,ContentMarginRight=14,
-            ContentMarginTop=10,ContentMarginBottom=10};
-        fundo.SetCornerRadiusAll(10);
-        Painel.AddThemeStyleboxOverride("panel",fundo);
+        Painel.Theme=MenuCedro.Tema(17);
+        Painel.AddThemeStyleboxOverride("panel",MenuCedro.Caixa("181C19F5",14,10));
         var caixa=new VBoxContainer();
         caixa.AddThemeConstantOverride("separation",3);
         Painel.AddChild(caixa);
-        var titulo=new Label{Text="TREINO   /   COMBATE",Modulate=new Color("FFD385")};
+        var titulo=new Label{Text="TREINO   /   COMBATE",Modulate=new Color(MenuCedro.Destaque)};
         caixa.AddChild(titulo);
         foreach(string nome in Nomes)seletor.AddItem(nome);
         seletor.FocusMode=Control.FocusModeEnum.None;

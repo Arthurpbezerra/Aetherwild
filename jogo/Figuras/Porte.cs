@@ -85,6 +85,7 @@ internal sealed class Porte(ItemInicial tipo,Marker3D mao,Node3D suporte,bool es
         if(suporte.GetParent()!=pai) suporte.Reparent(pai,false);
         if(t==0) { suporte.Transform=Transform3D.Identity; return; }
         var fim=Guardado(a);
+        fim.Basis=fim.Basis.Scaled(Vector3.One*a.CompensacaoPunho);
         if(t==1) { suporte.Transform=fim; return; }
 
         // Interpolar no referencial comum do corpo, passando por fora do ombro.
