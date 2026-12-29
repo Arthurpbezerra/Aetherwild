@@ -24,6 +24,9 @@ public partial class Terreno
     private void PrepararEncontro(Partida? salva)
     {
         progressao.Receber(salva?.Experiencia??0);
+        investidos=salva?.Investidos??default;
+        RecalcularAtributos();
+        vidaJogador.Restaurar(salva?.VidaJogador??vidaJogador.Maxima);
         if(vila==null || boneco==null)return;
         var posto=vila.Ponto(13*LadoEncontro,0);
         Jogador.Hostis=inimigos;
@@ -33,7 +36,6 @@ public partial class Terreno
             feridos[g.Id]=g.Vida;
             if(g.Vida==0)retornos[g.Id]=g.Restante??Progressao.Intervalo;
         }
-        vidaJogador.Restaurar(salva?.VidaJogador??Vida.MaximaJogador);
         hostil.Repor(salva?.VidaCascardo??Cascardo.Maxima,Jogador.Posicao);
 
         painelVida=new Label{Position=new(16,290),MouseFilter=Control.MouseFilterEnum.Ignore};
@@ -86,7 +88,7 @@ public partial class Terreno
         intervaloAtaque-=dt;
         for(int i=0;i<inimigos.Count;i++)
             if(AvancarInimigo(inimigos[i],dt))return;
-        if(semDano>=6 && vidaJogador.Atual<Vida.MaximaJogador &&
+        if(semDano>=6 && vidaJogador.Atual<vidaJogador.Maxima &&
             (MaisProximo(Jogador.Posicao) is not {} perto || V.DistanceSquared(Jogador.Posicao,perto.Posicao)>64))
         {
             curando+=dt;
@@ -110,14 +112,14 @@ public partial class Terreno
             }
             semDano=curando=0;
             float antes=vidaJogador.Atual;
-            bool morreu=vidaJogador.Ferir(BalanceamentoCombate.DanoCascardo);
+            bool morreu=vidaJogador.Ferir(BalanceamentoCombate.DanoCascardo*atributos.DanoRecebido);
             Resposta(Som.Acerto,Jogador.Posicao+V.UnitZ,.85f,"Você",antes-vidaJogador.Atual);
             if(morreu)
             {
                 terceira=true;
                 Reiniciar();
                 Mostrar(-1);
-                vidaJogador.Restaurar(Vida.MaximaJogador);
+                vidaJogador.Restaurar(vidaJogador.Maxima);
                 resumoCorte="";
                 AvisoPartida("Você renasceu no início. Seus itens foram preservados.");
                 return true;
@@ -133,7 +135,7 @@ public partial class Terreno
         var alvo=MaisProximo(Jogador.Posicao);
         painelVida.Visible=PodeExaminar && menuGrafico is not {Visible:true};
         if(!painelVida.Visible)return;
-        bool ferido=semDano<.4f && vidaJogador.Atual<Vida.MaximaJogador;
+        bool ferido=semDano<.4f && vidaJogador.Atual<vidaJogador.Maxima;
         bool perto=alvo!=null && V.DistanceSquared(alvo.Posicao,Jogador.Posicao)<(Distancia?1600:144);
         string estado=alvo?.Acao switch
         {

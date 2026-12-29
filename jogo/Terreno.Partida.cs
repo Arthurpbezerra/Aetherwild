@@ -128,7 +128,7 @@ public partial class Terreno
     private Partida CapturarPartida()=>new(Partida.Versao,Partida.VersaoGerador,partidaId,
         Semente,Jogador.Posicao,yaw,pitch,terceira,NomeJogador,VisualInicial,ClasseInicial,Equipado,
         Bolsa.Quantidade(Recurso.Fruta),Bolsa.Quantidade(Recurso.Erva),Bolsa.Fontes,encontrou,
-        animal is {Amigo:true}?animal.Posicao:null,falouComNara,vidaJogador.Atual,hostil?.Vida.Atual??Cascardo.Maxima,EstadosGrupos(),progressao.Total);
+        animal is {Amigo:true}?animal.Posicao:null,falouComNara,vidaJogador.Atual,hostil?.Vida.Atual??Cascardo.Maxima,EstadosGrupos(),progressao.Total,investidos);
 
     private void AvisoPartida(string texto)
     {
@@ -143,6 +143,11 @@ public partial class Terreno
     private void SalvarPartida()
     {
         if(gravacao!=null) return;
+        if(BolsaAberta && previaPontos!=investidos)
+        {
+            AvisoPartida("Confirme os pontos ou desfaça a prévia antes de salvar.");
+            return;
+        }
         if(arquivoPartida=="") return;
         if(erroPartida!=null) {AvisoPartida("Gravação bloqueada. Arquivo preservado.");return;}
 

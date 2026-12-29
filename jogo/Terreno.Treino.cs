@@ -11,7 +11,7 @@ public partial class Terreno
     private readonly Combo combo=new();
     private bool manual;
     private bool CorpoACorpo=>Personagem.Arma is ItemInicial.Espada or ItemInicial.Adaga or ItemInicial.Machado;
-    private float DanoAtual=>Personagem.Perfil.Dano;
+    private float DanoAtual=>Personagem.Perfil.Dano*atributos.Fisico;
 
     private void AtualizarGuarda()
     {
@@ -157,7 +157,7 @@ public partial class Terreno
     {
         if(esquiva.Ativa || boneco==null || !CorpoACorpo || Personagem.Arma is not {} arma || Jogador.Nadando ||
            Personagem.Natacao.Peso>0 || !combo.Solicitar(corte,arma,Personagem.Escudo,
-               Personagem.Dupla,painelGolpes!.Ajuste,manual && arma==ItemInicial.Espada))return;
+               Personagem.Dupla,painelGolpes!.Ajuste,manual && arma==ItemInicial.Espada,atributos.Ritmo))return;
         Personagem.Guarda=false;
         Personagem.GolpeEsquerdo=combo.Esquerda;
         tocouParede=false;
@@ -285,7 +285,7 @@ public partial class Terreno
             string nome=Personagem.ModeloTeste?.Nome??Personagem.EspadaAtiva?.Titulo??(Personagem.Arma==ItemInicial.Adaga?"Adagas":"Machado");
             string modo=Personagem.EspadaAtiva==null?"Combo":manual?$"0  Manual · C  {painelGolpes!.Nome}":"0  Combo";
             texto=$"{nome}   ·   9  Arsenal   ·   Clique  Atacar{(Personagem.Escudo?"   ·   Direito  Guarda":"")}   ·   Y  Mira {assistencia}\n"+
-                  $"{modo}   ·   Z  {painelGolpes!.Ajuste.AttackSpeed:0.00}×   ·   Alvo {vidaTreino.Exibida}/90   ·   Acertos {acertos}   ·   {fase}\n"+
+                  $"{modo}   ·   Z  {Math.Clamp(painelGolpes!.Ajuste.AttackSpeed*atributos.Ritmo,.5f,3f):0.00}×   ·   Alvo {vidaTreino.Exibida}/90   ·   Acertos {acertos}   ·   {fase}\n"+
                   leituraMira;
         }
         if(painelTreino.Text!=texto)painelTreino.Text=texto;

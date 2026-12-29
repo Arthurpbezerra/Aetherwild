@@ -215,7 +215,7 @@ Consolidar o combate no mundo procedural e medir o custo antes da progressão.
 
 ## Fase F · Progressão e habilidades
 
-[Bloco 1 implementado](jogo/PROJETO.md#f1--experiência-e-níveis) em `fase-f.1`, aprovado pelo autor. Blocos 2 a 6 pendentes. O combate continua em tempo real, a aparência permanece livre, a arma determina o ataque básico e a classe define as habilidades e seus requisitos de equipamento.
+[Bloco 1 implementado](jogo/PROJETO.md#f1--experiência-e-níveis) em `fase-f.1`, aprovado pelo autor. [Bloco 2](jogo/PROJETO.md#f2--atributos) implementado em `fase-f.2`, aprovado pelo autor. Blocos 3 a 6 pendentes. O combate continua em tempo real, a aparência permanece livre, a arma determina o ataque básico e a classe define as habilidades e seus requisitos de equipamento.
 
 ### Blocos da fase F
 

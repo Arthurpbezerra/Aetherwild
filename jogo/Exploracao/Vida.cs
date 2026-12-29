@@ -5,7 +5,15 @@ namespace Cubetuzas.Exploracao;
 internal sealed class Vida
 {
     internal const float MaximaJogador=100f;
-    private readonly float maxima;
+    private float maxima;
+    internal float Maxima=>maxima;
+    internal void AjustarMaxima(float limite)
+    {
+        if(!float.IsFinite(limite) || Quantizar(limite)<=0)throw new ArgumentOutOfRangeException(nameof(limite));
+        float anterior=maxima;
+        maxima=Quantizar(limite);
+        if(Vivo)Restaurar(Atual+maxima-anterior);
+    }
     internal float Atual {get;private set;}
     internal float Fracao=>Atual/maxima;
     internal bool Vivo=>Atual>0;

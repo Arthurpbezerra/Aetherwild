@@ -1005,3 +1005,7 @@ Protocolo planejado para os [seis blocos](../ROTEIRO-IA.md#blocos-da-fase-f). Na
 ### F.1 · Bloco 1
 
 Build .NET sem erros ou avisos. TesteProgressao.tscn em Godot 4.6.1 headless passou para salto de níveis com excedente, teto, crédito único por morte, exclusão de treino, tempo e distância de retorno. Leitura do exemplo v1 com pet e de amostras v2 e v3 derivadas dele. Conversão para v4 e releitura de XP, vida e prazo fracionário passaram. Não houve execução do mundo pelo F5 ou medição de desempenho. Validação audiovisual, morte e retorno efetivo dos grupos ficam com o autor.
+
+### F.2 · Bloco 2
+
+Build sem erros ou avisos. TesteProgressao.tscn headless passou para as seis classes, duas aparências, troca e retorno à espada, vida fracionária, ritmo, saldo esgotado e gasto inválido. Migração do save v1 e exemplos derivados v2–v4 para v5, gravação de pontos e releitura repetida. F5, F6 e medições visuais ficam com o autor.
