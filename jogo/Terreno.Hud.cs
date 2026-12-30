@@ -47,6 +47,15 @@ public partial class Terreno
         barras.Position=new Vector2((tela.X-barras.Size.X*escala)/2,
             tela.Y-barras.Size.Y*escala-MargemHud(tela)).Round();
         bool consultar=Input.MouseMode==Input.MouseModeEnum.Visible && areaXp.HasPoint(barras.GetLocalMousePosition());
+        informeMagia.Visible=tempoInforme>0;
+        int segundos=(int)Math.Ceiling(habilidades.Restante(Habilidade.Fogo));
+        bool fogo=ClasseAtiva==Classe.Mago;
+        if(segundos!=segundosHud || fogoHud!=fogo)
+        {
+            segundosHud=segundos;
+            fogoHud=fogo;
+            barras.QueueRedraw();
+        }
         var saldo=recursos.Estado;
         int hp=vidaJogador.Exibida, mana=(int)saldo.Mana;
         if(vidaHud!=hp || manaHud!=mana || combateHud!=recursos.EmCombate || consultar!=consultandoXp)
@@ -106,6 +115,12 @@ public partial class Terreno
         arcoFolego.Draw+=DesenharFolego;
         camada.AddChild(barras);
         camada.AddChild(avisoXp);
+        barras.AddChild(informeMagia);
+        informeMagia.Position=new(0,-30);
+        informeMagia.Size=new(500,28);
+        informeMagia.AddThemeFontOverride("font",cedro);
+        informeMagia.AddThemeFontSizeOverride("font_size",20);
+        informeMagia.AddThemeConstantOverride("outline_size",4);
         avisoXp.AddThemeFontOverride("font",cedro);
         avisoXp.AddThemeColorOverride("font_color",new Color(MenuCedro.Destaque));
         avisoXp.AddThemeColorOverride("font_outline_color",new Color("101010DC"));
@@ -201,13 +216,18 @@ public partial class Terreno
         }
         Medidor(4,vidaHud,(int)vidaJogador.Maxima,"932921","CF6450","541418");
         Medidor(32,manaHud,atributos.ManaMaxima,"225289","5E9AC7","153251");
-        // Apenas encaixes visuais para as duas habilidades e a especial.
+        // Identificação provisória da prova até o HUD completo da F.6.
         for(int i=0;i<3;i++)
         {
             int x=338+i*54;
             Moldura(x,4,49,50);
             Caixa(x+4,8,41,42,"201F1D");
             Caixa(x+5,9,39,39,"272725");
+            if(i==0 && fogoHud)
+            {
+                Texto("Fogo",x,25,49,16,"FFB769");
+                Texto(segundosHud>0?$"{segundosHud}s":Habilidade.Fogo.Mana.ToString("0"),x,44,49,16,"A5DFFF");
+            }
             for(int j=0;j<2;j++)
             {
                 int canto=x+3+42*j;

@@ -10,6 +10,7 @@ using V = System.Numerics.Vector3;
 
 public partial class Terreno : Node3D
 {
+    [Export] public bool AtalhosDeTeste { get; set; }
     [Export] public int Semente { get; set; } = 42;
     internal static readonly V[] Cores = [V.Zero, new(.31f,.32f,.42f), new(.76f,.48f,.30f),
         new(.10f,.39f,.38f), new(.12f,.48f,.40f), new(.17f,.56f,.40f),
@@ -41,6 +42,8 @@ public partial class Terreno : Node3D
 
     public override void _Ready()
     {
+        AtalhosDeTeste |= Array.Exists(OS.GetCmdlineUserArgs(),
+            a=>a=="--atalhos-teste" || a.StartsWith("--validar-",StringComparison.Ordinal));
         RenderingServer.SetDefaultClearColor(new Color("152339"));
         AddChild(camera);
         camera.Environment=atmosfera;
@@ -296,9 +299,9 @@ public partial class Terreno : Node3D
     private void AtualizarAjuda()
     {
         bool ativo=Input.MouseMode==Input.MouseModeEnum.Captured;
-        ajuda.Text=vista>=0 ? "1–3  Vistas     4  Explorar" :
-            ativo && Jogador.Nadando ? "WASD  Nadar   Shift  Acelerar   Espaço  Subir / sair   Ctrl  Mergulhar   M  Mapa   R  Início" :
-            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Usar   I  Mochila   C  Personagem   P  Salvar   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   F3  Gráficos   Esc  Cursor" :
+        ajuda.Text=vista>=0 ? "Alt + 1–3  Vistas     4  Explorar" :
+            ativo && Jogador.Nadando ? "WASD  Nadar   Shift  Acelerar   Espaço  Subir / sair   Ctrl  Mergulhar   M  Mapa" :
+            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Usar   I  Mochila   C  Personagem   P  Salvar   V  Câmera   1  Habilidade   M  Mapa   F3  Gráficos   Esc  Cursor" :
             "Clique para explorar    ·    Passe o cursor sobre a barra de XP";
     }
 
@@ -450,6 +453,8 @@ public partial class Terreno : Node3D
         Mover(DirecaoTeclas(),salto,(float)delta,Input.IsPhysicalKeyPressed(Key.Shift),
             Input.IsPhysicalKeyPressed(Key.Space),Input.IsPhysicalKeyPressed(Key.Ctrl));
         ulong marca=quadrosBando>=0?Time.GetTicksUsec():0;
+        tempoInforme=Math.Max(0,tempoInforme-(float)delta);
+        habilidades.Avancar((float)delta);
         AvancarTiros((float)delta);
         AvancarEncontro((float)delta);
         if(quadrosBando>=0)simulacaoUs+=Time.GetTicksUsec()-marca;
@@ -468,6 +473,7 @@ public partial class Terreno : Node3D
             return;
         }
         if (Input.MouseMode!=Input.MouseModeEnum.Captured) return;
+        if(ComandarHabilidade(e))return;
         if(terceira && e is InputEventMouseButton {Pressed:true} roda)
         {
             float passos=roda.Factor>0 ? roda.Factor : 1;
@@ -484,6 +490,8 @@ public partial class Terreno : Node3D
         if (e is InputEventKey {Pressed:true,Echo:false} k)
         {
             if (k.Keycode==Key.Escape) { PararCorte(); salto=false; Capturar(false); }
+            if(!AtalhosDeTeste && k.Keycode is Key.Key0 or Key.Key7 or Key.Key8 or Key.Key9
+                or Key.F4 or Key.F7 or Key.N or Key.Z or Key.R)return;
             if (k.Keycode is Key.Key9 or Key.X) { AbrirArsenal(); GetViewport().SetInputAsHandled(); return; }
             if (k.Keycode==Key.Key0 && !corte.EmCurso && Personagem.EspadaAtiva!=null)
             {
@@ -567,7 +575,7 @@ public partial class Terreno : Node3D
         if (Automatico || @event is not InputEventKey {Pressed:true,Echo:false} key) return;
         if(ArsenalAberto)
         {
-            if(key.Keycode is Key.Escape or Key.Key9 or Key.X)FecharArsenal();
+            if(key.Keycode is Key.Escape or Key.X || AtalhosDeTeste && key.Keycode==Key.Key9)FecharArsenal();
             GetViewport().SetInputAsHandled();
             return;
         }
@@ -641,6 +649,7 @@ public partial class Terreno : Node3D
             return;
         }
         if(atlas!=null) return;
+        if(!AtalhosDeTeste)return;
         switch (key.Keycode)
         {
             case Key.T when compararPassadas && vista<0:
@@ -670,9 +679,9 @@ public partial class Terreno : Node3D
                 Previa((estilo+1)%3);
                 AvisoPartida(nomesEstilo[estilo]+"   ·   J para alternar");
                 break;
-            case Key.Key1: Mostrar(0); break;
-            case Key.Key2: Mostrar(1); break;
-            case Key.Key3: Mostrar(2); break;
+            case Key.Key1 when key.AltPressed: Mostrar(0); break;
+            case Key.Key2 when key.AltPressed: Mostrar(1); break;
+            case Key.Key3 when key.AltPressed: Mostrar(2); break;
             case Key.Key6:
                 if(Continente?.MargemRio() is { } rio)
                 {

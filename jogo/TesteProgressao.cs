@@ -90,6 +90,36 @@ public partial class TesteProgressao : Node
             var recursos=new Recursos();
             recursos.Restaurar(mago);
             var cheio=recursos.Estado;
+            var magia=new Habilidades();
+            var fogo=Habilidade.Fogo;
+            Exigir(new[]{"habilidade_1","habilidade_2","habilidade_especial"}.All(
+                a=>InputMap.HasAction(a) && InputMap.ActionGetEvents(a).Count>0),"Mapa de habilidades");
+            string Avaliar(ItemInicial armaTeste,float alcance,bool livre=true)=>
+                magia.Validar(fogo,Classe.Mago,1,armaTeste,true,recursos,alcance,livre);
+            Exigir(Habilidade.Buscar(Classe.Mago,0)==fogo && Habilidade.Buscar(Classe.Ladino,0)==null &&
+                fogo.Grau(1)==1 && fogo.Grau(5)==2 && fogo.Grau(10)==3,"Catálogo e graus");
+            Exigir(Avaliar(ItemInicial.Arco,5)!="" && Avaliar(ItemInicial.Cajado,19)!="" &&
+                Avaliar(ItemInicial.Cajado,8,false)!="" && Avaliar(ItemInicial.Cajado,8)=="","Condições");
+            magia.Preparar(fogo);
+            magia.Interromper();
+            Exigir(!magia.Executar(recursos,()=>true) && recursos.Estado==cheio,"Interrupção");
+            magia.Preparar(fogo);
+            Exigir(!magia.Executar(recursos,()=>false) && recursos.Estado==cheio,"Estorno");
+            Exigir(magia.Preparar(fogo) && magia.Executar(recursos,()=>true) &&
+                !magia.Executar(recursos,()=>true) && recursos.Estado.Mana==cheio.Mana-fogo.Mana &&
+                magia.Restante(fogo)==0 && magia.Preparar(fogo),"Cobrança única sem recarga");
+            Exigir(magia.Executar(recursos,()=>true) && recursos.Estado.Mana==cheio.Mana-2*fogo.Mana,
+                "Segundo lançamento");
+            var temporizada=fogo with {Id="teste.temporizada",Recarga=3,Mana=0};
+            Exigir(magia.Preparar(temporizada) && magia.Executar(recursos,()=>true) &&
+                !magia.Preparar(temporizada),"Recarga opcional");
+            magia.Avancar(0);
+            Exigir(magia.Restante(temporizada)==temporizada.Recarga,"Pausa");
+            magia.Avancar(temporizada.Recarga);
+            Exigir(magia.Restante(temporizada)==0,"Fim da recarga");
+            recursos.Tentar(0,recursos.Estado.Mana,()=>true);
+            Exigir(magia.Restante(fogo)==0 && Avaliar(ItemInicial.Cajado,8)=="Mana insuficiente","Sem mana");
+            recursos.Restaurar(mago);
             recursos.Avancar(12,true);
             Exigir(recursos.Estado==cheio,"Corrida livre");
             var defesa=new Esquiva();
@@ -150,8 +180,19 @@ public partial class TesteProgressao : Node
                 catch(InvalidDataException){}
                 Exigir(lida.Experiencia==240 && lida.Grupos![0].Restante==48.25 &&
                     lida.Grupos[1].Vida==72.5f,"Retomada");
+                if(v==5)
+                {
+                    var veterano=lida with {Nome="Lia",Visual=Aparencia.Modelos[0].Visual,
+                        Classe=Classe.Mago,Equipado=Equipamento.Inicial(Classe.Mago),Experiencia=Progressao.Teto,
+                        Reservas=EstadoRecursos.Cheio(Atributos.Calcular(Classe.Mago,Progressao.Limite,pontos))};
+                    veterano.Gravar(caminho,lida.Id);
+                    var retomada=Partida.Ler(caminho)!;
+                    var progresso=new Progressao();
+                    progresso.Receber(retomada.Experiencia);
+                    Exigir(Habilidade.Buscar(retomada.Classe,0)?.Grau(progresso.Nivel)==3,"Retomar grau de fogo");
+                }
             }
-            GD.Print("PASS F.1/F.2/F.3: recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v5 para v6, retomada e rejeição de gasto inválido");
+            GD.Print("PASS F.1/F.2/F.3/F.4: habilidades, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v5 para v6, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

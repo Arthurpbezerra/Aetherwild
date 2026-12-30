@@ -2,9 +2,26 @@
 
 Pasta `jogo/`. Ambiente validado em Windows x64 com Godot 4.6.1.stable.mono.official.14d19694e, Godot.NET.Sdk 4.6.1, .NET SDK 8.0.206 e alvo net8.0. Sessão local de desktop para diagnóstico. As hipóteses de gameplay permanecem abertas.
 
+## Atalhos atuais do F5
+
+Os guias históricos abaixo também descrevem testes antigos. Esta tabela tem prioridade.
+
+| Uso | Teclas |
+|---|---|
+| Habilidades | 1 Bola de fogo do Mago, 2 e 3 reservadas |
+| Aventura | I mochila, C personagem, M mapa, Tab missão, P salvar, E interagir, F colher, G oferecer |
+| Combate | Clique esquerdo atacar, direito guarda ou mira, Q esquivar |
+| Controles e opções | V câmera, F1 ajuda, F3 gráficos, L efeitos, Y assistência, Esc cursor |
+| Testes ainda necessários na F | X arsenal, T treino, U encontro |
+| Somente desenvolvimento | Alt + 1/2/3 vistas, 4 voltar, 5 costa, 6 rio, R início |
+| Somente desenvolvimento | 7 dash, 8 proteção, 9 arsenal duplicado, 0 golpe manual, Z ajustes |
+| Somente desenvolvimento | F4 escala, F7 bandos, N diagnóstico, H/O/K/B/J gráficos rápidos |
+
+Para recuperar os testes antigos, marque **Atalhos De Teste** na raiz de Terreno.tscn antes de executar, ou inicie com argumentos de usuário `-- --atalhos-teste`. As validações `--validar-*` também habilitam os atalhos. Laboratórios F6 mantêm seus controles locais.
+
 ## Visualização no Godot
 
-**F5** abre o terreno continental com o Modelo D. **M** abre o mapa da mesma semente e suspende o movimento. Pressione M de novo para voltar. Para o estúdio, abra [EstudoD.tscn](testes/etapa-11a.2/EstudoD.tscn) e pressione F6. Terreno.tscn abre em terceira pessoa com o personagem animado. V alterna entre terceira e primeira pessoa. Na terceira pessoa use a roda do mouse para aproximar e afastar. Clique na janela para capturar o mouse se necessário. Use **5** para ir à costa, **6** para visitar o rio destacado e **R** para retornar ao início. Use WASD para andar, Shift + WASD para correr, mouse para olhar, Espaço para pular, R para voltar ao início e Esc para liberar o cursor. F8 encerra. Com a janela em foco, use **1** para panorama, **2** para vista superior e **3** para lateral e **4** para retomar a exploração. Para outra formação, altere Semente no nó raiz da cena, salve e execute novamente. A referência usa 42. A janela acompanha o jogador automaticamente. Para sair do recorte inicial, siga em direção ao interior do mapa, por exemplo andando para trás com S a partir da orientação inicial. A solução Cubetuzas.sln inclui o projeto C#.
+**F5** abre o terreno continental com o Modelo D. **M** abre o mapa da mesma semente e suspende o movimento. Pressione M de novo para voltar. Para o estúdio, abra [EstudoD.tscn](testes/etapa-11a.2/EstudoD.tscn) e pressione F6. Terreno.tscn abre em terceira pessoa com o personagem animado. V alterna entre terceira e primeira pessoa. Na terceira pessoa use a roda do mouse para aproximar e afastar. Clique na janela para capturar o mouse se necessário. Use WASD para andar, Shift para correr, Espaço para pular e Esc para liberar o cursor. F8 encerra. Para outra formação, altere Semente no nó raiz da cena, salve e execute novamente. A referência usa 42. A janela acompanha o jogador automaticamente. Para sair do recorte inicial, siga em direção ao interior do mapa, por exemplo andando para trás com S a partir da orientação inicial. A solução Cubetuzas.sln inclui o projeto C#.
 
 **F6** executa a cena aberta no editor. Abra [TesteContinentes.tscn](TesteContinentes.tscn) para consultar o mapa sem limite de tempo. A seta direita ou Espaço avança uma vista e a seta esquerda volta. A e B identificam os recortes inicial e costeiro em biomas, altitude e litoral. F8 encerra. Outras cenas de teste podem avançar e fechar automaticamente.
 
@@ -1268,7 +1285,7 @@ No F5, atravesse um vão de dois blocos, pule sob o teto e confira V, interaçã
 | F.1 | Comparar XP de missão e combate, morte, retorno à região e save antigo. |
 | F.2 | Distribuir pontos e conferir atributos após recarregar. |
 | F.3 | Correr dentro e fora de combate, esgotar e recuperar recursos. |
-| F.4 | Conferir ativação, bloqueios e recarga da habilidade de prova. |
+| F.4 | Conferir ativação, bloqueios e lançamentos sucessivos enquanto houver mana. |
 | F.5 | Experimentar três habilidades por classe com armas compatíveis. |
 | F.6 | Conferir interface e progressão no F5 e comparar classes pelo laboratório F6. |
 
@@ -1322,3 +1339,12 @@ Parâmetros em [Recursos.cs](Exploracao/Recursos.cs). A corrida terrestre em com
 2. **Equipamento** — confira o conjunto inicial protegido. Durante um empréstimo do arsenal, use Equipar conjunto para voltar ao original. A arma emprestada fica fora da mochila.
 3. **C** — gire o personagem pelo controle, confira os oito bônus e teste +1 e -1 com pontos livres. Alterne I e C. Fechar com Esc cancela a prévia. Confirme apenas se quiser aplicar os pontos e use P para salvar.
 4. **F6 em Criacao.tscn** — entre como Ladino e confira as duas adagas numa pilha e a classe na ficha. No treino do F5, abra Z e use C para mudar o golpe manual.
+
+## F.4 · Bola de fogo
+
+1. **F5 sem classe** — abra **X**, escolha Cajados e use Equipar para teste. Pressione **T** depois de equipar para se posicionar a oito blocos. Com uma partida de outra classe, use **F6 em Criacao.tscn** e escolha Mago. O empréstimo de treino sem classe só aceita o boneco.
+2. **Mire no peito do boneco e pressione 1**. Confira projétil laranja, impacto e gasto único de 40 de mana. O primeiro espaço indica o custo. Pressione 1 novamente ao fim da animação, sem recarga extra. O botão esquerdo continua gratuito.
+3. **Recusas** — afaste-se além de 18 blocos, mire em uma parede ou use Q durante o preparo. Confira que a mana não cai. Com Mago, teste uma arma incompatível pelo X e depois restaure o cajado. Repita até faltar mana e confira a recusa.
+4. **Evolução** — graus I, II e III nos níveis 1, 5 e 10. Multiplicadores de 2, 2,5 e 3 sobre a base do cajado com bônus mágico. Ao salvar e retomar um Mago, confira o grau anunciado.
+
+Ajustes em [Habilidades.cs](Exploracao/Habilidades.cs). Para remapear, abra Projeto → Configurações do Projeto → Mapa de Entrada. As ações são `habilidade_1` (1), `habilidade_2` (2) e `habilidade_especial` (3). As duas últimas estão reservadas. Evite atribuir teclas já usadas pelo jogo.

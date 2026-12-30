@@ -290,3 +290,13 @@ Perseguir, preparar, investir ou receber ataque válido contra o Cascardo manté
 ## F.3 · Mochila e personagem
 
 No F5, I abre itens e C abre atributos. A troca de golpe por C fica dentro de Z. A grade deriva das quantidades existentes. Os espaços vazios são visuais, sem alterar capacidade, equipamento inicial ou save v6.
+
+## F.4 · Prova de habilidade
+
+Bola de fogo do Mago foi escolhida para testar mana, mira e colisão. Valores provisórios em jogo/Exploracao/Habilidades.cs. Desbloqueios por nível são determinísticos. Preparo, projétil e recarga são transitórios e reiniciam ao carregar. O empréstimo sem classe perto do boneco permite testar a magia apenas mirando no boneco e não grava uma classe. Ataque básico gratuito preservado.
+
+## F.4 · Controles
+
+Reservar 1, 2 e 3 para habilidades. Isolar diagnósticos e comparações antigas com AtalhosDeTeste, desativado por padrão. Manter X, T e U enquanto a fase F precisa do arsenal, boneco e encontro. Reavaliar esses três ao fechar a fase. Preservar o F7 no modo de teste para as medições pendentes.
+
+A Bola de fogo depende da mana e do ciclo do cajado. A recarga extra foi zerada. O sistema mantém suporte a recargas opcionais.

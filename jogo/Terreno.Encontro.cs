@@ -150,7 +150,7 @@ public partial class Terreno
             AcaoInseto.Retorno=>"Voltando",
             _=>"Patrulha"
         };
-        string info=perto?$"{RotuloInimigo(alvo!)} {alvo!.Vida.Exibida}/90  ·  {estado}":"U  Enfrentar Cascardo   ·   F7  Comparar";
+        string info=perto?$"{RotuloInimigo(alvo!)} {alvo!.Vida.Exibida}/90  ·  {estado}":AtalhosDeTeste?"U  Enfrentar Cascardo   ·   F7  Comparar":"U  Enfrentar Cascardo";
         bool alerta=inimigos.Exists(h=>h.Acao==AcaoInseto.Preparo);
         painelVida.Modulate=ferido?new Color("FF7062"):
             alerta?new Color("FFD05C"):Colors.White;

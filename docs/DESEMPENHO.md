@@ -1018,3 +1018,7 @@ Build .NET sem avisos ou erros. TesteProgressao.tscn headless passou para corrid
 ## F.3 · Blocos 3.1 a 3.3
 
 Build limpo e TesteProgressao em modo headless. Verificadas mochila vazia, duas frutas agrupadas, remoção da última unidade e par de adagas. A validação visual e as medições em jogo ficam com o autor.
+
+## F.4 · Bloco 4
+
+Build sem avisos ou erros. TesteProgressao headless passou para ações configuradas, catálogo, graus, recusas simuladas por arma, alcance, visibilidade, mana e recarga, interrupção, estorno, cobrança única, tempo nulo e retomada do grau III em save v6. Geometria da mira, contato e animação pendentes no F5 do autor. Sem medição de FPS nesta entrega.
