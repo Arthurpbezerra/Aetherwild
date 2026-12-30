@@ -423,3 +423,7 @@ Recursos centraliza os saldos, a exaustão e os temporizadores. Tentar verifica 
 ## F.3 · Menus
 
 Inventario.Pilhas fornece apenas recursos e equipamento inicial possuídos. Terreno.Inventario controla a seleção e os filtros. Terreno.Atributos mantém a prévia local e a vitrine 3D. MenuAventura compartilha estilos e ícones. Trocar de aba preserva a prévia até confirmar ou fechar.
+
+## F.4 · Habilidades
+
+Exploracao/Habilidades.cs contém catálogo, validações, preparo e recargas por ID. Terreno.Habilidades liga Input Map, mira, validação do trajeto a partir do peito e da arma e retorno visual. Terreno.Disparo consome o preparo na soltura e reutiliza Projetil, Acertar e a recuperação normal. A simulação avança as recargas no mesmo relógio da física. Recursos.Tentar estorna uma emissão recusada. O save v6 já contém classe e experiência para reconstituir desbloqueios automáticos.

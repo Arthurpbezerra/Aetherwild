@@ -179,6 +179,7 @@ public partial class Terreno
         segurandoAtaque=false;
         trilha?.Limpar();
         if(!corte.EmCurso && !Personagem.Guarda && !disparo.Ativo)return;
+        habilidades.Interromper();
         disparo.Cancelar();
         Personagem.TempoTiro=-1;
         Personagem.Guarda=false;
@@ -264,6 +265,14 @@ public partial class Terreno
             tecidoAlvo!.AlbedoColor=ComEfeito && impacto>0?new Color("FFF8CA"):new Color("BE4330");
         }
         if(!painelTreino.Visible)return;
+        if(!AtalhosDeTeste)
+        {
+            string ajudaTreino=$"T  Treino   ·   X  Arsenal   ·   Clique  Atacar   ·   Y  Mira {assistencia}";
+            if(V.DistanceSquared(Jogador.Posicao,alvoTreino)<32*32)
+                ajudaTreino+=$"\nAlvo {vidaTreino.Exibida}/90   ·   Acertos {acertos}";
+            if(painelTreino.Text!=ajudaTreino)painelTreino.Text=ajudaTreino;
+            return;
+        }
         string texto="T  Treino   ·   9  Arsenal   ·   Z  Ajustes";
         if(Personagem.PerfilTiro is {} perfil)
         {

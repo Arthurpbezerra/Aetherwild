@@ -93,7 +93,7 @@ public partial class Terreno
             }
             void Tecla(Key k)
             {
-                using var e=new InputEventKey{Keycode=k,Pressed=true};
+                using var e=new InputEventKey{Keycode=k,Pressed=true,AltPressed=k is Key.Key1 or Key.Key2 or Key.Key3};
                 _UnhandledKeyInput(e);
             }
             SetPhysicsProcess(false);

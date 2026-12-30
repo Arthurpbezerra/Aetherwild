@@ -87,7 +87,13 @@ public partial class Terreno
         if(V.Dot(delta,raio)<=.001f)return;
         var direcao=V.Normalize(delta);
         bool arco=Personagem.Arma==ItemInicial.Arco;
-        var visual=TiroVisual.Criar(arco,Personagem.ModeloTeste?.Estilo??0,true);
+        EmitirTiro(inicio,direcao,perfil,arco,false);
+    }
+
+    private void EmitirTiro(V inicio,V direcao,PerfilDisparo perfil,bool arco,bool fogo)
+    {
+        var visual=TiroVisual.Criar(arco,fogo?1:(Personagem.ModeloTeste?.Estilo??0),true);
+        if(fogo)visual.Scale=Vector3.One*1.7f;
         AddChild(visual);
         var eixo=MalhaGodot.World(direcao);
         visual.Basis=Basis.LookingAt(eixo,Math.Abs(eixo.Y)>.99f?Vector3.Right:Vector3.Up,true);
@@ -114,6 +120,8 @@ public partial class Terreno
         Personagem.AnguloTiro=Mathf.Clamp(Mathf.Asin(raio.Y),-.85f,.85f);
         Personagem.Raiz.Rotation=new(0,Mathf.Atan2(raio.X,raio.Z),0);
         Personagem.Reaplicar();
-        if(soltar)Lancar(perfil);
+        if(!soltar)return;
+        if(habilidades.Preparo is {} h)SoltarMagia(h,perfil);
+        else Lancar(perfil);
     }
 }

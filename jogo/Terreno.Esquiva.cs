@@ -32,6 +32,7 @@ public partial class Terreno
     {
         string fase=esquiva.Ativa?esquiva.Passo.Fase(esquiva.Tempo):
             esquiva.Tempo<Esquiva.Intervalo?"Recarga":recursos.Estado.Stamina<Recursos.CustoEsquiva?"Sem stamina":"Pronto";
+        if(!AtalhosDeTeste)return $"Q  Rolamento  ·  {fase}";
         return $"Q  {(testarDash?"Dash":"Rolamento")}  ·  {fase}  ·  7  Trocar  ·  8  Proteção {(testarProtecao?"sim":"não")}";
     }
 }

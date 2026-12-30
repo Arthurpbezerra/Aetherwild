@@ -27,6 +27,21 @@ project/assembly_name="Cubetuzas"
 
 enabled=PackedStringArray("res://addons/vox/plugin.cfg")
 
+[input]
+
+habilidade_1={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":49)]
+}
+habilidade_2={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":50)]
+}
+habilidade_especial={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"keycode":51)]
+}
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
