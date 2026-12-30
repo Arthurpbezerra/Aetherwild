@@ -304,3 +304,8 @@ Faixa âmbar abaixo da stamina com nível e progresso. No teto, preencher a barr
 ## F.2 · Ficha de atributos
 
 A ficha ao lado do inventário usa o tema Cedro. Destacar pontos livres e incrementos em prévia, separar a confirmação da gravação e identificar mana e stamina como capacidades. O HUD de exploração continua compacto.
+
+
+## F.3 · HUD de recursos
+
+Centro inferior com vida em vermelho profundo, mana azul logo abaixo e filetes de bronze, sem ícones. Três espaços visuais à direita e barra fina de XP em ouro escuro com dez divisões na base. Stamina em semicírculo à direita do personagem, verde ou âmbar na exaustão, oculto quando cheio. Em primeira pessoa usar a lateral da mira. O inventário e a distribuição de pontos continuam juntos em I.

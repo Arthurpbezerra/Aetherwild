@@ -76,7 +76,33 @@ public partial class TesteProgressao : Node
             var ritmo=arma.Calcular(AjusteGolpe.Padrao,mago.Ritmo);
             Exigir(ritmo.Duracao<arma.Calcular(AjusteGolpe.Padrao).Duracao &&
                 arma.Calcular(AjusteGolpe.Padrao,mago.Ritmo)==ritmo,"Ritmo");
-            for(int v=1;v<=4;v++)
+            var recursos=new Recursos();
+            recursos.Restaurar(mago);
+            var cheio=recursos.Estado;
+            recursos.Avancar(12,true);
+            Exigir(recursos.Estado==cheio,"Corrida livre");
+            var defesa=new Esquiva();
+            var corte=new CorteEspada();
+            Falta Rolar()=>recursos.Tentar(Recursos.CustoEsquiva,0,
+                ()=>defesa.Iniciar(System.Numerics.Vector2.UnitX,false,true,corte));
+            Exigir(Rolar()==Falta.Nenhuma && Rolar()==Falta.Recusada &&
+                recursos.Estado.Stamina==cheio.Stamina-Recursos.CustoEsquiva,"Cobrança única");
+            Exigir(recursos.Tentar(1,cheio.Mana+1,()=>true)==Falta.Mana &&
+                recursos.Estado.Stamina==cheio.Stamina-Recursos.CustoEsquiva,"Reserva atômica");
+            recursos.Tentar(0,30,()=>true);
+            recursos.Hostilidade();
+            recursos.Avancar(1,true);
+            Exigir(recursos.Estado.Stamina==cheio.Stamina-35 && recursos.Estado.Mana==cheio.Mana-30,"Custos");
+            for(int i=0;i<8 && recursos.PodeCorrer;i++){recursos.Hostilidade();recursos.Avancar(1,true);}
+            Exigir(!recursos.PodeCorrer && recursos.Estado.Stamina==0 && Rolar()==Falta.Stamina,"Exaustão");
+            var exausto=recursos.Estado;
+            recursos.Avancar(2,true);
+            Exigir(recursos.PodeCorrer && recursos.EmCombate && recursos.Estado.Mana==cheio.Mana,"Regeneração");
+            recursos.Avancar(5,false);
+            Exigir(!recursos.EmCombate,"Fim da hostilidade");
+            recursos.Restaurar(mago);
+            Exigir(recursos.Estado==cheio,"Renascimento");
+            for(int v=1;v<=5;v++)
             {
                 baseJson["Formato"]=v;
                 if(v>=2){baseJson["VidaJogador"]=73.5; baseJson["VidaCascardo"]=90;}
@@ -86,7 +112,8 @@ public partial class TesteProgressao : Node
                     baseJson["Experiencia"]=240;
                     baseJson["Grupos"]=new JsonArray(new JsonObject{["Id"]=3,["Vida"]=0,["Restante"]=12.25});
                 }
-                int xpAnterior=v==4?240:0;
+                if(v==5)baseJson["Investidos"]=System.Text.Json.JsonSerializer.SerializeToNode(default(Pontos));
+                int xpAnterior=v>=4?240:0;
                 File.WriteAllText(caminho,baseJson.ToJsonString());
                 var antiga=Partida.Ler(caminho)!;
                 Exigir(antiga.Pet!=null && antiga.Experiencia==xpAnterior,"Missão anterior");
@@ -95,14 +122,15 @@ public partial class TesteProgressao : Node
                 var nova=Partida.Ler(caminho)!;
                 Exigir(nova.Formato==Partida.Versao && nova.Pet==antiga.Pet && nova.Id==antiga.Id &&
                     nova.VidaJogador==antiga.VidaJogador && nova.Experiencia==xpAnterior && nova.Investidos==default &&
-                    (v!=4 || nova.Grupos![0].Restante==12.25) &&
+                    nova.Reservas==EstadoRecursos.Cheio(Atributos.Calcular(nova.Classe,v>=4?3:1,default)) &&
+                    (v<4 || nova.Grupos![0].Restante==12.25) &&
                     (v!=3 || nova.Grupos![0].Restante==Progressao.Intervalo),"Migração v"+v);
-                var atual=nova with {Experiencia=240,Investidos=pontos,VidaJogador=105.625f,Grupos=[new(3,0,48.25),new(4,72.5f)]};
+                var atual=nova with {Reservas=exausto with {Mana=50},Experiencia=240,Investidos=pontos,VidaJogador=105.625f,Grupos=[new(3,0,48.25),new(4,72.5f)]};
                 atual.Gravar(caminho,atual.Id);
                 var lida=Partida.Ler(caminho)!;
                 var relida=Partida.Ler(caminho)!;
-                Exigir(lida.Investidos==pontos && relida.VidaJogador==105.625f &&
-                    Atributos.Calcular(lida.Classe,3,lida.Investidos)==Atributos.Calcular(relida.Classe,3,relida.Investidos),"Save v5");
+                Exigir(lida.Reservas==atual.Reservas && lida.Investidos==pontos && relida.VidaJogador==105.625f &&
+                    Atributos.Calcular(lida.Classe,3,lida.Investidos)==Atributos.Calcular(relida.Classe,3,relida.Investidos),"Save v6");
                 try
                 {
                     (lida with {Investidos=new Pontos(5,0,0,0,0)}).Gravar(caminho,lida.Id);
@@ -112,7 +140,7 @@ public partial class TesteProgressao : Node
                 Exigir(lida.Experiencia==240 && lida.Grupos![0].Restante==48.25 &&
                     lida.Grupos[1].Vida==72.5f,"Retomada");
             }
-            GD.Print("PASS F.1/F.2: experiência, seis classes, saldo, ritmo, vida, v1–v4 para v5, retomada e rejeição de gasto inválido");
+            GD.Print("PASS F.1/F.2/F.3: recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v5 para v6, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

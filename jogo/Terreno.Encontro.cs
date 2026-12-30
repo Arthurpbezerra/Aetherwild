@@ -27,6 +27,7 @@ public partial class Terreno
         investidos=salva?.Investidos??default;
         RecalcularAtributos();
         vidaJogador.Restaurar(salva?.VidaJogador??vidaJogador.Maxima);
+        recursos.Restaurar(atributos,salva?.Reservas);
         if(vila==null || boneco==null)return;
         var posto=vila.Ponto(13*LadoEncontro,0);
         Jogador.Hostis=inimigos;
@@ -100,6 +101,8 @@ public partial class Terreno
     {
         var anterior=hostil.Acao;
         bool contato=hostil.Avancar(Mundo,Jogador.Posicao,dt,intervaloAtaque<=0);
+        if(contato || hostil.Acao is AcaoInseto.Perseguicao or AcaoInseto.Preparo or AcaoInseto.Golpe)
+            recursos.Hostilidade();
         if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Preparo){intervaloAtaque=.36f;SomDe(Som.Alerta);}
         if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Golpe)SomDe(Som.Corte,.9f);
         if(contato && !esquiva.Protegido)
@@ -120,6 +123,7 @@ public partial class Terreno
                 Reiniciar();
                 Mostrar(-1);
                 vidaJogador.Restaurar(vidaJogador.Maxima);
+                recursos.Restaurar(atributos);
                 resumoCorte="";
                 AvisoPartida("Você renasceu no início. Seus itens foram preservados.");
                 return true;
@@ -151,7 +155,7 @@ public partial class Terreno
         painelVida.Modulate=ferido?new Color("FF7062"):
             alerta?new Color("FFD05C"):Colors.White;
         painelVida.Visible=atalhos || alerta;
-        painelVida.Position=new(16,atalhos?300:105);
+        painelVida.Position=new(16,atalhos?250:14);
         string texto=atalhos?$"{info}\n{EstadoDefesa()}   ·   L  Efeitos {efeitos}":"Investida! Afaste-se";
         if(painelVida.Text!=texto)painelVida.Text=texto;
     }

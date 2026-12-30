@@ -15,7 +15,8 @@ public partial class Terreno
         var tela=GetViewport().GetVisibleRect();
         var olho=Simular(camera.GlobalPosition);
         ocupados.Clear();
-        ocupados.Add(barras.GetRect());
+        ocupados.Add(new Rect2(barras.Position,barras.Size*barras.Scale));
+        if(arcoFolego.Visible)ocupados.Add(new Rect2(arcoFolego.Position,arcoFolego.Size*arcoFolego.Scale));
         if(missao.Visible)ocupados.Add(missao.GetRect());
         if(faixa.Visible)ocupados.Add(faixa.GetRect());
         if(painelVida is {Visible:true})ocupados.Add(painelVida.GetRect());

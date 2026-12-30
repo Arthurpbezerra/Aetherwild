@@ -414,3 +414,8 @@ A F.1 introduziu o formato 4 e manteve o gerador 3. Lê formatos 1–3 com XP in
 Pontos valida investimentos contra o nível derivado da XP. Atributos calcula os totais a partir da classe, nível e pontos confirmados. Recalcular ao entrar, subir de nível e confirmar. A arma fornece a base, sem alterar a ficha. O projétil captura dano ao sair. O ritmo multiplica o ajuste de ataque corpo a corpo e avança o relógio local do disparo. Vida permanece quantizada em milésimos.
 
 Formato 5 com gerador 3. Investidos contém os cinco inteiros livres gastos. Os formatos 1 a 4 começam com gastos zerados. Validar saldo e vida contra o máximo aplicável. Sem persistir prévia, valores derivados ou modificadores de equipamento.
+
+
+## F.3 · Recursos e save v6
+
+Recursos centraliza os saldos, a exaustão e os temporizadores. Tentar verifica os dois custos antes de iniciar uma ação e reverte a reserva se recusada. A física em jogo ativo avança os tempos. EstadoRecursos é um instantâneo validado contra os máximos derivados. O formato 6 preserva gerador 3 e lê v1–v5 com recursos cheios. Alterar capacidades mantém o déficit já consumido.

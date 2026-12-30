@@ -14,6 +14,7 @@ public partial class Terreno
     {
         atributos=Atributos.Calcular(ClasseInicial,progressao.Nivel,investidos);
         vidaJogador.AjustarMaxima(atributos.VidaMaxima);
+        recursos.Ajustar(atributos);
         barras.QueueRedraw();
     }
 

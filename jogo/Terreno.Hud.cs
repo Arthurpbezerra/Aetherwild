@@ -5,7 +5,7 @@ using Cubetuzas.Exploracao;
 
 public partial class Terreno
 {
-    private readonly Control barras=new(){Size=new(334,112),Position=new(16,16),
+    private readonly Control barras=new(){Size=new(500,82),
         MouseFilter=Control.MouseFilterEnum.Ignore,Visible=false};
     private readonly Progressao progressao=new();
     private readonly Label avisoXp=new(){HorizontalAlignment=HorizontalAlignment.Center,
@@ -26,18 +26,84 @@ public partial class Terreno
     }
     private Font cedro=null!;
     private bool atalhos;
-    private float stamina=100, descanso;
-    private int vidaHud=-1, staminaHud=-1;
-    private static readonly string[] coracao=[
-        ".rr..rr.","rwwrrrrr","rwrrrrrr","rrrrrrrr",".rrrrrr.","..rrrr..","...rr..."];
-    private static readonly string[] raio=[
-        "...yyy.","..yyy..","..yy...","yyyyyyy","...yyy.","..yyy..","..yy...",".y....."];
+    private readonly Recursos recursos=new();
+    private int vidaHud=-1, manaHud=-1;
+    private bool combateHud,exaustoHud,consultandoXp;
+    private float fracaoFolego=-1;
+    private readonly Control arcoFolego=new(){Size=new(80,80),Visible=false,MouseFilter=Control.MouseFilterEnum.Ignore};
+    private static readonly Rect2 areaXp=new(50,58,446,24);
+    private static float EscalaHud(Vector2 tela)=>Mathf.Clamp(Mathf.Min((tela.X-24)/500,tela.Y/540),.1f,tela.Y>=1080?1.5f:1f);
+    private static float MargemHud(Vector2 tela)=>Mathf.Round(18*EscalaHud(tela));
+
+    private void AtualizarRecursosHud(Vector2 tela)
+    {
+        bool visivel=!Automatico && vista<0 && atlas==null && !BolsaAberta &&
+            !EditandoGolpe && !ArsenalAberto && menuGrafico is not {Visible:true};
+        barras.Visible=visivel;
+        if(!visivel){arcoFolego.Hide();return;}
+
+        float escala=EscalaHud(tela);
+        barras.Scale=Vector2.One*escala;
+        barras.Position=new Vector2((tela.X-barras.Size.X*escala)/2,
+            tela.Y-barras.Size.Y*escala-MargemHud(tela)).Round();
+        bool consultar=Input.MouseMode==Input.MouseModeEnum.Visible && areaXp.HasPoint(barras.GetLocalMousePosition());
+        var saldo=recursos.Estado;
+        int hp=vidaJogador.Exibida, mana=(int)saldo.Mana;
+        if(vidaHud!=hp || manaHud!=mana || combateHud!=recursos.EmCombate || consultar!=consultandoXp)
+        {
+            vidaHud=hp;
+            manaHud=mana;
+            combateHud=recursos.EmCombate;
+            consultandoXp=consultar;
+            barras.QueueRedraw();
+        }
+
+        arcoFolego.Visible=saldo.Stamina<atributos.StaminaMaxima;
+        if(!arcoFolego.Visible)return;
+        var centro=tela*.5f;
+        if(terceira && Personagem.Raiz.Visible)
+        {
+            var torso=Personagem.Raiz.GlobalPosition+Vector3.Up*Personagem.Raiz.Scale.Y;
+            if(!camera.IsPositionBehind(torso))
+            {
+                var pos=camera.UnprojectPosition(torso);
+                var lateral=camera.UnprojectPosition(torso+camera.GlobalBasis.X*Personagem.Raiz.Scale.Y);
+                centro=pos+Vector2.Right*Mathf.Max(38*escala,lateral.X-pos.X);
+            }
+        }
+        else centro.X+=64*escala;
+        centro.X=Mathf.Clamp(centro.X,42*escala,Mathf.Max(42*escala,tela.X-44*escala));
+        centro.Y=Mathf.Clamp(centro.Y,44*escala,Mathf.Max(44*escala,barras.Position.Y-48*escala));
+        arcoFolego.Scale=Vector2.One*escala;
+        arcoFolego.Position=(centro-Vector2.One*40*escala).Round();
+        float fracao=saldo.Stamina/atributos.StaminaMaxima;
+        if(fracao!=fracaoFolego || saldo.Exausto!=exaustoHud)
+        {
+            fracaoFolego=fracao;
+            exaustoHud=saldo.Exausto;
+            arcoFolego.QueueRedraw();
+        }
+    }
+
+    private void DesenharFolego()
+    {
+        var centro=new Vector2(40,40);
+        const float inicio=-Mathf.Pi/2;
+        float fim=inicio+Mathf.Pi*fracaoFolego;
+        arcoFolego.DrawArc(centro,32,inicio,-inicio,52,new Color("13170FE6"),8,true);
+        arcoFolego.DrawArc(centro,32,inicio,-inicio,52,new Color(exaustoHud?"854639":"4C5844"),5,true);
+        if(fracaoFolego<=0)return;
+        arcoFolego.DrawArc(centro,32,inicio,fim,52,new Color(exaustoHud?"FFB35B":"94DF58"),5,true);
+        arcoFolego.DrawArc(centro,34,inicio,fim,52,new Color(exaustoHud?"FFDA81":"DDFFA6"),1,true);
+    }
 
     private void PrepararHud()
     {
         cedro=MenuCedro.Fonte;
         camada.AddChild(rotulos);
         rotulos.Draw+=DesenharRotulos;
+        camada.AddChild(arcoFolego);
+        arcoFolego.Draw+=DesenharFolego;
         camada.AddChild(barras);
         camada.AddChild(avisoXp);
         avisoXp.AddThemeFontOverride("font",cedro);
@@ -64,23 +130,11 @@ public partial class Terreno
         ajuda.AutowrapMode=TextServer.AutowrapMode.WordSmart;
     }
 
-    // Indicador visual experimental. Não altera velocidade, esquiva ou salvamento.
-    private void AtualizarStamina(float dt,bool correndo)
-    {
-        if(correndo)
-        {
-            stamina=Math.Max(0,stamina-10*dt);
-            descanso=.6f;
-        }
-        else if(descanso>0)descanso-=dt;
-        else stamina=Math.Min(100,stamina+20*dt);
-    }
-
     private void AtualizarHud()
     {
         bool jogo=PodeExaminar && !EditandoGolpe && !ArsenalAberto && menuGrafico is not {Visible:true};
         var tela=GetViewport().GetVisibleRect().Size;
-        barras.Visible=jogo;
+        AtualizarRecursosHud(tela);
         avisoXp.Visible=jogo && tempoXp>0;
         if(avisoXp.Visible)
         {
@@ -93,19 +147,12 @@ public partial class Terreno
         if(rotulos.Visible)rotulos.QueueRedraw();
         ajuda.Visible=!Automatico && !BolsaAberta && atlas==null && !ArsenalAberto && !EditandoGolpe &&
             menuGrafico is not {Visible:true} && (vista>=0 || !jogo || atalhos);
-        ajuda.Position=new(16,jogo?136:14);
+        ajuda.Position=new(16,14);
         ajuda.Size=new(Math.Max(100,tela.X-32),0);
         if(!jogo)
         {
             missao.Hide();
             return;
-        }
-        int hp=vidaJogador.Exibida, vigor=(int)MathF.Ceiling(stamina);
-        if(vidaHud!=hp || staminaHud!=vigor)
-        {
-            vidaHud=hp;
-            staminaHud=vigor;
-            barras.QueueRedraw();
         }
         float largura=Math.Clamp(tela.X*.38f,240,detalharMissao?404:310);
         if(objetivo.CustomMinimumSize.X!=largura-24)
@@ -113,54 +160,80 @@ public partial class Terreno
             objetivo.CustomMinimumSize=new(largura-24,0);
             missao.ResetSize();
         }
-        float limite=tela.Y-missao.Size.Y-90;
-        missao.Position=new(6,Mathf.Round(Mathf.Clamp(tela.Y*.35f-12,138,Math.Max(138,limite))));
+        float limite=barras.Position.Y-missao.Size.Y-30;
+        missao.Position=new(6,Mathf.Round(Mathf.Clamp(tela.Y*.35f-12,64,Math.Max(64,limite))));
         if(atalhos)missao.Hide();
     }
 
     private void DesenharBarras()
     {
-        void Caixa(int x,int y,int w,int h,Color cor)=>barras.DrawRect(new Rect2(x,y,w,h),cor);
-        void Barra(int y,int atual,int maximo,bool vida)
+        void Caixa(int x,int y,int w,int h,string cor)
         {
-            var icone=vida?coracao:raio;
-            for(int i=0;i<icone.Length;i++)
-            for(int j=0;j<icone[i].Length;j++)
-                if(icone[i][j]!='.')Caixa(10+j*3,y+5+i*3,5,6,new Color("101010DE"));
-            for(int i=0;i<icone.Length;i++)
-            for(int j=0;j<icone[i].Length;j++)
-            {
-                char c=icone[i][j];
-                if(c!='.')Caixa(11+j*3,y+6+i*3,3,3,c=='w'?Colors.White:c=='r'?new Color("FF5053"):new Color("FFCE50"));
-            }
-            Caixa(42,y+9,155,18,new Color("101010D0"));
-            Caixa(44,y+11,151,14,new Color("494949C0"));
-            int n=atual>0?Math.Max(1,151*atual/maximo):0;
-            if(n>0)
-            {
-                Caixa(44,y+11,n,14,vida?new Color("DB3448"):new Color("42BB62"));
-                Caixa(44,y+11,n,3,vida?new Color("FF8A7B"):new Color("A1F774"));
-                Caixa(44,y+22,n,3,vida?new Color("AC213E"):new Color("168C57"));
-            }
-            string valor=$"{atual}/{maximo}";
-            var pos=new Vector2(201,y+25);
-            barras.DrawStringOutline(cedro,pos,valor,HorizontalAlignment.Right,89,24,3,new Color("101010DC"));
-            barras.DrawString(cedro,pos,valor,HorizontalAlignment.Right,89,24,Colors.White);
+            if(w>0)barras.DrawRect(new Rect2(x,y,w,h),new Color(cor));
         }
-        Barra(0,vidaHud,(int)vidaJogador.Maxima,true);
-        Barra(40,staminaHud,100,false);
+        void Texto(string valor,int x,int y,int largura,int tamanho,string cor)
+        {
+            var ponto=new Vector2(x,y);
+            barras.DrawStringOutline(cedro,ponto,valor,HorizontalAlignment.Center,largura,tamanho,3,new Color("100E0CEE"));
+            barras.DrawString(cedro,ponto,valor,HorizontalAlignment.Center,largura,tamanho,new Color(cor));
+        }
+        // Metal escurecido com filetes de luz e cantos em degraus.
+        void Moldura(int x,int y,int w,int h)
+        {
+            Caixa(x+2,y-1,w-4,h+3,"120F0DE8");
+            Caixa(x-1,y+2,w+2,h-4,"120F0DE8");
+            Caixa(x+2,y,w-4,h,"79664B");
+            Caixa(x,y+2,w,h-4,"79664B");
+            Caixa(x+3,y,w-6,1,"B6A17A");
+            Caixa(x+2,y+2,w-4,h-4,"171615");
+            Caixa(x+3,y+3,w-6,h-6,"302C27");
+        }
+        void Medidor(int y,int atual,int maximo,string cor,string luz,string sombra)
+        {
+            Moldura(4,y,322,22);
+            int n=Mathf.RoundToInt(316f*atual/maximo);
+            if(atual>0)n=Math.Max(1,n);
+            Caixa(7,y+3,n,16,cor);
+            Caixa(7,y+3,n,2,luz);
+            Caixa(7,y+16,n,3,sombra);
+            Caixa(7,y+5,n,5,"FFFFFF12");
+            Texto($"{atual} / {maximo}",4,y+17,322,17,"FFF3D9");
+        }
+        Medidor(4,vidaHud,(int)vidaJogador.Maxima,"932921","CF6450","541418");
+        Medidor(32,manaHud,atributos.ManaMaxima,"225289","5E9AC7","153251");
+        // Apenas encaixes visuais para as duas habilidades e a especial.
+        for(int i=0;i<3;i++)
+        {
+            int x=338+i*54;
+            Moldura(x,4,49,50);
+            Caixa(x+4,8,41,42,"201F1D");
+            Caixa(x+5,9,39,39,"272725");
+            for(int j=0;j<2;j++)
+            {
+                int canto=x+3+42*j;
+                Caixa(canto-6*j,7,7,1,"BDAC88");
+                Caixa(canto,7,1,7,"BDAC88");
+                Caixa(canto-6*j,50,7,1,"928060");
+                Caixa(canto,44,1,7,"928060");
+            }
+        }
+
         int custo=Progressao.Custo(progressao.Nivel);
-        int cheio=progressao.Maximo?151:151*progressao.Parcial/custo;
-        Caixa(42,90,155,11,new Color("101010DC"));
-        Caixa(44,92,151,7,new Color("494949C0"));
-        if(cheio>0)Caixa(44,92,cheio,7,new Color(MenuCedro.Destaque));
-        void TextoXp(int x,string texto)
+        float xp=progressao.Maximo?1:progressao.Parcial/(float)custo;
+        Texto($"Nv. {progressao.Nivel}",0,76,51,17,"E6D2A1");
+        Moldura(53,64,442,12);
+        int cheio=xp>0?Math.Max(1,(int)(436*xp)):0;
+        Caixa(56,67,cheio,6,"A87B19");
+        Caixa(56,67,cheio,1,"E3B94F");
+        Caixa(56,72,cheio,1,"604212");
+        for(int i=1;i<10;i++)Caixa(56+Mathf.RoundToInt(43.6f*i),66,1,8,"1C180FBA");
+        if(consultandoXp)
         {
-            var pos=new Vector2(x,102);
-            barras.DrawStringOutline(cedro,pos,texto,HorizontalAlignment.Left,-1,18,3,new Color("101010DC"));
-            barras.DrawString(cedro,pos,texto,HorizontalAlignment.Left,-1,18,Colors.White);
+            string texto=progressao.Maximo?"Nível máximo   ·   100%":
+                $"{progressao.Parcial} / {custo} XP   ·   {xp*100:0.0}% para o nível {progressao.Nivel+1}";
+            Moldura(50,-48,400,36);
+            Texto(texto,50,-24,400,19,"FFE4A0");
         }
-        TextoXp(1,$"N{progressao.Nivel}");
-        TextoXp(204,progressao.Maximo?"XP MÁX":$"{progressao.Parcial}/{custo} XP");
+        else if(combateHud)Texto("Em combate",0,-7,500,18,"FFD5A0");
     }
 }

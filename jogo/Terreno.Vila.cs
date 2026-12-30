@@ -29,7 +29,7 @@ public partial class Terreno
         nara.Reiniciar(Mathf.Atan2(-vila.Dx,vila.Dy));
         IluminarFigura(nara.Raiz);
         AddChild(nara.Raiz);
-        guia=new Label{Position=new(16,177),MouseFilter=Control.MouseFilterEnum.Ignore};
+        guia=new Label{Position=new(16,100),MouseFilter=Control.MouseFilterEnum.Ignore};
         guia.AddThemeColorOverride("font_color",new Color("FFE195"));
         guia.AddThemeConstantOverride("outline_size",5);
         camada.AddChild(guia);

@@ -1261,7 +1261,7 @@ No F5, atravesse um vão de dois blocos, pule sob o teto e confira V, interaçã
 
 ## Fase F · Guia por bloco
 
-[Planejamento aprovado](../ROTEIRO-IA.md#blocos-da-fase-f). F.1 e F.2 disponíveis. Demais blocos planejados. Os atalhos atuais continuam válidos.
+[Planejamento aprovado](../ROTEIRO-IA.md#blocos-da-fase-f). F.1 a F.3 disponíveis. Demais blocos planejados. Os atalhos atuais continuam válidos.
 
 | Bloco | Conferência do autor após a entrega |
 |---|---|
@@ -1278,7 +1278,7 @@ Atualizar os comandos e caminhos de balanceamento ao concluir cada bloco. Não h
 
 Ajustes em [Progressao.cs](Exploracao/Progressao.cs) e [Bandos.cs](Exploracao/Bandos.cs). Nível 1 com 0/100 XP. Cada próximo patamar custa mais 25. O nível 20 fecha a barra em 6.175 XP acumulados. A morte mantém XP. A identificação N indica nível do jogador. O nível natural usa a distância do centro do setor ao início em faixas de 56 blocos e dificuldade de terreno de 1 a 3. Nesta entrega, o nível determina o prêmio, sem alterar dano ou vida.
 
-1. **F5** — confira a barra âmbar sob a stamina. Se ainda não tiver o pet, colete fruta com F e ofereça com G. Confira +100 XP, aviso e som de nível com efeitos ativos. Saves com pet mantêm o vínculo e começam sem XP retroativo.
+1. **F5** — confira a barra de XP dourada na base do HUD. Se ainda não tiver o pet, colete fruta com F e ofereça com G. Confira +100 XP, aviso e som de nível com efeitos ativos. Saves com pet mantêm o vínculo e começam sem XP retroativo.
 2. Explore fora da vila. Derrote um Cascardo natural com nível visível. Espere 25 XP no nível 1 e mais 5 por nível adicional. T, U e F7 não rendem XP.
 3. Salve com P e reabra pelo F5. Confira XP, missão e ausência do derrotado. O posto pode voltar após 120 s de simulação e a partir de 18 blocos de distância horizontal, com espaço livre. Fechar o jogo não desconta o tempo. Confira o mesmo nível no retorno e a preservação do XP ao morrer.
 
@@ -1299,8 +1299,19 @@ Verificação técnica isolada dentro de jogo após compilar — `& $godot --hea
 
 Na exploração sem classe, os bônus iniciais são zero e os aumentos automáticos vão para Vitalidade e Força. A aparência e a arma de treino não mudam a classe.
 
-**Ajustes** em [Atributos.cs](Exploracao/Atributos.cs). Cada ponto de Vitalidade acrescenta 4 de vida. Força acrescenta 2% do dano físico base, inclusive arco. Inteligência acrescenta 2% do dano de cajado e 5 de mana máxima. Destreza acrescenta 0,3% ao movimento terrestre e 1% ao ritmo de ataque. O multiplicador de ataque combina com o ajuste Z e mantém os limites de [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs). Resistência acrescenta 3 de stamina máxima e multiplica o dano recebido por 100 dividido por (100 + Resistência). Capacidades partem de 100. A barra de stamina continua experimental até F.3.
+**Ajustes** em [Atributos.cs](Exploracao/Atributos.cs). Cada ponto de Vitalidade acrescenta 4 de vida. Força acrescenta 2% do dano físico base, inclusive arco. Inteligência acrescenta 2% do dano de cajado e 5 de mana máxima. Destreza acrescenta 0,3% ao movimento terrestre e 1% ao ritmo de ataque. O multiplicador de ataque combina com o ajuste Z e mantém os limites de [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs). Resistência acrescenta 3 de stamina máxima e multiplica o dano recebido por 100 dividido por (100 + Resistência). Capacidades partem de 100. F.3 utiliza as capacidades calculadas na ficha.
 
 1. **F5** — com ao menos um nível ganho, abra I, use +1 e confira os bônus. Desfazer prévia ou fechar descarta os pontos ainda não confirmados. A confirmação é definitiva na partida em curso. Use P para salvar e reabra pelo F5. Saves antigos recebem todo o saldo correspondente ao nível.
 2. **T e 9** — compare o dano no treino antes e depois de trocar e reequipar a mesma arma. Confira a vida máxima no HUD e o ritmo de ataque com Z.
 3. **F6 em Criacao.tscn** — compare duas classes na mesma aparência e a mesma classe em duas aparências. Entre no mundo e abra I. Não é preciso salvar sobre a partida principal.
+
+
+## F.3 · Recursos
+
+Parâmetros em [Recursos.cs](Exploracao/Recursos.cs). A corrida terrestre em combate custa 15 de stamina por segundo em movimento. A esquiva aceita custa 20 dentro e fora de combate. Regeneração de 20/s após 0,6 s para stamina e 12/s após 1 s para mana. Ataques básicos continuam gratuitos. A mana está disponível para habilidades futuras.
+
+**Teste pelo F5**
+
+1. Corra com Shift fora de combate. Use U e aproxime-se do Cascardo até a perseguição. Confira a indicação de combate e o consumo durante a corrida.
+2. Combine corrida e Q. Sem saldo, o personagem continua caminhando. A corrida em combate volta com 25 de stamina. Uma esquiva recusada não cobra. Afaste-se por cinco segundos sem hostilidade e confira a corrida livre.
+3. Confira vida, mana e XP no centro inferior. Com Esc, passe o cursor sobre o XP para consultar a porcentagem e clique para voltar. Os três slots à direita são apenas visuais. A stamina aparece ao gastar, acompanha o personagem ou a lateral da mira em primeira pessoa e some ao completar. Confira também I, P, retomada e renascimento. O renascimento repõe os recursos. A retomada preserva saldos e temporizadores. Saves anteriores começam com barras cheias.

@@ -102,7 +102,7 @@ public partial class Terreno
             Bloco(new(lado*.56f,1.39f,0),new(.38f,.19f,.2f),madeira);
             Bloco(new(lado*.13f,1.85f,.25f),new(.08f,.08f,.04f),madeira);
         }
-        painelTreino=new Label{Position=new(16,207),MouseFilter=Control.MouseFilterEnum.Ignore};
+        painelTreino=new Label{Position=new(16,132),MouseFilter=Control.MouseFilterEnum.Ignore};
         painelTreino.AddThemeConstantOverride("outline_size",5);
         painelTreino.AddThemeColorOverride("font_color",new Color("FFE195"));
         camada.AddChild(painelTreino);
