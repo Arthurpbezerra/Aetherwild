@@ -147,8 +147,8 @@ public partial class Terreno
                 Teclar(Key.M);
                 Teclar(Key.F);
                 await Foto("inventario");
-                Verificar(BolsaAberta && atlas==null && contadores[0].Text.Contains("1 /") && !consumir[0].Disabled,"Bolsa");
-                var pos=consumir[0].GetGlobalRect().GetCenter();
+                Verificar(BolsaAberta && atlas==null && pilhas[0].Tipo==Recurso.Fruta && pilhas[0].Quantidade==1 && consumirItem.Visible,"Bolsa");
+                var pos=consumirItem.GetGlobalRect().GetCenter();
                 foreach(bool ativo in new[]{true,false})
                 {
                     using var clique=new InputEventMouseButton{ButtonIndex=MouseButton.Left,Position=pos,GlobalPosition=pos,
@@ -156,7 +156,7 @@ public partial class Terreno
                     GetViewport().PushInput(clique,true);
                 }
                 await Foto("consumo");
-                Verificar(Bolsa.Quantidade(Recurso.Fruta)==0 && consumir[0].Disabled,"Consumo");
+                Verificar(Bolsa.Quantidade(Recurso.Fruta)==0 && !pilhas.Exists(p=>p.Tipo==Recurso.Fruta),"Consumo");
                 Teclar(Key.Escape);
                 Teclar(Key.F);
                 Verificar(!BolsaAberta && PodeExaminar && Bolsa.Quantidade(Recurso.Fruta)==0,"Recolhe após consumo");

@@ -281,3 +281,12 @@ Primeiro nível custa 100 XP, incremento de 25, missão do Brumelo vale 100 e o 
 ## F.2 · Parâmetros de avaliação
 
 Dois pontos automáticos e dois livres por nível após o primeiro. Distribuição e fórmulas no [guia](../jogo/PROJETO.md#f2--atributos). Confirmar investimentos é uma ação distinta de salvar. Aumentar Vitalidade preserva a quantidade de vida perdida. A retomada conserva a vida absoluta gravada. Sem consumo novo de recursos ou habilidades.
+
+
+## F.3 · Valores para avaliação
+
+Perseguir, preparar, investir ou receber ataque válido contra o Cascardo mantém o combate por cinco segundos. Corrida livre fora de combate. A exaustão bloqueia nova corrida em combate até recuperar 25. Esquiva e dash custam 20. Ataques básicos permanecem gratuitos. Reserva de mana testada isoladamente, habilidades pendentes na F.4.
+
+## F.3 · Mochila e personagem
+
+No F5, I abre itens e C abre atributos. A troca de golpe por C fica dentro de Z. A grade deriva das quantidades existentes. Os espaços vazios são visuais, sem alterar capacidade, equipamento inicial ou save v6.

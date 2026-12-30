@@ -83,22 +83,4 @@ internal static class MenuCedro
         botao.AddThemeColorOverride("font_color",new Color("CEFFE0"));
     }
 
-    internal static Control Icone(bool fruta)
-    {
-        var icone=new Control{CustomMinimumSize=new(40,40),MouseFilter=Control.MouseFilterEnum.Ignore};
-        string[] pixels=fruta?
-            ["....gg..","...gg...",".rr.rrr.","rwwrrrrr","rwrrrrrr","rrrrrrrd",".rrrrdd.","..dd.dd."]:
-            ["......g.","gg...gg.","ggg.gg..",".gg.g...","...ggggg",".gggggg.","gg.g....","..g....."];
-        icone.Draw+=()=>{
-            for(int y=0;y<8;y++)
-            for(int x=0;x<8;x++)
-            {
-                char p=pixels[y][x];
-                if(p=='.')continue;
-                var cor=p switch {'g'=>y<4?"A4EC75":"58B571",'w'=>"FFD6C0",'d'=>"B43542",_=>"F65C54"};
-                icone.DrawRect(new Rect2(4+x*4,4+y*4,4,4),new Color(cor));
-            }
-        };
-        return icone;
-    }
 }

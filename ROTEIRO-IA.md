@@ -215,7 +215,7 @@ Consolidar o combate no mundo procedural e medir o custo antes da progressão.
 
 ## Fase F · Progressão e habilidades
 
-[Bloco 1 implementado](jogo/PROJETO.md#f1--experiência-e-níveis) em `fase-f.1`, aprovado pelo autor. [Bloco 2](jogo/PROJETO.md#f2--atributos) implementado em `fase-f.2`, aprovado pelo autor. Blocos 3 a 6 pendentes. O combate continua em tempo real, a aparência permanece livre, a arma determina o ataque básico e a classe define as habilidades e seus requisitos de equipamento.
+[Bloco 1 implementado](jogo/PROJETO.md#f1--experiência-e-níveis) em `fase-f.1`, aprovado pelo autor. [Bloco 2](jogo/PROJETO.md#f2--atributos) implementado em `fase-f.2`, aprovado pelo autor. [Bloco 3](jogo/PROJETO.md#f3--recursos) implementado em `fase-f.3`, aprovado pelo autor. Blocos 3.1 a 3.3 implementados juntos e aprovados. Blocos 4 a 6 pendentes. O combate continua em tempo real, a aparência permanece livre, a arma determina o ataque básico e a classe define as habilidades e seus requisitos de equipamento.
 
 ### Blocos da fase F
 
@@ -224,11 +224,14 @@ Consolidar o combate no mundo procedural e medir o custo antes da progressão.
 | 1 | [F.1 · Experiência e níveis](docs/etapas/F.1.md) | 31a–31f | Ganhar XP ao vencer um encontro ou concluir uma missão e perceber o avanço ao retornar à região. |
 | 2 | [F.2 · Atributos e estatísticas](docs/etapas/F.2.md) | 32a–32f | Combinar identidade da classe e decisões individuais de desenvolvimento. |
 | 3 | [F.3 · Stamina, mana e combate](docs/etapas/F.3.md) | 33a–33f | Administrar recursos sem penalizar deslocamentos comuns pelo mundo. |
+| 3.1 | [F.3 · Identidade dos menus](docs/etapas/F.3.md) | 33g | Componentes em grafite e bronze, ícones pixelados e navegação. |
+| 3.2 | [F.3 · Inventário](docs/etapas/F.3.md) | 33h | Mochila em grade de 7 × 4, pilhas reais, filtros e ações contextuais. |
+| 3.3 | [F.3 · Personagem](docs/etapas/F.3.md) | 33i | Ficha separada, prévia 3D, atributos e bônus em caixas. |
 | 4 | [F.4 · Sistema de habilidades](docs/etapas/F.4.md) | 34a–34f | Permitir que as seis classes usem o mesmo sistema de ativação e evolução. |
 | 5 | [F.5 · Habilidades das seis classes](docs/etapas/F.5.md) | 35a–35f | Entregar duas habilidades e uma especial por classe, com requisitos de arma e evolução por nível. |
 | 6 | [F.6 · Interface, balanceamento e integração](docs/etapas/F.6.md) | 36a–36f | Fechar o ciclo de evolução no F5 e permitir comparações rápidas pelo F6. |
 
-A numeração dos blocos recomeça na F. Cada pedido de bloco inclui as seis etapas da ficha. Trabalhar em uma branch por subfase (`fase-f.1` a `fase-f.6`) a partir da última entrega integrada. Compilar uma vez ao concluir o conjunto, registrar verificações essenciais e entregar um roteiro curto ao autor. Aguardar aprovação e instrução para publicar e seguir.
+A numeração dos blocos recomeça na F. Os blocos principais incluem as seis etapas da ficha. Os complementos 3.1 a 3.3 formam uma entrega conjunta na fase-f.3 antes da F.4. Trabalhar em uma branch por subfase (`fase-f.1` a `fase-f.6`) a partir da última entrega integrada. Compilar uma vez ao concluir o conjunto, registrar verificações essenciais e entregar um roteiro curto ao autor. Aguardar aprovação e instrução para publicar e seguir.
 
 Limite inicial de 20 níveis, configurável. Sem perda de XP por morte. A dificuldade é regional, sem equiparar automaticamente cada inimigo ao jogador. Evolução híbrida, corrida livre fora de combate e 18 habilidades no [catálogo F.5](docs/etapas/F.5.md). Especializações ficam para expansão futura. Progressão de equipamentos começa na G.
 

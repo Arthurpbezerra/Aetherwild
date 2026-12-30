@@ -20,9 +20,9 @@ public partial class Terreno
         if(hostil==null || !Jogador.NoChao || Jogador.Imersao>0 || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
         var d=DirecaoTeclas();
         if(d==D.Zero)d=new(-MathF.Sin(yaw),MathF.Cos(yaw));
-        if(!esquiva.Iniciar(d,testarDash,testarProtecao,corte))return;
-        stamina=Math.Max(0,stamina-20);
-        descanso=.6f;
+        var resultado=recursos.Tentar(Recursos.CustoEsquiva,0,()=>esquiva.Iniciar(d,testarDash,testarProtecao,corte));
+        if(resultado==Falta.Stamina)AvisoPartida($"Esquiva requer {Recursos.CustoEsquiva} de stamina");
+        if(resultado!=Falta.Nenhuma)return;
         PararCorte();
         salto=false;
         resumoCorte="";
@@ -31,7 +31,7 @@ public partial class Terreno
     private string EstadoDefesa()
     {
         string fase=esquiva.Ativa?esquiva.Passo.Fase(esquiva.Tempo):
-            esquiva.Tempo<Esquiva.Intervalo?"Recarga":"Pronto";
+            esquiva.Tempo<Esquiva.Intervalo?"Recarga":recursos.Estado.Stamina<Recursos.CustoEsquiva?"Sem stamina":"Pronto";
         return $"Q  {(testarDash?"Dash":"Rolamento")}  ·  {fase}  ·  7  Trocar  ·  8  Proteção {(testarProtecao?"sim":"não")}";
     }
 }

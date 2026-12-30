@@ -122,6 +122,6 @@ public partial class Terreno
         }
         else faixa.Show();
         faixa.Size=new(Mathf.Min(tamanho.X-24,duracao>0?560:380),duracao>0?62:46);
-        faixa.Position=new((tamanho.X-faixa.Size.X)/2,tamanho.Y-faixa.Size.Y-18);
+        faixa.Position=new((tamanho.X-faixa.Size.X)/2,Mathf.Max(0,tamanho.Y-faixa.Size.Y-MargemHud(tamanho)-(barras.Size.Y+29)*EscalaHud(tamanho)));
     }
 }

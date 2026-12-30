@@ -51,6 +51,7 @@ public partial class Terreno
         if(contato==ContatoTiro.Cascardo && hostil is {Vida.Vivo:true})
         {
             float antes=hostil.Vida.Atual;
+            recursos.Hostilidade();
             hostil.Receber(dano);
             if(!hostil.Vida.Vivo)RegistrarDerrota(hostil);
             Resposta(Som.Acerto,ponto,peso,RotuloInimigo(hostil),antes-hostil.Vida.Atual,soar:!projetil);
