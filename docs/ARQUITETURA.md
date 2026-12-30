@@ -419,3 +419,7 @@ Formato 5 com gerador 3. Investidos contém os cinco inteiros livres gastos. Os 
 ## F.3 · Recursos e save v6
 
 Recursos centraliza os saldos, a exaustão e os temporizadores. Tentar verifica os dois custos antes de iniciar uma ação e reverte a reserva se recusada. A física em jogo ativo avança os tempos. EstadoRecursos é um instantâneo validado contra os máximos derivados. O formato 6 preserva gerador 3 e lê v1–v5 com recursos cheios. Alterar capacidades mantém o déficit já consumido.
+
+## F.3 · Menus
+
+Inventario.Pilhas fornece apenas recursos e equipamento inicial possuídos. Terreno.Inventario controla a seleção e os filtros. Terreno.Atributos mantém a prévia local e a vitrine 3D. MenuAventura compartilha estilos e ícones. Trocar de aba preserva a prévia até confirmar ou fechar.

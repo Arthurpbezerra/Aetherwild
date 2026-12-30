@@ -49,6 +49,14 @@ internal sealed class Inventario
 
     internal int Quantidade(ItemInicial item)=>Equipado is {} e
         ? (e.Direita==item?1:0)+(e.Esquerda==item?1:0) : 0;
+    internal IEnumerable<(string Nome,int Quantidade,Recurso? Tipo)> Pilhas()
+    {
+        foreach(var tipo in System.Enum.GetValues<Recurso>())
+            if(Quantidade(tipo)>0)yield return (tipo.ToString(),Quantidade(tipo),tipo);
+        foreach(var arma in System.Enum.GetValues<ItemInicial>())
+            if(Quantidade(arma)>0)yield return (arma.ToString(),Quantidade(arma),null);
+    }
+
     internal int Quantidade(Recurso tipo)=>recursos.GetValueOrDefault(tipo);
     internal bool Colhida(Fonte fonte)=>colhidas.Contains(fonte);
 

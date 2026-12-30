@@ -13,6 +13,16 @@ internal readonly record struct Pontos(int Vitalidade,int Forca,int Destreza,int
     internal bool Validos(int nivel)=>Vitalidade>=0 && Forca>=0 && Destreza>=0 && Inteligencia>=0 &&
         Resistencia>=0 && (long)Vitalidade+Forca+Destreza+Inteligencia+Resistencia<=(nivel-1)*PorNivel;
 
+    internal Pontos Retirar(Atributo atributo,Pontos baseConfirmada)=>atributo switch
+    {
+        Atributo.Vitalidade when Vitalidade>baseConfirmada.Vitalidade=>this with {Vitalidade=Vitalidade-1},
+        Atributo.Forca when Forca>baseConfirmada.Forca=>this with {Forca=Forca-1},
+        Atributo.Destreza when Destreza>baseConfirmada.Destreza=>this with {Destreza=Destreza-1},
+        Atributo.Inteligencia when Inteligencia>baseConfirmada.Inteligencia=>this with {Inteligencia=Inteligencia-1},
+        Atributo.Resistencia when Resistencia>baseConfirmada.Resistencia=>this with {Resistencia=Resistencia-1},
+        _=>this
+    };
+
     internal Pontos Investir(Atributo atributo,int nivel)
     {
         if(!Validos(nivel) || Livres(nivel)==0)return this;

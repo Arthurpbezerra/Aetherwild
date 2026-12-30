@@ -110,4 +110,4 @@ Ao encerrar uma etapa, atualizar o resumo acima e acrescentar uma linha. Incluir
 
 Porte D compacto aprovado como padrão para as seis aparências, criação manual e Nara. F4 temporário alterna D → B → A → D. Build limpo e medidas verificadas no Godot. [Comparação F6](../jogo/PROJETO.md#escala-do-mundo) aprovada pelo autor. Brumelo a 75%, móveis mais baixos e colisão comum do jogador de 1,55 × 0,51 × 0,51. Monstros e construções preservados. Ajuste compilado sem avisos e aprovado pelo autor. O [estudo anterior](arte/estudo-escala.png) é histórico.
 
-HUD da F.3 refinado no centro inferior com arco de stamina e consulta de XP pelo cursor livre. Ajustes aprovados pelo autor. F.4 não iniciada.
+HUD da F.3 refinado no centro inferior com arco de stamina e consulta de XP pelo cursor livre. Ajustes aprovados e registrados em 7eaefef. Blocos 3.1 a 3.3 implementados em fase-f.3. Mochila em I e personagem em C. Build e teste isolado passaram. Complementos aprovados pelo autor. F.4 não iniciada.

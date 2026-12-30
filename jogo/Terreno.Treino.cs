@@ -283,7 +283,7 @@ public partial class Terreno
                 acertos==ultimoTotal && painelTreino.Text!=texto)return;
             (ultimaMira,ultimoEmprestimo,ultimaFase,ultimoTotal)=(assistencia,emprestada,fase,acertos);
             string nome=Personagem.ModeloTeste?.Nome??Personagem.EspadaAtiva?.Titulo??(Personagem.Arma==ItemInicial.Adaga?"Adagas":"Machado");
-            string modo=Personagem.EspadaAtiva==null?"Combo":manual?$"0  Manual · C  {painelGolpes!.Nome}":"0  Combo";
+            string modo=Personagem.EspadaAtiva==null?"Combo":manual?$"0  Manual · Z  {painelGolpes!.Nome}":"0  Combo";
             texto=$"{nome}   ·   9  Arsenal   ·   Clique  Atacar{(Personagem.Escudo?"   ·   Direito  Guarda":"")}   ·   Y  Mira {assistencia}\n"+
                   $"{modo}   ·   Z  {Math.Clamp(painelGolpes!.Ajuste.AttackSpeed*atributos.Ritmo,.5f,3f):0.00}×   ·   Alvo {vidaTreino.Exibida}/90   ·   Acertos {acertos}   ·   {fase}\n"+
                   leituraMira;

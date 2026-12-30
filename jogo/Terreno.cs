@@ -298,7 +298,7 @@ public partial class Terreno : Node3D
         bool ativo=Input.MouseMode==Input.MouseModeEnum.Captured;
         ajuda.Text=vista>=0 ? "1–3  Vistas     4  Explorar" :
             ativo && Jogador.Nadando ? "WASD  Nadar   Shift  Acelerar   Espaço  Subir / sair   Ctrl  Mergulhar   M  Mapa   R  Início" :
-            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Usar   I  Bolsa   P  Salvar   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   F3  Gráficos   Esc  Cursor" :
+            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Usar   I  Mochila   C  Personagem   P  Salvar   V  Câmera   5  Costa   6  Rio   M  Mapa   R  Início   F3  Gráficos   Esc  Cursor" :
             "Clique para explorar    ·    Passe o cursor sobre a barra de XP";
     }
 
@@ -528,7 +528,6 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.F1)atalhos=!atalhos;
             if (k.Keycode==Key.Y) AlternarAssistencia();
             if (k.Keycode==Key.N) AlternarDiagnostico();
-            if (k.Keycode==Key.C && !corte.EmCurso)painelGolpes?.Proximo();
             if (k.Keycode==Key.Z)
             {
                 AlternarAjustes();
@@ -575,6 +574,7 @@ public partial class Terreno : Node3D
         if(EditandoGolpe)
         {
             if(key.Keycode is Key.Z or Key.Escape)AlternarAjustes();
+            else if(key.Keycode==Key.C)painelGolpes?.Proximo();
             GetViewport().SetInputAsHandled();
             return;
         }
@@ -599,7 +599,9 @@ public partial class Terreno : Node3D
         }
         if(BolsaAberta)
         {
-            if(key.Keycode is Key.I or Key.Escape) AbrirBolsa(false);
+            if(key.Keycode==Key.Escape || key.Keycode==Key.I && paginaBolsa.Visible ||
+               key.Keycode==Key.C && paginaFicha.Visible)AbrirBolsa(false);
+            else if(key.Keycode is Key.I or Key.C)Pagina(key.Keycode==Key.C);
             GetViewport().SetInputAsHandled();
             return;
         }
@@ -610,10 +612,10 @@ public partial class Terreno : Node3D
             GetViewport().SetInputAsHandled();
             return;
         }
-        if(key.Keycode==Key.I && PodeExaminar)
+        if((key.Keycode is Key.I or Key.C) && PodeExaminar)
         {
             PararCorte();
-            AbrirBolsa(true);
+            AbrirBolsa(true,key.Keycode==Key.C);
             GetViewport().SetInputAsHandled();
             return;
         }

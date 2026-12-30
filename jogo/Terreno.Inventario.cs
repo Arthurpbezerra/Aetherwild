@@ -1,99 +1,211 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 using Cubetuzas.Exploracao;
 using Cubetuzas.Figuras;
+using static MenuAventura;
 
 public partial class Terreno
 {
     internal Inventario Bolsa {get;}=new();
     private readonly ColorRect cortina=new(){Visible=false};
-    private readonly Label armas=new(),avisoBolsa=new();
-    private readonly Label[] contadores=[new(),new()];
-    private readonly Button fecharBolsa=new(){Text="Voltar   ·   I / Esc",CustomMinimumSize=new(0,42)};
-    private readonly Button[] consumir=[new(),new()];
+    private readonly VBoxContainer paginaBolsa=new(),paginaFicha=new();
+    private readonly Label avisoBolsa=Texto("",17,Cinza),descricaoItem=Texto(""),ocupacao=Texto("",17,Ouro);
+    private readonly Button fecharBolsa=new(){Text="Voltar   Esc"},consumirItem=new(){Text="Consumir 1"},
+        descartarItem=new(){Text="Descartar 1"},equiparItem=new(){Text="Equipar conjunto"};
+    private readonly Button[] celulas=new Button[28],filtros=new Button[3];
+    private readonly Label[] quantidades=new Label[28];
+    private readonly Dictionary<string,Texture2D> icones=new();
+    private readonly List<(string Nome,int Quantidade,Recurso? Tipo)> pilhas=new();
     private bool BolsaAberta=>cortina.Visible;
+    private int filtroBolsa,selecionado;
+    private bool confirmarDescarte;
 
     private void PrepararBolsa()
     {
         camada.AddChild(cortina);
         var painel=MenuCedro.Abrir(cortina);
-        var conteudo=new HBoxContainer();
-        conteudo.AddThemeConstantOverride("separation",18);
-        painel.AddChild(conteudo);
-        var coluna=new VBoxContainer{CustomMinimumSize=new(464,0)};
-        conteudo.AddChild(coluna);
-        PrepararAtributos(conteudo);
-        coluna.AddThemeConstantOverride("separation",14);
-        void Texto(Label l,string s,int tamanho,string cor)
+        Moldura(painel);
+        var coluna=new VBoxContainer();
+        coluna.AddThemeConstantOverride("separation",10);
+        painel.AddChild(coluna);
+        var abas=new HBoxContainer();
+        coluna.AddChild(abas);
+        foreach(bool ficha in new[]{false,true})
         {
-            l.Text=s;
-            l.AddThemeFontSizeOverride("font_size",tamanho);
-            l.AddThemeColorOverride("font_color",new Color(cor));
-            coluna.AddChild(l);
+            var b=ficha?abaFicha:abaBolsa;
+            b.ToggleMode=true;
+            b.SizeFlagsHorizontal=Control.SizeFlags.ExpandFill;
+            b.AddThemeFontSizeOverride("font_size",23);
+            Botao(b);
+            abas.AddChild(b);
+            b.Pressed+=()=>Pagina(ficha);
         }
-        Texto(new(),"Inventário",36,MenuCedro.Destaque);
-        armas.AutowrapMode=avisoBolsa.AutowrapMode=TextServer.AutowrapMode.WordSmart;
-        avisoBolsa.CustomMinimumSize=new(448,44);
-        if(NomeJogador.Length>0)
-            Texto(new Label{AutowrapMode=TextServer.AutowrapMode.WordSmart},NomeJogador,20,MenuCedro.Texto);
-        Texto(new(),"EQUIPAMENTO   ·   "+(ClasseInicial?.ToString()??"Exploração livre"),18,MenuCedro.Ativo);
-        Texto(armas,"",22,MenuCedro.Texto);
-        coluna.AddChild(new HSeparator());
-        Texto(new(),"RECURSOS",18,MenuCedro.Ativo);
-        foreach(var tipo in Enum.GetValues<Recurso>())
-        {
-            var linha=new HBoxContainer();
-            var item=new PanelContainer();
-            item.AddThemeStyleboxOverride("panel",MenuCedro.Caixa(MenuCedro.Superficie,10,8));
-            coluna.AddChild(item);
-            item.AddChild(linha);
-            linha.AddThemeConstantOverride("separation",12);
-            linha.AddChild(MenuCedro.Icone(tipo==Recurso.Fruta));
-            var l=contadores[(int)tipo];
-            l.VerticalAlignment=VerticalAlignment.Center;
-            l.SizeFlagsHorizontal=Control.SizeFlags.ExpandFill;
-            linha.AddChild(l);
-            var b=consumir[(int)tipo];
-            b.Text="Consumir 1";
-            b.CustomMinimumSize=new(140,38);
-            linha.AddChild(b);
-            b.Pressed+=()=>{
-                if(BolsaAberta && Bolsa.Consumir(tipo)) AtualizarBolsa($"Você consumiu 1 unidade de {tipo.ToString().ToLowerInvariant()}.");
-            };
-        }
-        Texto(avisoBolsa,"",18,MenuCedro.Secundario);
-        var salvar=new Button{Text="Salvar partida    ·    P",CustomMinimumSize=new(0,40)};
+        coluna.AddChild(paginaBolsa);
+        coluna.AddChild(paginaFicha);
+        paginaBolsa.AddThemeConstantOverride("separation",10);
+        PrepararGrade();
+        PrepararAtributos();
+        avisoBolsa.AutowrapMode=TextServer.AutowrapMode.WordSmart;
+        avisoBolsa.CustomMinimumSize=new(480,28);
+        avisoBolsa.HorizontalAlignment=HorizontalAlignment.Center;
+        coluna.AddChild(avisoBolsa);
         var acoes=new HBoxContainer();
         coluna.AddChild(acoes);
-        acoes.AddThemeConstantOverride("separation",10);
-        acoes.AddChild(fecharBolsa);
-        acoes.AddChild(salvar);
-        fecharBolsa.SizeFlagsHorizontal=salvar.SizeFlagsHorizontal=Control.SizeFlags.ExpandFill;
+        var salvar=new Button{Text="Salvar partida   P"};
+        foreach(var b in new[]{fecharBolsa,salvar})
+        {
+            b.SizeFlagsHorizontal=Control.SizeFlags.ExpandFill;
+            acoes.AddChild(b);
+            Botao(b);
+        }
         MenuCedro.Principal(salvar);
         salvar.Pressed+=SalvarPartida;
         fecharBolsa.Pressed+=()=>AbrirBolsa(false);
     }
+    private readonly Button abaFicha=new(){Text="Personagem   C"},abaBolsa=new(){Text="Inventário   I"};
 
-    private void AtualizarBolsa(string aviso)
+    private void PrepararGrade()
     {
-        armas.Text="Mãos livres";
-        if(Bolsa.Equipado is {} e)
+        var barra=new HBoxContainer();
+        paginaBolsa.AddChild(barra);
+        string[] nomes=["Todos","Recursos","Equipamento"];
+        for(int i=0;i<3;i++)
         {
-            armas.Text=$"{e.Direita}  × {Bolsa.Quantidade(e.Direita)}";
-            if(e.Esquerda is {} outro && outro!=e.Direita) armas.Text+=$"     ·     {outro}  × 1";
+            int n=i;
+            var b=filtros[i]=new Button{Text=nomes[i],ToggleMode=true};
+            Botao(b);
+            barra.AddChild(b);
+            b.Pressed+=()=>{filtroBolsa=n;selecionado=0;AtualizarBolsa();};
         }
-        foreach(var tipo in Enum.GetValues<Recurso>())
+        ocupacao.SizeFlagsHorizontal=Control.SizeFlags.ExpandFill;
+        ocupacao.HorizontalAlignment=HorizontalAlignment.Right;
+        barra.AddChild(ocupacao);
+        var grade=new GridContainer{Columns=7};
+        grade.AddThemeConstantOverride("h_separation",7);
+        grade.AddThemeConstantOverride("v_separation",7);
+        paginaBolsa.AddChild(grade);
+        var vazio=Caixa("101A22","46545B",2,2,2);
+        var cheio=Caixa("20313A","73838A",2,2,2);
+        var marcado=Caixa("403726",Ouro,2,2,2);
+        for(int i=0;i<celulas.Length;i++)
         {
-            int n=Bolsa.Quantidade(tipo);
-            contadores[(int)tipo].Text=$"{tipo}     {n} / {Inventario.Limite}";
-            var botao=consumir[(int)tipo];
-            if(n==0 && botao.HasFocus())fecharBolsa.GrabFocus();
-            botao.Disabled=n==0;
+            int indice=i;
+            var b=celulas[i]=new Button{CustomMinimumSize=new(76,72),ToggleMode=true,
+                IconAlignment=HorizontalAlignment.Center,TextureFilter=CanvasItem.TextureFilterEnum.Nearest};
+            b.AddThemeStyleboxOverride("disabled",vazio);
+            b.AddThemeStyleboxOverride("normal",cheio);
+            foreach(var modo in new[]{"hover","pressed","hover_pressed"})b.AddThemeStyleboxOverride(modo,marcado);
+            grade.AddChild(b);
+            var q=quantidades[i]=Texto("",18);
+            q.MouseFilter=Control.MouseFilterEnum.Ignore;
+            q.AddThemeConstantOverride("outline_size",4);
+            q.AddThemeColorOverride("font_outline_color",Colors.Black);
+            q.HorizontalAlignment=HorizontalAlignment.Right;
+            q.Position=new(5,44);
+            q.Size=new(64,24);
+            b.AddChild(q);
+            b.Pressed+=()=>SelecionarPilha(indice);
         }
+        var detalhe=new VBoxContainer{CustomMinimumSize=new(0,84)};
+        Quadro(paginaBolsa,detalhe);
+        descricaoItem.AutowrapMode=TextServer.AutowrapMode.WordSmart;
+        descricaoItem.CustomMinimumSize=new(510,36);
+        detalhe.AddChild(descricaoItem);
+        var acoes=new HBoxContainer();
+        detalhe.AddChild(acoes);
+        foreach(var b in new[]{consumirItem,descartarItem,equiparItem})
+        {
+            Botao(b,b!=descartarItem);
+            acoes.AddChild(b);
+        }
+        consumirItem.Pressed+=()=>RemoverUnidade(false);
+        descartarItem.Pressed+=()=>RemoverUnidade(true);
+        equiparItem.Pressed+=()=>{
+            DevolverEquipamento();
+            Personagem.Reaplicar();
+            AtualizarBolsa("Conjunto original equipado.");
+        };
+    }
+
+    private void AtualizarBolsa(string aviso="")
+    {
+        pilhas.Clear();
+        pilhas.AddRange(Bolsa.Pilhas());
+        ocupacao.Text=$"{pilhas.Count} / {celulas.Length}";
+        if(filtroBolsa!=0)pilhas.RemoveAll(p=>p.Tipo.HasValue!=(filtroBolsa==1));
+        for(int i=0;i<filtros.Length;i++)filtros[i].SetPressedNoSignal(i==filtroBolsa);
+        for(int i=0;i<celulas.Length;i++)
+        {
+            var b=celulas[i];
+            b.Disabled=i>=pilhas.Count;
+            b.MouseDefaultCursorShape=b.Disabled?Control.CursorShape.Arrow:Control.CursorShape.PointingHand;
+            b.Icon=null;
+            b.TooltipText=quantidades[i].Text="";
+            if(b.Disabled)continue;
+            var p=pilhas[i];
+            if(!icones.TryGetValue(p.Nome,out var icone))icones[p.Nome]=icone=Icone(p.Nome,4);
+            b.Icon=icone;
+            b.TooltipText=$"{p.Nome}  ×{p.Quantidade}\n"+Dica(p.Tipo);
+            quantidades[i].Text=p.Quantidade>1?$"×{p.Quantidade}":"";
+        }
+        SelecionarPilha(Math.Min(selecionado,pilhas.Count-1));
         avisoBolsa.Text=aviso;
     }
 
-    private void AbrirBolsa(bool abrir)
+    private string Dica(Recurso? tipo)=>tipo switch
+    {
+        Recurso.Fruta=>"Ofereça ao Brumelo com G durante a exploração.",
+        Recurso.Erva=>"Erva colhida no campo.",
+        _=>emprestada?"Conjunto guardado durante o treino.":"Equipado   ·   "+Equipado?.Descricao
+    };
+
+    private void SelecionarPilha(int indice)
+    {
+        confirmarDescarte=false;
+        descartarItem.Text="Descartar 1";
+        selecionado=Math.Max(0,indice);
+        for(int i=0;i<celulas.Length;i++)celulas[i].SetPressedNoSignal(i==indice);
+        bool tem=indice>=0 && indice<pilhas.Count;
+        bool recurso=tem && pilhas[indice].Tipo.HasValue;
+        consumirItem.Visible=descartarItem.Visible=recurso;
+        equiparItem.Visible=tem && !recurso && emprestada;
+        descricaoItem.Text=tem?$"{pilhas[indice].Nome}  ×{pilhas[indice].Quantidade}    ·    {Dica(pilhas[indice].Tipo)}":
+            filtroBolsa==0?"Mochila vazia":"Nenhum item nesta categoria";
+    }
+
+    private void RemoverUnidade(bool descartar)
+    {
+        if(!BolsaAberta || !paginaBolsa.Visible || selecionado>=pilhas.Count || pilhas[selecionado].Tipo is not {} tipo)return;
+        if(descartar && !confirmarDescarte)
+        {
+            confirmarDescarte=true;
+            descartarItem.Text="Confirmar descarte";
+            return;
+        }
+        if(!Bolsa.Consumir(tipo))return;
+        AtualizarBolsa($"{tipo}   ·   {(descartar?"1 descartada":"1 consumida")}");
+        if(pilhas.Count==0)fecharBolsa.GrabFocus();
+        else celulas[selecionado].GrabFocus();
+    }
+
+    private void Pagina(bool ficha)
+    {
+        paginaBolsa.Visible=!ficha;
+        paginaFicha.Visible=ficha;
+        abaFicha.SetPressedNoSignal(ficha);
+        abaBolsa.SetPressedNoSignal(!ficha);
+        if(ficha)
+        {
+            MostrarAvatar();
+            ExibirAtributos();
+            avisoBolsa.Text=previaPontos!=investidos?"Confirme os pontos antes de salvar.":"";
+        }
+        else AtualizarBolsa();
+        (ficha?abaFicha:abaBolsa).GrabFocus();
+    }
+
+    private void AbrirBolsa(bool abrir,bool ficha=false)
     {
         salto=false;
         cortina.Visible=abrir;
@@ -102,12 +214,15 @@ public partial class Terreno
         {
             Input.MouseMode=Input.MouseModeEnum.Visible;
             previaPontos=investidos;
-            ExibirAtributos();
-            AtualizarBolsa("Use F em arbustos ou tufos de grama para coletar.");
-            fecharBolsa.GrabFocus();
+            filtroBolsa=selecionado=0;
+            Pagina(ficha);
             AtualizarInteracao(0);
         }
-        else Capturar(true);
+        else
+        {
+            previaPontos=investidos;
+            Capturar(true);
+        }
     }
 
     private void Coletar()

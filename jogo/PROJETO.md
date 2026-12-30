@@ -1069,7 +1069,7 @@ Como referência, a preparação horizontal caiu de 190 para 120 ms com uma mão
 
 ## Bloco 1.4
 
-**F5 · treino.** T posiciona o jogador a um bloco do alvo com a câmera normal de treino. V mantém a troca de perspectiva e R retorna ao início. Use C para escolher estocada. Mire um pouco de lado e clique sem mover o mouse entre as tentativas. Y alterna Desligada, Leve e Moderada. Compare o desvio em graus mostrado após cada golpe. Em linha reta, a correção deve ser zero.
+**F5 · treino.** T posiciona o jogador a um bloco do alvo com a câmera normal de treino. V mantém a troca de perspectiva e R retorna ao início. Abra Z e selecione a estocada. Mire um pouco de lado e clique sem mover o mouse entre as tentativas. Y alterna Desligada, Leve e Moderada. Compare o desvio em graus mostrado após cada golpe. Em linha reta, a correção deve ser zero.
 
 **F3 · preferências.** Ponto de interação e Assistência de mira começam desligados. Verifique E em um arbusto com o ponto oculto. Ative o ponto, aplique, reabra o projeto e confira a preferência. Use F3 para ocultá-lo novamente. Y salva o nível de assistência automaticamente.
 
@@ -1138,7 +1138,7 @@ No F5, pule parado e correndo, depois saia de uma borda sem usar Espaço. Observ
 2. Use cliques esquerdos separados. Clique de novo no fim do corte ou durante a recuperação. O sinal **+** indica um único comando reservado. Compare clicar cedo, repetir cliques e esperar mais de 0,33 s depois do fim. Interrompa com Q no preparo ou abra I. O próximo ataque deve voltar ao primeiro golpe.
 3. Compare alcance de perto e dando um passo atrás. Aventureiro faz dois cortes e uma estocada. Ladino alterna direita, esquerda, direita e esquerda. Guerreiro usa uma diagonal e um golpe vertical. Confira a volta à corrida com Shift.
 4. Paladino alterna dois cortes. Segure o botão direito de frente para a investida e confira o aviso de bloqueio e a vida. Vire o personagem de lado ou solte o botão para comparar. O arco frontal cobre 60° para cada lado. Clique esquerdo baixa o escudo e ataca. Se continuar segurando, a guarda retorna ao fim da ação.
-5. **0** alterna combo e golpe manual da espada. No manual, C troca o golpe. X também abre o arsenal e Z ajusta os tempos. Uma espada de duas mãos ocupa o lugar do escudo.
+5. **0** alterna combo e golpe manual da espada. No manual, C troca o golpe dentro de Z. X também abre o arsenal e Z ajusta os tempos. Uma espada de duas mãos ocupa o lugar do escudo.
 
 ### F6 · Inspeção visual
 
@@ -1286,7 +1286,7 @@ Verificação técnica isolada dentro de jogo após compilar — `& $godot --hea
 
 ## F.2 · Atributos
 
-**I** abre o inventário e a ficha de atributos. Cada nível após o primeiro dá dois pontos livres e aumenta dois atributos da classe em um ponto cada. O atributo principal começa em 5, o secundário em 4 e os demais em 1.
+**C** abre a ficha de atributos. **I** abre a mochila. Cada nível após o primeiro dá dois pontos livres e aumenta dois atributos da classe em um ponto cada. O atributo principal começa em 5, o secundário em 4 e os demais em 1.
 
 | Classe | Principal | Secundário |
 |---|---|---|
@@ -1301,9 +1301,9 @@ Na exploração sem classe, os bônus iniciais são zero e os aumentos automáti
 
 **Ajustes** em [Atributos.cs](Exploracao/Atributos.cs). Cada ponto de Vitalidade acrescenta 4 de vida. Força acrescenta 2% do dano físico base, inclusive arco. Inteligência acrescenta 2% do dano de cajado e 5 de mana máxima. Destreza acrescenta 0,3% ao movimento terrestre e 1% ao ritmo de ataque. O multiplicador de ataque combina com o ajuste Z e mantém os limites de [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs). Resistência acrescenta 3 de stamina máxima e multiplica o dano recebido por 100 dividido por (100 + Resistência). Capacidades partem de 100. F.3 utiliza as capacidades calculadas na ficha.
 
-1. **F5** — com ao menos um nível ganho, abra I, use +1 e confira os bônus. Desfazer prévia ou fechar descarta os pontos ainda não confirmados. A confirmação é definitiva na partida em curso. Use P para salvar e reabra pelo F5. Saves antigos recebem todo o saldo correspondente ao nível.
+1. **F5** — com ao menos um nível ganho, abra C, use +1 e confira os bônus. Desfazer prévia ou fechar descarta os pontos ainda não confirmados. A confirmação é definitiva na partida em curso. Use P para salvar e reabra pelo F5. Saves antigos recebem todo o saldo correspondente ao nível.
 2. **T e 9** — compare o dano no treino antes e depois de trocar e reequipar a mesma arma. Confira a vida máxima no HUD e o ritmo de ataque com Z.
-3. **F6 em Criacao.tscn** — compare duas classes na mesma aparência e a mesma classe em duas aparências. Entre no mundo e abra I. Não é preciso salvar sobre a partida principal.
+3. **F6 em Criacao.tscn** — compare duas classes na mesma aparência e a mesma classe em duas aparências. Entre no mundo e abra C. Não é preciso salvar sobre a partida principal.
 
 
 ## F.3 · Recursos
@@ -1315,3 +1315,10 @@ Parâmetros em [Recursos.cs](Exploracao/Recursos.cs). A corrida terrestre em com
 1. Corra com Shift fora de combate. Use U e aproxime-se do Cascardo até a perseguição. Confira a indicação de combate e o consumo durante a corrida.
 2. Combine corrida e Q. Sem saldo, o personagem continua caminhando. A corrida em combate volta com 25 de stamina. Uma esquiva recusada não cobra. Afaste-se por cinco segundos sem hostilidade e confira a corrida livre.
 3. Confira vida, mana e XP no centro inferior. Com Esc, passe o cursor sobre o XP para consultar a porcentagem e clique para voltar. Os três slots à direita são apenas visuais. A stamina aparece ao gastar, acompanha o personagem ou a lateral da mira em primeira pessoa e some ao completar. Confira também I, P, retomada e renascimento. O renascimento repõe os recursos. A retomada preserva saldos e temporizadores. Saves anteriores começam com barras cheias.
+
+## Mochila e personagem
+
+1. **F5 · I** — confira a grade de 7 × 4. Só aparecem itens possuídos. Colete duas frutas em plantas distintas, filtre Recursos e selecione a pilha. Consuma uma e descarte a outra confirmando o segundo clique. O espaço volta a ficar vazio. Consumo apenas remove a unidade nesta etapa.
+2. **Equipamento** — confira o conjunto inicial protegido. Durante um empréstimo do arsenal, use Equipar conjunto para voltar ao original. A arma emprestada fica fora da mochila.
+3. **C** — gire o personagem pelo controle, confira os oito bônus e teste +1 e -1 com pontos livres. Alterne I e C. Fechar com Esc cancela a prévia. Confirme apenas se quiser aplicar os pontos e use P para salvar.
+4. **F6 em Criacao.tscn** — entre como Ladino e confira as duas adagas numa pilha e a classe na ficha. No treino do F5, abra Z e use C para mudar o golpe manual.

@@ -308,4 +308,4 @@ A ficha ao lado do inventário usa o tema Cedro. Destacar pontos livres e increm
 
 ## F.3 · HUD de recursos
 
-Centro inferior com vida em vermelho profundo, mana azul logo abaixo e filetes de bronze, sem ícones. Três espaços visuais à direita e barra fina de XP em ouro escuro com dez divisões na base. Stamina em semicírculo à direita do personagem, verde ou âmbar na exaustão, oculto quando cheio. Em primeira pessoa usar a lateral da mira. O inventário e a distribuição de pontos continuam juntos em I.
+Centro inferior com vida em vermelho profundo, mana azul logo abaixo e filetes de bronze, sem ícones. Três espaços visuais à direita e barra fina de XP em ouro escuro com dez divisões na base. Stamina em semicírculo à direita do personagem, verde ou âmbar na exaustão, oculto quando cheio. Em primeira pessoa usar a lateral da mira. Mochila (I) e personagem (C) usam painéis grafite com cantos em bronze, ícones em pixel art e destaque da seleção. Preservar os espaços vazios da grade e separar os oito bônus em caixas.

@@ -1014,3 +1014,7 @@ Build sem erros ou avisos. TesteProgressao.tscn headless passou para as seis cla
 ### F.3 · Bloco 3
 
 Build .NET sem avisos ou erros. TesteProgressao.tscn headless passou para corrida livre e em combate, reserva conjunta, esquiva em recarga, saldo insuficiente, exaustão, recuperação, fim do combate, restauração e migração de amostras v1–v5 para v6. Verificação visual e medições do mundo ficam com o autor.
+
+## F.3 · Blocos 3.1 a 3.3
+
+Build limpo e TesteProgressao em modo headless. Verificadas mochila vazia, duas frutas agrupadas, remoção da última unidade e par de adagas. A validação visual e as medições em jogo ficam com o autor.

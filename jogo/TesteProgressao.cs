@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json.Nodes;
 using Cubetuzas.Exploracao;
 using Cubetuzas.Figuras;
@@ -20,6 +21,16 @@ public partial class TesteProgressao : Node
         string caminho=Path.Combine(pasta,$"teste31-{Guid.NewGuid():N}.json");
         try
         {
+            var mochila=new Inventario();
+            Exigir(!mochila.Pilhas().Any(),"Mochila vazia");
+            mochila.Colher(new Fonte(1,2,3,Recurso.Fruta));
+            mochila.Colher(new Fonte(2,2,3,Recurso.Fruta));
+            Exigir(mochila.Pilhas().Single().Quantidade==2,"Agrupar frutas");
+            mochila.Consumir(Recurso.Fruta,2);
+            Exigir(!mochila.Pilhas().Any(),"Remover pilha zerada");
+            mochila.Iniciar(Classe.Ladino);
+            Exigir(mochila.Pilhas().Single().Quantidade==2,"Par de adagas");
+
             var xp=new Progressao();
             xp.Receber(240);
             Exigir(xp.Nivel==3 && xp.Parcial==15,"Excedente");
