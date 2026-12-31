@@ -30,12 +30,12 @@ internal sealed class Recursos
         Estado=salvo??EstadoRecursos.Cheio(a);
     }
 
-    internal void Ajustar(Atributos a)
+    internal void Ajustar(Atributos a,bool manterSaldo=false)
     {
-        float vigor=Math.Clamp(Estado.Stamina+(a.StaminaMaxima-limites.StaminaMaxima),0,a.StaminaMaxima);
+        float vigor=Math.Clamp(Estado.Stamina+(manterSaldo?0:a.StaminaMaxima-limites.StaminaMaxima),0,a.StaminaMaxima);
         Estado=Estado with {
             Stamina=vigor, Exausto=vigor==0 || Estado.Exausto && vigor<Retomar,
-            Mana=Math.Clamp(Estado.Mana+(a.ManaMaxima-limites.ManaMaxima),0,a.ManaMaxima)
+            Mana=Math.Clamp(Estado.Mana+(manterSaldo?0:a.ManaMaxima-limites.ManaMaxima),0,a.ManaMaxima)
         };
         limites=a;
     }

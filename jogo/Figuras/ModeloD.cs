@@ -3,6 +3,7 @@ using System;
 
 using System.Collections.Generic;
 using Cubetuzas.Voxels;
+using Cubetuzas.Exploracao;
 using V=System.Numerics.Vector3;
 
 namespace Cubetuzas.Figuras;
@@ -29,7 +30,7 @@ internal sealed class ModeloD
     public bool Barba;
     public bool Mochila=true,Espada;
 
-    public Node3D Criar(bool estudo=false,Action<Grade,V[]>? conferir=null,bool verificarRegiao=false)
+    public Node3D Criar(bool estudo=false,Action<Grade,V[]>? conferir=null,bool verificarRegiao=false,Traje traje=default)
     {
         bool Usar(AjusteD item)=>(Ajustes & item)!=0;
         var grade=new Grade(64,64,56);
@@ -89,6 +90,73 @@ internal sealed class ModeloD
         string Borda(string original)=>roupa==RoupaVisual.Tunica?original:Tunica.Darkened(.32f).ToHtml(false);
         string irisCor=Visual==null?PaletaD.IrisClara:Aparencia.Paletas[Visual.Especie].Olhos[Visual.Olhos];
         string fundoIris=irisCor==PaletaD.IrisClara?PaletaD.IrisEscura:new Color(irisCor).Darkened(.52f).ToHtml(false);
+        static (string,string,string) Cores(EstiloArmadura e)=>e switch {
+            EstiloArmadura.Leve=>("36725D","213F3E","C1DD74"),
+            EstiloArmadura.Medio=>("A95632","532E2A","F6C05D"),
+            EstiloArmadura.Pesado=>("697F9C","283B5A","DFECFF"),
+            _=>("6846A0","322454","5FF2DF")
+        };
+        void Elmo()
+        {
+            var (baseCor,escuro,friso)=Cores(traje.Cabeca);
+            bool pesado=traje.Cabeca==EstiloArmadura.Pesado;
+            int r=(baixo?14:fino?12:13)+(pesado?1:0);
+            Pintar(-r,-12,39,2*r,25,4,baseCor,3);
+            Pintar(-r+1,-11,43,2*r-2,23,2,baseCor,4);
+            Pintar(-r+2,-10,45,2*r-4,21,2,baseCor,5);
+            Pintar(-r+4,-7,47,2*r-8,15,1,escuro,4);
+            Pintar(-r,-13,39,2*r,26,1,escuro,3);
+            Pintar(-r+2,-13,40,2*r-4,2,1,friso);
+            Pintar(-r+1,7,34,2*r-2,6,6,escuro,2);
+            foreach(int lado in new[]{-1,1})
+            {
+                int x=lado<0?-r:r-3;
+                Pintar(x,-10,pesado?30:35,3,5,pesado?10:5,baseCor,1);
+                Pintar(x,-10,37,3,5,1,friso,1);
+            }
+            if(pesado)
+            {
+                Pintar(-2,-13,41,4,4,5,escuro,1);
+                Pintar(-2,-10,45,4,19,4,escuro,1);
+                Pintar(-1,-10,48,2,15,2,friso);
+                Pintar(-1,-14,36,2,3,8,friso);
+            }
+            else if(traje.Cabeca==EstiloArmadura.Medio)
+            {
+                Pintar(-r+2,-14,39,2*r-4,4,2,baseCor,1);
+                Pintar(-4,-14,40,8,3,2,friso,1);
+                for(int j=0;j<3;j++)Pintar(-2,-12+j,42+2*j,4,3,2,escuro);
+            }
+            else
+            {
+                for(int j=0;j<4;j++)
+                foreach(int lado in new[]{-1,1})Pintar(lado*(2+2*j)-1,-13+j,40+j,3,3,2,friso,1);
+                Pintar(-2,-14,39,4,3,5,escuro,1);
+                Pintar(-1,-15,40,2,2,3,friso);
+            }
+        }
+        void Couraca()
+        {
+            var (baseCor,escuro,friso)=Cores(traje.Peito);
+            int largura=forte?11:9;
+            Pintar(-largura,-8,18,largura*2,14,8,escuro,2);
+            for(int j=0;j<3;j++)
+            {
+                int r=largura-2+j;
+                Pintar(-r,-9,18+j*2,2*r,5,2,baseCor,1);
+                Pintar(-r+1,-9,18+j*2,2*r-2,1,1,escuro);
+            }
+            Pintar(-largura+2,-8,24,2*largura-4,3,2,baseCor,1);
+            foreach(int lado in new[]{-1,1})
+            {
+                for(int j=0;j<4;j++)Pintar(lado*(2+j)-1,-10,20+j,2,2,1,friso);
+                Pintar(lado*6-1,-9,15,2,3,3,friso);
+            }
+            Pintar(-2,-9,20,4,2,3,friso,1);
+            Pintar(-1,-10,21,2,1,1,escuro);
+            if(traje.Peito==EstiloArmadura.Pesado)
+                foreach(int lado in new[]{-1,1})Pintar(lado*7-2,-9,18,4,4,5,baseCor,1);
+        }
         void Cabeca()
         {
             // Rosto
@@ -295,6 +363,22 @@ internal sealed class ModeloD
                 Pintar(-8,-11,26,16,1,2,sombra);
                 Pintar(-5,-11,26,10,1,1,medio);
             }
+            if(traje.Cabeca!=EstiloArmadura.Nenhum)
+            {
+                // Remover apenas da malha temporária o volume que atravessaria a coroa.
+                for(int z=39;z<56;z++)
+                for(int y=0;y<64;y++)
+                for(int x=0;x<64;x++)grade[x,y,z]=0;
+                Elmo();
+                // As orelhas altas da Silvane saem pelas aberturas laterais.
+                if(fino)
+                foreach(int lado in new[]{-1,1})
+                for(int i=4;i<8;i++)
+                {
+                    int largura=6-i*5/7,x=10+i;
+                    Pintar(lado<0?-x-largura:x,-3+i/3,31+i*2,largura,4,2,pele);
+                }
+            }
             conferir?.Invoke(grade,cores.ToArray());
             Montar("Cabeca",new(0,pernas+pescoco,0));
         }
@@ -340,11 +424,31 @@ internal sealed class ModeloD
                 foreach(int lado in new[]{-1,1}) Pintar(lado*(2+i*2)-1,-9,21+i,3,2,1,acabamento);
                 Pintar(-1,-9,20,2,2,3,ouro);
             }
+            if(traje.Peito!=EstiloArmadura.Nenhum)Couraca();
+            if(traje.Colar)
+            {
+                for(int i=0;i<4;i++)
+                foreach(int lado in new[]{-1,1})Pintar(lado*(4-i)-1,-10,25-i,2,1,1,ouro);
+                Pintar(-2,-11,20,4,2,4,ouro,1);
+                Pintar(-1,-12,21,2,1,2,"69F3E4");
+            }
             Montar("Roupa",new(0,pernas,0));
         }
         void Pernas()
         {
             foreach(int x in new[]{-8,1}) Pintar(x,-4,6,7,8,9+pernas,PaletaD.Calca,1);
+            if(traje.Calcas!=EstiloArmadura.Nenhum)
+            {
+                var (baseCor,escuro,friso)=Cores(traje.Calcas);
+                foreach(int x in new[]{-8,1})
+                {
+                    Pintar(x,-4,6,7,8,9+pernas,escuro,1);
+                    Pintar(x,-5,7,7,10,6+pernas,baseCor,1);
+                    Pintar(x+1,-6,7,5,2,4,escuro,1);
+                    Pintar(x+1,-6,10,5,1,1,friso);
+                    Pintar(x<0?x:x+6,-4,7,1,8,6+pernas,friso);
+                }
+            }
             Montar("Calca");
             foreach(int lado in new[]{-1,1})
             {
@@ -355,6 +459,15 @@ internal sealed class ModeloD
                 Pintar(x,-5,3,7,10,2,PaletaD.Cano,1);
                 Pintar(x,-6,5,7,11,1,PaletaD.Dobra,1);
                 Pintar(x+1,-7,2,5,2,1,PaletaD.Biqueira);
+                if(traje.Botas!=EstiloArmadura.Nenhum)
+                {
+                    var (baseCor,escuro,friso)=Cores(traje.Botas);
+                    Pintar(x,-7,1,7,12,3,escuro,1);
+                    Pintar(x,-8,1,7,6,3,baseCor,1);
+                    Pintar(x,-6,4,7,11,2,baseCor,1);
+                    Pintar(x+1,-7,4,5,1,1,friso);
+                    Pintar(x+2,-8,2,3,1,1,friso);
+                }
                 Montar($"Bota{lado}");
             }
         }
@@ -372,11 +485,28 @@ internal sealed class ModeloD
                     Pintar(-5,-5,2,10,11,5,tecido,2);
                     Pintar(-5,-5,2,10,11,1,acabamento,2);
                 }
+                if(traje.Peito!=EstiloArmadura.Nenhum)
+                {
+                    var (baseCor,escuro,friso)=Cores(traje.Peito);
+                    int r=traje.Peito==EstiloArmadura.Pesado?6:metal?5:4;
+                    Pintar(-r,-r,1,r*2,r*2+1,5,baseCor,2);
+                    Pintar(-r,-r,1,r*2,r*2+1,1,friso,2);
+                    Pintar(1-r,1-r,6,r*2-2,r*2-1,1,escuro,2);
+                    Pintar(-1,-r-1,3,2,2,2,friso);
+                }
                 Montar($"Manga{lado}",new(lado*(forte?15:13),20+pernas,0),lado*24);
                 // O centro do punho serve de pivô.
                 Pintar(-3,-3,0,6,6,6,pele,Usar(AjusteD.Punhos)?0:1);
                 Pintar(-1,-3,1,2,2,2,PaletaD.Punho);
                 Pintar(lado<0?1:-3,-3,2,2,2,3,Visual is {Pele:>0}?Pele.Darkened(.12f).ToHtml(false):PaletaD.Polegar);
+                if(traje.Luvas!=EstiloArmadura.Nenhum)
+                {
+                    var (baseCor,escuro,friso)=Cores(traje.Luvas);
+                    Pintar(-3,-3,0,6,6,6,escuro);
+                    Pintar(-3,-4,1,6,2,4,baseCor,1);
+                    Pintar(-3,-3,5,6,6,1,friso);
+                    Pintar(-1,-4,2,2,1,2,friso);
+                }
                 Montar($"Mao{lado}",new(lado*(AberturaMaos+(forte?2:0)),10+pernas,5),lado*InclinacaoMaos);
             }
         }

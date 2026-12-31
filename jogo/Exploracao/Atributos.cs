@@ -37,7 +37,7 @@ internal readonly record struct Pontos(int Vitalidade,int Forca,int Destreza,int
     }
 }
 
-internal readonly record struct Atributos(Pontos Valores)
+internal readonly record struct Atributos(Pontos Valores,int Defesa=0)
 {
     internal static Atributos Calcular(Classe? classe,int nivel,Pontos gastos)
     {
@@ -64,7 +64,7 @@ internal readonly record struct Atributos(Pontos Valores)
     internal float Magico=>1+.02f*Valores.Inteligencia+.005f*System.Math.Max(0,Valores.Inteligencia-10);
     internal float Agilidade=>1+.003f*Valores.Destreza;
     internal float Ritmo=>1+.01f*Valores.Destreza;
-    internal float DanoRecebido=>100f/(100+Valores.Resistencia);
+    internal float DanoRecebido=>100f/(100+Valores.Resistencia+Defesa);
     internal int ManaMaxima=>100+5*Valores.Inteligencia;
     internal int StaminaMaxima=>100+3*Valores.Resistencia;
 }

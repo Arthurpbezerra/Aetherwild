@@ -30,7 +30,7 @@ internal readonly record struct Armas(float Potencia,float Velocidade,float Chan
     internal static Exemplar Criar(string chave,int nivel,Raridade raridade,int vaga,Random sorteio)
     {
         var m=ModeloItem.Buscar(chave);
-        if(m.Anel || !Enum.IsDefined(raridade) || nivel is <1 or >Progressao.Limite)
+        if(m.Categoria==null || !Enum.IsDefined(raridade) || nivel is <1 or >Progressao.Limite)
             throw new ArgumentException("Arma, nível ou raridade inválidos.");
         BonusItem[] candidatos=[m.Categoria==ItemInicial.Cajado?BonusItem.Inteligencia:BonusItem.Forca,
             BonusItem.Destreza,BonusItem.Ritmo,BonusItem.Critico,BonusItem.DanoCritico];

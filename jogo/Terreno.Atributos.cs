@@ -12,11 +12,11 @@ public partial class Terreno
     private readonly Button[] aumentar=[new(),new(),new(),new(),new()];
     private readonly Button confirmarPontos=new(){Text="Confirmar pontos"},limparPontos=new(){Text="Desfazer prévia"};
 
-    private void RecalcularAtributos()
+    private void RecalcularAtributos(bool troca=false)
     {
-        atributos=Atributos.Calcular(ClasseInicial,progressao.Nivel,investidos);
-        vidaJogador.AjustarMaxima(atributos.VidaMaxima);
-        recursos.Ajustar(atributos);
+        atributos=Bolsa.ComTraje(Atributos.Calcular(ClasseInicial,progressao.Nivel,investidos));
+        vidaJogador.AjustarMaxima(atributos.VidaMaxima,troca);
+        recursos.Ajustar(atributos,troca);
         barras.QueueRedraw();
     }
 
@@ -33,6 +33,7 @@ public partial class Terreno
         avatarFicha?.Raiz.Free();
         var a=avatarFicha=new Avatar(visual:VisualInicial?.Montar(),porte:Personagem.EscalaVisual);
         vitrineFicha.AddChild(a.Raiz);
+        if(emprestada)a.TrocarTraje(Bolsa.Aparato);
         if(emprestada && Personagem.ModeloTeste is {} emprestimo)emprestimo.Vestir(a);
         else if(emprestada)Equipamento.Inicial(Classe.Aventureiro).Vestir(a);
         else Bolsa.Vestir(a);
@@ -149,7 +150,7 @@ public partial class Terreno
         int livres=previaPontos.Livres(progressao.Nivel);
         bool mudou=previaPontos!=investidos;
         saldoPontos.Text=$"Nível {progressao.Nivel}   ·   Pontos livres  {livres}"+(mudou?"   ·   Prévia":"");
-        var proposta=Atributos.Calcular(ClasseInicial,progressao.Nivel,previaPontos);
+        var proposta=Bolsa.ComTraje(Atributos.Calcular(ClasseInicial,progressao.Nivel,previaPontos));
         static int[] Lista(Pontos p)=>[p.Vitalidade,p.Forca,p.Destreza,p.Inteligencia,p.Resistencia];
         var antes=Lista(atributos.Valores);
         var depois=Lista(proposta.Valores);

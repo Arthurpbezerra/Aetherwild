@@ -13,9 +13,10 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
     float Yaw,float Pitch,bool Terceira,string Nome,Aparencia? Visual,Classe? Classe,
     Equipamento? Equipado,int Frutas,int Ervas,Fonte[] Colhidas,bool Encontrou,Vector3? Pet,bool FalouComNara=false,
     float VidaJogador=Vida.MaximaJogador,float VidaCascardo=Cascardo.Maxima,EstadoBando[]? Grupos=null,int Experiencia=0,Pontos Investidos=default,EstadoRecursos? Reservas=null,
-    Exemplar[]? Itens=null,bool KitRecebido=false,bool MostruarioArmas=false)
+    Exemplar[]? Itens=null,bool KitRecebido=false,bool MostruarioArmas=false,
+    bool KitArmaduras=false,bool OcultarElmo=false)
 {
-    internal const int Versao=9,VersaoGerador=3;
+    internal const int Versao=10,VersaoGerador=3;
     private const int Lado=Escalas.Mapa*Escalas.BlocosPorCelula;
     private static readonly JsonSerializerOptions Opcoes=new()
     {
@@ -26,7 +27,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
         {
             Modifiers={info=>{
                 if(info.Kind==JsonTypeInfoKind.Object && Nullable.GetUnderlyingType(info.Type)==null)
-                    foreach(var campo in info.Properties) campo.IsRequired=campo.Name is not (nameof(FalouComNara) or nameof(VidaJogador) or nameof(VidaCascardo) or nameof(Grupos) or nameof(Experiencia) or nameof(Investidos) or nameof(Reservas) or nameof(Itens) or nameof(MostruarioArmas) or nameof(KitRecebido) or nameof(Exemplar.Celula) or nameof(EstadoBando.Restante));
+                    foreach(var campo in info.Properties) campo.IsRequired=campo.Name is not (nameof(FalouComNara) or nameof(VidaJogador) or nameof(VidaCascardo) or nameof(Grupos) or nameof(Experiencia) or nameof(Investidos) or nameof(Reservas) or nameof(Itens) or nameof(KitArmaduras) or nameof(OcultarElmo) or nameof(MostruarioArmas) or nameof(KitRecebido) or nameof(Exemplar.Celula) or nameof(EstadoBando.Restante));
             }}
         }
     };
@@ -36,7 +37,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
 
     private void Validar()
     {
-        if(Formato is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or Versao) || Gerador is not (1 or 2 or VersaoGerador))
+        if(Formato is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or Versao) || Gerador is not (1 or 2 or VersaoGerador))
             throw new InvalidDataException("Versão de partida ou gerador incompatível.");
         if(Experiencia<0 || Experiencia>Progressao.Teto || Formato<4 && Experiencia!=0)
             throw new InvalidDataException("Experiência fora dos limites.");
@@ -50,7 +51,9 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
         xp.Receber(Experiencia);
         if((Classe.HasValue && !Enum.IsDefined(Classe.Value)) || !Investidos.Validos(xp.Nivel) || Formato<5 && Investidos!=default)
             throw new InvalidDataException("Distribuição de atributos inválida.");
-        var ficha=Atributos.Calcular(Classe,xp.Nivel,Investidos);
+        if(Itens==null || Acervo.Validar(Itens,true)!=Equipado)
+            throw new InvalidDataException("Acervo ausente ou divergente do equipamento.");
+        var ficha=Armaduras.Aplicar(Atributos.Calcular(Classe,xp.Nivel,Investidos),Itens);
         if((Formato>=6)!=Reservas.HasValue || Reservas is {} saldo && !saldo.Valido(ficha))
             throw new InvalidDataException("Recursos inválidos.");
         float maxima=Formato<5?Vida.MaximaJogador:ficha.VidaMaxima;
@@ -62,8 +65,6 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
             Classe is {} c && (!Enum.IsDefined(c) || string.IsNullOrWhiteSpace(Nome)) ||
             Equipado is {} e && (!Enum.IsDefined(e.Direita) || e.Esquerda is {} esq && !Enum.IsDefined(esq)))
             throw new InvalidDataException("Personagem ou posição inválidos.");
-        if(Itens==null || Acervo.Validar(Itens,true)!=Equipado)
-            throw new InvalidDataException("Acervo ausente ou divergente do equipamento.");
         if(Visual is {} a && (!Aparencia.Paletas.TryGetValue(a.Especie,out var p) || !Enum.IsDefined(a.Corpo) ||
             !Enum.IsDefined(a.Corte) || !Enum.IsDefined(a.Barba) || !Enum.IsDefined(a.Olhar) || !Enum.IsDefined(a.Roupa) ||
             (uint)a.Pele>=p.Peles.Length || (uint)a.Cabelo>=p.Cabelos.Length || (uint)a.Olhos>=p.Olhos.Length))
@@ -86,11 +87,13 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
             if(raiz.ValueKind!=JsonValueKind.Object ||
                 !raiz.TryGetProperty("Formato",out var formato) || !raiz.TryGetProperty("Gerador",out var gerador) ||
                 formato.ValueKind!=JsonValueKind.Number || gerador.ValueKind!=JsonValueKind.Number ||
-                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or Versao) || g is not (1 or 2 or VersaoGerador) ||
+                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or Versao) || g is not (1 or 2 or VersaoGerador) ||
                 (f>=2)!=raiz.TryGetProperty(nameof(VidaJogador),out _) ||
                 (f>=3)!=raiz.TryGetProperty(nameof(Grupos),out _) ||
                 (f>=4)!=raiz.TryGetProperty(nameof(Experiencia),out _) ||
                 (f>=5)!=raiz.TryGetProperty(nameof(Investidos),out _) ||
+                (f>=10)!=raiz.TryGetProperty(nameof(KitArmaduras),out _) ||
+                (f>=10)!=raiz.TryGetProperty(nameof(OcultarElmo),out _) ||
                 (f>=9)!=raiz.TryGetProperty(nameof(MostruarioArmas),out _) ||
                 (f>=8)!=raiz.TryGetProperty(nameof(KitRecebido),out _) ||
                 (f>=7)!=raiz.TryGetProperty(nameof(Itens),out _) ||

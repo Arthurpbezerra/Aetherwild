@@ -1464,3 +1464,14 @@ Gravação v8, leitura v1–v8. Sem armaduras ou efeitos novos de combate nesta 
 **Ajustes** em [Armas.cs](Exploracao/Armas.cs). Cada nível de arma acima do primeiro soma 4,5% ao fator de nível. Adagas usam o nível médio do par. A variação é de ±8% sobre o dano antes do crítico. Chance inicial de 5%, limitada a 65%, com multiplicador inicial de 1,5. A mochila compara o ataque básico sem buffs, considerando carga plena para o arco. Força ou Inteligência somam 2% por ponto ao fator ofensivo da arma. Destreza e Ritmo somam 1% por ponto ao fator de velocidade. Crítico e DanoCritico são pontos percentuais. Os modificadores das mãos não aumentam a mana máxima nem alteram pontos investidos.
 
 Os [perfis base](Exploracao/BalanceamentoCombate.cs) permanecem separados. A raridade determina zero a quatro bônus diferentes. Os efeitos exclusivos dos lendários não se propagam recursivamente. Sem loot novo, armaduras ou aplicação dos bônus dos anéis nesta entrega.
+
+## G.4 · Armaduras e acessórios
+
+Clique direito ou duplo clique esquerdo equipa uma peça da mochila ou retira uma peça vestida. Clique simples seleciona para comparar. Para escolher o destino de um anel, selecione a peça, alterne o destino e use Equipar.
+
+1. No F5, abra **I → Testar armaduras** com 21 vagas. Role a grade para ver as peças. Para os dois anéis, use **Receber kit de teste** se ainda não o recebeu.
+2. Combine capacete, peitoral, luvas, calças e botas. Folha é leve, Cedro médio, Ferro pesado e Lume uma variante mística leve. Equipe o colar Aurora e os dois anéis. Em **C**, compare os bônus e a defesa. Trocar peças não deve recuperar recursos nem gastar pontos.
+3. Use **Ocultar capacete**, confira cabelo e orelhas, salve com **P** e retome. O capacete deve continuar oculto e equipado com os bônus ativos.
+4. Compare classes diferentes em repouso, corrida, salto, esquiva, ataque e natação. Observe o contato da mochila com o peitoral, das luvas com a arma e o escudo e das botas com as calças.
+
+Ajuste defesa e bônus em `Exploracao/Armaduras.cs`, redução de dano em `Exploracao/Atributos.cs` e formas voxel em `Figuras/ModeloD.cs`.

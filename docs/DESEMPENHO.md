@@ -1075,3 +1075,7 @@ Compilação sem erros ou avisos. TesteProgressao passou no Godot 4.6.1 sem jane
 ### G.3 · Resultado técnico
 
 Build .NET sem erros ou avisos. TesteProgressao passou no Godot 4.6.1 sem janela. Foram verificadas 115 combinações de modelo e raridade, compatibilidade dos modificadores, 18 validações de habilidade com o conjunto equivalente sem classe, dez trocas comum/rara, remoção de bônus, limites de variação e crítico, gatilho da espada lendária e retomada do mostruário com migração v8 para v9. A suíte também exercitou saves anteriores. Verificação visual dos impactos, cadência, HUD e demais efeitos pelo autor ainda pendente.
+
+## G.4 · Verificação técnica
+
+Build sem avisos e TesteProgressao sem janela no Godot 4.6.1 aprovados. Comparação dos ossos e empunhaduras com e sem traje em 24 combinações, trocas, acessórios e retomada v10. Interseções visuais e fluidez ficam com o autor pelo F5. Sem medição de FPS nesta entrega.

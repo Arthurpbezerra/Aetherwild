@@ -1,8 +1,11 @@
 # Estado atual
 
-**[G.3 · Bloco 3, 39a–39f](etapas/G.3.md) implementado em `fase-g.3`.** G.2 publicada em `2f94f0b` e integrada à main em `784a2a8`. Habilidades pela mochila na exploração sem classe, raridades, modificadores, variação, críticos, efeitos lendários e save v9. Compilação limpa e TesteProgressao aprovado. Bloco 3 aprovado pelo autor. Parada antes da G.4.
+**[G.4 · Bloco 4, 40a–40f](etapas/G.4.md) implementado em `fase-g.4`.** G.3 publicada em `5580629` e integrada à main em `dbfb8ff`. Quatro trajes modulares, acessórios, defesa e save v10. Clique direito ou duplo clique para equipar e retirar peças. Compilação limpa e TesteProgressao aprovado. Bloco 4 e atalhos aprovados pelo autor. G.5 não iniciada.
 
 ## Histórico
+
+**[G.3 · Bloco 3, 39a–39f](etapas/G.3.md) implementado em `fase-g.3`.** G.2 publicada em `2f94f0b` e integrada à main em `784a2a8`. Habilidades pela mochila na exploração sem classe, raridades, modificadores, variação, críticos, efeitos lendários e save v9. Compilação limpa e TesteProgressao aprovado. Bloco 3 aprovado pelo autor. Parada antes da G.4.
+
 
 **[G.2 · Bloco 2, 38a–38f](etapas/G.2.md) implementado em `fase-g.2`.** G.1 publicada em `8174b5c` e integrada em `709d01e`. Inventário, manequim, kit opcional para partidas sem classe ou com classe e save v8. Build limpo e ensaio técnico aprovado. Bloco 2 aprovado pelo autor. Parada antes da G.3.
 

@@ -153,8 +153,27 @@ internal sealed class Avatar
 		mao.Transform=marcador.Transform*new Transform3D(local,Vector3.Zero)*original;
 	}
 
+	private ModeloD? modeloBase;
+	private Traje traje;
+	private readonly System.Collections.Generic.Dictionary<string,MeshInstance3D> pecasVisuais=new();
+
+	internal void TrocarTraje(Traje novo)
+	{
+		if(modeloBase==null || traje==novo)return;
+		// Manter nós, pivôs, material de iluminação e shader de caminhada.
+		var temporario=modeloBase.Criar(traje:novo);
+		try
+		{
+			foreach(var (nome,original) in pecasVisuais)
+				original.Mesh=temporario.GetNode<Node3D>(nome).GetChild<MeshInstance3D>(0).Mesh;
+			traje=novo;
+		}
+		finally {temporario.Free();}
+	}
+
 	private void MontarD(ModeloD modelo)
 	{
+		modeloBase=modelo;
 		var escala=new Node3D { Scale=Vector3.One*(float)Escalas.VoxelFigura };
 		Raiz.AddChild(escala);
 		corpo=escala;
@@ -168,6 +187,7 @@ internal sealed class Avatar
 			foreach(var nome in nomes)
 			{
 				var parte=partes.GetNode<Node3D>(nome);
+				pecasVisuais[nome]=parte.GetChild<MeshInstance3D>(0);
 				parte.Reparent(osso,false);
 				parte.Position-=pivo;
 				if(id==Osso.Calca) parte.GetChild<MeshInstance3D>(0).MaterialOverride=calca;
