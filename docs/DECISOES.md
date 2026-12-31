@@ -330,3 +330,9 @@ Planejamento aprovado para implementação futura. O nível do item é definido 
 Separar a raridade do nível. A [tabela aprovada](../ROTEIRO-IA.md#equipamento-e-raridade) define a quantidade de bônus. A chance de queda, os intervalos de valores, os limites de crítico e o catálogo definitivo de efeitos serão calibrados durante a G. O machado com onda sísmica em crítico, as adagas que recuperam stamina ao derrotar, o cajado que divide projéteis, o arco com flecha adicional e o escudo com cura em bloqueio perfeito são ideias para avaliação. A última depende de uma regra de bloqueio perfeito ainda não definida.
 
 A G.1 grava o formato v7 e lê v1–v7. O gerador continua na versão 3. O conjunto legado recebe nível 1, raridade comum e nenhum bônus, independentemente do nível do jogador. A conversão é feita em memória e a primeira gravação sobre um formato anterior preserva uma cópia com o número do formato antigo. Durabilidade, fabricação, aprimoramento e economia ficam fora dos seis blocos.
+
+### G.2 · Kit e persistência
+
+O botão de teste entrega 13 exemplares uma vez por partida, mediante clique e com 13 vagas disponíveis. X continua emprestando armas. Uma partida sem classe pode possuir e vestir peças sem receber uma classe, novas habilidades ou progresso. As restrições de combate da exploração livre permanecem. Três anéis permitem ensaiar as trocas antes da G.4. Seus bônus são demonstrativos.
+
+O formato v8 registra se o kit foi recebido e a célula de cada equipamento guardado. Saves v1–v7 são lidos sem conceder kit automaticamente. Na primeira gravação da migração, a cópia de segurança conserva o formato de origem.

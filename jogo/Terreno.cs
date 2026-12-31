@@ -59,8 +59,9 @@ public partial class Terreno : Node3D
         if(ClasseInicial is {} classe)
         {
             if(salva==null) Bolsa.Iniciar(classe);
-            Bolsa.Equipado?.Vestir(Personagem);
+            Bolsa.Vestir(Personagem);
         }
+        else if(Equipado!=null)Bolsa.Vestir(Personagem);
         IluminarFigura(Personagem.Raiz);
         AddChild(Personagem.Raiz);
         AddChild(camada);
@@ -608,7 +609,8 @@ public partial class Terreno : Node3D
         }
         if(BolsaAberta)
         {
-            if(key.Keycode==Key.Escape || key.Keycode==Key.I && paginaBolsa.Visible ||
+            if(key.Keycode==Key.Escape && confirmarDescarte)DetalharBolsa();
+            else if(key.Keycode==Key.Escape || key.Keycode==Key.I && paginaBolsa.Visible ||
                key.Keycode==Key.C && paginaFicha.Visible)AbrirBolsa(false);
             else if(key.Keycode is Key.I or Key.C)Pagina(key.Keycode==Key.C);
             GetViewport().SetInputAsHandled();

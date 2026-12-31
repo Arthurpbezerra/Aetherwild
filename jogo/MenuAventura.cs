@@ -67,6 +67,7 @@ internal static class MenuAventura
     internal static Texture2D Icone(string id,int escala=3)
     {
         string desenho=id switch {
+            "Anel"=>"....cc/..yywwyy/.yy....yy/.y......y/.y......y/.yy....yy/..yy..yy/...yyyy",
             "Fruta"=>"......g/.....ggg/.....b/..rrr.rrr/.rwwrrrrrr/.rwrrrrrrd/.rrrrrrrdd/.rrrrrrrdd/..rrrrrdd/...dd.dd",
             "Erva"=>".........g/.......ggg/..g...gggg/..gg.gggv/..ggggvv/..vgggv..gg/...vvgggggg/.ggg.gggvv/...ggg../....v/....v",
             "Espada"=>".........ww/........wsw/.......wss/......wss/.....wss/..y.wss/...yss/....y/...b.y/..b...y/.y",

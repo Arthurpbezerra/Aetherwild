@@ -33,9 +33,9 @@ public partial class Terreno
         avatarFicha?.Raiz.Free();
         var a=avatarFicha=new Avatar(visual:VisualInicial?.Montar(),porte:Personagem.EscalaVisual);
         vitrineFicha.AddChild(a.Raiz);
-        if(Personagem.ModeloTeste is {} emprestimo)emprestimo.Vestir(a);
+        if(emprestada && Personagem.ModeloTeste is {} emprestimo)emprestimo.Vestir(a);
         else if(emprestada)Equipamento.Inicial(Classe.Aventureiro).Vestir(a);
-        else Equipado?.Vestir(a);
+        else Bolsa.Vestir(a);
         a.Reaplicar();
         GirarFicha(rotacaoFicha.Value);
         nomeFicha.Text=string.IsNullOrWhiteSpace(NomeJogador)?"Explorador":NomeJogador;

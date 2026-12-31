@@ -465,3 +465,9 @@ Contratos planejados para [G.1–G.6](../ROTEIRO-IA.md#blocos-da-fase-g).
 Equipado continua como resumo de compatibilidade para o combate e deve concordar com as mãos do acervo. Inventario copia os bônus ao restaurar e ao capturar. Terreno salva o que pertence à bolsa, sem ler o equipamento temporário do avatar. Na migração, o ID da partida e a mão identificam cada item inicial mesmo se o jogador sair sem salvar. Itens ausentes em v7 são erro de leitura.
 
 Futuras melhorias devem preservar o ID do exemplar. A fabricação poderá criar um novo ID. Sorteios, aplicação de bônus e efeitos exclusivos ficam para as próximas entregas.
+
+### G.2 · Organização da mochila
+
+[Inventario.Equipar](../jogo/Exploracao/Inventario.Equipar.cs) prepara a troca numa cópia e valida o conjunto antes de substituir os itens. Há 28 células para equipamentos e uma faixa separada para pilhas de recursos. O item deslocado recebe primeiro a célula liberada. A segunda peça procura outra vaga. Arrastar uma peça guardada sobre outra troca suas posições. A prévia e o jogador usam o mesmo método Vestir. O equipamento persistido independe da classe no formato v8.
+
+[Terreno.Mochila](../jogo/Terreno.Mochila.cs) usa os perfis atuais para comparar dano base e bloqueio frontal. Capacete, peitoral, luvas, calças, botas e colar reservam espaço para G.4. Os dois encaixes de anel aceitam as peças de teste.
