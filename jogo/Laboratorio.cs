@@ -357,7 +357,7 @@ public partial class Laboratorio : Node3D
 		referencia.Text=Exibir(anterior,false);
 		estado.Text=Exibir(atual,true);
 		string sinal=t<Cascardo.Aviso?"Preparo":t<Cascardo.Aviso+Cascardo.Janela?"INVESTIDA":"Recuperação";
-		etapa.Text=$"{t:0.00} s  ·  Cascardo  {sinal}  ·  Rolamento  0,45 s / pico {new PassoDefensivo(false).Pico:F1} bl/s  ·  Dash  0,18 s / pico {new PassoDefensivo(true).Pico:F1} bl/s";
+		etapa.Text=$"{t:0.00} s  ·  Cascardo  {sinal}  ·  Rolamento  0,34 s / pico {new PassoDefensivo(false).Pico:F1} bl/s  ·  Dash  0,18 s / pico {new PassoDefensivo(true).Pico:F1} bl/s";
 		sincronizando=true;
 		tempo.Value=fase*1000;
 		sincronizando=false;

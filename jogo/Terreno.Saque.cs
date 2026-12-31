@@ -8,6 +8,7 @@ using V=System.Numerics.Vector3;
 public partial class Terreno
 {
     private readonly Saque saque=new();
+    private Saque SaqueLocal=>DentroRuina?expedicoes.Tesouro:saque;
     private readonly Dictionary<int,Bau?> baus=[];
     private readonly Dictionary<object,(Node3D Raiz,Label3D Texto)> sinais=[];
     private float revisarSaque;
@@ -97,9 +98,9 @@ public partial class Terreno
     {
         if(!PodeSaquear)return false;
         var alvo=FocoSaque();
-        if(alvo is Bau b)saque.Abrir(Semente,b);
+        if(alvo is Bau b)SaqueLocal.Abrir(DentroRuina?Semente^0x53414C41:Semente,b);
         else if(alvo is Achado a)
-            AvisoPartida(saque.Recolher(a,Bolsa)?"Recebeu "+NomeSaque(a):"Mochila cheia. O item continua no chão.");
+            AvisoPartida(SaqueLocal.Recolher(a,Bolsa)?"Recebeu "+NomeSaque(a):"Mochila cheia. O item continua no chão.");
         else return false;
         revisarSaque=0;
         AtualizarSaque(0);
@@ -111,7 +112,12 @@ public partial class Terreno
         if(Automatico || Continente==null || vila==null || (revisarSaque-=dt)>0)return;
         revisarSaque=.15f;
         var ativos=new HashSet<object>();
-        if(arena==MundoAberto && vista<0)
+        if(expedicoes.Atual is {} planta && entradaAtual is {} r)
+        {
+            if(!SaqueLocal.Aberto(r.Id))ativos.Add(new Bau(r.Id,planta.Tesouro.Centro,Bandos.Dificuldade(r.Bioma),NivelRuina(r)));
+            foreach(var a in SaqueLocal.Pendentes)ativos.Add(a);
+        }
+        else if(arena==MundoAberto && vista<0)
         {
             foreach(int s in baus.Keys.Where(s=>!setoresAtivos.Contains(s)).ToArray())baus.Remove(s);
             foreach(int s in setoresAtivos)

@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://btw2myxaafqsr"
+path="res://.godot/imported/Lintel.vox-cd7d9b0f8566ca19f0ad94c73df7fd7f.res"
+
+[deps]
+
+source_file="res://Assets/Ruins/Lintel.vox"
+dest_files=["res://.godot/imported/Lintel.vox-cd7d9b0f8566ca19f0ad94c73df7fd7f.res"]
+
+[params]
+
+voxels_por_bloco=16

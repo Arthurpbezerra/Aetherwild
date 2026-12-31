@@ -37,7 +37,7 @@ public partial class Terreno
 
     private bool PodeConversar()
     {
-        if(nara==null || !PodeExaminar || V.DistanceSquared(Casa,Jogador.Posicao)>3.8f*3.8f) return false;
+        if(DentroRuina || nara==null || !PodeExaminar || V.DistanceSquared(Casa,Jogador.Posicao)>3.8f*3.8f) return false;
         var p=Jogador.Posicao+V.UnitZ*1.5f;
         var alvo=Casa+V.UnitZ*1.6f;
         return V.Dot(alvo-p,new V(-Mathf.Sin(yaw),Mathf.Cos(yaw),0))>0 &&

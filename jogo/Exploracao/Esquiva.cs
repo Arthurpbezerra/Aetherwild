@@ -3,18 +3,20 @@ using System.Numerics;
 
 namespace Cubetuzas.Exploracao;
 
-internal readonly record struct PassoDefensivo(bool Dash)
+internal readonly record struct PassoDefensivo(bool Dash,float Entrada=0)
 {
-    internal float Duracao=>Dash?.18f:.45f;
+    internal float Duracao=>Dash?.18f:Math.Min(.34f,Distancia/Math.Max(1,Entrada));
     internal float Distancia=>Dash?3.5f:4;
-    internal float Recuperacao=>Dash?.26f:.18f;
+    internal float Recuperacao=>Dash?.26f:0f;
     internal float Fim=>Duracao+Recuperacao;
-    internal float Pico=>1.5f*Distancia/Duracao;
+    private float Base=>Dash?0:Entrada>0?Math.Min(1,Entrada*Duracao/Distancia):.85f;
+    internal float Pico=>(1.5f-.5f*Base)*Distancia/Duracao;
     internal float Fracao(float t)=>Math.Clamp(t/Duracao,0,1);
     internal float Percurso(float t)
     {
         float u=Fracao(t);
-        return Distancia*u*u*(3-2*u);
+        float curva=u*u*(3-2*u);
+        return Distancia*(Base*u+(1-Base)*curva);
     }
     internal string Fase(float t)=>t<0?"Espera":t<Duracao?"Deslocamento":t<Fim?"Recuperação":"Livre";
 }
@@ -29,12 +31,12 @@ internal sealed class Esquiva
     internal bool Protegido=>protecao && Tempo>=.05f && Tempo<.17f;
     private bool protecao;
 
-    internal bool Iniciar(Vector2 rumo,bool dash,bool proteger,CorteEspada ataque)
+    internal bool Iniciar(Vector2 rumo,bool dash,bool proteger,CorteEspada ataque,float velocidade=0)
     {
         if(Tempo<Intervalo || rumo.LengthSquared()<.001f ||
            ataque.EmCurso && ataque.Tempo>=ataque.Ritmo.Inicio && ataque.Tempo<ataque.Ritmo.Fim)return false;
         Direcao=Vector2.Normalize(rumo);
-        Passo=new(dash);
+        Passo=new(dash,velocidade);
         protecao=proteger;
         Tempo=0;
         return true;

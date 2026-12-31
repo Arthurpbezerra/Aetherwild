@@ -9,7 +9,7 @@ public partial class Terreno
 {
     private readonly Disparo disparo=new();
     private readonly List<(Projetil Tiro,Node3D Visual,bool Fogo,bool Leque,bool Critico)> tiros=new();
-    private bool segurandoAtaque;
+    private bool segurandoAtaque,ataqueNaSaida;
     private bool ArcoEquipado=>Personagem?.Arma==ItemInicial.Arco;
     private float foco,alturaMira;
     private bool PodeMirar=>Distancia && !Jogador.Nadando && Personagem.Natacao.Peso==0;
@@ -27,12 +27,18 @@ public partial class Terreno
 
     private void ComandarAtaque(bool clique)
     {
+        if(esquiva.Ativa)
+        {
+            if(clique)segurandoAtaque=ataqueNaSaida=true;
+            return;
+        }
+        if(ataqueNaSaida){clique=true;ataqueNaSaida=false;}
         if(animando?.Tipo==Arte.Rapido)
         {
             if(habilidades.Preparo!=null){emendarAdaga|=clique;return;}
             EncerrarGesto();
         }
-        if(animando!=null || viagem!=null || boneco==null || esquiva.Ativa || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
+        if(animando!=null || viagem!=null || boneco==null || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
         habilidades.Revelar();
         if(clique)segurandoAtaque=true;
         if(Distancia)

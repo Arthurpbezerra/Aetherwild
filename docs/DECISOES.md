@@ -374,3 +374,11 @@ O save continua v11. Os exemplares salvos preservam nível, raridade e modificad
 A nova geometria exige revisão do gerador. Saves v1–v11 continuam legíveis. O mapa legado começa perto da posição retomada. Para posições antigas ocupadas por estruturas, a retomada usa a praça como alternativa segura. A gravação mantém a política de cópia do arquivo legado. Cada partida tem máscara de 8 KiB antes da serialização, descobertas e até 128 PINs com nomes de até 32 caracteres.
 
 A exploração revela seis células ao redor da célula atual. O raio de descoberta da entrada é de 16 blocos. O mapa completo mostra o terreno da seed sem antecipar marcadores de ruínas. Nenhuma ligação entre pontos de teleporte é preenchida. A travessia continua reservada à H.2.
+
+## H.2 · Save v13 e mobilidade
+
+A planta v1 mantém o gerador exterior 4. Saves anteriores a v13 iniciam sem visitas internas. Ao salvar dentro das ruínas, gravar o ponto seguro exterior e o ID da instância ativa. Retomar no salão de entrada da mesma planta com as salas descobertas, vínculo do pet e baú preservados. Se a planta não for compatível, permanecer no exterior. A reentrada espontânea também começa no salão inicial. Nenhum reinício de tentativa nesta etapa.
+
+Rolamento de quatro blocos com duração máxima de 0,34 s, reduzida em corrida rápida para acompanhar a velocidade inicial. Sem recuperação adicional após o giro. Mantidos custo, intervalo entre esquivas e parâmetros do dash. Um ataque segurado inicia na primeira atualização de combate livre. O arco volta a carregar e ainda exige soltar para disparar.
+
+H.2 · Planta v2. Mantemos o save v13 e o estado do baú. Uma partida gravada dentro da planta anterior retorna ao exterior. A descoberta interna recomeça ao entrar na nova planta.

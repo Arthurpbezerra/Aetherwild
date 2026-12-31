@@ -505,3 +505,15 @@ LaboratorioProgressao.tscn abre Equipamentos, Saque e Habilidades sem carregar T
 Povoado.Ruinas.cs planeja sítios globais antes da geração dos setores. As reservas, pisos e estruturas seguem o mesmo caminho de colisão da vila. Cada uma das 16 regiões de 256 × 256 blocos admite uma entrada identificada pelo índice regional. A busca considera floresta, taiga ou selva, distância do povoado e dos outros sítios, relevo, altura, água e aproximação sem degraus acima de um bloco na faixa central.
 
 Cartografia mantém uma máscara de 256 × 256 bits, IDs descobertos e PINs da partida. Terreno registra posições reais. MapaAventura usa textura base reaproveitada e cria a versão com névoa ao abrir. A apresentação usa Y crescente para cima, a orientação do avatar em terceira pessoa e a direção da câmera em primeira. Os controles de mapa passam por projeção e inversa comuns. TesteContinentes continua independente pelo F6.
+
+## H.2 · Instância de ruínas
+
+`WorldGen/Ruinas.cs` usa seed, ID de entrada e versão para montar uma árvore de salas em grade de 5 × 5, espaçadas por 24 blocos. Cada sala liga seu centro a uma anterior. A primeira ligação sobe três degraus e as demais admitem três blocos de desnível em cada direção. O planejador tenta até oito arranjos antes da planta de reserva. A validação exige três blocos de largura, cinco de altura e piso contínuo nos eixos das ligações.
+
+`Terreno.Ruinas.cs` mantém o recorte externo em memória, suspende o fluxo de setores e troca a grade de colisão, as malhas, o ambiente da câmera e o corpo do seguidor. A instância reutiliza os controles, o avatar e a ficha do jogador. A máscara interna em `Expedicoes` é distinta da cartografia exterior. Cada entrada tem registro próprio de saque, usando o baú comum da G.5. O mapa revela a sala ao entrar e indica as saídas adjacentes.
+
+O deslocamento acumulado em `Esquiva.cs` combina avanço linear e curva cúbica conforme a velocidade de entrada. A saída da pose acontece no último trecho do giro. O botão pressionado durante a esquiva é verificado pela física e o comando pendente é cancelado ao soltar.
+
+### H.2 · Ornamentos
+
+Os oito arquivos de `jogo/Assets/Ruins` usam o importador VOX da vila a 16 voxels por bloco. `Terreno.Cantaria.cs` compartilha as malhas e agrupa repetições por modelo no interior com MultiMesh. A colisão continua na grade de blocos. O arco externo acompanha a residência do setor. `Limiar.gdshader` anima a superfície do portal e `Cantaria.gdshader` aplica o acabamento à malha interna.

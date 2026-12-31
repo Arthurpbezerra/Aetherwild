@@ -86,7 +86,7 @@ public partial class Terreno
             ultimoTotal=-1;
         }
         semDano+=dt;
-        AtualizarBandos(dt);
+        if(!DentroRuina)AtualizarBandos(dt);
         intervaloAtaque-=dt;
         for(int i=0;i<inimigos.Count;i++)
             if(AvancarInimigo(inimigos[i],dt))return;

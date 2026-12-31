@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://blj7mxuhau2qb"
+path="res://.godot/imported/Crown.vox-2113b56390f4af57ec9f4c385a0d52a5.res"
+
+[deps]
+
+source_file="res://Assets/Ruins/Crown.vox"
+dest_files=["res://.godot/imported/Crown.vox-2113b56390f4af57ec9f4c385a0d52a5.res"]
+
+[params]
+
+voxels_por_bloco=16

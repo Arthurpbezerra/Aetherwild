@@ -47,7 +47,7 @@ public partial class Terreno
     private void AtualizarMissao(float dt)
     {
         if(Automatico || Continente==null) return;
-        missao.Visible=PodeExaminar && animal!=null;
+        missao.Visible=!DentroRuina && PodeExaminar && animal!=null;
         if(!missao.Visible || animal==null) return;
         if(duracao>0 && ((leitura.Text==Longe && animal.Perto(Jogador.Posicao)) ||
             (leitura.Text==SemFruta && Bolsa.Quantidade(Recurso.Fruta)>0)))

@@ -61,9 +61,68 @@ internal partial class MapaAventura : Control
         parcial=ImageTexture.CreateFromImage(fog);
     }
 
+    private Ruinas? planta;
+    private int salas;
+    internal void IniciarInterior(Ruinas mapa,int reveladas,Vector2 p,float yaw)
+    {
+        planta=mapa;
+        salas=reveladas;
+        Posicao=p;
+        direcao=new(-Mathf.Sin(yaw),-Mathf.Cos(yaw));
+    }
+
+    private void DesenharInterior(Ruinas mapa)
+    {
+        float escala=Mathf.Min(Size.X,Size.Y-110)/128f;
+        Vector2 Projetar(float x,float y)=>Meio+new Vector2(x-64,64-y)*escala;
+        bool Conhecida(int i)=>(salas&(1<<i))!=0;
+        for(int i=0;i<mapa.Salas.Length;i++)
+        {
+            if(!Conhecida(i))continue;
+            var s=mapa.Salas[i];
+            var p=Projetar(s.X,s.Y);
+            foreach(var t in mapa.Salas.Where(t=>t.Pai==i || s.Pai>=0 && t==mapa.Salas[s.Pai]))
+            {
+                var q=Projetar(t.X,t.Y);
+                DrawLine(p,p.Lerp(q,.51f),new Color("617779"),4*escala);
+            }
+        }
+        for(int i=0;i<mapa.Salas.Length;i++)
+        {
+            if(!Conhecida(i))continue;
+            var s=mapa.Salas[i];
+            var p=Projetar(s.X,s.Y);
+            var tamanho=Vector2.One*(2*s.Raio+1)*escala;
+            var area=new Rect2(p-tamanho/2,tamanho);
+            var cor=s.Tipo switch {TipoSala.Saguao or TipoSala.Entrada or TipoSala.Tesouro=>Ouro,TipoSala.Arena=>new Color("DD95F6"),
+                TipoSala.Segredo=>new Color("A4F58A"),_=>Azul};
+            DrawRect(area,cor.Darkened(.65f));
+            DrawRect(area,cor,false,2);
+            if(s.Tipo is TipoSala.Saguao or TipoSala.Entrada or TipoSala.Arena or TipoSala.Tesouro or TipoSala.Segredo)
+                DrawString(MenuCedro.Fonte,p+new Vector2(-50,-tamanho.Y/2-4),s.Tipo==TipoSala.Entrada?"Saída":s.Tipo==TipoSala.Saguao?"Saguão":s.Tipo.ToString(),
+                    HorizontalAlignment.Center,100,15,cor);
+        }
+        var pos=Projetar(Posicao.X,Posicao.Y);
+        DrawCircle(pos,9,Tinta);
+        var lado=direcao.Orthogonal()*7;
+        DrawColoredPolygon([pos+direcao*11,pos-direcao*7+lado,pos-direcao*7-lado],Colors.White);
+        DrawString(MenuCedro.Fonte,new Vector2(22,36),"RUÍNAS DA FLORESTA    /    "+Enumerable.Range(0,mapa.Salas.Length).Count(Conhecida)+
+            " salas descobertas    ·    M voltar",fontSize:20,modulate:Ouro);
+    }
+
     public override void _Ready()
     {
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        if(planta!=null)
+        {
+            // Os controles de PIN pertencem somente à vista do continente.
+            foreach(var controle in new Control[]{nome,editor,modo,apagar,mudar,dica})
+            {
+                controle.Hide();
+                AddChild(controle);
+            }
+            return;
+        }
         Theme=MenuCedro.Tema(17);
         TextureFilter=TextureFilterEnum.Nearest;
         var barra=new HBoxContainer{Position=new(16,12)};
@@ -119,6 +178,7 @@ internal partial class MapaAventura : Control
     }
     public override void _GuiInput(InputEvent e)
     {
+        if(planta!=null)return;
         if(e is InputEventMouseMotion m && arrastando)
         {
             centro-=m.Relative*new Vector2(1,-1)/Escala;
@@ -162,6 +222,7 @@ internal partial class MapaAventura : Control
     public override void _Draw()
     {
         DrawRect(new Rect2(Vector2.Zero,Size),new Color("0C181F"));
+        if(planta!=null){DesenharInterior(planta);return;}
         var area=new Rect2(Tela(new(0,L)),Vector2.One*(L*Escala));
         DrawTextureRect(Completo?inteiro:parcial,area,false);
         DrawRect(area,new Color("526865"),false,2);

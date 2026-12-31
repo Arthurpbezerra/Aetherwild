@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://he6ederysdm8"
+path="res://.godot/imported/Jade.vox-db352cbfdb86b7db8182ffca9e11bcb2.res"
+
+[deps]
+
+source_file="res://Assets/Ruins/Jade.vox"
+dest_files=["res://.godot/imported/Jade.vox-db352cbfdb86b7db8182ffca9e11bcb2.res"]
+
+[params]
+
+voxels_por_bloco=16

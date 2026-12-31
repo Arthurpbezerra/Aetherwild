@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://13kghsf12gwo"
+path="res://.godot/imported/Amber.vox-432fc532559d275379b20e9779bff9d7.res"
+
+[deps]
+
+source_file="res://Assets/Ruins/Amber.vox"
+dest_files=["res://.godot/imported/Amber.vox-432fc532559d275379b20e9779bff9d7.res"]
+
+[params]
+
+voxels_por_bloco=16
