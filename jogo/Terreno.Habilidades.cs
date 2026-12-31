@@ -50,7 +50,7 @@ public partial class Terreno
                     aguardaSolo=h.Tipo==Arte.Sismo && !Jogador.NoChao;
                     soltura=h.Tipo switch {
                         Arte.Salto when !Jogador.NoChao=>.025f,Arte.Rapido=>.085f,Arte.Teleporte or Arte.Avanco=>.12f,
-                        Arte.Fogo=>.36f,Arte.Meteoro=>.55f,Arte.Chuva=>.42f,
+                        Arte.Fogo=>.36f,Arte.Meteoro=>.50f,Arte.Chuva=>.38f,
                         Arte.Sismo=>.3f,_=>.21f};
                     fimGesto=soltura+(h.Tipo switch {
                         Arte.Rapido=>.09f,Arte.Fogo=>.48f,Arte.Tormenta or Arte.Danca=>.78f,

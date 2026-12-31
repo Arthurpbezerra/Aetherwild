@@ -60,8 +60,8 @@ internal readonly record struct Atributos(Pontos Valores)
             baseClasse.Resistencia+gastos.Resistencia));
     }
     internal float VidaMaxima=>Vida.MaximaJogador+4*Valores.Vitalidade;
-    internal float Fisico=>1+.02f*Valores.Forca;
-    internal float Magico=>1+.02f*Valores.Inteligencia;
+    internal float Fisico=>1+.02f*Valores.Forca+.005f*System.Math.Max(0,Valores.Forca-10);
+    internal float Magico=>1+.02f*Valores.Inteligencia+.005f*System.Math.Max(0,Valores.Inteligencia-10);
     internal float Agilidade=>1+.003f*Valores.Destreza;
     internal float Ritmo=>1+.01f*Valores.Destreza;
     internal float DanoRecebido=>100f/(100+Valores.Resistencia);

@@ -115,7 +115,7 @@ public partial class Terreno
             }
             semDano=curando=0;
             float antes=vidaJogador.Atual;
-            bool morreu=vidaJogador.Ferir(BalanceamentoCombate.DanoCascardo*atributos.DanoRecebido);
+            bool morreu=vidaJogador.Ferir(BalanceamentoCombate.DanoRegional(hostil.Nivel)*atributos.DanoRecebido);
             Resposta(Som.Acerto,Jogador.Posicao+V.UnitZ,.85f,"Você",antes-vidaJogador.Atual);
             if(morreu)
             {

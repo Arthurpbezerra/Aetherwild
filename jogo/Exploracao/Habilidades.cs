@@ -28,7 +28,7 @@ internal sealed record Habilidade(string Id,string Nome,Classe Classe,int Slot,I
         Nova(Arte.Avanco,Classe.Aventureiro,1,"Investida",24,10,2),
         Nova(Arte.Tormenta,Classe.Aventureiro,2,"Tempestade de lâminas",55,4,1.25f),
         Nova(Arte.Sismo,Classe.Guerreiro,0,"Golpe sísmico",23,4,1.9f),
-        Nova(Arte.Salto,Classe.Guerreiro,1,"Salto esmagador",30,6,2.4f),
+        Nova(Arte.Salto,Classe.Guerreiro,1,"Salto esmagador",28,6,2.4f),
         Nova(Arte.Furia,Classe.Guerreiro,2,"Fúria",50,0,1.5f),
         Nova(Arte.Rapido,Classe.Ladino,0,"Ataque veloz",14,4.5f,1.8f),
         Nova(Arte.Veu,Classe.Ladino,1,"Invisibilidade",30,0,4),
@@ -38,7 +38,7 @@ internal sealed record Habilidade(string Id,string Nome,Classe Classe,int Slot,I
         Nova(Arte.Chuva,Classe.Patrulheiro,2,"Chuva de flechas",55,24,1.2f),
         Fogo,
         Nova(Arte.Teleporte,Classe.Mago,1,"Teleporte",24,12,1),
-        Nova(Arte.Meteoro,Classe.Mago,2,"Meteoro",65,22,4.5f),
+        Nova(Arte.Meteoro,Classe.Mago,2,"Meteoro",60,22,4.8f),
         Nova(Arte.Escudo,Classe.Paladino,0,"Impacto de escudo",18,3,1.8f),
         Nova(Arte.Cura,Classe.Paladino,1,"Cura",32,0,30),
         Nova(Arte.Barreira,Classe.Paladino,2,"Barreira sagrada",55,0,4)
