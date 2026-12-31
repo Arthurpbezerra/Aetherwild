@@ -1,8 +1,11 @@
 # Estado atual
 
-**[G.6 · Bloco 6, 42a–42f](etapas/G.6.md) implementado em `fase-g.6`.** G.5 publicada em `693c6e9` e integrada à main em `0fc0b45`. Laboratório F6, curvas e integração concluídos tecnicamente. Build limpo e TesteProgressao aprovado. [Resultados](DESEMPENHO.md#g6--laboratório). Bloco 6 aprovado pelo autor. Fase G concluída. H não iniciada.
+**[Fase H · Planejamento aprovado](../ROTEIRO-IA.md#blocos-da-fase-h)**. A G.6 foi publicada em `1e27bed` e integrada à main em `772d6ab`. As seis fichas H.1–H.6 estão documentadas. Nenhuma implementação da H começou. A próxima entrega prevista é [H.1 · Mapa e entradas](etapas/H.1.md), incluindo as duas vistas de mapa, posição do jogador e PINs. O atlas atual permanece em uso até essa entrega.
 
 ## Histórico
+
+**[G.6 · Bloco 6, 42a–42f](etapas/G.6.md) implementado em `fase-g.6`.** G.5 publicada em `693c6e9` e integrada à main em `0fc0b45`. Laboratório F6, curvas e integração concluídos tecnicamente. Build limpo e TesteProgressao aprovado. [Resultados](DESEMPENHO.md#g6--laboratório). Bloco 6 aprovado pelo autor. Fase G concluída. H não iniciada.
+
 
 **[G.5 · Bloco 5, 41a–41f](etapas/G.5.md) implementado em `fase-g.5`.** G.4 publicada em `2112537` e integrada à main em `151b56e`. Baús por setor, recompensas de Cascardos, sprites de saque, coleta por E e save v11. Compilação limpa e TesteProgressao aprovado. Bloco e ajustes aprovados pelo autor. Parada antes da G.6.
 

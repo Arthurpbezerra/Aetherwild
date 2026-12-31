@@ -70,3 +70,11 @@ O jogador explora uma região mais perigosa, conquista uma peça e decide se o b
 Todas as classes podem equipar todas as categorias. A escolha de arma preserva a classe e a aparência. Um mago com espada usa os golpes da espada e precisa voltar ao cajado para habilidades que o exigem. A afinidade das armaduras com atributos dá ao jogador motivos para experimentar combinações.
 
 Os [seis blocos aprovados](../ROTEIRO-IA.md#blocos-da-fase-g) preparam recompensas para masmorras e chefes da H. Cidades, comércio e expansão dos pets permanecem na proposta da I.
+
+## Fase H · Ruínas da Floresta
+
+O jogador poderá se orientar pelo mapa de exploração, marcar um destino e descobrir entradas pelo cenário. A silhueta das ruínas antecipa o que existe no interior. O nível da região permite decidir entre entrar agora e voltar com outro equipamento.
+
+A primeira aventura combinará salas artesanais, ligações procedurais, desafios opcionais, cinco tipos de inimigo e o Guardião das Raízes. O Brumelo poderá acompanhar a jornada. Reentrar preservará o progresso e reiniciar permitirá desafiar o chefe de novo.
+
+Possibilidades posteriores incluem Cripta Congelada, Templo Soterrado, Fortaleza Abandonada, Cavernas de Cristal e Santuário Submerso. O [escopo da H](../ROTEIRO-IA.md#blocos-da-fase-h) se concentra nas Ruínas da Floresta.

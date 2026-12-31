@@ -491,3 +491,11 @@ O contato corpo a corpo básico resolve o dano por alvo. Disparos fixam dano e c
 ## G.6 · Laboratório isolado
 
 LaboratorioProgressao.tscn abre Equipamentos, Saque e Habilidades sem carregar Terreno ou Partida. Comparacao.Medir usa os perfis de combate, Armas.Criar, Armas.Calcular e um inventário temporário com os trajes do kit. TabelaSaque.Faixa é comum à geração e à simulação. A simulação só conta categorias com um Random local, sem gerar exemplares nem avançar o contador de derrotas do mundo.
+
+## Fase H · Contratos planejados
+
+**Cartografia.** Compartilhar a projeção entre terreno, jogador, PINs e entradas. Converter as coordenadas horizontais da simulação em células por Escalas.BlocosPorCelula e aplicar a mesma transformação de zoom e deslocamento ao desenho e ao clique inverso. Testar orientação nos quatro quadrantes. Usar a posição real do jogador, independente da órbita da câmera. Registrar células próximas ao percurso, sem revelar pela janela de renderização, por teleporte entre dois pontos ou por consulta ao mapa completo.
+
+**Persistência.** Separar máscara de visita, entradas descobertas e PINs por partida. Um PIN tem identidade, posição e nome. Validar limites e separar partidas que compartilham seed. A futura migração de saves deve preservar o acervo v11, sem inferir regiões visitadas a partir dos setores carregados.
+
+**Instâncias.** Gerar sítios e grafos de salas em C# independente de cena. Separar seed, versão do gerador e identidade da entrada da identidade da tentativa. Isolar a descoberta das salas do histórico exterior. Manter o ponto de retorno seguro e conciliar estado, inventário e saque em uma mesma gravação. Uma vitória, chave ou recompensa deve ter identidade estável durante a tentativa. Reusar tabelas de saque da G e manter o laboratório independente do save real.

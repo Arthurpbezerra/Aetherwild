@@ -4,7 +4,7 @@ O alvo técnico é **Godot 4 .NET com C#**. Este documento organiza o trabalho f
 
 ## Ordem de execução
 
-Nas fases A a D.4, cada identificador representa uma entrega independente. Nas fases E, F e G, usar os blocos da [E](#blocos-da-fase-e), da [F](#blocos-da-fase-f) e da [G](#blocos-da-fase-g). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
+Nas fases A a D.4, cada identificador representa uma entrega independente. Nas fases E, F, G e H, usar os blocos da [E](#blocos-da-fase-e), da [F](#blocos-da-fase-f), da [G](#blocos-da-fase-g) e da [H](#blocos-da-fase-h). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
 
 | Ficha | Sequência |
 |---|---|
@@ -36,6 +36,12 @@ Nas fases A a D.4, cada identificador representa uma entrega independente. Nas f
 | [G.4 · Armaduras e acessórios](docs/etapas/G.4.md) | Bloco 4 · 40a–40f |
 | [G.5 · Loot e recompensas](docs/etapas/G.5.md) | Bloco 5 · 41a–41f |
 | [G.6 · Balanceamento e integração](docs/etapas/G.6.md) | Bloco 6 · 42a–42f |
+| [H.1 · Mapa e entradas](docs/etapas/H.1.md) | Bloco 1 · 43a–43f |
+| [H.2 · Interiores procedurais](docs/etapas/H.2.md) | Bloco 2 · 44a–44f |
+| [H.3 · Inimigos e navegação](docs/etapas/H.3.md) | Bloco 3 · 45a–45f |
+| [H.4 · Mecanismos e desafios](docs/etapas/H.4.md) | Bloco 4 · 46a–46f |
+| [H.5 · Guardião das Raízes](docs/etapas/H.5.md) | Bloco 5 · 47a–47f |
+| [H.6 · Persistência e balanceamento](docs/etapas/H.6.md) | Bloco 6 · 48a–48f |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
@@ -221,7 +227,7 @@ Consolidar o combate no mundo procedural e medir o custo antes da progressão.
 
 ## Fase F · Progressão e habilidades
 
-[Bloco 1 implementado](jogo/PROJETO.md#f1--experiência-e-níveis) em `fase-f.1`, aprovado pelo autor. [Bloco 2](jogo/PROJETO.md#f2--atributos) implementado em `fase-f.2`, aprovado pelo autor. [Bloco 3](jogo/PROJETO.md#f3--recursos) implementado em `fase-f.3`, aprovado pelo autor. Blocos 3.1 a 3.3 implementados juntos e aprovados. F.3 integrada em f798eec. Bloco 4 implementado em fase-f.4 com Bola de fogo, aprovado pelo autor. F.4 integrada em d628a6b. Bloco 5 e complementos 5.1–5.7 implementados e aprovados na fase-f.5. Bloco 6 implementado e aprovado na fase-f.6. Fase G não iniciada. O combate continua em tempo real, a aparência permanece livre, a arma determina o ataque básico e a classe define as habilidades e seus requisitos de equipamento.
+[Bloco 1 implementado](jogo/PROJETO.md#f1--experiência-e-níveis) em `fase-f.1`, aprovado pelo autor. [Bloco 2](jogo/PROJETO.md#f2--atributos) implementado em `fase-f.2`, aprovado pelo autor. [Bloco 3](jogo/PROJETO.md#f3--recursos) implementado em `fase-f.3`, aprovado pelo autor. Blocos 3.1 a 3.3 implementados juntos e aprovados. F.3 integrada em f798eec. Bloco 4 implementado em fase-f.4 com Bola de fogo, aprovado pelo autor. F.4 integrada em d628a6b. Bloco 5 e complementos 5.1–5.7 implementados e aprovados na fase-f.5. Bloco 6 implementado e aprovado na fase-f.6. A fase G foi concluída. O combate continua em tempo real, a aparência permanece livre, a arma determina o ataque básico e a classe define as habilidades e seus requisitos de equipamento.
 
 ### Blocos da fase F
 
@@ -279,14 +285,30 @@ Dez espaços por personagem — capacete, peitoral, luvas, calças, botas, mão 
 
 As afinidades de armadura orientam escolhas sem bloquear classes. Durabilidade fica fora da G. Fabricação e aprimoramento ficam para uma fase posterior com economia e ferreiros. Ver [decisões](docs/DECISOES.md#fase-g) e [direção artística](docs/DIRECAO-ARTISTICA.md#fase-g).
 
-## Direção proposta após a fase G
+## Fase H · Masmorras e chefes
 
-| Fase | Tema para planejamento |
-|---|---|
-| H | Masmorras e chefes |
-| I | Cidades, moradores, comércio e expansão dos pets |
+**Planejamento aprovado. Nenhum bloco iniciado.** A fase G foi integrada em `772d6ab`. A primeira masmorra será Ruínas da Floresta. O jogador descobre a entrada no mundo, explora uma instância de 6 a 12 salas, enfrenta o Guardião das Raízes e retorna com recompensas. A duração de referência é de 10 a 20 minutos.
 
-São propostas para revisão antes de abrir cada fase. [Visão do RPG e geração de cidades](docs/VISAO-DO-JOGO.md#mundos-e-cidades).
+### Blocos da fase H
+
+| Bloco | Ficha | Etapas | Resultado |
+|---|---|---|---|
+| 1 | [H.1 · Mapa e entradas](docs/etapas/H.1.md) | 43a–43f | Descobrir as Ruínas da Floresta pelo mundo e orientar-se pelos dois mapas. |
+| 2 | [H.2 · Interiores procedurais](docs/etapas/H.2.md) | 44a–44f | Entrar, explorar e sair de uma instância modular das Ruínas. |
+| 3 | [H.3 · Inimigos e navegação](docs/etapas/H.3.md) | 45a–45f | Diversificar os encontros em salas e corredores. |
+| 4 | [H.4 · Mecanismos e desafios](docs/etapas/H.4.md) | 46a–46f | Oferecer rotas alternativas e recompensas opcionais. |
+| 5 | [H.5 · Guardião das Raízes](docs/etapas/H.5.md) | 47a–47f | Enfrentar o primeiro chefe e obter uma recompensa exclusiva. |
+| 6 | [H.6 · Persistência e balanceamento](docs/etapas/H.6.md) | 48a–48f | Validar o ciclo completo e preparar a expansão para novos temas. |
+
+Uma entrega por bloco, com seis etapas. Criar a branch correspondente de `fase-h.1` a `fase-h.6` a partir da última main integrada somente quando solicitado. Compilar, atualizar o guia e deixar a avaliação visual com o autor. Aguardar aprovação e instrução para publicar, integrar e avançar.
+
+### Mapas da fase H
+
+Em H.1, **M** abre Exploração por padrão. Completo permite consultar o terreno inteiro na mesma partida para testes. Ambos localizam o jogador e compartilham os PINs pessoais. A troca de vista não altera o histórico de visita. Calor, umidade e demais diagnósticos permanecem no atlas técnico pelo F6. Em H.2, o interior ganha um mapa próprio revelado por salas.
+
+### Depois da fase H
+
+A fase I permanece proposta para cidades, moradores, comércio e expansão dos pets. Outros temas de masmorra ficam para revisão posterior. Ver [visão do RPG](docs/VISAO-DO-JOGO.md).
 
 ## O projeto
 

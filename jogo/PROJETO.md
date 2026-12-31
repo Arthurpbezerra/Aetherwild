@@ -1502,3 +1502,16 @@ Pesos iniciais em porcentagem em `Exploracao/Saque.cs`. A faixa segue `Bandos.Di
 - **F5** obtenha uma peça com E, compare em I, equipe com clique direito, confira C e lute com ataques e habilidades. Salve com P e retome. Confira a peça, o baú, a missão e o Brumelo se já for seu pet.
 
 O laboratório calcula uma média de acertos diretos com críticos, arco totalmente carregado e sem pontos investidos. Não contabiliza pausas entre ataques, erros de mira, habilidades, dano em área ou projéteis adicionais. O nível do alvo só altera a análise de sobrevivência. [Parâmetros e medições](../docs/DESEMPENHO.md#g6--laboratório).
+
+## Fase H · Prévia do planejamento
+
+Os controles atuais permanecem iguais. Hoje M abre o atlas técnico na exploração. O [bloco H.1](../docs/etapas/H.1.md) prevê as seguintes mudanças.
+
+| Acesso previsto | Conteúdo |
+|---|---|
+| F5 e M · Exploração | Posição e direção, terreno percorrido, PINs pessoais e entradas descobertas |
+| F5 e M · Completo | Terreno integral para teste, mesmo jogador e PINs, sem alterar descobertas |
+| F6 em [TesteContinentes.tscn](TesteContinentes.tscn) | Atlas do gerador com camadas técnicas |
+| M dentro das ruínas, a partir de H.2 | Salas descobertas da instância atual |
+
+Proposta para teste em H.1 — usar a roda para zoom, arrastar para navegar, clicar com o botão direito para criar ou editar um PIN e oferecer um botão para voltar ao jogador. Validar com o autor antes de consolidar os controles. [Demais blocos](../ROTEIRO-IA.md#blocos-da-fase-h).

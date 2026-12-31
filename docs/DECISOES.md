@@ -360,3 +360,11 @@ E prioriza conversa disponível, depois saque próximo e por último exame. F e 
 Na amostra de referência, a vantagem do par de adagas lendário sobre o comum no nível 20 era 55%. O menor bônus repetido nas duas mãos agora contribui pela metade. Isso inclui o escudo e independe da ordem das mãos. Bônus distintos continuam integrais. Do nível 11 em diante, o fator de nível das armas e o dano bruto regional crescem 3 pontos percentuais por nível sobre a base. O nível dos encontros continua ligado ao mundo. Na faixa 1 dos Cascardos, cinco pontos percentuais passam de comum para incomum para oferecer bônus mais cedo sem elevar a frequência de drops.
 
 O save continua v11. Os exemplares salvos preservam nível, raridade e modificadores. O cálculo dos efeitos ativos usa as novas curvas. O ajuste de raridade vale apenas para sorteios futuros.
+
+## Fase H · Planejamento
+
+- H.1 concentra a melhoria do mapa. A proposta de acesso é M para Exploração e um seletor para Completo durante os testes. A seta indica posição e orientação nas duas vistas. Os PINs pessoais podem indicar um destino desconhecido sem revelar a área. Os ícones de entradas dependem de descoberta real.
+- O atlas científico continua disponível no F6. O mapa de aventura não terá seletor de temperatura, umidade ou camadas do gerador.
+- A instância combina módulos artesanais e conexões por seed. A dificuldade vem da região. Preservar equipamento, habilidades e pet nas transições.
+- Derrota devolve à entrada sem perder itens. Sair preserva a tentativa. Uma nova vitória premiada exige reinício explícito. A política de reaparecimento dos grupos será calibrada em H.6.
+- Os controles finos dos PINs, o raio de revelação e o acesso final ao modo Completo são propostas de interface a conferir em H.1. Não há mudança do formato v11 nesta revisão.

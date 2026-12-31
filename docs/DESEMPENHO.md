@@ -1113,3 +1113,12 @@ Saque com 10.000 tentativas por tabela, seed 42. As seis repetições produziram
 | Baú 3 |0|1235|3201|3467|1791|306|
 
 Pendentes com o autor no F5 e F6 ficam a legibilidade, o ritmo real dos encontros e o ciclo completo de coleta, troca e retomada.
+
+## Fase H
+
+Protocolo futuro, sem medições nesta revisão. Por bloco, compilar e verificar os contratos críticos. O autor fica com testes visuais e medições em jogo.
+
+- H.1 · Conferir conversão de coordenadas, limites, persistência, isolamento por partida e consulta completa sem revelação. No F5 comparar direção, PINs e névoa antes e depois de retomar. Conferir o atlas técnico pelo F6.
+- H.2–H.4 · Validar conectividade, colisões, chaves alcançáveis, retorno e reentrada. Registrar tempo de transição e picos com sementes reproduzíveis.
+- H.5 · Verificar fases, pontos fracos, derrota e concessão única. O autor avalia legibilidade dos ataques, áudio, câmera e opções de resposta.
+- H.6 · Comparar início, meio e teto, seis classes, duração, memória e tempos de quadro em visitas repetidas. Registrar seed, perfil gráfico e hardware. Separar testes isolados das medições de jogo.

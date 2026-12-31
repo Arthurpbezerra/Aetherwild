@@ -322,3 +322,9 @@ Planejamento visual para o [inventário](etapas/G.2.md) e as [armaduras](etapas/
 | Variante mística da leve | Detalhes de conjuração, mana e inteligência para Mago |
 
 Manter o porte D, os encaixes das mãos e a leitura das animações nos seis visuais. Permitir ocultar o capacete sem perder bônus. Conferir cabelo, orelhas e mochila de frente, perfil e costas.
+
+## Fase H · Direção prevista
+
+O mapa de aventura prioriza silhueta da costa, água, caminhos e referências descobertas. Destacar a seta do jogador com contorno e pulso curto. Diferenciar PIN pessoal, entrada descoberta e jogador por forma e cor. A névoa deve ocultar o terreno desconhecido sem esconder o marcador do jogador. Usar a tipografia do HUD e legenda compacta.
+
+Ruínas da Floresta combina pedra antiga, raízes, musgo e luz de cristais. Reservar cores distintas para sinalizar caminhos, mecanismos e perigo. A arena precisa manter os avisos de chão visíveis na câmera do Modelo D. O Guardião das Raízes terá pontos fracos legíveis pela forma e pela luz. As cinco silhuetas dos inimigos devem sugerir distância de ataque e comportamento.
