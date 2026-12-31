@@ -354,3 +354,9 @@ A mochila passou de 28 a 56 espaços com rolagem para acomodar os kits. O kit de
 Leitura de v1–v10 com registro de saque vazio. V11 salva os setores abertos, o contador de derrotas elegíveis e as recompensas pendentes com posição e exemplar. A coleta transfere o mesmo ID para o inventário. Baú aberto continua aberto mesmo se o item for descartado. Para inimigos, os prazos de retorno da progressão impedem repetir a derrota. Um novo ciclo pode deixar outra peça mesmo se a anterior ainda estiver no chão.
 
 E prioriza conversa disponível, depois saque próximo e por último exame. F e G permanecem independentes. O jogador precisa abrir e recolher em comandos distintos. Os pesos são iniciais e ajustáveis.
+
+## G.6 · Curvas e bônus
+
+Na amostra de referência, a vantagem do par de adagas lendário sobre o comum no nível 20 era 55%. O menor bônus repetido nas duas mãos agora contribui pela metade. Isso inclui o escudo e independe da ordem das mãos. Bônus distintos continuam integrais. Do nível 11 em diante, o fator de nível das armas e o dano bruto regional crescem 3 pontos percentuais por nível sobre a base. O nível dos encontros continua ligado ao mundo. Na faixa 1 dos Cascardos, cinco pontos percentuais passam de comum para incomum para oferecer bônus mais cedo sem elevar a frequência de drops.
+
+O save continua v11. Os exemplares salvos preservam nível, raridade e modificadores. O cálculo dos efeitos ativos usa as novas curvas. O ajuste de raridade vale apenas para sorteios futuros.

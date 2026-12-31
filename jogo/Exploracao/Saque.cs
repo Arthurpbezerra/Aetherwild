@@ -15,12 +15,31 @@ internal record Bau(int Setor,Vector3 Ponto,int Regiao,int Nivel);
 // Pesos em porcentagem. A coluna vazia também avança a sequência de derrotas.
 internal record TabelaSaque(int Vazio,int Comum,int Incomum,int Raro,int Epico,int Lendario)
 {
-    internal Exemplar? Sortear(Random r,int nivel,int regiao)
+    internal int[] Pesos=>[Vazio,Comum,Incomum,Raro,Epico,Lendario];
+    internal int[] Simular(int seed,int amostra)
+    {
+        if(amostra is <1 or >1000000)throw new ArgumentOutOfRangeException(nameof(amostra));
+        var r=new Random(seed);
+        var contagem=new int[6];
+        for(int i=0;i<amostra;i++)contagem[Faixa(r)]++;
+        return contagem;
+    }
+
+    private int Faixa(Random r)
     {
         int n=r.Next(Vazio+Comum+Incomum+Raro+Epico+Lendario)-Vazio;
-        if(n<0)return null;
-        var grau=(n-=Comum)<0?Raridade.Comum:(n-=Incomum)<0?Raridade.Incomum:
-            (n-=Raro)<0?Raridade.Raro:(n-=Epico)<0?Raridade.Epico:Raridade.Lendario;
+        if(n<0)return 0;
+        if((n-=Comum)<0)return 1;
+        if((n-=Incomum)<0)return 2;
+        if((n-=Raro)<0)return 3;
+        return n<Epico?4:5;
+    }
+
+    internal Exemplar? Sortear(Random r,int nivel,int regiao)
+    {
+        int faixa=Faixa(r);
+        if(faixa==0)return null;
+        var grau=(Raridade)(faixa-1);
         if(r.Next(2)==0)
         {
             var armas=Figuras.ModeloArma.Catalogo.ToArray();
@@ -40,8 +59,9 @@ internal record TabelaSaque(int Vazio,int Comum,int Incomum,int Raro,int Epico,i
 
 internal sealed class Saque
 {
-    private static readonly TabelaSaque[] Cascardos=[new(55,30,12,3,0,0),new(45,28,18,7,2,0),new(35,25,22,13,4,1)];
+    private static readonly TabelaSaque[] Cascardos=[new(55,25,17,3,0,0),new(45,28,18,7,2,0),new(35,25,22,13,4,1)];
     private static readonly TabelaSaque[] Baus=[new(0,44,35,17,4,0),new(0,25,40,25,9,1),new(0,12,32,35,18,3)];
+    internal static TabelaSaque Tabela(bool bau,int regiao)=>(bau?Baus:Cascardos)[Math.Clamp(regiao,1,3)-1];
     private readonly HashSet<int> abertos=[];
     private readonly List<Achado> pendentes=[];
     internal IReadOnlyList<Achado> Pendentes=>pendentes;
@@ -72,14 +92,14 @@ internal sealed class Saque
     internal void Derrota(int seed,Cascardo h,int regiao)
     {
         var r=new Random(unchecked(seed*7919+h.Id*19349663+(++derrotas)*73856093));
-        var p=Cascardos[Math.Clamp(regiao,1,3)-1].Sortear(r,h.Nivel,regiao);
+        var p=Tabela(false,regiao).Sortear(r,h.Nivel,regiao);
         if(p!=null)pendentes.Add(new(h.Posicao,p with {Celula=null}));
     }
     internal bool Abrir(int seed,Bau b)
     {
         if(!abertos.Add(b.Setor))return false;
         var r=new Random(unchecked(seed*19349663+b.Setor*73856093));
-        var p=Baus[b.Regiao-1].Sortear(r,b.Nivel,b.Regiao)!;
+        var p=Tabela(true,b.Regiao).Sortear(r,b.Nivel,b.Regiao)!;
         pendentes.Add(new(b.Ponto,p with {Celula=null}));
         return true;
     }

@@ -48,10 +48,11 @@ internal readonly record struct Armas(float Potencia,float Velocidade,float Chan
             modelo.Categoria!=ItemInicial.Adaga)apoio=null;
         float Soma(BonusItem tipo)
         {
-            float v=0;
-            foreach(var b in principal.Bonus)if(b.Tipo==tipo)v+=b.Valor;
-            if(apoio!=null)foreach(var b in apoio.Bonus)if(b.Tipo==tipo)v+=b.Valor;
-            return Math.Min(v,100);
+            float a=0,b=0;
+            foreach(var mod in principal.Bonus)if(mod.Tipo==tipo)a+=mod.Valor;
+            if(apoio!=null)foreach(var mod in apoio.Bonus)if(mod.Tipo==tipo)b+=mod.Valor;
+            // Um bônus único vale integralmente. O menor repetido soma metade, em qualquer mão.
+            return Math.Min(Math.Max(a,b)+.5f*Math.Min(a,b),100);
         }
         float nivel=principal.Nivel;
         if(modelo.Categoria==ItemInicial.Adaga && apoio!=null)nivel=(nivel+apoio.Nivel)/2;
@@ -60,7 +61,8 @@ internal readonly record struct Armas(float Potencia,float Velocidade,float Chan
         float modeloBase=1+.035f*(modelo.Visual?.Estilo??0);
         if(modelo.Visual?.Lamina is {} espada)modeloBase=1+.003f*(espada.Comprimento-(espada.Dupla?106:78));
         float ofensivo=Soma(modelo.Categoria==ItemInicial.Cajado?BonusItem.Inteligencia:BonusItem.Forca);
-        return new(modeloBase*(1+.045f*(nivel-1))*(1+.02f*ofensivo),
+        float escala=1+.045f*(Math.Min(nivel,10)-1)+.03f*Math.Max(0,nivel-10);
+        return new(modeloBase*escala*(1+.02f*ofensivo),
             1+.01f*(Soma(BonusItem.Ritmo)+Soma(BonusItem.Destreza)),
             Math.Min(.65f,.05f+.01f*Soma(BonusItem.Critico)),1.5f+.01f*Soma(BonusItem.DanoCritico),
             efeito,Efeito(apoio)==Lenda.Guarda);
