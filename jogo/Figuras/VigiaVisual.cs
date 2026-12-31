@@ -12,7 +12,7 @@ internal sealed class VigiaVisual
     private readonly StandardMaterial3D gema=new(){ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded};
     private readonly Color cor;
 
-    internal VigiaVisual(Papel tipo)
+    internal VigiaVisual(Papel tipo,bool elite)
     {
         Raiz.AddChild(corpo);
         Raiz.AddChild(aviso);
@@ -49,6 +49,13 @@ internal sealed class VigiaVisual
                 P(corpo,new(s*.28f,1.55f,-.13f),new(.12f,.44f,.19f),ouro,-s*.48f);
                 P(arma,new(s*.45f,-.16f,.45f),new(.1f,.17f,.82f),gema);
             }
+        }
+        if(elite)
+        {
+            float topo=tipo==Papel.Bastiao?1.57f:1.54f;
+            P(corpo,new(0,topo,0),new(.68f,.09f,.62f),ouro);
+            for(int i=-1;i<=1;i++)
+                P(corpo,new(i*.22f,topo+.1f,.25f),new(.12f,i==0?.32f:.19f,.12f),i==0?gema:ouro);
         }
         switch(tipo)
         {

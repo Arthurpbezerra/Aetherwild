@@ -388,3 +388,7 @@ H.2 · Planta v2. Mantemos o save v13 e o estado do baú. Uma partida gravada de
 Na planta v2 o par sala e posto fornece o bit 2 × sala + posto em Visita.Mortos. Campo opcional do save v13, zero em partidas da H.2. Reservar esses índices ao alterar a composição futura. A contagem de derrotas no saque interno deve coincidir com os bits. Os sobreviventes recuperam a vida ao reentrar, os mortos não voltam. O saguão não recebe invasões das alas. Morte do jogador devolve ao exterior antes do renascimento. A arena continua reservada.
 
 H.3 · Aventureiro de testes. Com Armas.AventureiroVersatil ativo, as teclas 1–3 seguem a arma da mochila ou do arsenal. Espada simples usa Aventureiro, espada com escudo usa Paladino, machado usa Guerreiro, adagas usam Ladino, arco usa Patrulheiro e cajado usa Mago. Sem arma não há habilidades. A ficha mantém sua classe. F5 em debug sem argumentos inicia como Aventureiro em partidas novas, preservando saves existentes. Antes da versão final, decidir se a regra ou a classe será removida.
+
+## H.4 · Tentativa e recompensas
+
+Save v13 mantém a planta v2. Visita.Marcos é opcional e inicia em zero em arquivos anteriores. Guarda chave, grade de jade e alavanca. As runas reiniciam ao entrar. O primeiro posto do segredo mantém a derrota antiga ao ser promovido a elite. Os baús internos usam a entrada mais 0, 16 ou 32 para distinguir comum, segredo e arena. Cada relíquia sorteia uma peça rara ou superior. O saque pendente mantém o identificador. O guarda da arena é um Bastião de elite, separado do chefe da H.5.

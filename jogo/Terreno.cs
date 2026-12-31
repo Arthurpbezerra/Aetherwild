@@ -492,6 +492,7 @@ public partial class Terreno : Node3D
         AvancarArtes((float)delta);
         AvancarTiros((float)delta);
         AvancarEncontro((float)delta);
+        if(DentroRuina)AvancarRunas((float)delta);
         Cartografar();
         if(quadrosBando>=0)simulacaoUs+=Time.GetTicksUsec()-marca;
         salto=false;
@@ -544,7 +545,7 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.Q) Esquivar();
             if (k.Keycode==Key.Key7 && !esquiva.Ativa)testarDash=!testarDash;
             if (k.Keycode==Key.Key8 && !esquiva.Ativa)testarProtecao=!testarProtecao;
-            if (k.Keycode==Key.E && !UsarPortal() && !Conversar() && !UsarSaque()) Examinar();
+            if (k.Keycode==Key.E && !UsarPortal() && !UsarMecanismo() && !Conversar() && !UsarSaque()) Examinar();
             if (k.Keycode==Key.F) Coletar();
             if (k.Keycode==Key.G) Oferecer();
             if (k.Keycode==Key.F7 && hostil!=null)CompararBandos();

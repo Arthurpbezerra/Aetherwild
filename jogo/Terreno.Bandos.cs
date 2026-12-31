@@ -22,6 +22,7 @@ public partial class Terreno
             {
                 revisarSaque=0;
                 Premiar(Progressao.Premio(h.Nivel));
+                if(h.Elite)AvisoPartida(h.Nome+" derrotado · baú liberado no centro");
                 if(h.Id/2==1 && !inimigos.Exists(o=>o.Id/2==1 && o.Vida.Vivo))
                     AvisoPartida("Saguão seguro · três alas para explorar");
             }
@@ -152,7 +153,7 @@ public partial class Terreno
             {
                 if(!vigias.TryGetValue(h,out var vigia))
                 {
-                    vigias[h]=vigia=new VigiaVisual(h.Tipo);
+                    vigias[h]=vigia=new VigiaVisual(h.Tipo,h.Elite);
                     saloes!.AddChild(vigia.Raiz);
                 }
                 vigia.Posar(h);

@@ -127,6 +127,13 @@ public partial class TesteProgressao : Node
             var planta=new Ruinas(42+i,i);
             Exigir(planta.Salas.Length is >=8 and <=12 && planta.Salas[1].Tipo==TipoSala.Saguao && planta.Salas.Count(s=>s.Pai==1)==3 && planta.Validar() &&
                 planta.Salas.Count(s=>s.Tipo==TipoSala.Arena)==1 && Brumelo.Livre(planta.Mundo,planta.Inicio+V.UnitX*2),"Planta");
+            var portas=new Mecanismos(planta,Marco.Nenhum);
+            portas.Instalar();
+            bool Livre(Passagem p)=>Interacao.CaminhoLivre(planta.Mundo,p.Frente+V.UnitZ,p.Centro+p.Rumo+V.UnitZ);
+            Exigir(!Livre(portas.Arena) && !Livre(portas.Secreta) && !portas.Ativar(Marco.Portao),"Trancas");
+            Exigir(portas.Ativar(Marco.Chave) && portas.Ativar(Marco.Portao) && Livre(portas.Arena) &&
+                !Livre(portas.Secreta),"Arena sem abrir o segredo");
+            Exigir(portas.Ativar(Marco.Alavanca) && Livre(portas.Secreta),"Alavanca");
             foreach(var b in planta.Salas.Skip(1))
             foreach(bool volta in new[]{false,true})
             {
@@ -142,6 +149,17 @@ public partial class TesteProgressao : Node
         var visitas=new Expedicoes();
         visitas.Iniciar(mapa);
         visitas.Revelar(1);
+        var runa=new Runa(V.Zero);
+        Exigir(!runa.Avancar(V.Zero,.2f) && !runa.Avancar(V.UnitX*3,1) &&
+            !runa.Avancar(V.Zero,3.1f) && runa.Avancar(V.Zero,1.2f),"Aviso, evasão e rearme");
+        visitas.Desafios.Instalar();
+        visitas.Desafios.Ativar(Marco.Chave);
+        (partida with {Ruinas=visitas.Capturar()}).Gravar(caminho,partida.Id);
+        visitas.Sair();
+        visitas.Restaurar(Partida.Ler(caminho)!.Ruinas);
+        visitas.Iniciar(mapa);
+        visitas.Desafios.Instalar();
+        Exigir(visitas.Desafios.Estado==Marco.Chave && visitas.Desafios.Ativar(Marco.Portao),"Retomar com chave");
         var grupo=new List<Cascardo>();
         grupo.AddRange(Cascardo.Guarnicao(mapa,2,0,grupo));
         Exigir(grupo.Select(h=>h.Tipo).Distinct().Count()==5,"Cinco papéis");
@@ -162,6 +180,15 @@ public partial class TesteProgressao : Node
         vencido.Receber(1000);
         Exigir(visitas.Vencer(vencido,42,2) && !visitas.Vencer(vencido,42,2),"Recompensa única");
         visitas.Tesouro.Abrir(42,new Bau(9,mapa.Tesouro.Centro,2,5));
+        var guarda=grupo.Single(h=>h.Id==visitas.Desafios.IdVigia(visitas.Desafios.Arena));
+        guarda.Receber(10000);
+        Exigir(guarda.Elite && visitas.Vencer(guarda,42,2),"Guarda da arena");
+        var especial=new Bau(41,visitas.Desafios.Arena.Destino.Centro,2,5,true);
+        Exigir(visitas.Tesouro.Abrir(42,especial),"Relíquia");
+        var cheia=new Inventario();
+        var premio=visitas.Tesouro.Pendentes.Last();
+        for(int i=0;i<Inventario.Capacidade;i++)cheia.GuardarSaque(premio.Item with {Id=Guid.NewGuid()});
+        Exigir(!visitas.Tesouro.Recolher(premio,cheia),"Preservar relíquia");
         (partida with {Ruinas=visitas.Capturar()}).Gravar(caminho,partida.Id);
         var salva=Partida.Ler(caminho)!;
         var retomar=new Expedicoes();
@@ -171,6 +198,8 @@ public partial class TesteProgressao : Node
         retomar.Sair();
         retomar.Iniciar(mapa);
         Exigir(retomar.Reveladas==3 && retomar.Tesouro.Aberto(9),"Reentrada");
+        Exigir(retomar.Desafios.Estado==(Marco.Chave|Marco.Portao) && !retomar.Tesouro.Abrir(42,especial) &&
+            retomar.Tesouro.Pendentes.Any(a=>a.Item.Id==premio.Item.Id),"Retomar sem duplicar relíquia");
         foreach(float velocidade in new[]{Corpo.Caminhada,Corpo.Corrida})
         {
             var passo=new PassoDefensivo(false,velocidade);
@@ -1065,7 +1094,7 @@ public partial class TesteProgressao : Node
                 }
             }
             ValidarLaboratorio();
-            GD.Print("PASS H.3, H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v12 para v13, retomada e rejeição de gasto inválido");
+            GD.Print("PASS H.4, H.3, H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v12 para v13, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}
