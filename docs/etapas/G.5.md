@@ -1,6 +1,6 @@
 # G.5 · Loot e recompensas
 
-**Bloco 5 · Planejamento aprovado. Implementação pendente.** Branch prevista `fase-g.5`. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-g) · [Validação](../DESEMPENHO.md#fase-g)
+**Bloco 5 · 41a–41f implementadas. Bloco e ajustes aprovados.** Branch `fase-g.5`. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-g) · [Validação](../DESEMPENHO.md#fase-g)
 
 Distribuir recompensas regionais de inimigos e baús com coleta manual.
 
@@ -18,3 +18,9 @@ Distribuir recompensas regionais de inimigos e baús com coleta manual.
 Abrir um baú, sair do setor e recarregar antes e depois da coleta. Repetir com inimigo, mochila cheia e reaparecimento legítimo. Verificar que o mesmo evento não concede uma segunda recompensa.
 
 Ao concluir, compilar o bloco, atualizar o guia e o estado e deixar a validação visual com o autor. Aguardar aprovação antes de publicar ou avançar.
+
+## Entrega
+
+A categoria elegível atual é o Cascardo dos bandos naturais. A derrota aceita pelo registro de XP gera uma tentativa de saque. Baús usam tabelas próprias e sempre concedem uma peça. E abre e um novo toque recolhe. O sprite usa o ícone da categoria e a cor da peça na mochila. A ficha de balanceamento fica para G.6.
+
+[Teste manual e pesos](../../jogo/PROJETO.md#g5--saque-regional) · [Verificação técnica](../DESEMPENHO.md#g5--saque)

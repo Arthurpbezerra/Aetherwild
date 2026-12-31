@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Cubetuzas.Exploracao;
+using Cubetuzas.WorldGen;
 using Cubetuzas.Figuras;
 using Godot;
 using V=System.Numerics.Vector3;
@@ -53,12 +54,69 @@ public partial class TesteProgressao : Node
         a.Ligacao=default;
     }
 
+    private static void ValidarSaque(Partida partida,string caminho)
+    {
+        partida.Gravar(caminho,partida.Id);
+        var json=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        json["Formato"]=10;
+        json.Remove("Saques");
+        File.WriteAllText(caminho,json.ToJsonString());
+        var antiga=Partida.Ler(caminho)!;
+        Exigir(antiga.Saques==null,"Legado sem baús");
+        var saque=new Saque();
+        var continente=new TerrenoContinental(42);
+        var vila=new Povoado(continente,42);
+        var inicio=new System.Numerics.Vector2(continente.Inicio.X,continente.Inicio.Y);
+        int x=(int)inicio.X/32,y=(int)inicio.Y/32,setor=x+y*Bandos.Setores;
+        var mundo=new Cubetuzas.Voxels.Secoes();
+        var floresta=new Floresta(42,continente:continente){Vila=vila};
+        var partes=Fluxo.GerarFonte(new(x,y),0,42,Terreno.Cores,vila,floresta).Partes;
+        foreach(var parte in partes)mundo.Instalar(parte.Chave,parte.Grade);
+        var bau=Saque.Planejar(42,setor,vila,mundo,inicio)??throw new InvalidOperationException("Sem baú inicial 42");
+        foreach(var parte in partes)mundo.Remover(parte.Chave);
+        foreach(var parte in partes)mundo.Instalar(parte.Chave,parte.Grade);
+        Exigir(Saque.Planejar(42,setor,vila,mundo,inicio)==bau,"Posição após recarga");
+        GD.Print($"Baú 42 relativo ao início: {bau.Ponto.X-inicio.X}, {bau.Ponto.Y-inicio.Y}");
+        Exigir(saque.Abrir(42,bau) && !saque.Abrir(42,bau),"Uma abertura");
+        var id=saque.Pendentes.Single().Item.Id;
+        var h=new Cascardo(bau.Ponto,V.UnitX){Id=3,Nivel=2};
+        var prazos=new Dictionary<int,double>();
+        for(int i=0;i<20;i++)
+        {
+            h.Receber(Cascardo.Maxima);
+            if(Progressao.PremioDerrota(h,prazos,200*i)>0)saque.Derrota(42,h,2);
+            Exigir(Progressao.PremioDerrota(h,prazos,200*i)==0,"Evento repetido");
+            prazos.Remove(h.Id);
+            h.Repor(Cascardo.Maxima,V.Zero);
+        }
+        Exigir(saque.Pendentes.Count is >1 and <21 && saque.Pendentes.Skip(1).All(a=>a.Item.Nivel==2),"Nível e chance");
+        (antiga with {Saques=saque.Capturar()}).Gravar(caminho,antiga.Id);
+        var volta=Partida.Ler(caminho)!;
+        var retomado=new Saque();
+        retomado.Restaurar(volta.Saques);
+        var achado=retomado.Pendentes[0];
+        Exigir(!retomado.Abrir(42,bau) && achado.Item.Id==id && achado.Item.Nivel==bau.Nivel,"Baú retomado");
+        var cheia=new Inventario();
+        for(int i=0;i<Inventario.Capacidade;i++)cheia.GuardarSaque(achado.Item with {Id=Guid.NewGuid()});
+        Exigir(!retomado.Recolher(achado,cheia),"Mochila cheia");
+        var inv=new Inventario();
+        inv.Restaurar(volta);
+        foreach(var a in retomado.Pendentes.ToArray())
+            Exigir(retomado.Recolher(a,inv) && !retomado.Recolher(a,inv),"Coleta única");
+        (volta with {Saques=retomado.Capturar(),Itens=inv.CapturarItens()}).Gravar(caminho,volta.Id);
+        var fim=Partida.Ler(caminho)!;
+        Exigir(fim.Saques is {Pendentes.Length:0,Derrotas:20} && fim.Saques.Abertos.Contains(setor) &&
+            fim.Itens!.Count(i=>i.Id==id)==1,"Persistência após coleta");
+        partida.Gravar(caminho,partida.Id);
+    }
+
     private void ValidarTrajes(Partida referencia,string caminho)
     {
         var json=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
         json["Formato"]=9;
         json.Remove("KitArmaduras");
         json.Remove("OcultarElmo");
+        json.Remove("Saques");
         File.WriteAllText(caminho,json.ToJsonString());
         var antiga=Partida.Ler(caminho)!;
         var bolsa=new Inventario();
@@ -108,8 +166,8 @@ public partial class TesteProgressao : Node
         salvo.Gravar(caminho,referencia.Id);
         var volta=Partida.Ler(caminho)!;
         bolsa.Restaurar(volta);
-        Exigir(volta.Formato==10 && bolsa.OcultarElmo && bolsa.KitArmaduras && bolsa.ComTraje(ficha)==completa &&
-            volta.Investidos==referencia.Investidos && volta.VidaJogador==completa.VidaMaxima,"Retomada v10");
+        Exigir(volta.Formato==Partida.Versao && bolsa.OcultarElmo && bolsa.KitArmaduras && bolsa.ComTraje(ficha)==completa &&
+            volta.Investidos==referencia.Investidos && volta.VidaJogador==completa.VidaMaxima,"Retomada de traje");
         foreach(var p in bolsa.Pecas.Where(i=>i.Local!=LocalItem.Mochila && Inventario.Modelo(i).Categoria==null).ToArray())
             Trocar(p,LocalItem.Mochila);
         Exigir(bolsa.ComTraje(ficha)==ficha,"Retirar todos os bônus");
@@ -188,6 +246,7 @@ public partial class TesteProgressao : Node
         json.Remove("MostruarioArmas");
         json.Remove("KitArmaduras");
         json.Remove("OcultarElmo");
+        json.Remove("Saques");
         File.WriteAllText(caminho,json.ToJsonString());
         var v8=Partida.Ler(caminho)!;
         var inv=new Inventario();
@@ -236,6 +295,7 @@ public partial class TesteProgressao : Node
         json.Remove("MostruarioArmas");
         json.Remove("KitArmaduras");
         json.Remove("OcultarElmo");
+        json.Remove("Saques");
         File.WriteAllText(caminho,json.ToJsonString());
         var bolsa=new Inventario();
         bolsa.Restaurar(Partida.Ler(caminho)!);
@@ -794,6 +854,7 @@ public partial class TesteProgressao : Node
                     ValidarMochila(lida,caminho);
                     ValidarArmas(lida,caminho);
                     ValidarTrajes(lida,caminho);
+                    ValidarSaque(lida,caminho);
                     ValidarAcervo(lida,caminho);
                     var veterano=lida with {Nome="Lia",Visual=Aparencia.Modelos[0].Visual,
                         Classe=Classe.Mago,Equipado=Equipamento.Inicial(Classe.Mago),
@@ -807,7 +868,7 @@ public partial class TesteProgressao : Node
                     Exigir(Habilidade.Buscar(retomada.Classe,0)?.Grau(progresso.Nivel)==3,"Retomar grau de fogo");
                 }
             }
-            GD.Print("PASS G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v9 para v10, retomada e rejeição de gasto inválido");
+            GD.Print("PASS G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v10 para v11, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

@@ -19,6 +19,11 @@ public partial class Terreno
         int premio=Progressao.PremioDerrota(h,retornos,relogioBandos);
         if(premio==0)return;
         Registrar(h);
+        if(Continente!=null)
+        {
+            saque.Derrota(Semente,h,Bandos.Dificuldade(Continente.Amostrar((int)h.Posto.X,(int)h.Posto.Y).Superficie));
+            revisarSaque=0;
+        }
         Premiar(premio);
     }
 

@@ -23,6 +23,7 @@ public partial class Terreno
 
     private void PrepararEncontro(Partida? salva)
     {
+        saque.Restaurar(salva?.Saques);
         progressao.Receber(salva?.Experiencia??0);
         investidos=salva?.Investidos??default;
         RecalcularAtributos();

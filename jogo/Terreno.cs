@@ -268,6 +268,7 @@ public partial class Terreno : Node3D
         AtualizarContato();
         AtualizarMissao((float)delta);
         AtualizarInteracao((float)delta);
+        AtualizarSaque((float)delta);
         AtualizarHud();
     }
 
@@ -504,7 +505,7 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.Q) Esquivar();
             if (k.Keycode==Key.Key7 && !esquiva.Ativa)testarDash=!testarDash;
             if (k.Keycode==Key.Key8 && !esquiva.Ativa)testarProtecao=!testarProtecao;
-            if (k.Keycode==Key.E && !Conversar()) Examinar();
+            if (k.Keycode==Key.E && !Conversar() && !UsarSaque()) Examinar();
             if (k.Keycode==Key.F) Coletar();
             if (k.Keycode==Key.G) Oferecer();
             if (k.Keycode==Key.F7 && hostil!=null)CompararBandos();

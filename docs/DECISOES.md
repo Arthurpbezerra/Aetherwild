@@ -348,3 +348,9 @@ O mostruário opcional usa dez vagas uma vez por partida. O save v9 registra o r
 O formato 10 lê v1–v9 e grava a retirada do kit e a preferência de ocultar o capacete. Os pontos investidos continuam separados dos bônus. As trocas preservam os saldos absolutos de vida, mana e stamina até o novo limite. O multiplicador de dano recebido é 100 / (100 + resistência + defesa).
 
 A mochila passou de 28 a 56 espaços com rolagem para acomodar os kits. O kit de armaduras é opcional, uma vez por partida. A distribuição por saque fica para G.5.
+
+## G.5 · Save v11
+
+Leitura de v1–v10 com registro de saque vazio. V11 salva os setores abertos, o contador de derrotas elegíveis e as recompensas pendentes com posição e exemplar. A coleta transfere o mesmo ID para o inventário. Baú aberto continua aberto mesmo se o item for descartado. Para inimigos, os prazos de retorno da progressão impedem repetir a derrota. Um novo ciclo pode deixar outra peça mesmo se a anterior ainda estiver no chão.
+
+E prioriza conversa disponível, depois saque próximo e por último exame. F e G permanecem independentes. O jogador precisa abrir e recolher em comandos distintos. Os pesos são iniciais e ajustáveis.

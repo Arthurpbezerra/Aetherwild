@@ -17,7 +17,7 @@ internal sealed record ModeloItem(string Chave,string Nome,ModeloArma? Visual,It
 {
     internal bool Anel=>Categoria==null && Encaixe==null;
     internal string Descricao=>Categoria switch {
-        null=>Anel?"Anel de treino.":Encaixe==LocalItem.Colar?"Amuleto de resistência.":$"Proteção +{Defesa}",
+        null=>Anel?"Acessório para um dos dois dedos.":Encaixe==LocalItem.Colar?"Amuleto de resistência.":$"Proteção +{Defesa}",
         ItemInicial.Adaga=>"Adaga para estocadas alternadas em par.",
         ItemInicial.Escudo=>"Escudo de proteção frontal para a mão secundária.",
         ItemInicial.Arco=>"Arco de disparo carregado.",
@@ -39,7 +39,7 @@ internal sealed record ModeloItem(string Chave,string Nome,ModeloArma? Visual,It
         return new(visual.Chave,visual.Nome,visual,tipo,visual.Dupla || tipo==ItemInicial.Arco);
     }
     private static readonly Dictionary<string,ModeloItem> Catalogo=
-        ModeloArma.Catalogo.Select(Definir).Concat(Armaduras.Catalogo()).Append(new ModeloItem("anel.teste","Anel de treino",null,null,false)).ToDictionary(m=>m.Chave,StringComparer.Ordinal);
+        ModeloArma.Catalogo.Select(Definir).Concat(Armaduras.Catalogo()).Append(new ModeloItem("anel.trilha","Anel da trilha",null,null,false)).Append(new ModeloItem("anel.teste","Anel de treino",null,null,false)).ToDictionary(m=>m.Chave,StringComparer.Ordinal);
 
     internal static ModeloItem Buscar(string chave)=>chave!=null && Catalogo.TryGetValue(chave,out var m)
         ?m:throw new InvalidDataException("Modelo de equipamento desconhecido.");

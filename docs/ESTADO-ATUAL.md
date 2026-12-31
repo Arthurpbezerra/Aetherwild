@@ -1,8 +1,11 @@
 # Estado atual
 
-**[G.4 · Bloco 4, 40a–40f](etapas/G.4.md) implementado em `fase-g.4`.** G.3 publicada em `5580629` e integrada à main em `dbfb8ff`. Quatro trajes modulares, acessórios, defesa e save v10. Clique direito ou duplo clique para equipar e retirar peças. Compilação limpa e TesteProgressao aprovado. Bloco 4 e atalhos aprovados pelo autor. G.5 não iniciada.
+**[G.5 · Bloco 5, 41a–41f](etapas/G.5.md) implementado em `fase-g.5`.** G.4 publicada em `2112537` e integrada à main em `151b56e`. Baús por setor, recompensas de Cascardos, sprites de saque, coleta por E e save v11. Compilação limpa e TesteProgressao aprovado. Bloco e ajustes aprovados pelo autor. Parada antes da G.6.
 
 ## Histórico
+
+**[G.4 · Bloco 4, 40a–40f](etapas/G.4.md) implementado em `fase-g.4`.** G.3 publicada em `5580629` e integrada à main em `dbfb8ff`. Quatro trajes modulares, acessórios, defesa e save v10. Clique direito ou duplo clique para equipar e retirar peças. Compilação limpa e TesteProgressao aprovado. Bloco 4 e atalhos aprovados pelo autor. G.5 não iniciada.
+
 
 **[G.3 · Bloco 3, 39a–39f](etapas/G.3.md) implementado em `fase-g.3`.** G.2 publicada em `2f94f0b` e integrada à main em `784a2a8`. Habilidades pela mochila na exploração sem classe, raridades, modificadores, variação, críticos, efeitos lendários e save v9. Compilação limpa e TesteProgressao aprovado. Bloco 3 aprovado pelo autor. Parada antes da G.4.
 

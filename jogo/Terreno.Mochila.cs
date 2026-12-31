@@ -34,6 +34,14 @@ public partial class Terreno
         return textura;
     }
 
+    private static string IconePeca(Exemplar p)=>Modelo(p).Categoria?.ToString()??Modelo(p).Encaixe?.ToString()??"Anel";
+    private static Color CorRaridade(Raridade? grau)=>new(grau switch {
+        Raridade.Incomum=>"87EE98",Raridade.Raro=>"68BBFF",Raridade.Epico=>"DB94FF",
+        Raridade.Lendario=>"FFAC46",_=>"FFFFFF"});
+    private static Color CorPeca(Exemplar p)=>Modelo(p).Estilo switch {
+        EstiloArmadura.Leve=>new Color("8DF6AE"),EstiloArmadura.Medio=>new Color("FFAC70"),
+        EstiloArmadura.Pesado=>new Color("AECFFF"),EstiloArmadura.Mistico=>new Color("DA98FF"),_=>CorRaridade(p.Raridade)};
+
     private void PrepararGrade()
     {
         var corpo=new HBoxContainer();
@@ -259,17 +267,13 @@ public partial class Terreno
         }
         void Pintar(Button b,Exemplar? p)
         {
-            string nome=p==null?"":Modelo(p).Categoria?.ToString()??Modelo(p).Encaixe?.ToString()??"Anel";
+            string nome=p==null?"":IconePeca(p);
             b.Icon=p==null?null:Desenho(nome);
             b.TooltipText=p==null?"":$"{Modelo(p).Nome}   ·   Nv. {p.Nivel}   ·   {p.Raridade}\nClique direito ou duplo clique para {(p.Local==LocalItem.Mochila?"equipar":"retirar")}";
             if(p!=null)foreach(var bonus in p.Bonus)b.TooltipText+=$"   +{bonus.Valor} {bonus.Tipo}";
             b.Text="";
-            var cor=new Color(p?.Raridade switch {
-                Raridade.Incomum=>"87EE98",Raridade.Raro=>"68BBFF",Raridade.Epico=>"DB94FF",
-                Raridade.Lendario=>"FFAC46",_=>"FFFFFF"});
-            b.AddThemeColorOverride("icon_normal_color",p==null?cor:Modelo(p).Estilo switch {
-                EstiloArmadura.Leve=>new Color("8DF6AE"),EstiloArmadura.Medio=>new Color("FFAC70"),
-                EstiloArmadura.Pesado=>new Color("AECFFF"),EstiloArmadura.Mistico=>new Color("DA98FF"),_=>cor});
+            var cor=CorRaridade(p?.Raridade);
+            b.AddThemeColorOverride("icon_normal_color",p==null?cor:CorPeca(p));
             var borda=p==null?"45535B":cor.ToHtml(false);
             b.AddThemeStyleboxOverride("normal",Caixa("101A22",borda,2,2));
         }
