@@ -73,6 +73,8 @@ public partial class Terreno
         SairArena();
         entradaAtual=r;
         expedicoes.Iniciar(planta);
+        corpo.Hostis=inimigos;
+        inimigos.AddRange(Cascardo.Guarnicao(planta,NivelRuina(r),expedicoes.Mortos,inimigos));
         exterior=Mundo;
         petExterior=animal;
         treinoExterior=alvoTreino;
@@ -123,8 +125,10 @@ public partial class Terreno
     {
         var r=entradaAtual!;
         PrepararTravessia();
+        SairArena();
         expedicoes.Sair();
         entradaAtual=null;
+        vigias.Clear();
         saloes!.Hide();
         saloes.QueueFree();
         saloes=null;

@@ -382,3 +382,9 @@ A planta v1 mantém o gerador exterior 4. Saves anteriores a v13 iniciam sem vis
 Rolamento de quatro blocos com duração máxima de 0,34 s, reduzida em corrida rápida para acompanhar a velocidade inicial. Sem recuperação adicional após o giro. Mantidos custo, intervalo entre esquivas e parâmetros do dash. Um ataque segurado inicia na primeira atualização de combate livre. O arco volta a carregar e ainda exige soltar para disparar.
 
 H.2 · Planta v2. Mantemos o save v13 e o estado do baú. Uma partida gravada dentro da planta anterior retorna ao exterior. A descoberta interna recomeça ao entrar na nova planta.
+
+## H.3 · Salas limpas
+
+Na planta v2 o par sala e posto fornece o bit 2 × sala + posto em Visita.Mortos. Campo opcional do save v13, zero em partidas da H.2. Reservar esses índices ao alterar a composição futura. A contagem de derrotas no saque interno deve coincidir com os bits. Os sobreviventes recuperam a vida ao reentrar, os mortos não voltam. O saguão não recebe invasões das alas. Morte do jogador devolve ao exterior antes do renascimento. A arena continua reservada.
+
+H.3 · Aventureiro de testes. Com Armas.AventureiroVersatil ativo, as teclas 1–3 seguem a arma da mochila ou do arsenal. Espada simples usa Aventureiro, espada com escudo usa Paladino, machado usa Guerreiro, adagas usam Ladino, arco usa Patrulheiro e cajado usa Mago. Sem arma não há habilidades. A ficha mantém sua classe. F5 em debug sem argumentos inicia como Aventureiro em partidas novas, preservando saves existentes. Antes da versão final, decidir se a regra ou a classe será removida.

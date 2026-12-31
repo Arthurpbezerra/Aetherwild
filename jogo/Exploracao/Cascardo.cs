@@ -6,7 +6,7 @@ namespace Cubetuzas.Exploracao;
 
 internal enum AcaoInseto { Patrulha, Perseguicao, Preparo, Golpe, Recuperacao, Retorno, Derrotado }
 
-internal sealed class Cascardo
+internal sealed partial class Cascardo
 {
     internal string Nome {get;init;}="Cascardo";
     internal int Nivel {get;init;}=1;
@@ -50,6 +50,8 @@ internal sealed class Cascardo
     private void Entrar(AcaoInseto acao)
     {
         Acao=acao;
+        proximaBusca=0;
+        desvio=default;
         Tempo=0;
         atingiu=false;
     }
@@ -59,6 +61,7 @@ internal sealed class Cascardo
         Tempo+=dt;
         Impacto=Math.Max(0,Impacto-dt);
         if(!Vida.Vivo)return false;
+        if(Guardiao)return Vigiar(mundo,jogador,dt,atacar,oculto);
         if(Vector3.DistanceSquared(origem,jogador)>144)
         {
             if(Posicao!=origem || Acao!=AcaoInseto.Patrulha)Repor(Vida.Atual,jogador);
@@ -111,6 +114,7 @@ internal sealed class Cascardo
     // Mesmas restrições da patrulha. Preservar a direção da investida já anunciada.
     internal void Recuar(Secoes mundo,Vector3 jogador,float peso)
     {
+        if(Guardiao)return;
         var frente=Frente;
         var destino=Posicao+(Posicao-jogador);
         for(float falta=.28f*peso;falta>0;falta-=.06f)

@@ -9,7 +9,20 @@ internal sealed class Disparo
     internal float Tempo {get;private set;}=-1;
     internal bool Ativo=>Tempo>=0;
     internal float Carga {get;private set;}
-    private bool repeticao,solto;
+    private bool repeticao,solto,liberouArco,proximaFlecha;
+
+    internal void SoltarArco()
+    {
+        if(Ativo && !solto)liberouArco=true;
+    }
+
+    internal void PuxarArco()
+    {
+        // Uma nova pressão pode encurtar a recuperação, nunca cancelar a flecha anterior.
+        if(Ativo && !solto){proximaFlecha=true;return;}
+        Cancelar();
+        Comecar(true);
+    }
 
     internal void Comecar(bool clique)
     {
@@ -19,14 +32,21 @@ internal sealed class Disparo
         Carga=0;
         solto=false;
     }
-    internal void Cancelar()=>Tempo=-1;
+    internal void Cancelar()
+    {
+        Tempo=-1;
+        liberouArco=proximaFlecha=false;
+    }
 
     internal bool Avancar(PerfilDisparo perfil,bool segurando,float dt)
     {
         if(!Ativo)return false;
+        bool arco=perfil==BalanceamentoCombate.Arco;
+        if(arco && solto && proximaFlecha)PuxarArco();
+        if(arco && liberouArco)segurando=false;
         // A repetição já começou. Soltar impede apenas o próximo ciclo.
         Tempo+=dt;
-        if(!solto && perfil==BalanceamentoCombate.Arco)
+        if(!solto && arco)
         {
             Carga=Math.Clamp((Tempo-perfil.Preparo)/perfil.Sustentacao,0,1);
             if(segurando)

@@ -287,7 +287,7 @@ As afinidades de armadura orientam escolhas sem bloquear classes. Durabilidade f
 
 ## Fase H · Masmorras e chefes
 
-**H.1 implementada e aprovada em `fase-h.1`. H.2 aprovada em `fase-h.2`. H.3 não iniciada.** A fase G foi integrada em `772d6ab`. A primeira masmorra será Ruínas da Floresta. O jogador descobre a entrada no mundo, explora uma instância de 8 a 12 salas, enfrenta o Guardião das Raízes e retorna com recompensas. A duração de referência é de 10 a 20 minutos.
+**H.1 implementada e aprovada em `fase-h.1`. H.2 integrada em `4df884d`. H.3 e blocos 3.1 e 3.2 implementados em `fase-h.3`, aprovados pelo autor. H.4 não iniciada.** A fase G foi integrada em `772d6ab`. A primeira masmorra será Ruínas da Floresta. O jogador descobre a entrada no mundo, explora uma instância de 8 a 12 salas, enfrenta o Guardião das Raízes e retorna com recompensas. A duração de referência é de 10 a 20 minutos.
 
 ### Blocos da fase H
 
@@ -296,6 +296,8 @@ As afinidades de armadura orientam escolhas sem bloquear classes. Durabilidade f
 | 1 | [H.1 · Mapa e entradas](docs/etapas/H.1.md) | 43a–43f | Descobrir as Ruínas da Floresta pelo mundo e orientar-se pelos dois mapas. |
 | 2 | [H.2 · Interiores procedurais](docs/etapas/H.2.md) | 44a–44f | Entrar, explorar e sair de uma instância modular das Ruínas. |
 | 3 | [H.3 · Inimigos e navegação](docs/etapas/H.3.md) | 45a–45f | Diversificar os encontros em salas e corredores. |
+| 3.1 | [H.3 · Mão livre](docs/etapas/H.3.md#bloco-31--mão-livre) | Ajuste visual | Contrapeso nos cortes, guarda móvel, adaga em espera e apoio na conjuração. Preservar golpes, arco e armas de duas mãos. |
+| 3.2 | [H.3 · Balanceamento ofensivo](docs/etapas/H.3.md#bloco-32--balanceamento-ofensivo) | Ajuste de combate | Elevar o DPS básico das adagas contra um alvo e reduzir a eficiência do Golpe Sísmico em área. |
 | 4 | [H.4 · Mecanismos e desafios](docs/etapas/H.4.md) | 46a–46f | Oferecer rotas alternativas e recompensas opcionais. |
 | 5 | [H.5 · Guardião das Raízes](docs/etapas/H.5.md) | 47a–47f | Enfrentar o primeiro chefe e obter uma recompensa exclusiva. |
 | 6 | [H.6 · Persistência e balanceamento](docs/etapas/H.6.md) | 48a–48f | Validar o ciclo completo e preparar a expansão para novos temas. |

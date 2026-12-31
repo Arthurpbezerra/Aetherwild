@@ -58,13 +58,14 @@ internal readonly record struct Armas(float Potencia,float Velocidade,float Chan
         if(modelo.Categoria==ItemInicial.Adaga && apoio!=null)nivel=(nivel+apoio.Nivel)/2;
         var efeito=Efeito(principal);
         if(Efeito(apoio)==Lenda.Folego)efeito=Lenda.Folego;
+        float criticoBase=modelo.Categoria==ItemInicial.Adaga?.15f:.05f;
         float modeloBase=1+.035f*(modelo.Visual?.Estilo??0);
         if(modelo.Visual?.Lamina is {} espada)modeloBase=1+.003f*(espada.Comprimento-(espada.Dupla?106:78));
         float ofensivo=Soma(modelo.Categoria==ItemInicial.Cajado?BonusItem.Inteligencia:BonusItem.Forca);
         float escala=1+.045f*(Math.Min(nivel,10)-1)+.03f*Math.Max(0,nivel-10);
         return new(modeloBase*escala*(1+.02f*ofensivo),
             1+.01f*(Soma(BonusItem.Ritmo)+Soma(BonusItem.Destreza)),
-            Math.Min(.65f,.05f+.01f*Soma(BonusItem.Critico)),1.5f+.01f*Soma(BonusItem.DanoCritico),
+            Math.Min(.65f,criticoBase+.01f*Soma(BonusItem.Critico)),1.5f+.01f*Soma(BonusItem.DanoCritico),
             efeito,Efeito(apoio)==Lenda.Guarda);
     }
 
@@ -78,8 +79,14 @@ internal readonly record struct Armas(float Potencia,float Velocidade,float Chan
         return new(valor,critico,efeito);
     }
 
-    internal static Classe? ClasseDe(Classe? escolhida,ItemInicial? arma,bool escudo)=>escolhida??(arma switch {
+    // Regra provisória de testes. Só o repertório acompanha a arma, nunca a ficha.
+    internal const bool AventureiroVersatil=true;
+    internal static Classe? ClasseDe(Classe? escolhida,ItemInicial? arma,bool escudo)
+    {
+        if(escolhida!=null && !(AventureiroVersatil && escolhida==Classe.Aventureiro))return escolhida;
+        return arma switch {
         ItemInicial.Espada=>escudo?Classe.Paladino:Classe.Aventureiro,
         ItemInicial.Adaga=>Classe.Ladino,ItemInicial.Machado=>Classe.Guerreiro,
-        ItemInicial.Arco=>Classe.Patrulheiro,ItemInicial.Cajado=>Classe.Mago,_=>(Classe?)null});
+        ItemInicial.Arco=>Classe.Patrulheiro,ItemInicial.Cajado=>Classe.Mago,_=>null};
+    }
 }

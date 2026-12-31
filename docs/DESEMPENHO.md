@@ -1140,3 +1140,11 @@ Godot 4.6.1 sem janela. Build sem erros ou avisos. TesteProgressao conferiu repe
 Oito modelos importados. Build sem erros ou avisos. O ensaio --validar-44 passou em OpenGL Compatibility, inclusive criação dos modelos e travessia. O ambiente restrito registrou falhas de gravação das preferências do editor na importação e do cache de shaders no teste. Sem erro de compilação de shader no log. Conferência visual e FPS pendentes.
 
 H.2 · Planta v2. Build limpo. TesteProgressao passou com 12 plantas, três ramificações centrais e travessia bidirecional. --validar-44 passou sem janela. Aparência e desempenho no F5 ficam com o autor.
+
+## H.3 · Guarnição
+
+Build sem erros ou avisos. TesteProgressao sem janela passou pelos cinco tipos com alvo estacionário, aviso antes do contato, recompensa única, gravação e ausência do derrotado após leitura. --validar-44 passou com modelos, travessia e pet. Faltam avaliação visual, circulação em grupo e medição pelo autor.
+
+## H.3 · Bloco 3.2
+
+Build sem avisos e TesteProgressao sem janela aprovados. Conferidos DPS básico teórico de 18,23, base das artes de 3,6, soma de afixos críticos e parâmetros do Sismo. Testes de jogo e laboratório ficam com o autor.

@@ -19,7 +19,7 @@ public partial class Terreno
     // Efeitos derivados vão direto ao dano, sem gerar outra rolagem ou outro gatilho.
     private void AcertarBasico(Cascardo? alvo,V ponto)
     {
-        var golpe=RolarArma(DanoAtual,true);
+        var golpe=RolarArma(Personagem.Perfil.Dano*MultiplicadorFisico,true);
         Acertar(alvo==null?ContatoTiro.Boneco:ContatoTiro.Cascardo,golpe.Dano,ponto,PesoArma,
             hostil:alvo,critico:golpe.Critico);
         if(golpe.Efeito==Lenda.Folego && alvo is {Vida.Vivo:false})
@@ -28,7 +28,7 @@ public partial class Terreno
             Impactar(Arte.Sismo,ponto,golpe.Dano*.35f,2.5f);
     }
 
-    private float DanoAtual=>Personagem.Perfil.Dano*atributos.Fisico*habilidades.Multiplicador;
+    private float MultiplicadorFisico=>atributos.Fisico*habilidades.Multiplicador;
 
     private void AtualizarGuarda()
     {
