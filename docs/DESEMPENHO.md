@@ -1067,3 +1067,7 @@ Nas medições do autor, manter seed, encontro, percurso e perfil gráfico compa
 Build .NET sem erros ou avisos. TesteProgressao passou no Godot 4.6.1 sem janela, com arquivos temporários em .godot. Verificados os seis conjuntos iniciais, 23 referências de modelos e migrações v1–v6 para v7. A atualização direta da v6 preservou uma cópia idêntica ao arquivo anterior.
 
 Duas gravações com retomada mantiveram os IDs e bônus distintos de duas adagas, a espada na mochila, recursos, classe, aparência, XP, pontos, missão e pet. O teste rejeitou duplicidade de ID, modelo desconhecido, nível inválido, mão repetida, bônus ausente ou não finito e adaga sem par sem alterar o arquivo válido. Também rejeitou escudo com espada de duas mãos. Conferência F5 pelo autor pendente.
+
+### G.2 · Resultado técnico
+
+Compilação sem erros ou avisos. TesteProgressao passou no Godot 4.6.1 sem janela. Inclui uma partida v7 sem classe, kit único, mochila cheia, espada e escudo, arma de duas mãos, par de adagas, troca de anéis, descarte, posições, rejeição de célula duplicada e restauração do Battleaxe Eclipse em v8. Testes visuais, arraste real, cancelamento por Esc e legibilidade pelo autor ainda pendentes.

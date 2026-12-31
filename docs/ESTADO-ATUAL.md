@@ -1,8 +1,10 @@
 # Estado atual
 
-**[G.1 · Bloco 1, 37a–37f](etapas/G.1.md) implementado em `fase-g.1`.** F.6 integrada em `6694bf9`, planejamento da G publicado na main em `5f86139`. Acervo individual e save v7. Compilação limpa e TesteProgressao aprovado. Bloco 1 aprovado pelo autor. G.2 não iniciada. Mantidas as pendências de métricas F7, pico da 24v e balanceamento final.
+**[G.2 · Bloco 2, 38a–38f](etapas/G.2.md) implementado em `fase-g.2`.** G.1 publicada em `8174b5c` e integrada em `709d01e`. Inventário, manequim, kit opcional para partidas sem classe ou com classe e save v8. Build limpo e ensaio técnico aprovado. Bloco 2 aprovado pelo autor. Parada antes da G.3.
 
 ## Histórico
+
+**[G.1 · Bloco 1, 37a–37f](etapas/G.1.md) implementado em `fase-g.1`.** F.6 integrada em `6694bf9`, planejamento da G publicado na main em `5f86139`. Acervo individual e save v7. Compilação limpa e TesteProgressao aprovado. Bloco 1 aprovado pelo autor. G.2 não iniciada. Mantidas as pendências de métricas F7, pico da 24v e balanceamento final.
 
 **[Fase F](../ROTEIRO-IA.md#blocos-da-fase-f) · Planejamento aprovado.** E.7 publicada em `250989f` e integrada à main em `c61ce27`. Planejamento publicado na main em `a251f22`. [F.1, bloco 1, etapas 31a–31f](etapas/F.1.md) implementado em `fase-f.1`. XP, nível regional, retorno de inimigos e save v4. Build limpo e teste isolado aprovado. [Validação F5 do autor](../jogo/PROJETO.md#f1--experiência-e-níveis) aprovada. F.1 publicada em `ee601bb` e integrada à main em `9d7b69d`. [F.2, bloco 2](etapas/F.2.md) implementado em `fase-f.2` com atributos de classe, distribuição no inventário e save v5. Build limpo e ensaio técnico concluído. [Bloco 2 aprovado pelo autor](../jogo/PROJETO.md#f2--atributos). F.2 publicada em `6acf75f` e integrada à main em `0ef89ca`. [F.3](etapas/F.3.md) implementada em `fase-f.3`. Build limpo, teste isolado aprovado e [bloco 3 aprovado pelo autor](../jogo/PROJETO.md#f3--recursos). F.3 publicada em 8b63858 e integrada à main em f798eec. Permanecem pendentes as métricas F7, o pico da 24v e o balanceamento final.
 

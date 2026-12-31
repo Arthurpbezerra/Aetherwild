@@ -137,20 +137,8 @@ public partial class Terreno
     {
         if(!emprestada)return;
         emprestada=false;
-        if(Equipado is {} kit)
-        {
-            kit.Vestir(Personagem);
-            IluminarFigura(Personagem.Raiz);
-        }
-        else
-        {
-            Personagem.EspadaAtiva=null;
-            Personagem.ModeloTeste=null;
-            Personagem.Desarmar(false);
-            Personagem.Desarmar(true);
-            Personagem.PosarPunho(true,null);
-            Personagem.PosarPunho(false,null);
-        }
+        Bolsa.Vestir(Personagem);
+        IluminarFigura(Personagem.Raiz);
     }
 
     private void IniciarCorte()

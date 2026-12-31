@@ -10,13 +10,13 @@ internal enum LocalItem { Mochila,Principal,Secundaria,Capacete,Peitoral,Luvas,C
 internal enum Raridade { Comum,Incomum,Raro,Epico,Lendario }
 internal enum BonusItem { Vitalidade,Forca,Destreza,Inteligencia,Resistencia,Ritmo,Critico,DanoCritico }
 internal readonly record struct Modificador(BonusItem Tipo,float Valor);
-internal sealed record Exemplar(Guid Id,string Modelo,int Nivel,Raridade Raridade,Modificador[] Bonus,LocalItem Local);
+internal sealed record Exemplar(Guid Id,string Modelo,int Nivel,Raridade Raridade,Modificador[] Bonus,LocalItem Local,int? Celula=null);
 
-internal sealed record ModeloItem(ModeloArma Visual,ItemInicial Categoria,bool DuasMaos)
+internal sealed record ModeloItem(string Chave,string Nome,ModeloArma? Visual,ItemInicial? Categoria,bool DuasMaos)
 {
-    internal string Chave=>Visual.Chave;
-    internal string Nome=>Visual.Nome;
+    internal bool Anel=>Categoria==null;
     internal string Descricao=>Categoria switch {
+        null=>"Anel de teste para comparar os dois espaços.",
         ItemInicial.Adaga=>"Adaga para estocadas alternadas em par.",
         ItemInicial.Escudo=>"Escudo de proteção frontal para a mão secundária.",
         ItemInicial.Arco=>"Arco de disparo carregado.",
@@ -26,7 +26,8 @@ internal sealed record ModeloItem(ModeloArma Visual,ItemInicial Categoria,bool D
     };
     internal bool Permite(LocalItem local)=>local switch {
         LocalItem.Mochila=>true,
-        LocalItem.Principal=>Categoria!=ItemInicial.Escudo,
+        LocalItem.Anel1 or LocalItem.Anel2=>Anel,
+        LocalItem.Principal=>!Anel && Categoria!=ItemInicial.Escudo,
         LocalItem.Secundaria=>Categoria is ItemInicial.Adaga or ItemInicial.Escudo,
         _=>false
     };
@@ -34,10 +35,10 @@ internal sealed record ModeloItem(ModeloArma Visual,ItemInicial Categoria,bool D
     private static ModeloItem Definir(ModeloArma visual)
     {
         var tipo=visual.Classe==Classe.Paladino?ItemInicial.Escudo:Equipamento.Inicial(visual.Classe).Direita;
-        return new(visual,tipo,visual.Dupla || tipo==ItemInicial.Arco);
+        return new(visual.Chave,visual.Nome,visual,tipo,visual.Dupla || tipo==ItemInicial.Arco);
     }
     private static readonly Dictionary<string,ModeloItem> Catalogo=
-        ModeloArma.Catalogo.Select(Definir).ToDictionary(m=>m.Chave,StringComparer.Ordinal);
+        ModeloArma.Catalogo.Select(Definir).Append(new ModeloItem("anel.teste","Anel de treino",null,null,false)).ToDictionary(m=>m.Chave,StringComparer.Ordinal);
 
     internal static ModeloItem Buscar(string chave)=>chave!=null && Catalogo.TryGetValue(chave,out var m)
         ?m:throw new InvalidDataException("Modelo de equipamento desconhecido.");
@@ -72,9 +73,11 @@ internal static class Acervo
         return e.Esquerda is {} segunda?[principal,Criar(segunda,LocalItem.Secundaria)]:[principal];
     }
 
-    internal static Equipamento? Validar(Exemplar[] itens)
+    internal static Equipamento? Validar(Exemplar[] itens,bool exigirCelulas=false)
     {
         var ids=new HashSet<Guid>();
+        var ocupados=new HashSet<LocalItem>();
+        var grade=new HashSet<int>();
         ModeloItem? principal=null,secundaria=null;
         foreach(var item in itens)
         {
@@ -87,7 +90,15 @@ internal static class Acervo
                 throw new InvalidDataException("Nível, raridade ou bônus inválido.");
             if(!m.Permite(item.Local))
                 throw new InvalidDataException("Equipamento incompatível com o espaço.");
-            if(item.Local==LocalItem.Mochila)continue;
+            if(item.Local==LocalItem.Mochila)
+            {
+                if(item.Celula is int p ? (uint)p>=Inventario.Capacidade || !grade.Add(p) : exigirCelulas)
+                    throw new InvalidDataException("Posição da mochila inválida ou repetida.");
+                continue;
+            }
+            if(item.Celula!=null || !ocupados.Add(item.Local))
+                throw new InvalidDataException("Espaço de equipamento repetido.");
+            if(m.Anel)continue;
             if(item.Local==LocalItem.Principal && principal==null)principal=m;
             else if(item.Local==LocalItem.Secundaria && secundaria==null)secundaria=m;
             else throw new InvalidDataException("Mão ocupada mais de uma vez.");
@@ -96,6 +107,6 @@ internal static class Acervo
            (principal?.Categoria==ItemInicial.Adaga)!=(secundaria?.Categoria==ItemInicial.Adaga) ||
            secundaria?.Categoria==ItemInicial.Escudo && principal?.Categoria!=ItemInicial.Espada)
             throw new InvalidDataException("Combinação de mãos inválida.");
-        return principal==null?null:new Equipamento(principal.Categoria,secundaria?.Categoria);
+        return principal==null?null:new Equipamento(principal.Categoria!.Value,secundaria?.Categoria);
     }
 }

@@ -250,7 +250,7 @@ Limite inicial de 20 níveis, configurável. Sem perda de XP por morte. A dificu
 
 ## Fase G · Equipamentos e recompensas
 
-**G.1 implementada e aprovada em `fase-g.1`. G.2 pendente.** A F.6 foi integrada à main em `6694bf9` e o planejamento da G publicado em `5f86139`. O objetivo é encontrar peças, comparar combinações e mudar a forma de jogar sem perder a identidade do personagem.
+**G.1 implementada e aprovada em `fase-g.1`. G.2 implementada e aprovada em `fase-g.2` com kit de teste opcional. G.3 não iniciada.** A F.6 foi integrada à main em `6694bf9` e o planejamento da G publicado em `5f86139`. O objetivo é encontrar peças, comparar combinações e mudar a forma de jogar sem perder a identidade do personagem.
 
 ### Blocos da fase G
 

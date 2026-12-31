@@ -22,7 +22,7 @@ internal readonly record struct Fonte(int X,int Y,int Z,Recurso Tipo)
     private static readonly (int,int)[] vizinhos=[(-1,0),(1,0),(0,-1),(0,1)];
 }
 
-internal sealed class Inventario
+internal sealed partial class Inventario
 {
     internal const int Limite=20;
     private readonly HashSet<Fonte> colhidas=new();
@@ -33,7 +33,7 @@ internal sealed class Inventario
 
     private void CarregarItens(Exemplar[] origem)
     {
-        Equipado=Acervo.Validar(origem);
+        Equipado=Acervo.Validar(origem,true);
         itens=System.Array.ConvertAll(origem,i=>i with {Bonus=[..i.Bonus]});
     }
 
@@ -42,6 +42,7 @@ internal sealed class Inventario
     internal void Restaurar(Partida dados)
     {
         CarregarItens(dados.Itens!);
+        KitRecebido=dados.KitRecebido;
         recursos[Recurso.Fruta]=dados.Frutas;
         recursos[Recurso.Erva]=dados.Ervas;
         colhidas.Clear();
@@ -50,7 +51,7 @@ internal sealed class Inventario
 
     internal bool Iniciar(Classe classe)
     {
-        if(Equipado.HasValue) return false;
+        if(itens.Length!=0 || KitRecebido) return false;
         CarregarItens(Acervo.Inicial(Equipamento.Inicial(classe)));
         return true;
     }

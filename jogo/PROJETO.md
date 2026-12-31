@@ -1428,9 +1428,18 @@ No F5, teste com X e T. Com adagas, afaste-se até dois blocos e mire um pouco p
 
 ## G.1 · Sistema de itens
 
-[Bloco 1 da fase G](../docs/etapas/G.1.md) implementado. O formato v7 guarda cada equipamento separadamente das frutas e ervas. O inventário ainda mostra o resumo anterior. Comparação e troca de peças pertencem à G.2.
+[Bloco 1 da fase G](../docs/etapas/G.1.md) implementado. O formato v7 guarda cada equipamento separadamente das frutas e ervas. A G.2 acrescenta a comparação e troca de peças e atualiza a gravação para v8.
 
 1. **F5** — abra uma partida anterior, preferencialmente de Ladino ou Paladino. Confira o conjunto em I, os atributos em C e o progresso da missão e do pet.
 2. **X** — pegue uma arma de treino diferente. Volte ao jogo, salve com P e reabra a partida. Confira se o conjunto original voltou, sem duplicação de itens ou perda de recursos.
 
 A leitura aceita v1–v7. Ao atualizar uma partida antiga, procure a cópia `partida.json.<id>.v6.bak` ao lado de `user://partida.json` para uma origem v6. A leitura por si só não altera o arquivo. O [catálogo](Figuras/ModeloArma.cs), o [acervo](Exploracao/Acervo.cs) e a [persistência](Exploracao/Partida.cs) contêm as regras. O laboratório F6 da fase F permanece disponível.
+
+## G.2 · Mochila e kit de teste
+
+1. **F5 → I → Receber kit de teste**. Funciona na exploração livre sem criar personagem. Reserve 13 vagas. São três espadas, escudo, duas adagas, machado, Battleaxe, arco, cajado e três anéis. A entrega é opcional e única por partida. X continua sendo empréstimo.
+2. Selecione a espada A, clique em **Equipar** e faça o mesmo com o escudo. Arraste a espada B para Principal. Confira a volta das duas peças à mochila. Reordene a grade e retire uma peça para uma vaga livre. Soltar fora da grade deve cancelar. O manequim mostra o conjunto permanente.
+3. Equipe dois anéis. No terceiro use **Destino** para alternar a comparação e substituir o anel escolhido. Os bônus são demonstrativos. O bloqueio frontal requer guarda ativa. Para testar o cancelamento, escolha uma peça guardada, clique em **Descartar** uma vez e pressione Esc.
+4. Entre em C e volte com I. Confira foco, prévia e leitura em janela pequena. Salve com P e reabra pelo F5. Confira posições, equipamento, recursos e ausência de entrega repetida.
+
+Gravação v8, leitura v1–v8. Sem armaduras ou efeitos novos de combate nesta entrega. Os testes técnicos usam arquivos temporários independentes da partida real.
