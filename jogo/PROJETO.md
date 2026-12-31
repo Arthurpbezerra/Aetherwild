@@ -1475,3 +1475,22 @@ Clique direito ou duplo clique esquerdo equipa uma peça da mochila ou retira um
 4. Compare classes diferentes em repouso, corrida, salto, esquiva, ataque e natação. Observe o contato da mochila com o peitoral, das luvas com a arma e o escudo e das botas com as calças.
 
 Ajuste defesa e bônus em `Exploracao/Armaduras.cs`, redução de dano em `Exploracao/Atributos.cs` e formas voxel em `Figuras/ModeloD.cs`.
+
+## G.5 · Saque regional
+
+1. **F5** em uma partida nova com seed 42. Na orientação inicial, vire à direita e procure o baú a cerca de 17 blocos, dois blocos para trás em relação à direção inicial. A posição pode mudar em outras seeds.
+2. A menos de três blocos, pressione **E** para abrir. Observe o nome, o nível e a raridade. Salve com **P**, saia e retome. A peça deve continuar no chão. Pressione **E** de novo e confira em **I**. Salve e retome novamente. O baú não deve voltar.
+3. Derrote Cascardos de bandos em exploração livre. Procure o sprite da peça sob o feixe da raridade. A conversa com Nara tem prioridade se estiver olhando para ela. Saia do setor e volte antes de recolher. Com a mochila cheia, libere espaço e tente novamente. Um novo inimigo no mesmo posto pode voltar após 120 segundos simulados e afastamento de pelo menos 18 blocos.
+
+O setor inicial tenta posicionar um baú. Os demais têm 30% de chance de tentar. O terreno precisa ter uma área seca e livre com acesso pelos quatro lados. O treino, moradores e pets ficam fora das recompensas.
+
+Pesos iniciais em porcentagem em `Exploracao/Saque.cs`. A faixa segue `Bandos.Dificuldade`.
+
+| Origem | Sem item | Comum | Incomum | Raro | Épico | Lendário |
+|---|---:|---:|---:|---:|---:|---:|
+| Cascardo 1 |55|30|12|3|0|0|
+| Cascardo 2 |45|28|18|7|2|0|
+| Cascardo 3 |35|25|22|13|4|1|
+| Baú 1 |0|44|35|17|4|0|
+| Baú 2 |0|25|40|25|9|1|
+| Baú 3 |0|12|32|35|18|3|

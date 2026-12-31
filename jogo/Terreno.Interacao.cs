@@ -113,7 +113,7 @@ public partial class Terreno
             {
                 if(Fonte.Localizar(Mundo,a) is {} f)
                     dica=Bolsa.Colhida(f)?"Planta já colhida":f.Tipo==Recurso.Fruta?"F   Coletar fruta":"F   Coletar erva";
-                else if(atalhos || a.Material>=96 || a.Material is 69 or 70)
+                else if((atalhos || a.Material>=96 || a.Material is 69 or 70) && (!PodeSaquear || FocoSaque()==null))
                     dica="E   Examinar  ·  "+NomeObjeto(a.Material);
             }
             faixa.Visible=dica.Length>0;

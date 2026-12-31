@@ -1079,3 +1079,7 @@ Build .NET sem erros ou avisos. TesteProgressao passou no Godot 4.6.1 sem janela
 ## G.4 · Verificação técnica
 
 Build sem avisos e TesteProgressao sem janela no Godot 4.6.1 aprovados. Comparação dos ossos e empunhaduras com e sem traje em 24 combinações, trocas, acessórios e retomada v10. Interseções visuais e fluidez ficam com o autor pelo F5. Sem medição de FPS nesta entrega.
+
+## G.5 · Saque
+
+Build .NET sem erros ou avisos. TesteProgressao aprovado sem janela em Godot 4.6.1. Seed 42 com terreno, povoado e floresta, reinstalação do setor inicial e comparação da posição do baú. Testados também migração v10, retomada antes e depois de recolher, tentativa duplicada, mochila cheia e 20 ciclos de derrota com reposição controlada. A travessia real, o foco, o feixe e a leitura dos nomes no F5 ficam com o autor. Sem medição de FPS.

@@ -128,7 +128,7 @@ public partial class Terreno
     private Partida CapturarPartida()=>new(Partida.Versao,Partida.VersaoGerador,partidaId,
         Semente,Jogador.Posicao,yaw,pitch,terceira,NomeJogador,VisualInicial,ClasseInicial,Equipado,
         Bolsa.Quantidade(Recurso.Fruta),Bolsa.Quantidade(Recurso.Erva),Bolsa.Fontes,encontrou,
-        animal is {Amigo:true}?animal.Posicao:null,falouComNara,vidaJogador.Atual,hostil?.Vida.Atual??Cascardo.Maxima,EstadosGrupos(),progressao.Total,investidos,recursos.Estado,Bolsa.CapturarItens(),Bolsa.KitRecebido,Bolsa.MostruarioArmas,Bolsa.KitArmaduras,Bolsa.OcultarElmo);
+        animal is {Amigo:true}?animal.Posicao:null,falouComNara,vidaJogador.Atual,hostil?.Vida.Atual??Cascardo.Maxima,EstadosGrupos(),progressao.Total,investidos,recursos.Estado,Bolsa.CapturarItens(),Bolsa.KitRecebido,Bolsa.MostruarioArmas,Bolsa.KitArmaduras,Bolsa.OcultarElmo,saque.Capturar());
 
     private void AvisoPartida(string texto)
     {

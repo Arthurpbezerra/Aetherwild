@@ -481,3 +481,9 @@ O contato corpo a corpo básico resolve o dano por alvo. Disparos fixam dano e c
 ## G.4 · Equipamento modular
 
 `Inventario.ComTraje` deriva a ficha efetiva dos pontos e exemplares vestidos. `Aparato` projeta apenas o visual. `Avatar.TrocarTraje` usa o Modelo D da aparência original para substituir as malhas nos nós existentes. Preserva ossos, pivôs, colisão e encaixes. Ocultar o capacete restaura o cabelo e as orelhas sem remover a peça da ficha.
+
+## G.5 · Recompensas
+
+`Exploracao/Saque.cs` mantém tabelas, sorteios, baús abertos e exemplares pendentes fora da cena. `TabelaSaque` permite reutilizar pesos por origem. `RegistrarDerrota` só sorteia após a aceitação pelo registro de XP. O nível vem do inimigo ou da região do baú.
+
+`Terreno.Saque.cs` mantém os nós dos setores ativos e sinais de itens residentes num raio de 48 blocos. A interação revalida distância e linha livre. A mochila recebe o exemplar antes da remoção do mundo. A identidade do baú é o setor dentro da partida, com no máximo um por setor.
