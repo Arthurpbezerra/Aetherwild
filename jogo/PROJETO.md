@@ -1503,15 +1503,13 @@ Pesos iniciais em porcentagem em `Exploracao/Saque.cs`. A faixa segue `Bandos.Di
 
 O laboratório calcula uma média de acertos diretos com críticos, arco totalmente carregado e sem pontos investidos. Não contabiliza pausas entre ataques, erros de mira, habilidades, dano em área ou projéteis adicionais. O nível do alvo só altera a análise de sobrevivência. [Parâmetros e medições](../docs/DESEMPENHO.md#g6--laboratório).
 
-## Fase H · Prévia do planejamento
+## H.1 · Mapa e entradas
 
-Os controles atuais permanecem iguais. Hoje M abre o atlas técnico na exploração. O [bloco H.1](../docs/etapas/H.1.md) prevê as seguintes mudanças.
+1. No **F5**, ande e abra **M**. Exploração mostra um raio de aproximadamente 24 blocos ao redor das células percorridas. A seta branca indica a direção do personagem. Arraste com o botão esquerdo e use a roda para ampliar no cursor. **Centralizar** volta ao jogador. **Ver mundo** enquadra a extensão inteira.
+2. Selecione **Ver completo**, consulte outra região e volte à exploração. A névoa deve continuar intacta. A consulta não concede descobertas.
+3. Clique com o botão direito para criar ou editar um PIN. Digite o nome e pressione Enter ou **Salvar PIN**. Para mover, escolha **Mover** e clique no destino com o esquerdo. **Apagar** remove o PIN. Esc cancela a edição. Há até 128 PINs por partida.
+4. Na seed 42, partindo do início, procure as Ruínas da Floresta 10 aproximadamente **76 blocos à direita e 10 abaixo no mapa**, com o norte para cima. Ao chegar a 16 blocos da frente do portão, confira nome e nível recomendado. Passe o cursor no losango dourado para rever. O portão fica fechado até H.2.
+5. Feche o mapa com **M** ou **Esc** fora da edição. Use **P** para salvar, retome e verifique névoa, PINs e ruínas. Partidas antigas iniciam a descoberta perto da posição atual.
+6. No **F6** com [TesteContinentes.tscn](TesteContinentes.tscn), as setas e Espaço continuam alternando as camadas de diagnóstico.
 
-| Acesso previsto | Conteúdo |
-|---|---|
-| F5 e M · Exploração | Posição e direção, terreno percorrido, PINs pessoais e entradas descobertas |
-| F5 e M · Completo | Terreno integral para teste, mesmo jogador e PINs, sem alterar descobertas |
-| F6 em [TesteContinentes.tscn](TesteContinentes.tscn) | Atlas do gerador com camadas técnicas |
-| M dentro das ruínas, a partir de H.2 | Salas descobertas da instância atual |
-
-Proposta para teste em H.1 — usar a roda para zoom, arrastar para navegar, clicar com o botão direito para criar ou editar um PIN e oferecer um botão para voltar ao jogador. Validar com o autor antes de consolidar os controles. [Demais blocos](../ROTEIRO-IA.md#blocos-da-fase-h).
+[Planejamento das próximas entregas](../ROTEIRO-IA.md#blocos-da-fase-h).

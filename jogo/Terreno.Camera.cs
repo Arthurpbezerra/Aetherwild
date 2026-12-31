@@ -107,7 +107,7 @@ public partial class Terreno
             using var mapa=new InputEventKey{Keycode=Key.M,Pressed=true};
             _UnhandledKeyInput(mapa);
             await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
-            Verificar(atlas!=null && atlas.NoInicio,"Abertura do mapa");
+            Verificar(atlas is {Completo:false},"Abertura do mapa");
             _UnhandledKeyInput(mapa);
             Verificar(atlas==null && camera.Transform.IsEqualApprox(enquadramento),"Retorno do mapa");
             GD.Print("PASS M preserva enquadramento");

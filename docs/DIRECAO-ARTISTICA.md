@@ -328,3 +328,7 @@ Manter o porte D, os encaixes das mãos e a leitura das animações nos seis vis
 O mapa de aventura prioriza silhueta da costa, água, caminhos e referências descobertas. Destacar a seta do jogador com contorno e pulso curto. Diferenciar PIN pessoal, entrada descoberta e jogador por forma e cor. A névoa deve ocultar o terreno desconhecido sem esconder o marcador do jogador. Usar a tipografia do HUD e legenda compacta.
 
 Ruínas da Floresta combina pedra antiga, raízes, musgo e luz de cristais. Reservar cores distintas para sinalizar caminhos, mecanismos e perigo. A arena precisa manter os avisos de chão visíveis na câmera do Modelo D. O Guardião das Raízes terá pontos fracos legíveis pela forma e pela luz. As cinco silhuetas dos inimigos devem sugerir distância de ataque e comportamento.
+
+## H.1 · Mapa e portão
+
+A seta branca com pulso dourado representa o jogador. PINs são azuis e entradas descobertas usam losangos dourados. A névoa é azul escura. O arco escalonado de pedra e musgo tem detalhes turquesa e portão fechado. Validar contraste, recorte da câmera e leitura das cores no F5.

@@ -31,7 +31,7 @@ public partial class Terreno
                 Tecla(Key.M);
                 await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
                 await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
-                Verificar(atlas is {EmJogo:true} && atlas.Semente==Semente,"Mapa");
+                Verificar(atlas is {Completo:false} && atlas.Posicao.X==Jogador.Posicao.X,"Mapa");
                 using var mapa=GetViewport().GetTexture().GetImage();
                 Verificar(mapa.SavePng(pasta+"mapa.png")==Error.Ok,"Mapa PNG");
                 Tecla(Key.M);

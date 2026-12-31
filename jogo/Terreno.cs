@@ -37,7 +37,19 @@ public partial class Terreno : Node3D
     private readonly Orbita orbita=new();
     private bool salto;
     private readonly Label ajuda = new();
-    private TesteContinentes? atlas;
+    private MapaAventura? atlas;
+    private readonly Cartografia carta=new();
+    private Image? mapaBase;
+    private void Cartografar()
+    {
+        if(vila==null || Continente==null || arena!=MundoAberto)return;
+        if(carta.Visitar(Jogador.Posicao,vila.Ruinas) is {} r)
+            AvisoPartida($"Descoberta · {r.Nome} · Nível recomendado {NivelRuina(r)}");
+    }
+
+    private int NivelRuina(Entrada r)=>Progressao.NivelRegional(
+        r.Y/Escalas.Secao*Bandos.Setores+r.X/Escalas.Secao,
+        new(Continente!.Inicio.X,Continente.Inicio.Y),Bandos.Dificuldade(r.Bioma));
     private readonly CanvasLayer camada=new();
 
     public override void _Ready()
@@ -98,6 +110,8 @@ public partial class Terreno : Node3D
         }
         PrepararTreino();
         PrepararEncontro(salva);
+        carta.Restaurar(salva?.Mapa);
+        Cartografar();
         if(boneco!=null)PrepararEfeitos();
         if(erroPartida!=null) AvisoPartida(erroPartida+" Arquivo preservado.");
         else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
@@ -460,6 +474,7 @@ public partial class Terreno : Node3D
         AvancarArtes((float)delta);
         AvancarTiros((float)delta);
         AvancarEncontro((float)delta);
+        Cartografar();
         if(quadrosBando>=0)simulacaoUs+=Time.GetTicksUsec()-marca;
         salto=false;
     }
@@ -573,6 +588,13 @@ public partial class Terreno : Node3D
         camera.Size=Math.Max(height,(vista==0 ? 193 : 138)*size.Y/size.X);
     }
 
+    private void FecharMapa()
+    {
+        atlas?.QueueFree();
+        atlas=null;
+        Mostrar(vista);
+    }
+
     public override void _UnhandledKeyInput(InputEvent @event)
     {
         if (Automatico || @event is not InputEventKey {Pressed:true,Echo:false} key) return;
@@ -631,25 +653,22 @@ public partial class Terreno : Node3D
             GetViewport().SetInputAsHandled();
             return;
         }
-        if(key.Keycode==Key.M && Continente!=null)
+        if((key.Keycode==Key.M || key.Keycode==Key.Escape && atlas!=null) && Continente!=null && vila!=null)
         {
             PararCorte();
             if(atlas==null)
             {
-                atlas=GD.Load<PackedScene>("res://TesteContinentes.tscn").Instantiate<TesteContinentes>();
-                atlas.Semente=Semente;
-                atlas.EmJogo=true;
+                Cartografar();
+                mapaBase??=MapaAventura.TerrenoBase(vila);
+                atlas=new MapaAventura{Fechar=FecharMapa};
+                atlas.Iniciar(mapaBase,carta,vila,NivelRuina,new Vector2(Jogador.Posicao.X,Jogador.Posicao.Y),
+                    terceira?Personagem.Raiz.Rotation.Y-Mathf.Pi:yaw);
                 camada.AddChild(atlas);
                 Input.MouseMode=Input.MouseModeEnum.Visible;
                 ajuda.Visible=false;
                 salto=false;
             }
-            else
-            {
-                atlas.QueueFree();
-                atlas=null;
-                Mostrar(vista);
-            }
+            else FecharMapa();
             return;
         }
         if(atlas!=null) return;

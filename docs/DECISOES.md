@@ -368,3 +368,9 @@ O save continua v11. Os exemplares salvos preservam nível, raridade e modificad
 - A instância combina módulos artesanais e conexões por seed. A dificuldade vem da região. Preservar equipamento, habilidades e pet nas transições.
 - Derrota devolve à entrada sem perder itens. Sair preserva a tentativa. Uma nova vitória premiada exige reinício explícito. A política de reaparecimento dos grupos será calibrada em H.6.
 - Os controles finos dos PINs, o raio de revelação e o acesso final ao modo Completo são propostas de interface a conferir em H.1. Não há mudança do formato v11 nesta revisão.
+
+## H.1 · Save v12 e gerador 4
+
+A nova geometria exige revisão do gerador. Saves v1–v11 continuam legíveis. O mapa legado começa perto da posição retomada. Para posições antigas ocupadas por estruturas, a retomada usa a praça como alternativa segura. A gravação mantém a política de cópia do arquivo legado. Cada partida tem máscara de 8 KiB antes da serialização, descobertas e até 128 PINs com nomes de até 32 caracteres.
+
+A exploração revela seis células ao redor da célula atual. O raio de descoberta da entrada é de 16 blocos. O mapa completo mostra o terreno da seed sem antecipar marcadores de ruínas. Nenhuma ligação entre pontos de teleporte é preenchida. A travessia continua reservada à H.2.

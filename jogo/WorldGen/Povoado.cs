@@ -112,6 +112,7 @@ internal sealed partial class Povoado : IFonteColunas
             Por(u-Math.Sign(u),v,1,101);
             Adicionar("Flower_Meadow",u<0?1:2,Ponto(u-Math.Sign(u),v)+Vector3.UnitZ,0);
         }
+        PlanejarRuinas();
     }
 
     private void Por(int u,int v,int z,int cor)
