@@ -1426,8 +1426,11 @@ No F5, teste com X e T. Com adagas, afaste-se até dois blocos e mire um pouco p
 | [Habilidades.cs](Exploracao/Habilidades.cs) | Salto 28 mana. Meteoro 60 mana e multiplicador inicial 4,8. |
 | [Terreno.Habilidades.cs](Terreno.Habilidades.cs) | Soltura do Meteoro em 0,50 s e da Chuva em 0,38 s. |
 
-## Fase G · Planejamento aprovado
+## G.1 · Sistema de itens
 
-A versão jogável continua na F.6, com save v6. Os controles e o laboratório descritos acima continuam válidos. A [fase G](../ROTEIRO-IA.md#blocos-da-fase-g) ainda não começou.
+[Bloco 1 da fase G](../docs/etapas/G.1.md) implementado. O formato v7 guarda cada equipamento separadamente das frutas e ervas. O inventário ainda mostra o resumo anterior. Comparação e troca de peças pertencem à G.2.
 
-A próxima entrega prevista é [G.1 · Sistema de itens](../docs/etapas/G.1.md). A interface de equipamentos entra na G.2, armas e raridades na G.3, armaduras e acessórios na G.4, recompensas e baús na G.5 e comparações pelo F6 na G.6. Registrar comandos, arquivos de ajuste e testes reproduzíveis neste guia conforme cada bloco for implementado.
+1. **F5** — abra uma partida anterior, preferencialmente de Ladino ou Paladino. Confira o conjunto em I, os atributos em C e o progresso da missão e do pet.
+2. **X** — pegue uma arma de treino diferente. Volte ao jogo, salve com P e reabra a partida. Confira se o conjunto original voltou, sem duplicação de itens ou perda de recursos.
+
+A leitura aceita v1–v7. Ao atualizar uma partida antiga, procure a cópia `partida.json.<id>.v6.bak` ao lado de `user://partida.json` para uma origem v6. A leitura por si só não altera o arquivo. O [catálogo](Figuras/ModeloArma.cs), o [acervo](Exploracao/Acervo.cs) e a [persistência](Exploracao/Partida.cs) contêm as regras. O laboratório F6 da fase F permanece disponível.

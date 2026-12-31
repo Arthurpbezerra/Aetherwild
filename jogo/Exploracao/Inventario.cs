@@ -27,13 +27,21 @@ internal sealed class Inventario
     internal const int Limite=20;
     private readonly HashSet<Fonte> colhidas=new();
     private readonly Dictionary<Recurso,int> recursos=new();
+    private Exemplar[] itens=[];
     internal Equipamento? Equipado {get;private set;}
+    internal Exemplar[] CapturarItens()=>System.Array.ConvertAll(itens,i=>i with {Bonus=[..i.Bonus]});
+
+    private void CarregarItens(Exemplar[] origem)
+    {
+        Equipado=Acervo.Validar(origem);
+        itens=System.Array.ConvertAll(origem,i=>i with {Bonus=[..i.Bonus]});
+    }
 
     internal Fonte[] Fontes=>[..colhidas];
 
     internal void Restaurar(Partida dados)
     {
-        Equipado=dados.Equipado;
+        CarregarItens(dados.Itens!);
         recursos[Recurso.Fruta]=dados.Frutas;
         recursos[Recurso.Erva]=dados.Ervas;
         colhidas.Clear();
@@ -43,12 +51,16 @@ internal sealed class Inventario
     internal bool Iniciar(Classe classe)
     {
         if(Equipado.HasValue) return false;
-        Equipado=Equipamento.Inicial(classe);
+        CarregarItens(Acervo.Inicial(Equipamento.Inicial(classe)));
         return true;
     }
 
-    internal int Quantidade(ItemInicial item)=>Equipado is {} e
-        ? (e.Direita==item?1:0)+(e.Esquerda==item?1:0) : 0;
+    internal int Quantidade(ItemInicial item)
+    {
+        int total=0;
+        foreach(var i in itens)if(ModeloItem.Buscar(i.Modelo).Categoria==item)total++;
+        return total;
+    }
     internal IEnumerable<(string Nome,int Quantidade,Recurso? Tipo)> Pilhas()
     {
         foreach(var tipo in System.Enum.GetValues<Recurso>())

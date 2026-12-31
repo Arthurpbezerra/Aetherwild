@@ -2,29 +2,29 @@ using Cubetuzas.Exploracao;
 
 namespace Cubetuzas.Figuras;
 
-// Aparência de ensaio, fora do contrato de salvamento de Equipamento.
-internal sealed record ModeloArma(string Nome,Classe Classe,int Estilo=0,bool Grande=false,Espada? Lamina=null)
+// A chave persistente independe do nome de exibição e da ordem do arsenal.
+internal sealed record ModeloArma(string Chave,string Nome,Classe Classe,int Estilo=0,bool Grande=false,Espada? Lamina=null)
 {
     internal static readonly ModeloArma[] Catalogo=[
-        ..System.Array.ConvertAll(Espada.Catalogo,e=>new ModeloArma(e.Titulo,Classe.Aventureiro,Lamina:e)),
-        new("Adagas · Agulhas",Classe.Ladino),
-        new("Adagas · Espinhos",Classe.Ladino,1),
-        new("Adagas · Cristal",Classe.Ladino,2),
-        new("Machado · Trilha",Classe.Guerreiro),
-        new("Machado · Corvo",Classe.Guerreiro,1),
-        new("Machado · Aurora",Classe.Guerreiro,2),
-        new("Battleaxe · Eclipse",Classe.Guerreiro,0,true),
-        new("Battleaxe · Presas",Classe.Guerreiro,1,true),
-        new("Battleaxe · Geada",Classe.Guerreiro,2,true),
-        new("Escudo · Torre",Classe.Paladino),
-        new("Escudo · Carvalho",Classe.Paladino,1),
-        new("Escudo · Sol",Classe.Paladino,2),
-        new("Arco · Freixo",Classe.Patrulheiro),
-        new("Arco · Brasa",Classe.Patrulheiro,1),
-        new("Arco · Maré",Classe.Patrulheiro,2),
-        new("Cajado · Prisma",Classe.Mago),
-        new("Cajado · Vulcão",Classe.Mago,1),
-        new("Cajado · Boreal",Classe.Mago,2)
+        ..System.Array.ConvertAll(Espada.Catalogo,e=>new ModeloArma("espada."+e.Id,e.Titulo,Classe.Aventureiro,Lamina:e)),
+        new("adaga.agulhas","Adagas · Agulhas",Classe.Ladino),
+        new("adaga.espinhos","Adagas · Espinhos",Classe.Ladino,1),
+        new("adaga.cristal","Adagas · Cristal",Classe.Ladino,2),
+        new("machado.trilha","Machado · Trilha",Classe.Guerreiro),
+        new("machado.corvo","Machado · Corvo",Classe.Guerreiro,1),
+        new("machado.aurora","Machado · Aurora",Classe.Guerreiro,2),
+        new("battleaxe.eclipse","Battleaxe · Eclipse",Classe.Guerreiro,0,true),
+        new("battleaxe.presas","Battleaxe · Presas",Classe.Guerreiro,1,true),
+        new("battleaxe.geada","Battleaxe · Geada",Classe.Guerreiro,2,true),
+        new("escudo.torre","Escudo · Torre",Classe.Paladino),
+        new("escudo.carvalho","Escudo · Carvalho",Classe.Paladino,1),
+        new("escudo.sol","Escudo · Sol",Classe.Paladino,2),
+        new("arco.freixo","Arco · Freixo",Classe.Patrulheiro),
+        new("arco.brasa","Arco · Brasa",Classe.Patrulheiro,1),
+        new("arco.mare","Arco · Maré",Classe.Patrulheiro,2),
+        new("cajado.prisma","Cajado · Prisma",Classe.Mago),
+        new("cajado.vulcao","Cajado · Vulcão",Classe.Mago,1),
+        new("cajado.boreal","Cajado · Boreal",Classe.Mago,2)
     ];
     internal PerfilDisparo? Disparo=>Classe switch {
         Classe.Patrulheiro=>BalanceamentoCombate.Arco, Classe.Mago=>BalanceamentoCombate.Cajado,_=>null
