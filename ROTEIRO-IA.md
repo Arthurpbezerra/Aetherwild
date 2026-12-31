@@ -4,7 +4,7 @@ O alvo técnico é **Godot 4 .NET com C#**. Este documento organiza o trabalho f
 
 ## Ordem de execução
 
-Nas fases A a D.4, cada identificador representa uma entrega independente. Nas fases E e F, usar os [blocos da E](#blocos-da-fase-e) e os [blocos da F](#blocos-da-fase-f). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
+Nas fases A a D.4, cada identificador representa uma entrega independente. Nas fases E, F e G, usar os blocos da [E](#blocos-da-fase-e), da [F](#blocos-da-fase-f) e da [G](#blocos-da-fase-g). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
 
 | Ficha | Sequência |
 |---|---|
@@ -30,6 +30,12 @@ Nas fases A a D.4, cada identificador representa uma entrega independente. Nas f
 | [F.4 · Sistema de habilidades](docs/etapas/F.4.md) | Bloco 4 · 34a–34f |
 | [F.5 · Habilidades das seis classes](docs/etapas/F.5.md) | Bloco 5 · 35a–35f |
 | [F.6 · Interface, balanceamento e integração](docs/etapas/F.6.md) | Bloco 6 · 36a–36f |
+| [G.1 · Sistema de itens](docs/etapas/G.1.md) | Bloco 1 · 37a–37f |
+| [G.2 · Inventário e equipamentos](docs/etapas/G.2.md) | Bloco 2 · 38a–38f |
+| [G.3 · Armas, raridades e modificadores](docs/etapas/G.3.md) | Bloco 3 · 39a–39f |
+| [G.4 · Armaduras e acessórios](docs/etapas/G.4.md) | Bloco 4 · 40a–40f |
+| [G.5 · Loot e recompensas](docs/etapas/G.5.md) | Bloco 5 · 41a–41f |
+| [G.6 · Balanceamento e integração](docs/etapas/G.6.md) | Bloco 6 · 42a–42f |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
@@ -242,11 +248,41 @@ A numeração dos blocos recomeça na F. Os blocos principais incluem as seis et
 
 Limite inicial de 20 níveis, configurável. Sem perda de XP por morte. A dificuldade é regional, sem equiparar automaticamente cada inimigo ao jogador. Evolução híbrida, corrida livre fora de combate e 18 habilidades no [catálogo F.5](docs/etapas/F.5.md). Especializações ficam para expansão futura. Progressão de equipamentos começa na G.
 
-## Direção proposta após a fase F
+## Fase G · Equipamentos e recompensas
+
+**Planejamento aprovado. Implementação não iniciada.** A F.6 foi integrada à main em `6694bf9`. O objetivo é encontrar peças, comparar combinações e mudar a forma de jogar sem perder a identidade do personagem.
+
+### Blocos da fase G
+
+| Bloco | Ficha | Etapas | Resultado |
+|---|---|---|---|
+| 1 | [G.1 · Sistema de itens](docs/etapas/G.1.md) | 37a–37f | Distinguir e salvar exemplares de um mesmo modelo. |
+| 2 | [G.2 · Inventário e equipamentos](docs/etapas/G.2.md) | 38a–38f | Equipar, comparar e remover equipamentos pela mochila. |
+| 3 | [G.3 · Armas, raridades e modificadores](docs/etapas/G.3.md) | 39a–39f | Transformar o arsenal em equipamento de aventura com atributos variáveis. |
+| 4 | [G.4 · Armaduras e acessórios](docs/etapas/G.4.md) | 40a–40f | Vestir peças modulares no Modelo D e aplicar bônus defensivos e utilitários. |
+| 5 | [G.5 · Loot e recompensas](docs/etapas/G.5.md) | 41a–41f | Distribuir recompensas regionais de inimigos e baús com coleta manual. |
+| 6 | [G.6 · Balanceamento e integração](docs/etapas/G.6.md) | 42a–42f | Comparar combinações de equipamentos e concluir o ciclo de recompensa. |
+
+Cada bloco reúne as seis etapas da ficha. Criar uma branch por subfase (`fase-g.1` a `fase-g.6`) a partir da última entrega integrada à main, quando solicitada. Compilar por bloco, registrar verificações técnicas e orientar o autor nos testes visuais. Aguardar aprovação e instrução para commit, push, merge e avanço.
+
+### Equipamento e raridade
+
+Dez espaços por personagem — capacete, peitoral, luvas, calças, botas, mão principal, mão secundária, dois anéis e colar. Uma arma de duas mãos ocupa as duas mãos com uma única instância. O equipamento mantém o nível de origem. A classe continua definindo as habilidades e a arma define o ataque básico.
+
+| Raridade | Cor | Bônus por peça |
+|---|---|---|
+| Comum | Branco | 0 |
+| Incomum | Verde | 1 |
+| Raro | Azul | 2 |
+| Épico | Roxo | 3 |
+| Lendário | Laranja | 4 e um efeito exclusivo |
+
+As afinidades de armadura orientam escolhas sem bloquear classes. Durabilidade fica fora da G. Fabricação e aprimoramento ficam para uma fase posterior com economia e ferreiros. Ver [decisões](docs/DECISOES.md#fase-g) e [direção artística](docs/DIRECAO-ARTISTICA.md#fase-g).
+
+## Direção proposta após a fase G
 
 | Fase | Tema para planejamento |
 |---|---|
-| G | Armas, armaduras, raridades e recompensas |
 | H | Masmorras e chefes |
 | I | Cidades, moradores, comércio e expansão dos pets |
 

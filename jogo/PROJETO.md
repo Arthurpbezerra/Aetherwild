@@ -1425,3 +1425,9 @@ No F5, teste com X e T. Com adagas, afaste-se até dois blocos e mire um pouco p
 | [Atributos.cs](Exploracao/Atributos.cs) | Crescimento ofensivo acima de 10 pontos. |
 | [Habilidades.cs](Exploracao/Habilidades.cs) | Salto 28 mana. Meteoro 60 mana e multiplicador inicial 4,8. |
 | [Terreno.Habilidades.cs](Terreno.Habilidades.cs) | Soltura do Meteoro em 0,50 s e da Chuva em 0,38 s. |
+
+## Fase G · Planejamento aprovado
+
+A versão jogável continua na F.6, com save v6. Os controles e o laboratório descritos acima continuam válidos. A [fase G](../ROTEIRO-IA.md#blocos-da-fase-g) ainda não começou.
+
+A próxima entrega prevista é [G.1 · Sistema de itens](../docs/etapas/G.1.md). A interface de equipamentos entra na G.2, armas e raridades na G.3, armaduras e acessórios na G.4, recompensas e baús na G.5 e comparações pelo F6 na G.6. Registrar comandos, arquivos de ajuste e testes reproduzíveis neste guia conforme cada bloco for implementado.

@@ -309,3 +309,16 @@ A ficha ao lado do inventário usa o tema Cedro. Destacar pontos livres e increm
 ## F.3 · HUD de recursos
 
 Centro inferior com vida em vermelho profundo, mana azul logo abaixo e filetes de bronze, sem ícones. Três espaços visuais à direita e barra fina de XP em ouro escuro com dez divisões na base. Stamina em semicírculo à direita do personagem, verde ou âmbar na exaustão, oculto quando cheio. Em primeira pessoa usar a lateral da mira. Mochila (I) e personagem (C) usam painéis grafite com cantos em bronze, ícones em pixel art e destaque da seleção. Preservar os espaços vazios da grade e separar os oito bônus em caixas.
+
+## Fase G
+
+Planejamento visual para o [inventário](etapas/G.2.md) e as [armaduras](etapas/G.4.md). Usar a identidade Cedro com figura 3D central, dez espaços ao redor, grade de itens e comparação com sinais e cores. Exibir também o nome da raridade. Repetir a cor da raridade nos feixes discretos de recompensa.
+
+| Família | Leitura visual e afinidade sugerida |
+|---|---|
+| Leve | Silhueta ágil, mobilidade e destreza para Ladino e Patrulheiro |
+| Média | Proteção equilibrada para Aventureiro |
+| Pesada | Placas volumosas, defesa e vitalidade para Guerreiro e Paladino |
+| Variante mística da leve | Detalhes de conjuração, mana e inteligência para Mago |
+
+Manter o porte D, os encaixes das mãos e a leitura das animações nos seis visuais. Permitir ocultar o capacete sem perder bônus. Conferir cabelo, orelhas e mochila de frente, perfil e costas.

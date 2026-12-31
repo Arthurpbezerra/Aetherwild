@@ -447,3 +447,13 @@ Combo solicita a cadência de ciclo de PerfilCombate. Avatar.Fio seleciona o gum
 ## F.6 · Bloco 6
 
 PainelArtes compartilha os símbolos e as descrições de grau entre HUD, ficha e laboratório. LaboratorioProgressao.tscn cria duas reservas independentes e calcula valores a partir dos mesmos perfis do jogo. Não instancia Terreno nem lê ou grava Partida.
+
+## Fase G
+
+Contratos planejados para [G.1–G.6](../ROTEIRO-IA.md#blocos-da-fase-g).
+
+- O catálogo descreve o modelo. A instância guarda identidade, nível, raridade, modificadores e efeito sorteado. Usar chaves estáveis, independentes de nome traduzido, índice visual e ordem do catálogo.
+- Manter uma única origem de posse por exemplar. Mãos ocupadas em conjunto apontam para a mesma arma. Uma troca valida os destinos e o espaço antes de alterar mochila ou equipamento.
+- Calcular atributos efetivos a partir da base da F, pontos investidos e peças equipadas. A prévia usa o mesmo cálculo sem alterar a partida. Persistir as fontes dos bônus para evitar reaplicação cumulativa.
+- Gerar tabelas e posições de baús sem depender de cenas. Distinguir a origem de cada baú e cada derrota elegível, inclusive reaparecimentos. Gravar resultados pendentes e estado de coleta para impedir novos sorteios ao recarregar.
+- Isolar empréstimos do arsenal e simulações F6 da posse real. Preservar mochila, pet, missão, habilidades, saldos e grupos do formato atual na migração.

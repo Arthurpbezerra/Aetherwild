@@ -62,3 +62,11 @@ Um povoado por mundo próximo à clareira. A semente define a implantação, o n
 Explorar uma região, vencer encontros e concluir missões rende XP. Voltar a uma área conhecida deve permitir perceber o crescimento do personagem. Os inimigos seguem a dificuldade regional e a morte preserva XP.
 
 A classe fornece crescimento automático e o jogador distribui pontos. A arma mantém o ataque básico. Cada classe recebe duas habilidades e uma especial no [catálogo aprovado](etapas/F.5.md). A aparência permanece independente. A corrida consome stamina apenas em combate. Raridade e progressão de equipamento ficam para G.
+
+## Fase G
+
+O jogador explora uma região mais perigosa, conquista uma peça e decide se o benefício compensa trocar o equipamento atual. O nível da peça permanece fixo. Uma arma encontrada cedo pode continuar útil por causa de seus modificadores ou de um efeito exclusivo.
+
+Todas as classes podem equipar todas as categorias. A escolha de arma preserva a classe e a aparência. Um mago com espada usa os golpes da espada e precisa voltar ao cajado para habilidades que o exigem. A afinidade das armaduras com atributos dá ao jogador motivos para experimentar combinações.
+
+Os [seis blocos aprovados](../ROTEIRO-IA.md#blocos-da-fase-g) preparam recompensas para masmorras e chefes da H. Cidades, comércio e expansão dos pets permanecem na proposta da I.

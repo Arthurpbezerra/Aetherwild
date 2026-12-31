@@ -1046,3 +1046,18 @@ Build limpo e TesteProgressao aprovado no Godot 4.6.1 .NET sem janela. Em 17 mod
 ## F.6 · Bloco 6
 
 Build .NET sem avisos ou erros. Godot 4.6.1 sem janela aprovou TesteProgressao, incluindo níveis 1 a 20, distribuição no nível 5, golpe de grau 2, mana, gravação temporária e retomada, além das migrações v1–v5. LaboratorioProgressao inicializou sem erros em dois quadros. Teste visual, sensação de dificuldade e medições de desempenho ficam com o autor.
+
+## Fase G
+
+Protocolo futuro dos [seis blocos](../ROTEIRO-IA.md#blocos-da-fase-g). Nenhuma medição realizada no planejamento. Compilar uma vez por entrega e selecionar verificações técnicas conforme o risco alterado.
+
+| Bloco | Verificação técnica | Conferência do autor |
+|---|---|---|
+| 1 | Migração v6, leitura repetida, identidade e posse | Retomar personagem e conferir progresso |
+| 2 | Trocas sem espaço e cancelamento | I, C, arrastar, comparar, foco e Esc |
+| 3 | Limites de crítico, bônus e efeitos duplicados | Ataques, velocidade e habilidades no F5 |
+| 4 | Recalcular atributos e saldos sem acúmulo | Encaixe em movimento e capacete oculto |
+| 5 | Reentrada, coleta, baú e reaparecimento | Visibilidade, interação e mochila cheia |
+| 6 | Simulação reproduzível e isolamento F6 | Comparar níveis 1, 10 e 20 e retomar no F5 |
+
+Nas medições do autor, manter seed, encontro, percurso e perfil gráfico comparáveis. Registrar tamanho da amostra e frequências do loot separadamente dos tempos de quadro. Preservar o histórico da 24v e as pendências F7.

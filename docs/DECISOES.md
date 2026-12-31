@@ -322,3 +322,11 @@ Cada ciclo básico tem dois golpes de mesma duração, usando a média dos fator
 ## F.6 · Bloco 6
 
 Preservados formato v6, teto de 6.175 XP, custos de nível e pontos livres. A curva de ganho muda nas recompensas após o nível 5. Atributos ofensivos e dano regional são derivados ao jogar. Os graus continuam automáticos e as habilidades atuais permanecem sem recarga adicional.
+
+## Fase G
+
+Planejamento aprovado para implementação futura. O nível do item é definido na origem. A região ou o encontro determina a faixa da recompensa, sem ajuste automático ao nível do jogador. O uso de equipamento é livre por classe. Conservar as exigências de arma das habilidades, inclusive escudo.
+
+Separar a raridade do nível. A [tabela aprovada](../ROTEIRO-IA.md#equipamento-e-raridade) define a quantidade de bônus. A chance de queda, os intervalos de valores, os limites de crítico e o catálogo definitivo de efeitos serão calibrados durante a G. O machado com onda sísmica em crítico, as adagas que recuperam stamina ao derrotar, o cajado que divide projéteis, o arco com flecha adicional e o escudo com cura em bloqueio perfeito são ideias para avaliação. A última depende de uma regra de bloqueio perfeito ainda não definida.
+
+Preservar saves v6 e o caminho de migração anterior. Definir a versão de escrita na G.1 após fechar o contrato. O planejamento não altera arquivos de partida. Durabilidade, fabricação, aprimoramento e economia ficam fora dos seis blocos.
