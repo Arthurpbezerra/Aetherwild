@@ -1421,7 +1421,7 @@ No F5, teste com X e T. Com adagas, afaste-se até dois blocos e mire um pouco p
 | Arquivo | Ajuste |
 |---|---|
 | [Progressao.cs](Exploracao/Progressao.cs) | Custo de nível preservado. Prêmios naturais de 25, 75 e 135 XP nos níveis 1, 10 e 20. |
-| [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs) | Dano bruto regional de 5, 6,8 e 8,8 nesses níveis, antes da resistência. |
+| [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs) | Dano bruto regional de 5, 6,8 e 8,3 nesses níveis, antes da resistência. |
 | [Atributos.cs](Exploracao/Atributos.cs) | Crescimento ofensivo acima de 10 pontos. |
 | [Habilidades.cs](Exploracao/Habilidades.cs) | Salto 28 mana. Meteoro 60 mana e multiplicador inicial 4,8. |
 | [Terreno.Habilidades.cs](Terreno.Habilidades.cs) | Soltura do Meteoro em 0,50 s e da Chuva em 0,38 s. |
@@ -1461,7 +1461,7 @@ Gravação v8, leitura v1–v8. Sem armaduras ou efeitos novos de combate nesta 
 | Cajado · Prisma | Disparo básico lança dois fragmentos com 25% cada. |
 | Escudo · Guarda arcana | Bloqueio frontal recupera 6 de mana. |
 
-**Ajustes** em [Armas.cs](Exploracao/Armas.cs). Cada nível de arma acima do primeiro soma 4,5% ao fator de nível. Adagas usam o nível médio do par. A variação é de ±8% sobre o dano antes do crítico. Chance inicial de 5%, limitada a 65%, com multiplicador inicial de 1,5. A mochila compara o ataque básico sem buffs, considerando carga plena para o arco. Força ou Inteligência somam 2% por ponto ao fator ofensivo da arma. Destreza e Ritmo somam 1% por ponto ao fator de velocidade. Crítico e DanoCritico são pontos percentuais. Os modificadores das mãos não aumentam a mana máxima nem alteram pontos investidos.
+**Ajustes** em [Armas.cs](Exploracao/Armas.cs). Cada nível de arma do 2 ao 10 soma 4,5% da base e do 11 ao 20 soma 3%. Se o mesmo bônus aparecer nas duas mãos, o menor contribui pela metade. Adagas usam o nível médio do par. A variação é de ±8% sobre o dano antes do crítico. Chance inicial de 5%, limitada a 65%, com multiplicador inicial de 1,5. A mochila compara o ataque básico sem buffs, considerando carga plena para o arco. Força ou Inteligência somam 2% por ponto ao fator ofensivo da arma. Destreza e Ritmo somam 1% por ponto ao fator de velocidade. Crítico e DanoCritico são pontos percentuais. Os modificadores das mãos não aumentam a mana máxima nem alteram pontos investidos.
 
 Os [perfis base](Exploracao/BalanceamentoCombate.cs) permanecem separados. A raridade determina zero a quatro bônus diferentes. Os efeitos exclusivos dos lendários não se propagam recursivamente. Sem loot novo, armaduras ou aplicação dos bônus dos anéis nesta entrega.
 
@@ -1488,9 +1488,17 @@ Pesos iniciais em porcentagem em `Exploracao/Saque.cs`. A faixa segue `Bandos.Di
 
 | Origem | Sem item | Comum | Incomum | Raro | Épico | Lendário |
 |---|---:|---:|---:|---:|---:|---:|
-| Cascardo 1 |55|30|12|3|0|0|
+| Cascardo 1 |55|25|17|3|0|0|
 | Cascardo 2 |45|28|18|7|2|0|
 | Cascardo 3 |35|25|22|13|4|1|
 | Baú 1 |0|44|35|17|4|0|
 | Baú 2 |0|25|40|25|9|1|
 | Baú 3 |0|12|32|35|18|3|
+
+## G.6 · Laboratório e integração
+
+- **F6** em [LaboratorioProgressao.tscn](LaboratorioProgressao.tscn). Em **Equipamentos**, selecione Aventureiro, espada A, personagem e arma nível 10, Cedro sem colar nos dois lados. Use seed 42 e Cascardo 10. Compare comum e raro. Espere 23,32 e 24,72 de dano/s. Troque a classe antes de escolher a arma. Escudos usam espada A, adagas usam um par. O nível e a raridade da arma valem para ambas as mãos.
+- **Saque** permite de 1 a 1.000.000 tentativas. Selecione Baú, faixa 3, seed 42, 10.000 e clique em **Simular** duas vezes. Espere 306 lendários nas duas execuções. O ensaio reproduz as probabilidades, sem reproduzir a sequência de um mundo. **Habilidades** mantém o teste de custos da F.6.
+- **F5** obtenha uma peça com E, compare em I, equipe com clique direito, confira C e lute com ataques e habilidades. Salve com P e retome. Confira a peça, o baú, a missão e o Brumelo se já for seu pet.
+
+O laboratório calcula uma média de acertos diretos com críticos, arco totalmente carregado e sem pontos investidos. Não contabiliza pausas entre ataques, erros de mira, habilidades, dano em área ou projéteis adicionais. O nível do alvo só altera a análise de sobrevivência. [Parâmetros e medições](../docs/DESEMPENHO.md#g6--laboratório).

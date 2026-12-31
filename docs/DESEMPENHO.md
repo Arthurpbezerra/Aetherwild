@@ -1083,3 +1083,33 @@ Build sem avisos e TesteProgressao sem janela no Godot 4.6.1 aprovados. Compara�
 ## G.5 · Saque
 
 Build .NET sem erros ou avisos. TesteProgressao aprovado sem janela em Godot 4.6.1. Seed 42 com terreno, povoado e floresta, reinstalação do setor inicial e comparação da posição do baú. Testados também migração v10, retomada antes e depois de recolher, tentativa duplicada, mochila cheia e 20 ciclos de derrota com reposição controlada. A travessia real, o foco, o feixe e a leitura dos nomes no F5 ficam com o autor. Sem medição de FPS.
+
+## G.6 · Laboratório
+
+Build limpo e abertura sem janela de LaboratorioProgressao.tscn no Godot 4.6.1. TesteProgressao aprovado para o catálogo nos níveis 1, 10 e 20, seed 42, repetição dos perfis raros e simetria dos bônus. Regressão de saves v1–v11, mochila, trajes, missão, pet, habilidades, combate, baú e recarga de setor. Sem medição de FPS.
+
+Ataques básicos diretos por segundo em dano esperado, classe da arma, conjunto Cedro sem colar, personagem, arma e Cascardo no nível indicado. A última coluna conta o golpe fatal recebido sem esquiva, guarda ou cura.
+
+| Arma | Nível | DPS comum | DPS raro | DPS lendário | Golpe fatal |
+|---|---:|---:|---:|---:|---:|
+| Espada A | 1 | 14,01 | 14,43 | 15,49 | 32 |
+| Espada A | 10 | 23,32 | 24,72 | 27,42 | 30 |
+| Espada A | 20 | 33,54 | 36,59 | 41,97 | 30 |
+| Agulhas | 1 | 12,56 | 13,51 | 14,65 | 29 |
+| Agulhas | 10 | 19,15 | 22,14 | 24,93 | 23 |
+| Agulhas | 20 | 25,28 | 31,33 | 36,74 | 20 |
+
+Antes do ajuste no nível 20, Espada A comum/lendária tinha 36,49/45,66 DPS e Agulhas 27,51/42,62. A diferença relativa das adagas caiu para 45%. Uma seed não representa todas as combinações possíveis.
+
+Saque com 10.000 tentativas por tabela, seed 42. As seis repetições produziram contagens idênticas. Compare com os [pesos](../jogo/PROJETO.md#g5--saque-regional).
+
+| Origem | Vazio | Comum | Incomum | Raro | Épico | Lendário |
+|---|---:|---:|---:|---:|---:|---:|
+| Cascardo 1 |5521|2487|1686|306|0|0|
+| Cascardo 2 |4524|2781|1807|672|216|0|
+| Cascardo 3 |3521|2517|2192|1280|396|94|
+| Baú 1 |0|4436|3467|1692|405|0|
+| Baú 2 |0|2527|4002|2484|893|94|
+| Baú 3 |0|1235|3201|3467|1791|306|
+
+Pendentes com o autor no F5 e F6 ficam a legibilidade, o ritmo real dos encontros e o ciclo completo de coleta, troca e retomada.

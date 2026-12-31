@@ -54,6 +54,37 @@ public partial class TesteProgressao : Node
         a.Ligacao=default;
     }
 
+    private static void ValidarLaboratorio()
+    {
+        foreach(int nivel in new[]{1,10,20})
+        {
+            foreach(var arma in ModeloArma.Catalogo)
+            {
+                Comparacao Medir(Raridade grau)=>Comparacao.Medir(arma.Classe,nivel,arma,nivel,grau,EstiloArmadura.Medio,false,nivel,42);
+                var comum=Medir(Raridade.Comum);
+                var raro=Medir(Raridade.Raro);
+                var lendario=Medir(Raridade.Lendario);
+                Exigir(raro==Medir(Raridade.Raro) && raro.Ciclo>0 && raro.Golpes>0 &&
+                    comum.Dps<=raro.Dps && raro.Dps<=lendario.Dps && raro.Critico>raro.Normal,"Comparação "+arma.Chave);
+                if(arma.Chave is "espada.A" or "adaga.agulhas")
+                    GD.Print($"G6 {arma.Chave} nv{nivel} DPS comum/raro/lendário {comum.Dps:F2}/{raro.Dps:F2}/{lendario.Dps:F2} golpes {raro.Golpes}");
+            }
+        }
+        var par=Armas.Criar("adaga.agulhas",10,Raridade.Incomum,0,new Random(42)) with {Bonus=[new(BonusItem.Critico,6)]};
+        var outra=par with {Id=Guid.NewGuid(),Bonus=[new(BonusItem.Critico,4)]};
+        Exigir(Armas.Calcular(par,outra)==Armas.Calcular(outra,par) &&
+            Math.Abs(Armas.Calcular(par,outra).Chance-.13f)<.0001f,"Retorno decrescente simétrico");
+        foreach(bool bau in new[]{false,true})
+        for(int faixa=1;faixa<=3;faixa++)
+        {
+            var t=Saque.Tabela(bau,faixa);
+            var amostra=t.Simular(42,10000);
+            Exigir(amostra.SequenceEqual(t.Simular(42,10000)) && amostra.Sum()==10000 && t.Pesos.Sum()==100 &&
+                amostra.Zip(t.Pesos).All(par=>par.Second==0?par.First==0:Math.Abs(par.First-100*par.Second)<250),"Tabela de saque");
+            GD.Print($"G6 {(bau?"Baú":"Cascardo")} {faixa} {string.Join("/",amostra)}");
+        }
+    }
+
     private static void ValidarSaque(Partida partida,string caminho)
     {
         partida.Gravar(caminho,partida.Id);
@@ -167,6 +198,7 @@ public partial class TesteProgressao : Node
         var volta=Partida.Ler(caminho)!;
         bolsa.Restaurar(volta);
         Exigir(volta.Formato==Partida.Versao && bolsa.OcultarElmo && bolsa.KitArmaduras && bolsa.ComTraje(ficha)==completa &&
+            volta.Pet==referencia.Pet && volta.Encontrou==referencia.Encontrou && volta.FalouComNara==referencia.FalouComNara &&
             volta.Investidos==referencia.Investidos && volta.VidaJogador==completa.VidaMaxima,"Retomada de traje");
         foreach(var p in bolsa.Pecas.Where(i=>i.Local!=LocalItem.Mochila && Inventario.Modelo(i).Categoria==null).ToArray())
             Trocar(p,LocalItem.Mochila);
@@ -438,7 +470,7 @@ public partial class TesteProgressao : Node
             if(!p.Maximo)p.Receber(Progressao.Custo(n));
         }
         Exigir(p.Total==Progressao.Teto && Progressao.Premio(20)==135 &&
-            Math.Abs(BalanceamentoCombate.DanoRegional(20)-8.8f)<.001f,"Teto regional");
+            Math.Abs(BalanceamentoCombate.DanoRegional(20)-8.3f)<.001f,"Teto regional");
     }
 
     private static void ValidarCombos(Avatar a)
@@ -868,7 +900,8 @@ public partial class TesteProgressao : Node
                     Exigir(Habilidade.Buscar(retomada.Classe,0)?.Grau(progresso.Nivel)==3,"Retomar grau de fogo");
                 }
             }
-            GD.Print("PASS G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v10 para v11, retomada e rejeição de gasto inválido");
+            ValidarLaboratorio();
+            GD.Print("PASS G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v10 para v11, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

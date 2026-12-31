@@ -1,8 +1,11 @@
 # Estado atual
 
-**[G.5 · Bloco 5, 41a–41f](etapas/G.5.md) implementado em `fase-g.5`.** G.4 publicada em `2112537` e integrada à main em `151b56e`. Baús por setor, recompensas de Cascardos, sprites de saque, coleta por E e save v11. Compilação limpa e TesteProgressao aprovado. Bloco e ajustes aprovados pelo autor. Parada antes da G.6.
+**[G.6 · Bloco 6, 42a–42f](etapas/G.6.md) implementado em `fase-g.6`.** G.5 publicada em `693c6e9` e integrada à main em `0fc0b45`. Laboratório F6, curvas e integração concluídos tecnicamente. Build limpo e TesteProgressao aprovado. [Resultados](DESEMPENHO.md#g6--laboratório). Bloco 6 aprovado pelo autor. Fase G concluída. H não iniciada.
 
 ## Histórico
+
+**[G.5 · Bloco 5, 41a–41f](etapas/G.5.md) implementado em `fase-g.5`.** G.4 publicada em `2112537` e integrada à main em `151b56e`. Baús por setor, recompensas de Cascardos, sprites de saque, coleta por E e save v11. Compilação limpa e TesteProgressao aprovado. Bloco e ajustes aprovados pelo autor. Parada antes da G.6.
+
 
 **[G.4 · Bloco 4, 40a–40f](etapas/G.4.md) implementado em `fase-g.4`.** G.3 publicada em `5580629` e integrada à main em `dbfb8ff`. Quatro trajes modulares, acessórios, defesa e save v10. Clique direito ou duplo clique para equipar e retirar peças. Compilação limpa e TesteProgressao aprovado. Bloco 4 e atalhos aprovados pelo autor. G.5 não iniciada.
 
