@@ -1,11 +1,12 @@
 using System;
 using System.Numerics;
+using Cubetuzas.Figuras;
 
 namespace Cubetuzas.Exploracao;
 
-internal readonly record struct Lamina(Vector3 Base,Vector3 Ponta)
+internal readonly record struct Lamina(Vector3 Base,Vector3 Ponta,bool Pesada=false)
 {
-    internal Lamina Ate(Lamina outra,float t)=>new(Vector3.Lerp(Base,outra.Base,t),Vector3.Lerp(Ponta,outra.Ponta,t));
+    internal Lamina Ate(Lamina outra,float t)=>new(Vector3.Lerp(Base,outra.Base,t),Vector3.Lerp(Ponta,outra.Ponta,t),Pesada);
 }
 
 internal enum Golpe { HorizontalDireito, HorizontalEsquerdo, Descendente, Ascendente, Vertical, Estocada, DiagonalInversa, PontaAlta, PontaLonga }
@@ -83,11 +84,23 @@ internal sealed class CorteEspada
     internal void Cancelar()=>Tempo=Ritmo.Duracao;
     internal void Avancar(float dt)=>Tempo=Math.Min(Ritmo.Duracao,Tempo+dt);
 
+    internal bool Registrar(int id,bool unico)
+    {
+        if(unico && Acertou)return false;
+        return atingidos.Add(id);
+    }
+
     // Um contato por alvo e golpe. Recortar o intervalo antes de varrer o fio em espaço de mundo.
     internal bool Atingir(float anterior,Lamina de,Lamina para,Vector3 peitoAntes,Vector3 peito,
-        Vector3 alvo,Func<int,int,int,bool> solido,bool inseto=false,int id=-100)
+        Vector3 alvo,Func<int,int,int,bool> solido,bool inseto=false,int id=-100,ItemInicial? arma=null,bool consultar=false)
     {
         float Inicio=Ritmo.Inicio,Fim=Ritmo.Fim;
+        bool adaga=arma==ItemInicial.Adaga;
+        if(adaga && Acertou)return false;
+        var margem=arma switch {
+            ItemInicial.Adaga=>new Vector3(.19f,.19f,.12f),
+            ItemInicial.Machado=>new Vector3(.27f,.27f,.19f),
+            _=>Vector3.Zero};
         if(atingidos.Contains(id) || anterior>=Fim || Tempo<Inicio || Tempo<=anterior)return false;
         float a=Math.Max(0,(Inicio-anterior)/(Tempo-anterior));
         float b=Math.Min(1,(Fim-anterior)/(Tempo-anterior));
@@ -98,23 +111,33 @@ internal sealed class CorteEspada
         {
             float t=a+(b-a)*i/passos;
             var fio=de.Ate(para,t);
+            if(adaga && Vector3.DistanceSquared(fio.Base,fio.Ponta)>.00001f)
+                fio=fio with {Ponta=fio.Ponta+Vector3.Normalize(fio.Ponta-fio.Base)*.24f};
+            var origem=Vector3.Lerp(peitoAntes,peito,t);
+            var baseReal=fio.Base;
+            // Incluir a porção interna da cabeça pesada sem prolongar a ponta ou a trilha.
+            if(fio.Pesada && arma==ItemInicial.Machado)
+            {
+                var radial=origem-fio.Base;
+                float recuo=Math.Clamp(radial.Length()-.85f,0,.95f);
+                if(recuo>0)fio=fio with {Base=fio.Base+Vector3.Normalize(radial)*recuo};
+            }
             float entrada;
             if(inseto)
             {
-                if(!Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.61f,-.61f,.18f),
-                    alvo+new Vector3(.61f,.61f,1.51f),out entrada))continue;
+                if(!Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.61f,-.61f,.18f)-margem,
+                    alvo+new Vector3(.61f,.61f,1.51f)+margem,out entrada))continue;
             }
-            else if(!Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.45f,-.45f,.57f),
-                alvo+new Vector3(.45f,.45f,1.63f),out entrada) &&
-               !Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.30f,-.30f,1.51f),
-                alvo+new Vector3(.30f,.30f,2.09f),out entrada))continue;
+            else if(!Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.45f,-.45f,.57f)-margem,
+                alvo+new Vector3(.45f,.45f,1.63f)+margem,out entrada) &&
+               !Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.30f,-.30f,1.51f)-margem,
+                alvo+new Vector3(.30f,.30f,2.09f)+margem,out entrada))continue;
             var ponto=Vector3.Lerp(fio.Base,fio.Ponta,entrada);
-            var origem=Vector3.Lerp(peitoAntes,peito,t);
-            if(Bloqueado(origem,fio.Base,solido) || Bloqueado(fio.Base,ponto,solido) ||
+            if(Bloqueado(origem,baseReal,solido) || Bloqueado(baseReal,ponto,solido) ||
                Bloqueado(origem,ponto,solido))continue;
+            if(margem!=Vector3.Zero && Bloqueado(ponto,alvo+Vector3.UnitZ,solido))continue;
             Contato=ponto;
-            atingidos.Add(id);
-            return true;
+            return consultar || Registrar(id,adaga);
         }
         return false;
     }

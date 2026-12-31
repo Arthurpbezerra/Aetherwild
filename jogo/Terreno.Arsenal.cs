@@ -90,7 +90,7 @@ public partial class Terreno
                 return;
             }
             var perfil=m.Perfil;
-            var ritmo=perfil.Calcular(painelGolpes!.Ajuste with {Tipo=perfil.Serie[0]},atributos.Ritmo);
+            var ritmo=perfil.Calcular(painelGolpes!.Ajuste with {Tipo=perfil.Serie[0]},atributos.Ritmo,true);
             dados.Text=$"Dano  {perfil.Dano*atributos.Fisico:0.##}   ·   Mobilidade  {1-ritmo.Reducao:P0}\n{perfil.Serie.Length} golpes   ·   Primeiro  {ritmo.Duracao:0.00} s";
         }
         Button Botao(string texto,Action acao)

@@ -25,6 +25,9 @@ public partial class Terreno
         if(subiu)SomDe(Som.Nivel);
     }
     private Font cedro=null!;
+    private readonly Label estadosAtivos=new(){HorizontalAlignment=HorizontalAlignment.Center,
+        MouseFilter=Control.MouseFilterEnum.Ignore,Visible=false};
+    private Classe? classeHud;
     private bool atalhos;
     private readonly Recursos recursos=new();
     private int vidaHud=-1, manaHud=-1;
@@ -48,12 +51,14 @@ public partial class Terreno
             tela.Y-barras.Size.Y*escala-MargemHud(tela)).Round();
         bool consultar=Input.MouseMode==Input.MouseModeEnum.Visible && areaXp.HasPoint(barras.GetLocalMousePosition());
         informeMagia.Visible=tempoInforme>0;
-        int segundos=(int)Math.Ceiling(habilidades.Restante(Habilidade.Fogo));
-        bool fogo=ClasseAtiva==Classe.Mago;
-        if(segundos!=segundosHud || fogoHud!=fogo)
+        string estado=habilidades.Furia>0?$"Fúria   +{(habilidades.Multiplicador-1)*100:0.#}% dano físico   {Math.Ceiling(habilidades.Furia)} s":
+            habilidades.Veu>0?$"Invisibilidade   {Math.Ceiling(habilidades.Veu)} s":
+            habilidades.Barreira>0?$"Barreira   dano bloqueado   {Math.Ceiling(habilidades.Barreira)} s":"";
+        estadosAtivos.Visible=estado!="";
+        if(estadosAtivos.Text!=estado)estadosAtivos.Text=estado;
+        if(classeHud!=ClasseAtiva)
         {
-            segundosHud=segundos;
-            fogoHud=fogo;
+            classeHud=ClasseAtiva;
             barras.QueueRedraw();
         }
         var saldo=recursos.Estado;
@@ -115,6 +120,13 @@ public partial class Terreno
         arcoFolego.Draw+=DesenharFolego;
         camada.AddChild(barras);
         camada.AddChild(avisoXp);
+        barras.AddChild(estadosAtivos);
+        estadosAtivos.Position=new(0,-56);
+        estadosAtivos.Size=new(500,26);
+        estadosAtivos.AddThemeFontOverride("font",cedro);
+        estadosAtivos.AddThemeFontSizeOverride("font_size",19);
+        estadosAtivos.AddThemeColorOverride("font_color",new Color("FFDC87"));
+        estadosAtivos.AddThemeConstantOverride("outline_size",4);
         barras.AddChild(informeMagia);
         informeMagia.Position=new(0,-30);
         informeMagia.Size=new(500,28);
@@ -223,10 +235,10 @@ public partial class Terreno
             Moldura(x,4,49,50);
             Caixa(x+4,8,41,42,"201F1D");
             Caixa(x+5,9,39,39,"272725");
-            if(i==0 && fogoHud)
+            if(Habilidade.Buscar(classeHud,i) is {} arte)
             {
-                Texto("Fogo",x,25,49,16,"FFB769");
-                Texto(segundosHud>0?$"{segundosHud}s":Habilidade.Fogo.Mana.ToString("0"),x,44,49,16,"A5DFFF");
+                Texto((i+1).ToString(),x,25,49,16,"FFCE85");
+                Texto(arte.Mana.ToString("0"),x,44,49,16,arte.Mana>manaHud?"FF8274":"A5DFFF");
             }
             for(int j=0;j<2;j++)
             {

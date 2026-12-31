@@ -54,7 +54,7 @@ internal sealed class Cascardo
         atingiu=false;
     }
 
-    internal bool Avancar(Secoes mundo,Vector3 jogador,float dt,bool atacar=true)
+    internal bool Avancar(Secoes mundo,Vector3 jogador,float dt,bool atacar=true,bool oculto=false)
     {
         Tempo+=dt;
         Impacto=Math.Max(0,Impacto-dt);
@@ -67,7 +67,7 @@ internal sealed class Cascardo
         if(!Brumelo.Livre(mundo,Posicao))return false;
         var delta=jogador-Posicao;
         bool perto=Vector3.DistanceSquared(origem,jogador)<=36 && Math.Abs(delta.Z)<1.35f;
-        bool ve=perto && Interacao.CaminhoLivre(mundo,Posicao+Vector3.UnitZ,jogador+Vector3.UnitZ);
+        bool ve=!oculto && perto && Interacao.CaminhoLivre(mundo,Posicao+Vector3.UnitZ,jogador+Vector3.UnitZ);
         delta.Z=0;
         float distancia=delta.Length();
         var rumo=distancia>.001f?delta/distancia:Frente;

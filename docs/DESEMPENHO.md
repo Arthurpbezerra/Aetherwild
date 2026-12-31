@@ -1022,3 +1022,23 @@ Build limpo e TesteProgressao em modo headless. Verificadas mochila vazia, duas 
 ## F.4 · Bloco 4
 
 Build sem avisos ou erros. TesteProgressao headless passou para ações configuradas, catálogo, graus, recusas simuladas por arma, alcance, visibilidade, mana e recarga, interrupção, estorno, cobrança única, tempo nulo e retomada do grau III em save v6. Geometria da mira, contato e animação pendentes no F5 do autor. Sem medição de FPS nesta entrega.
+
+## F.5 · Verificação técnica
+
+Build sem erros ou avisos e TesteProgressao headless aprovado. Casos de catálogo e simulação listados na [ficha F.5](etapas/F.5.md). Efeitos agrupados em lotes de até 36 prismas ou 18 no modo reduzido. Luz da Bola de fogo apenas em efeitos completos. Sem medição de FPS ou execução visual do F5. Comparação pelo autor pendente.
+
+Revisão F.5 — build limpo e TesteProgressao aprovado com investida contra o boneco, teleporte além do boneco e antes da parede, arco sobre obstáculo e pouso. A contagem anterior de 36 prismas por lote foi ampliada. O meteoro usa até 200 em efeitos completos e 88 em reduzidos. Comparação visual e de FPS pendente.
+
+F.5 — TesteProgressao passou com dois alvos laterais, limite da estocada, novo golpe, contato múltiplo do machado, faixa de Investida e parede, teleporte de 12 blocos e impulso até pousar. Momento visual da onda sísmica e sensação de alcance em jogo ficam para o F5 do autor.
+
+## F.5 · Blocos 5.1–5.3
+
+Build limpo. TesteProgressao headless conferiu 17 amostras por habilidade com o Modelo D, transformações finitas, poses de soltura distintas, retorno do punho direito ao repouso e temporizadores básicos inativos. Conferiu distância e alinhamento dos punhos em nove amostras de preparo por habilidade com cada arma de duas mãos. Regressões F.1–F.5 aprovadas. Não mede a qualidade visual, a mixagem ou o FPS. Avaliação em jogo com o autor.
+
+## F.5 · 35j e 35k
+
+Build sem erros ou avisos e TesteProgressao headless aprovado. Amostragem dos modelos corpo a corpo a 0,5×, 1× e 3×, incluindo o último golpe ligado ao primeiro. Conferidas transformações finitas, igualdade dos punhos na troca, ordem, reserva e fim sem repetição. Corrigida a descontinuidade detectada nas adagas. Avaliação visual em movimento e medições ficam com o autor.
+
+## F.5 · 35l e 35m
+
+Build limpo e TesteProgressao aprovado no Godot 4.6.1 .NET sem janela. Em 17 modelos, quatro golpes consecutivos contra dois volumes de alvo em quatro posições deram 544 contatos esperados e confirmados. Piso plano, 60 Hz, alvos centrados a 0,8 e 1,5 bloco e deslocados ±0,4 a dois blocos. São consultas independentes por posição. Movimento de inimigos, terreno irregular e fluidez visual ficam para o autor no F5/F6.

@@ -72,21 +72,104 @@ public sealed class Corpo
     internal Vector3? Morador {get;set;}
     internal Brumelo? Animal {get;set;}
 
-    private void Andar(Vector3 delta,bool subir)
+    private bool EntidadeBloqueia(Vector3 alvo)
     {
-        var alvo=Posicao+delta;
         if(Hostis!=null)foreach(var h in Hostis)
         if(h.Vida.Vivo && alvo.Z<h.Posicao.Z+1.5f && alvo.Z+alturaFisica>h.Posicao.Z &&
             Vector2.DistanceSquared(new(alvo.X,alvo.Y),new(h.Posicao.X,h.Posicao.Y))<(.63f+Raio)*(.63f+Raio) &&
-            Vector3.DistanceSquared(alvo,h.Posicao)<Vector3.DistanceSquared(Posicao,h.Posicao)) return;
+            Vector3.DistanceSquared(alvo,h.Posicao)<Vector3.DistanceSquared(Posicao,h.Posicao)) return true;
         if(Boneco is {} b && alvo.Z<b.Z+2 && alvo.Z+alturaFisica>b.Z &&
             Math.Abs(alvo.X-b.X)<.39f+Raio && Math.Abs(alvo.Y-b.Y)<.39f+Raio &&
-            Vector3.DistanceSquared(alvo,b)<Vector3.DistanceSquared(Posicao,b)) return;
+            Vector3.DistanceSquared(alvo,b)<Vector3.DistanceSquared(Posicao,b)) return true;
         if(Morador is {} npc && alvo.Z<npc.Z+1.67f && alvo.Z+alturaFisica>npc.Z &&
             Math.Abs(alvo.X-npc.X)<.42f*Escalas.PorteD+Raio && Math.Abs(alvo.Y-npc.Y)<.42f*Escalas.PorteD+Raio &&
-            Vector3.DistanceSquared(alvo,npc)<Vector3.DistanceSquared(Posicao,npc)) return;
+            Vector3.DistanceSquared(alvo,npc)<Vector3.DistanceSquared(Posicao,npc)) return true;
         if(Animal is {} animal && animal.Encosta(alvo) &&
-            Vector3.DistanceSquared(alvo,animal.Posicao)<Vector3.DistanceSquared(Posicao,animal.Posicao)) return;
+            Vector3.DistanceSquared(alvo,animal.Posicao)<Vector3.DistanceSquared(Posicao,animal.Posicao)) return true;
+        return false;
+    }
+
+    // Varre o volume inteiro, inclusive entre o ponto de partida e o destino do teleporte.
+    internal bool TrechoLivre(Vector3 ate)=>LivreEntre(Posicao,ate);
+    private bool LivreEntre(Vector3 de,Vector3 ate,bool ignorarAtores=false)
+    {
+        int n=Math.Max(1,(int)MathF.Ceiling(Vector3.Distance(de,ate)/.1f));
+        for(int i=1;i<=n;i++)
+        {
+            var p=Vector3.Lerp(de,ate,i/(float)n);
+            if(Ocupado(p) || !ignorarAtores && EntidadeBloqueia(p))return false;
+        }
+        return true;
+    }
+
+    internal bool Apoiado(Vector3 p)=>Ocupado(p-Vector3.UnitZ*.06f) && !Ocupado(p);
+    // Salto testa a parábola, teleporte permite passar por atores, nunca terminar dentro deles.
+    internal bool PlanejarArte(Arte tipo,Vector3 rumo,float alcance,out Vector3 destino)
+    {
+        destino=Posicao;
+        bool salto=tipo==Arte.Salto;
+        for(float d=alcance;d>=.25f;d-=.25f)
+        {
+            var p=Posicao+rumo*d;
+            for(int z=salto?2:1;z>=-3;z--)
+            {
+                var fim=p+Vector3.UnitZ*z;
+                if(!Apoiado(fim) || EntidadeBloqueia(fim))continue;
+                if(salto)
+                {
+                    var anterior=Posicao;
+                    bool livre=true;
+                    for(int i=1;i<=24;i++)
+                    {
+                        var proximo=Arco(Posicao,fim,i/24f);
+                        if(!LivreEntre(anterior,proximo)){livre=false;break;}
+                        anterior=proximo;
+                    }
+                    if(!livre)continue;
+                }
+                else
+                {
+                    var alto=Vector3.UnitZ*Math.Max(0,z);
+                    if(!LivreEntre(Posicao,Posicao+alto,true) ||
+                       !LivreEntre(Posicao+alto,p+alto,true) || !LivreEntre(p+alto,fim,true))continue;
+                }
+                destino=fim;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    internal static Vector3 Arco(Vector3 a,Vector3 b,float t)=>
+        Vector3.Lerp(a,b,t)+Vector3.UnitZ*(10*t*(1-t));
+
+    internal bool Teleportar(Vector3 rumo,float alcance)
+    {
+        if(!PlanejarArte(Arte.Teleporte,rumo,alcance,out var fim))return false;
+        Reposicionar(fim);
+        return true;
+    }
+
+    internal bool Deslocar(Vector3 ate)
+    {
+        if(!TrechoLivre(ate))return false;
+        Reposicionar(ate);
+        return true;
+    }
+
+    private void Reposicionar(Vector3 ate)
+    {
+        Posicao=ate;
+        impulso=null;
+        Vertical=0;
+        NoChao=Apoiado(ate);
+        MedirAgua();
+    }
+
+    private void Andar(Vector3 delta,bool subir)
+    {
+        var alvo=Posicao+delta;
+        if(EntidadeBloqueia(alvo))return;
         if (!Ocupado(alvo)) Posicao=alvo;
         else if(Nadando && Imersao<=linhaFisica+.15f)
         {
@@ -110,6 +193,13 @@ public sealed class Corpo
     public const float Corrida=Caminhada*MultiplicadorCorrida;
     public const float BaseAgua=4, LimiteAgua=8;
     private Vector2? impulso;
+    internal bool ImpulsoAereo(Vector3 frente)
+    {
+        if(NoChao || Imersao>0 || !TrechoLivre(Posicao+Vector3.UnitZ*.2f))return false;
+        impulso=new Vector2(frente.X,frente.Y)*10;
+        Vertical=10.5f;
+        return true;
+    }
 
     public void Avancar(Vector2 direcao, bool pular, float dt,float velocidade=Caminhada,
         bool subir=false,bool mergulhar=false,bool esquivando=false)

@@ -15,6 +15,270 @@ public partial class TesteProgressao : Node
         if(!passou)throw new InvalidOperationException(caso);
     }
 
+    // Mesma subdivisão do F5, com alvos independentes em piso plano.
+    private static void ValidarContato(Avatar a,ModeloArma modelo)
+    {
+        a.Ligacao=default;
+        a.TempoCorte=-1;
+        a.Reiniciar(0);
+        var combo=new Combo();
+        var corte=new CorteEspada();
+        var alvos=new V[]{new(0,-.8f,0),new(0,-1.5f,0),new(-.4f,-2,0),new(.4f,-2,0)};
+        for(int i=0;i<4;i++)
+        {
+            Exigir(combo.Solicitar(corte,a.Arma!.Value,a.Escudo,a.Dupla,AjusteGolpe.Padrao,false),"Repetir");
+            var r=a.RitmoGolpe=corte.Ritmo;
+            a.GolpeEsquerdo=combo.Esquerda;
+            float dt=1f/60;
+            dt/=Math.Clamp((int)MathF.Ceiling(12*dt/(r.Fim-r.Inicio)),1,32);
+            var contatos=new bool[alvos.Length*2];
+            while(corte.EmCurso)
+            {
+                float antes=corte.Tempo;
+                var de=a.Fio();
+                corte.Avancar(dt);
+                combo.Animar(r,corte.Tempo,dt,true);
+                a.Ligacao=combo.Ligacao;
+                a.TempoCorte=corte.EmCurso?corte.Tempo:-1;
+                a.Avancar(V.Zero,true,dt,0,false,0,0);
+                if(antes>=r.Fim || corte.Tempo<r.Inicio)continue;
+                var para=a.Fio();
+                for(int k=0;k<contatos.Length;k++)
+                    contatos[k]|=corte.Atingir(antes,de,para,V.UnitZ,V.UnitZ,alvos[k/2],
+                        (_,_,z)=>z<0,k%2==1,arma:a.Arma,consultar:true);
+            }
+            for(int k=0;k<contatos.Length;k++)
+                Exigir(contatos[k],$"Contato {modelo.Nome} golpe {i+1} alvo {alvos[k/2]} inseto {k%2}");
+        }
+        a.Ligacao=default;
+    }
+
+    private static void ValidarCombos(Avatar a)
+    {
+        var perfis=new HashSet<PerfilCombate>();
+        foreach(var modelo in ModeloArma.Catalogo.Where(m=>m.Disparo==null))
+        {
+            modelo.Vestir(a);
+            var perfil=modelo.Perfil;
+            Exigir(perfil.Serie.Length==2,"Ciclo "+modelo.Nome);
+            ValidarContato(a,modelo);
+            perfis.Add(perfil);
+            var arma=a.Arma!.Value;
+            foreach(float ritmo in new[]{.5f,1f,3f})
+            {
+                var combo=new Combo();
+                var corte=new CorteEspada();
+                bool Pedir()=>combo.Solicitar(corte,arma,a.Escudo,a.Dupla,AjusteGolpe.Padrao,false,ritmo);
+                void Posar(float t)
+                {
+                    a.GolpeEsquerdo=combo.Esquerda;
+                    a.RitmoGolpe=corte.Ritmo;
+                    a.TempoCorte=t;
+                    a.Ligacao=combo.Ligacao;
+                    a.Reaplicar();
+                }
+                Exigir(Pedir(),"Iniciar "+modelo.Nome);
+                for(int i=0;i<perfil.Serie.Length;i++)
+                {
+                    var r=corte.Ritmo;
+                    Exigir(r.Tipo==perfil.Serie[i],"Ordem "+modelo.Nome);
+                    corte.Avancar(r.Fim);
+                    combo.Animar(r,r.Inicio,.01f,false);
+                    combo.Animar(r,r.Fim,.01f,false);
+                    if(i%2==0)Exigir(!Pedir() && combo.Pendente,"Reserva");
+                    for(int k=1;k<=32;k++)
+                    {
+                        float t=r.Fim+(r.Duracao-r.Fim)*k/32;
+                        combo.Animar(r,t,(r.Duracao-r.Fim)/32,i%2!=0);
+                        Posar(t);
+                        Exigir(a.EmpunhaduraD.GlobalTransform.IsFinite() &&
+                            a.EmpunhaduraE.GlobalTransform.IsFinite(),"Trajetória "+modelo.Nome);
+                    }
+                    corte.Avancar(r.Duracao);
+                    Posar(-1);
+                    var d=a.EmpunhaduraD.GlobalTransform;
+                    var e=a.EmpunhaduraE.GlobalTransform;
+                    Exigir(combo.Ligacao.Peso>0 && Pedir(),"Ligação "+modelo.Nome);
+                    combo.Animar(corte.Ritmo,0,0,false);
+                    Posar(0);
+                    Exigir(d.IsEqualApprox(a.EmpunhaduraD.GlobalTransform) &&
+                        e.IsEqualApprox(a.EmpunhaduraE.GlobalTransform),$"Salto entre golpes {modelo.Nome} {i} x{ritmo} {d.Origin} {a.EmpunhaduraD.GlobalPosition}");
+                }
+                var fim=corte.Ritmo;
+                combo.Animar(fim,fim.Inicio,.01f,false);
+                combo.Animar(fim,fim.Fim,.01f,false);
+                combo.Animar(fim,fim.Duracao,fim.Duracao-fim.Fim,false);
+                Exigir(!combo.Pendente && combo.Ligacao.Peso==0 && !combo.Atualizar(.02f),"Soltar ataque");
+            }
+        }
+        Exigir(perfis.Count==6,"Seis categorias de combo");
+    }
+
+    private void ValidarGestos()
+    {
+        var avatar=new Avatar();
+        AddChild(avatar.Raiz);
+        var poses=new HashSet<(Transform3D,Transform3D)>();
+        try
+        {
+            foreach(var classe in Enum.GetValues<Classe>())
+            {
+                Equipamento.Inicial(classe).Vestir(avatar);
+                for(int slot=0;slot<3;slot++)
+                {
+                    var arte=Habilidade.Buscar(classe,slot)!.Tipo;
+                    avatar.ArteAtiva=null;
+                    avatar.Reaplicar();
+                    var repouso=avatar.EmpunhaduraD.GlobalTransform;
+                    for(int i=0;i<=16;i++)
+                    {
+                        float t=i/8f;
+                        avatar.ArteAtiva=GestoArte.Amostrar(arte,Math.Min(1,t),Math.Max(0,t-1),
+                            Math.Max(0,t-1),.15f,avatar.CompensacaoPunho,Math.Max(0,t-1));
+                        avatar.Reaplicar();
+                        var d=avatar.EmpunhaduraD.GlobalTransform;
+                        var e=avatar.EmpunhaduraE.GlobalTransform;
+                        Exigir(d.IsFinite() && e.IsFinite() && avatar.TempoCorte<0 && avatar.TempoTiro<0,
+                            "Gesto independente "+arte);
+                        if(i==8)Exigir(poses.Add((d,e)),"Pose repetida "+arte);
+                        if(i==16)Exigir(d.IsEqualApprox(repouso),"Retorno "+arte);
+                    }
+                }
+            }
+            foreach(var machado in ModeloArma.Catalogo.Where(m=>m.Classe==Classe.Guerreiro))
+            {
+                avatar.ArteAtiva=null;
+                machado.Vestir(avatar);
+                foreach(var tipo in new[]{Arte.Sismo,Arte.Salto})
+                {
+                    avatar.ArteAtiva=GestoArte.Amostrar(tipo,1,0,0,0,avatar.CompensacaoPunho,1);
+                    avatar.Reaplicar();
+                    var fio=avatar.Fio();
+                    var eixo=avatar.EmpunhaduraD.GlobalBasis.Orthonormalized();
+                    Exigir(eixo.X.Y>.999f && eixo.Y.Z>.999f &&
+                        Math.Abs(fio.Base.Z)<.005f && Math.Abs(fio.Ponta.Z)<.005f,
+                        $"Gume {machado.Nome} {tipo}: {fio.Base.Z} / {fio.Ponta.Z}");
+                }
+            }
+            foreach(var modelo in ModeloArma.Catalogo.Where(m=>m.Dupla))
+            {
+                avatar.ArteAtiva=null;
+                modelo.Vestir(avatar);
+                float distancia=(modelo.Grande?modelo.SeparacaoMaos:Espada.Separacao*Espada.Unidade)
+                    *(float)Escalas.VoxelFigura;
+                for(int slot=0;slot<3;slot++)
+                for(int i=0;i<=8;i++)
+                {
+                    var tipo=Habilidade.Buscar(modelo.Classe,slot)!.Tipo;
+                    avatar.ArteAtiva=GestoArte.Amostrar(tipo,i/8f,0,0,0,avatar.CompensacaoPunho);
+                    avatar.Reaplicar();
+                    var delta=avatar.EmpunhaduraE.GlobalPosition-avatar.EmpunhaduraD.GlobalPosition;
+                    Exigir(Math.Abs(delta.Length()-distancia)<.001f &&
+                        Math.Abs(delta.Normalized().Dot(avatar.EmpunhaduraD.GlobalBasis.Y.Normalized()))>.999f,
+                        $"Cabo {modelo.Nome} {tipo}");
+                }
+            }
+            avatar.ArteAtiva=null;
+            ValidarCombos(avatar);
+        }
+        finally {avatar.Raiz.Free();}
+    }
+
+    private static void ValidarCatalogo()
+    {
+        var ids=new HashSet<string>();
+        var tipos=new HashSet<Arte>();
+        var fluxo=new Habilidades();
+        var energia=new Recursos();
+        foreach(var classe in Enum.GetValues<Classe>())
+        for(int i=0;i<3;i++)
+        {
+            var arte=Habilidade.Buscar(classe,i)!;
+            var equipamento=Equipamento.Inicial(classe);
+            energia.Restaurar(Atributos.Calcular(classe,1,default));
+            float inicial=energia.Estado.Mana;
+            Exigir(ids.Add(arte.Id) && tipos.Add(arte.Tipo) && arte.Potencia(1)<arte.Potencia(5)
+                && arte.Potencia(5)<arte.Potencia(10),arte.Nome);
+            Exigir(fluxo.Validar(arte,classe,1,equipamento.Direita,true,energia,0,true,
+                equipamento.Esquerda==ItemInicial.Escudo)=="" && !arte.Aceita(ItemInicial.Escudo,false),
+                "Equipamento inicial "+arte.Nome);
+            if(classe==Classe.Paladino)Exigir(!arte.Aceita(ItemInicial.Espada,false),"Sem escudo");
+            Exigir(fluxo.Preparar(arte) && fluxo.Executar(energia,()=>true)
+                && energia.Estado.Mana==inicial-arte.Mana && !fluxo.Executar(energia,()=>true),"Custo "+arte.Nome);
+        }
+        Exigir(ids.Count==18,"Catálogo incompleto");
+        fluxo.Ativar(Arte.Furia,2);
+        fluxo.Ativar(Arte.Veu,4);
+        fluxo.Ativar(Arte.Barreira,5);
+        fluxo.Avancar(4);
+        Exigir(fluxo.Veu==0 && fluxo.Barreira==1 && fluxo.Multiplicador==2,"Duração");
+        fluxo.Avancar(2);
+        Exigir(fluxo.Multiplicador==1 && fluxo.Barreira==0,"Fim dos efeitos");
+        var vidaTeste=new Vida(100);
+        vidaTeste.Ferir(8);
+        vidaTeste.Curar(30);
+        Exigir(vidaTeste.Atual==100,"Cura limitada");
+        var terreno=new Cubetuzas.Voxels.Secoes();
+        terreno.Adicionar(new(0,0,0),g=>{
+            for(int x=0;x<16;x++)for(int y=0;y<6;y++)g[x,y,0]=1;
+            g[6,2,2]=1;
+        });
+        var corpo=new Corpo(terreno,new V(2,2.5f,1));
+        Exigir(corpo.Deslocar(new V(3,2.5f,1)) && !corpo.Deslocar(new V(9,2.5f,1))
+            && corpo.Posicao.X==3,"Colisão contínua");
+        var centro=new V(5,2.5f,2.2f);
+        V[] alvos=[centro+V.UnitY,centro-V.UnitY,centro+V.UnitX*2,centro-V.UnitX*4];
+        Exigir(alvos.Count(p=>Habilidades.Alcanca(terreno,centro,p,3,null))==2 &&
+            alvos.Count(p=>Habilidades.Alcanca(terreno,centro,p,3,V.UnitY))==1,"Área, cone e parede");
+        corpo.Morador=new V(4,2.5f,1);
+        Exigir(!corpo.Deslocar(new V(5,2.5f,1)),"Colisão com morador");
+        corpo.Morador=null;
+        corpo.Boneco=new V(4,2.5f,1);
+        Exigir(corpo.Teleportar(V.UnitX,7) && corpo.Posicao.X>4.7f && corpo.Posicao.X<6,
+            "Teleporte passa pelo boneco e para antes da parede");
+        corpo.Boneco=null;
+        var saltador=new Corpo(terreno,new V(3,2.5f,1));
+        Exigir(saltador.PlanejarArte(Arte.Salto,V.UnitX,6,out var pouso) && pouso.X==9,
+            "Salto verifica o arco acima do obstáculo");
+        var partidaSalto=saltador.Posicao;
+        for(int i=1;i<=30;i++)
+            Exigir(saltador.Deslocar(Corpo.Arco(partidaSalto,pouso,i/30f)),"Trajeto do salto");
+        Exigir(saltador.NoChao && saltador.Posicao==pouso,"Pouso");
+        foreach(var arma in new[]{ItemInicial.Adaga,ItemInicial.Machado})
+        {
+            var golpe=new CorteEspada();
+            golpe.Iniciar(RitmoCorte.Leve);
+            golpe.Avancar(golpe.Ritmo.Fim);
+            var fio=new Lamina(new V(0,0,1),new V(2,0,1));
+            bool Tocar(int id,float y)=>golpe.Atingir(0,fio,fio,V.UnitZ,V.UnitZ,new V(1,y,0),
+                (_,_,_)=>false,true,id,arma);
+            Exigir(Tocar(1,.77f) && !Tocar(1,.77f) && Tocar(2,-.77f)==(arma==ItemInicial.Machado),
+                "Contato lateral e limite por golpe "+arma);
+            golpe.Cancelar();
+            golpe.Iniciar(RitmoCorte.Leve);
+            golpe.Avancar(golpe.Ritmo.Fim);
+            Exigir(Tocar(2,-.77f),"Novo golpe libera alvo");
+        }
+        var origem=new V(2,1,2);
+        Exigir(Habilidades.FaixaInvestida(terreno,origem,origem+V.UnitX*3,V.UnitX,new V(3,2.5f,2)) &&
+            !Habilidades.FaixaInvestida(terreno,origem,origem+V.UnitX*3,V.UnitX,new V(3,3,2)) &&
+            !Habilidades.FaixaInvestida(terreno,centro,centro,V.UnitX,centro+V.UnitX*2),
+            "Faixa lateral e parede da investida");
+        var magico=new Corpo(terreno,new V(1,4,1));
+        Exigir(magico.Teleportar(V.UnitX,12) && magico.Posicao.X==13,"Teleporte longo");
+        var aereo=new Corpo(terreno,new V(1,4,1));
+        aereo.Avancar(default,true,.25f);
+        float altura=aereo.Posicao.Z;
+        Exigir(aereo.ImpulsoAereo(V.UnitX),"Salto no ar");
+        aereo.Avancar(default,false,.25f);
+        Exigir(aereo.Posicao.Z>altura+1 && !aereo.NoChao,"Ganho de altura");
+        for(int i=0;i<120 && !aereo.NoChao;i++)aereo.Avancar(default,false,1f/60);
+        Exigir(aereo.NoChao && aereo.Posicao.X>10,"Alcance e aterrissagem");
+        var investida=new Corpo(terreno,new V(3,2.5f,1)){Boneco=new V(4,2.5f,1)};
+        investida.Avancar(System.Numerics.Vector2.UnitX,false,.21f,6/.21f);
+        Exigir(investida.Posicao.X>3 && investida.Posicao.X<4,"Investida até o contato");
+    }
+
     public override void _Ready()
     {
         string pasta=ProjectSettings.GlobalizePath("res://.godot/");
@@ -90,13 +354,15 @@ public partial class TesteProgressao : Node
             var recursos=new Recursos();
             recursos.Restaurar(mago);
             var cheio=recursos.Estado;
+            ValidarCatalogo();
+            ValidarGestos();
             var magia=new Habilidades();
             var fogo=Habilidade.Fogo;
             Exigir(new[]{"habilidade_1","habilidade_2","habilidade_especial"}.All(
                 a=>InputMap.HasAction(a) && InputMap.ActionGetEvents(a).Count>0),"Mapa de habilidades");
             string Avaliar(ItemInicial armaTeste,float alcance,bool livre=true)=>
                 magia.Validar(fogo,Classe.Mago,1,armaTeste,true,recursos,alcance,livre);
-            Exigir(Habilidade.Buscar(Classe.Mago,0)==fogo && Habilidade.Buscar(Classe.Ladino,0)==null &&
+            Exigir(Habilidade.Buscar(Classe.Mago,0)==fogo && Habilidade.Buscar(Classe.Ladino,0)?.Tipo==Arte.Rapido &&
                 fogo.Grau(1)==1 && fogo.Grau(5)==2 && fogo.Grau(10)==3,"Catálogo e graus");
             Exigir(Avaliar(ItemInicial.Arco,5)!="" && Avaliar(ItemInicial.Cajado,19)!="" &&
                 Avaliar(ItemInicial.Cajado,8,false)!="" && Avaliar(ItemInicial.Cajado,8)=="","Condições");
@@ -192,7 +458,7 @@ public partial class TesteProgressao : Node
                     Exigir(Habilidade.Buscar(retomada.Classe,0)?.Grau(progresso.Nivel)==3,"Retomar grau de fogo");
                 }
             }
-            GD.Print("PASS F.1/F.2/F.3/F.4: habilidades, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v5 para v6, retomada e rejeição de gasto inválido");
+            GD.Print("PASS F.1–F.5: combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v5 para v6, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

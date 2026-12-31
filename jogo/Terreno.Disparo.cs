@@ -8,7 +8,7 @@ using V=System.Numerics.Vector3;
 public partial class Terreno
 {
     private readonly Disparo disparo=new();
-    private readonly List<(Projetil Tiro,Node3D Visual)> tiros=new();
+    private readonly List<(Projetil Tiro,Node3D Visual,bool Fogo,bool Leque)> tiros=new();
     private bool segurandoAtaque;
     private bool ArcoEquipado=>Personagem?.Arma==ItemInicial.Arco;
     private float foco,alturaMira;
@@ -27,7 +27,13 @@ public partial class Terreno
 
     private void ComandarAtaque(bool clique)
     {
-        if(boneco==null || esquiva.Ativa || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
+        if(animando?.Tipo==Arte.Rapido)
+        {
+            if(habilidades.Preparo!=null){emendarAdaga|=clique;return;}
+            EncerrarGesto();
+        }
+        if(animando!=null || viagem!=null || boneco==null || esquiva.Ativa || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
+        habilidades.Revelar();
         if(clique)segurandoAtaque=true;
         if(Distancia)
         {
@@ -43,6 +49,7 @@ public partial class Terreno
     {
         foreach(var par in tiros)par.Visual.QueueFree();
         tiros.Clear();
+        LimparArtes();
     }
 
     private void Acertar(ContatoTiro contato,float dano,V ponto,float peso=.45f,bool projetil=false,Cascardo? hostil=null)
@@ -90,26 +97,32 @@ public partial class Terreno
         EmitirTiro(inicio,direcao,perfil,arco,false);
     }
 
-    private void EmitirTiro(V inicio,V direcao,PerfilDisparo perfil,bool arco,bool fogo)
+    private void EmitirTiro(V inicio,V direcao,PerfilDisparo perfil,bool arco,bool fogo,bool leque=false)
     {
         var visual=TiroVisual.Criar(arco,fogo?1:(Personagem.ModeloTeste?.Estilo??0),true);
-        if(fogo)visual.Scale=Vector3.One*1.7f;
+        if(fogo)Incendiar(visual);
         AddChild(visual);
         var eixo=MalhaGodot.World(direcao);
         visual.Basis=Basis.LookingAt(eixo,Math.Abs(eixo.Y)>.99f?Vector3.Right:Vector3.Up,true);
         visual.Position=MalhaGodot.World(inicio);
-        tiros.Add((new Projetil(inicio,direcao,perfil),visual));
+        tiros.Add((new Projetil(inicio,direcao,perfil),visual,fogo,leque));
     }
 
     private void AvancarTiros(float dt)
     {
         for(int i=tiros.Count-1;i>=0;i--)
         {
-            var (tiro,visual)=tiros[i];
+            var (tiro,visual,fogo,leque)=tiros[i];
             var contato=tiro.Avancar(Mundo,dt,alvoTreino,inimigos,out var atingido);
             visual.Position=MalhaGodot.World(tiro.Posicao);
             if(contato==ContatoTiro.Livre)continue;
-            Acertar(contato,tiro.Dano,tiro.Posicao,projetil:true,hostil:atingido);
+            if(fogo && contato!=ContatoTiro.Fim)
+            {
+                SomDe(Som.Magia);
+                Impactar(Arte.Fogo,tiro.Posicao,tiro.Dano,2.8f);
+            }
+            else if(!leque || PodeAtingirHostis || contato!=ContatoTiro.Cascardo)
+                Acertar(contato,tiro.Dano,tiro.Posicao,projetil:true,hostil:atingido);
             visual.QueueFree();
             tiros.RemoveAt(i);
         }
@@ -120,8 +133,6 @@ public partial class Terreno
         Personagem.AnguloTiro=Mathf.Clamp(Mathf.Asin(raio.Y),-.85f,.85f);
         Personagem.Raiz.Rotation=new(0,Mathf.Atan2(raio.X,raio.Z),0);
         Personagem.Reaplicar();
-        if(!soltar)return;
-        if(habilidades.Preparo is {} h)SoltarMagia(h,perfil);
-        else Lancar(perfil);
+        if(soltar)Lancar(perfil);
     }
 }

@@ -100,12 +100,12 @@ public partial class Terreno
     private bool AvancarInimigo(Cascardo hostil,float dt)
     {
         var anterior=hostil.Acao;
-        bool contato=hostil.Avancar(Mundo,Jogador.Posicao,dt,intervaloAtaque<=0);
+        bool contato=hostil.Avancar(Mundo,Jogador.Posicao,dt,intervaloAtaque<=0,habilidades.Veu>0);
         if(contato || hostil.Acao is AcaoInseto.Perseguicao or AcaoInseto.Preparo or AcaoInseto.Golpe)
             recursos.Hostilidade();
         if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Preparo){intervaloAtaque=.36f;SomDe(Som.Alerta);}
         if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Golpe)SomDe(Som.Corte,.9f);
-        if(contato && !esquiva.Protegido)
+        if(contato && !esquiva.Protegido && habilidades.Barreira<=0)
         {
             if(Personagem.Guarda && Combo.Frontal(hostil.Posicao-Jogador.Posicao,Personagem.Raiz.Rotation.Y-Mathf.Pi))
             {

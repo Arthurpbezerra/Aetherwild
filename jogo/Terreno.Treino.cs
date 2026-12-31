@@ -11,15 +11,15 @@ public partial class Terreno
     private readonly Combo combo=new();
     private bool manual;
     private bool CorpoACorpo=>Personagem.Arma is ItemInicial.Espada or ItemInicial.Adaga or ItemInicial.Machado;
-    private float DanoAtual=>Personagem.Perfil.Dano*atributos.Fisico;
+    private float DanoAtual=>Personagem.Perfil.Dano*atributos.Fisico*habilidades.Multiplicador;
 
     private void AtualizarGuarda()
     {
-        bool ativa=Personagem.Escudo && !esquiva.Ativa && !corte.EmCurso && !Jogador.Nadando &&
+        bool ativa=animando==null && Personagem.Escudo && !esquiva.Ativa && !corte.EmCurso && !Jogador.Nadando &&
             Personagem.Natacao.Peso==0 && Input.IsMouseButtonPressed(MouseButton.Right);
         if(ativa==Personagem.Guarda)return;
         Personagem.Guarda=ativa;
-        if(ativa){combo.Limpar();resumoCorte="";}
+        if(ativa){combo.Limpar();Personagem.Ligacao=default;resumoCorte="";}
         ultimaFase="guarda";
     }
     private PainelGolpes? painelGolpes;
@@ -155,7 +155,7 @@ public partial class Terreno
 
     private void IniciarCorte()
     {
-        if(esquiva.Ativa || boneco==null || !CorpoACorpo || Personagem.Arma is not {} arma || Jogador.Nadando ||
+        if(animando!=null || esquiva.Ativa || boneco==null || !CorpoACorpo || Personagem.Arma is not {} arma || Jogador.Nadando ||
            Personagem.Natacao.Peso>0 || !combo.Solicitar(corte,arma,Personagem.Escudo,
                Personagem.Dupla,painelGolpes!.Ajuste,manual && arma==ItemInicial.Espada,atributos.Ritmo))return;
         Personagem.Guarda=false;
@@ -173,13 +173,14 @@ public partial class Terreno
         ultimaFase="início";
     }
 
-    private void PararCorte()
+    private void PararCorte(bool preservarRepeticao=false)
     {
+        EncerrarGesto();
         combo.Limpar();
-        segurandoAtaque=false;
+        Personagem.Ligacao=default;
+        if(!preservarRepeticao)segurandoAtaque=false;
         trilha?.Limpar();
         if(!corte.EmCurso && !Personagem.Guarda && !disparo.Ativo)return;
-        habilidades.Interromper();
         disparo.Cancelar();
         Personagem.TempoTiro=-1;
         Personagem.Guarda=false;
@@ -207,6 +208,10 @@ public partial class Terreno
             float antes=corte.Tempo;
             var fio=golpe?Personagem.Fio():default;
             if(golpe)corte.Avancar(dt/passos);
+            bool repetir=segurandoAtaque && !(manual && Personagem.Arma==ItemInicial.Espada);
+            if(golpe || !repetir && !combo.Pendente)
+                combo.Animar(corte.Ritmo,golpe?corte.Tempo:-1,dt/passos,repetir);
+            Personagem.Ligacao=combo.Ligacao;
             Personagem.TempoCorte=corte.EmCurso?corte.Tempo:-1;
             Personagem.Raiz.Position=MalhaGodot.World(ate);
             Personagem.Avancar(ate-de,Jogador.NoChao,dt/passos,intensidade,Jogador.Nadando,Jogador.Vertical,
@@ -225,13 +230,30 @@ public partial class Terreno
                 else trilha?.Limpar();
                 if(ativo)
                 {
-                    if(vidaTreino.Vivo && V.DistanceSquared(alvoTreino,ate)<16 &&
-                       corte.Atingir(antes,fio,atual,de+V.UnitZ,ate+V.UnitZ,alvoTreino,Parede))
-                        Acertar(ContatoTiro.Boneco,DanoAtual,corte.Contato,PesoArma);
-                    foreach(var h in inimigos)
-                        if(h.Vida.Vivo && V.DistanceSquared(h.Posicao,ate)<16 &&
-                           corte.Atingir(antes,fio,atual,de+V.UnitZ,ate+V.UnitZ,h.Posicao,Parede,true,h.Id))
-                            Acertar(ContatoTiro.Cascardo,DanoAtual,corte.Contato,PesoArma,hostil:h);
+                    var arma=Personagem.Arma;
+                    bool unica=arma==ItemInicial.Adaga;
+                    float menor=float.PositiveInfinity;
+                    Cascardo? escolhido=null;
+                    V ponto=default;
+                    void Testar(V pes,Cascardo? alvo)
+                    {
+                        if(V.DistanceSquared(pes,ate)>=16 ||
+                           !corte.Atingir(antes,fio,atual,de+V.UnitZ,ate+V.UnitZ,pes,Parede,
+                               alvo!=null,alvo?.Id??-100,arma,unica))return;
+                        if(!unica)
+                        {
+                            Acertar(alvo==null?ContatoTiro.Boneco:ContatoTiro.Cascardo,
+                                DanoAtual,corte.Contato,PesoArma,hostil:alvo);
+                            return;
+                        }
+                        float distancia=V.DistanceSquared(pes,ate);
+                        if(distancia<menor)(menor,escolhido,ponto)=(distancia,alvo,corte.Contato);
+                    }
+                    if(vidaTreino.Vivo)Testar(alvoTreino,null);
+                    foreach(var h in inimigos)if(h.Vida.Vivo)Testar(h.Posicao,h);
+                    if(float.IsFinite(menor) && corte.Registrar(escolhido?.Id??-100,true))
+                        Acertar(escolhido==null?ContatoTiro.Boneco:ContatoTiro.Cascardo,
+                            DanoAtual,ponto,PesoArma,hostil:escolhido);
                 }
                 if(ativo && ComEfeito && !tocouParede && !corte.Acertou)
                 {

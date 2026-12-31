@@ -12,7 +12,7 @@
 
 **E.4 · Bloco 4.1 implementado em `fase-e.4`.** Arsenal temporário com 17 conjuntos, seis perfis de combate e seleção direta pelo F5 e F6. [Guia e ajustes](../jogo/PROJETO.md#bloco-41). Compilação e ensaios de lógica concluídos. Arcos ampliados, com ênfase em duas mãos. Escudos 44% maiores em largura e altura. Aprovado pelo autor. Balanceamento final reservado à progressão. Parar antes do bloco 5.
 
-**E.4 · Bloco 4 implementado em `fase-e.4`.** E.3 publicada em `45f27a2` e integrada à main em `40b884e`. Combos, adagas, machado e guarda frontal em 28a–28e. Armas e Cascardo causam 20% do dano original (6, 3,6 e 9 nas armas, 5 no inimigo). Vida, dano e cura usam float com precisão centralizada de 0,001. Partidas dos formatos 1 e 2 continuam aceitas. Build e verificações de lógica passaram. [Bloco 4](../jogo/PROJETO.md#bloco-4) aprovado. Bloco 5 não iniciado.
+**E.4 · Bloco 4 implementado em `fase-e.4`.** E.3 publicada em `45f27a2` e integrada à main em `40b884e`. Combos, adagas, machado e guarda frontal em 28a–28e. Armas e Cascardo causam 20% do dano original (6, 3,6 e 9 nas armas, 5 no inimigo). Vida, dano e cura usam float com precisão centralizada de 0,001. Partidas dos formatos 1 e 2 continuam aceitas. Build e verificações de lógica passaram. [Bloco 4](../jogo/PROJETO.md#bloco-4) aprovado. F.4 publicada em b73c674 e integrada em d628a6b.
 
 **E.3 · Bloco 3 aprovado na branch `fase-e.3`.** E.2 publicada em `c98ab66` e integrada à main em `c35b6ac`. [Esquiva e mobilidade](etapas/E.3.md) compiladas e verificadas em ensaios isolados. [Guia de dano e testes](../jogo/PROJETO.md#bloco-3). Ajuste após teste do autor. Rolamento e dash devolvem a caminhada e a corrida no início da recuperação. Caminhada terrestre ajustada para 5 blocos/s. Corrida padrão deriva da caminhada com fator 2,75 (13,75 blocos/s). O salto em terra conserva o ritmo da decolagem, sem o teto aquático. Subida, queda prolongada e absorção do pouso integradas à pose compartilhada. Ajustes de movimentação aprovados.
 
@@ -114,4 +114,28 @@ HUD da F.3 refinado no centro inferior com arco de stamina e consulta de XP pelo
 
 ## F.4 · Bloco 4
 
-[34a–34f](etapas/F.4.md) implementadas em fase-f.4 a partir de f798eec. Sistema compartilhado e prova com Bola de fogo na tecla 1, com custo de 40 de mana e sem recarga após a animação. 2 e 3 reservadas. Atalhos de diagnóstico desativados por padrão. X, T e U mantidos para validação. Compilação limpa e teste isolado aprovado. [Bloco 4 e ajustes aprovados](../jogo/PROJETO.md#f4--bola-de-fogo). Bloco 5 não iniciado.
+[34a–34f](etapas/F.4.md) implementadas em fase-f.4 a partir de f798eec. Sistema compartilhado e prova com Bola de fogo na tecla 1, com custo de 40 de mana e sem recarga após a animação. 2 e 3 reservadas. Atalhos de diagnóstico desativados por padrão. X, T e U mantidos para validação. Compilação limpa e teste isolado aprovado. [Bloco 4 e ajustes aprovados](../jogo/PROJETO.md#f4--bola-de-fogo). F.4 publicada em b73c674 e integrada em d628a6b.
+
+## F.5 · Bloco 5
+
+[35a–35f](etapas/F.5.md) implementadas em fase-f.5 a partir de d628a6b. 18 habilidades com efeitos próprios, sem recarga extra. Compilação limpa e TesteProgressao aprovados. [Verificação visual do autor](../jogo/PROJETO.md#f5--habilidades-das-seis-classes) pendente. F.6 não iniciada. Permanecem as pendências de desempenho e balanceamento.
+
+Revisão da F.5 na fase-f.5 — comandos, mira livre, trajetórias, efeitos por classe e indicador temporário de bônus atualizados. Build e ensaio isolado aprovados. Aguardando nova avaliação pelo autor, antes do bloco 6.
+
+F.5 — ampliados Investida, Teleporte e contato de adaga e machado. Sismo aguarda pouso. Salto esmagador permite impulso no ar. Compilação limpa e verificações isoladas aprovadas. Validação visual pendente com o autor.
+
+### F.5 · Blocos 5.1–5.3
+
+35g–35i implementados em fase-f.5. Gestos independentes para as 18 habilidades, efeitos e sons por evento. Compilação sem avisos ou erros. TesteProgressao aprovado com poses e empunhaduras do Modelo D. [Conferência visual e sonora no F5 pelo autor](../jogo/PROJETO.md#gestos-das-habilidades) pendente. Parada antes do bloco 6.
+
+F.5 — esquiva preserva a repetição de ataques corpo a corpo e de cajado enquanto o botão permanece pressionado. Build e TesteProgressao aprovados. Conferência manual pendente.
+
+F.5 — corrigida a orientação dos machados em Sismo e Salto esmagador. Build limpo e verificação do gume nos seis modelos aprovada em solo plano. Conferência visual pendente.
+
+### F.5 · Blocos 5.4 e 5.5
+
+35j e 35k implementados juntos em fase-f.5. Continuidade dos combos nas seis categorias corpo a corpo pelo F5 e no laboratório F6. Compilação limpa e TesteProgressao aprovado. [Avaliação visual pelo autor](../jogo/PROJETO.md#continuidade-dos-combos) pendente. Parada antes do bloco 6.
+
+## F.5 · Blocos 5.6 e 5.7
+
+35l e 35m implementados juntos na fase-f.5. Ciclos de dois golpes nas seis categorias e ajustes de contato. Blocos 5 a 5.7 aprovados pelo autor. Bloco 6 não iniciado.
