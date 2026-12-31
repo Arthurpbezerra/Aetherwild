@@ -43,10 +43,11 @@ public partial class Terreno
         if(clique)segurandoAtaque=true;
         if(Distancia)
         {
-            if(!disparo.Ativo && (clique || !ArcoEquipado))
+            if(ArcoEquipado)
             {
-                disparo.Comecar(clique);
+                if(clique)disparo.PuxarArco();
             }
+            else if(!disparo.Ativo)disparo.Comecar(clique);
         }
         else if(clique || !corte.EmCurso)IniciarCorte();
     }
@@ -65,7 +66,7 @@ public partial class Terreno
         {
             float antes=hostil.Vida.Atual;
             recursos.Hostilidade();
-            hostil.Receber(dano);
+            hostil.Receber(dano*hostil.Defesa(Jogador.Posicao));
             if(!hostil.Vida.Vivo)RegistrarDerrota(hostil);
             Resposta(Som.Acerto,ponto,peso,(critico?"Crítico · ":"")+RotuloInimigo(hostil),antes-hostil.Vida.Atual,soar:!projetil);
             if(hostil.Vida.Vivo)hostil.Recuar(Mundo,Jogador.Posicao,peso);

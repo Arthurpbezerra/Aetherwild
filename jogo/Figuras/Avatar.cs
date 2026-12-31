@@ -451,7 +451,22 @@ internal sealed class Avatar
 			item?.Animar(ref giro,ref trajeto,ar,andar,corrida,balanco,Natacao.Peso,Movimento.Variante);
 			var origem=repouso[(int)mao]+subida+trajeto;
 			var pose=new Transform3D(giro,origem);
-			var repousoMao=pose;
+			// A mão de apoio acompanha a manga já deslocada pelo tronco.
+			// O vetor local inclui a dobra sugerida do cotovelo, sem alongar o braço.
+			void Apoiar(Transform3D alvo,float peso)
+			{
+				pose=pose.InterpolateWith(alvo,peso);
+				var rumo=(alvo.Origin-pos).Normalized();
+				var manga=new Basis(new Quaternion(peito*Vector3.Down,rumo))*peito;
+				this[ombro].Basis=rot.Slerp(manga,.78f*peso);
+			}
+			Transform3D EsperaAdaga()
+			{
+				var eixo=peito*new Vector3(-sentido*.18f,.24f,1).Normalized();
+				var fio=eixo.Cross(peito*Vector3.Up).Normalized();
+				return new Transform3D(new Basis(fio,eixo,fio.Cross(eixo)),
+					pos+peito*new Vector3(-sentido*.65f,-3.35f,4.6f));
+			}
 			bool direita=mao==Osso.MaoD;
 			if(pesoArte>0 && !((machado || EspadaAtiva!=null) && (direita || dupla)))
 			{
@@ -490,8 +505,7 @@ internal sealed class Avatar
 				alvo.Origin+=centro+subida;
 				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
 				float estocada=ritmo.Peso(TempoCorte);
-				pose=pose.InterpolateWith(alvo*encaixe.Transform.AffineInverse(),estocada);
-				this[ombro].Basis=rot.Slerp(peito*new Basis(Vector3.Right,-.81f),estocada);
+				Apoiar(alvo*encaixe.Transform.AffineInverse(),estocada);
 			}
 			else if((machado || EspadaAtiva!=null) && (direita || dupla) && Natacao.Peso<1)
 			{
@@ -507,30 +521,48 @@ internal sealed class Avatar
 				var manga=new Basis(Vector3.Up,Mathf.Atan2(eixo.X,eixo.Z))*new Basis(Vector3.Right,-erguer);
 				this[ombro].Basis=rot.Slerp(manga,firme*(dupla?.72f:.30f+.48f*Mathf.Max(pesoCorte,pesoArte)));
 			}
-			else if(!direita && pesoCorte>0 && !adagas)
+			else if(adagas && pesoCorte>0)
 			{
-				// A mão livre ou o escudo recua para abrir passagem à ponta.
-				var apoio=new Transform3D(new Basis(Vector3.Right,-.18f),centro+subida+new Vector3(9.2f,.4f,1.2f));
-				pose=pose.InterpolateWith(apoio,pesoCorte);
-				this[ombro].Basis=rot.Slerp(peito*new Basis(Vector3.Right,-.32f),pesoCorte);
+				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
+				Apoiar(EsperaAdaga()*encaixe.Transform.AffineInverse(),pesoCorte);
+			}
+			else if(!direita && Arma==ItemInicial.Cajado && TempoTiro>=0 && Natacao.Peso==0)
+			{
+				var magia=BalanceamentoCombate.Cajado;
+				float soltar=Mathf.SmoothStep(magia.Preparo*.72f,magia.Soltura+.06f,TempoTiro);
+				var palma=peito*new Basis(Vector3.Right,-.6f-.45f*soltar)*new Basis(Vector3.Forward,.5f);
+				var gesto=new Vector3(-2.3f,-1.7f,4.3f).Lerp(new(-1.2f,-.8f,7.3f),soltar);
+				Apoiar(new(palma,pos+peito*gesto),TiroVisual.Peso(magia,TempoTiro));
+			}
+			else if(!direita && !dupla && pesoCorte>0 && (machado || EspadaAtiva!=null))
+			{
+				float u=ritmo.Arco(TempoCorte);
+				if(unir>0)u=Mathf.Lerp(u,1-Ligacao.Progresso,unir);
+				float meio=4*u*(1-u);
+				if(Escudo)
+				{
+					// Abrir espaço para a lâmina e recuperar a cobertura entre golpes.
+					var guarda=peito*new Basis(Vector3.Up,.24f+.2f*meio);
+					var ponto=pos+peito*new Vector3(.5f+1.3f*meio,-1.9f-.65f*meio,5.6f-2.2f*meio);
+					Apoiar(new Transform3D(guarda,ponto)*EmpunhaduraE.Transform.AffineInverse(),pesoCorte);
+				}
+				else
+				{
+					float recuo=machado?4.7f:3.6f;
+					var ponto=pos+peito*new Vector3(.65f+.55f*meio,-4.15f-.75f*meio,3.45f-recuo*u);
+					var punho=peito*new Basis(Vector3.Right,-.52f+.68f*u)*new Basis(Vector3.Forward,.24f);
+					Apoiar(new(punho,ponto),pesoCorte);
+				}
 			}
 			if(unir>0 && adagas)
 			{
 				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
-				var baseMao=repousoMao*encaixe.Transform;
+				var baseMao=EsperaAdaga();
 				baseMao.Origin-=centro+subida;
 				var alvo=Ligacao.Adaga(!direita,baseMao);
 				alvo.Origin+=centro+subida;
 				var alvoMao=alvo*encaixe.Transform.AffineInverse();
-				pose=unir==1?alvoMao:pose.InterpolateWith(alvoMao,unir);
-				float ativo=(!direita==Ligacao.MaoAnterior)?1-Ligacao.Progresso:Ligacao.Progresso;
-				this[ombro].Basis=this[ombro].Basis.Slerp(rot.Slerp(peito*new Basis(Vector3.Right,-.81f),ativo),unir);
-			}
-			if(unir>0 && !direita && Escudo)
-			{
-				var protecao=new Transform3D(Basis.Identity,centro+subida+new Vector3(6,2,6));
-				pose=pose.InterpolateWith(protecao*EmpunhaduraE.Transform.AffineInverse(),
-					unir*Mathf.Sin(Mathf.Pi*Ligacao.Progresso));
+				Apoiar(alvoMao,unir);
 			}
 			// Ampliar em torno da empunhadura para preservar o ponto de contato.
 			if(EscalaVisual!=PorteVisual.Original)

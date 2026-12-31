@@ -14,10 +14,18 @@ public partial class Terreno
     private float tempoInforme,gesto,soltura,fimGesto;
     private bool emendarAdaga,aguardaSolo;
     private Habilidade? animando;
-    private bool PodeAtingirHostis=>ClasseInicial!=null || !emprestada && Equipado.HasValue || arena!=MundoAberto;
-    private Classe? ClasseAtiva=>emprestada
-        ?ClasseInicial??(arena!=MundoAberto || V.DistanceSquared(Jogador.Posicao,alvoTreino)<32*32?Personagem.ModeloTeste?.Classe:null)
-        :Armas.ClasseDe(ClasseInicial,Equipado?.Direita,Equipado?.Esquerda==ItemInicial.Escudo);
+    // Saves de exploração livre anteriores ao Aventureiro também usam o arsenal de teste.
+    private bool EmprestimoLivre=>emprestada && Armas.AventureiroVersatil && ClasseInicial==null && Personagem.Arma!=null;
+    private bool PodeAtingirHostis=>EmprestimoLivre || ClasseInicial!=null || !emprestada && Equipado.HasValue || arena!=MundoAberto;
+    private Classe? ClasseAtiva
+    {
+        get
+        {
+            if(!emprestada)return Armas.ClasseDe(ClasseInicial,Equipado?.Direita,Equipado?.Esquerda==ItemInicial.Escudo);
+            if(!EmprestimoLivre && ClasseInicial==null && arena==MundoAberto && V.DistanceSquared(Jogador.Posicao,alvoTreino)>=32*32)return null;
+            return Armas.ClasseDe(ClasseInicial,Personagem.Arma,Personagem.Escudo);
+        }
+    }
     private V FrenteArte=>new(-MathF.Sin(yaw),MathF.Cos(yaw),0);
     private static bool MiraNecessaria(Arte a)=>a is Arte.Fogo or Arte.Meteoro or Arte.Chuva or Arte.Perfurante or Arte.Leque;
     private void InformarMagia(string texto)

@@ -1530,3 +1530,28 @@ No F5, aproxime-se da face do arco turquesa e pressione **E**. Dentro, vire para
 Os modelos em [Assets/Ruins](Assets/Ruins) são editáveis no MagicaVoxel a 16 voxels por bloco. [ruinas.py](../ferramentas/ruinas.py) reproduz os oito originais e sobrescreve os respectivos arquivos. Preserve edições manuais antes de regenerar.
 
 F5 · Entre nas ruínas e siga até o saguão. Abra M e confira as três alas. Siga jade até a arena, âmbar até o tesouro e verde até o segredo. Volte ao centro após cada percurso. Gire a câmera junto às colunas para verificar cintilação e visibilidade das lanternas.
+
+## H.3 · Vigias das ruínas
+
+1. F5, entre nas ruínas com arma equipada e pet. No saguão, atraia a Sentinela até a passagem, saia da vista atrás de uma coluna e confira o retorno. Desvie da flecha do Arqueiro.
+2. Limpe a dupla, confira o aviso e explore as três alas. Compare dano frontal e lateral no Bastião. Saia do círculo do Conjurador e esquive para o lado na investida do Espreitador. Confira nomes, barras, portas e escadas.
+3. Volte ao saguão. Confira a segurança, salve com P e recarregue. Verifique XP, ausência dos mortos e eventual saque no chão. O saque é probabilístico. Os sobreviventes retornam com vida cheia.
+
+Ajustes em `Exploracao/Guarnicao.cs` (vida, potência, defesa, tempos, duplas e deslocamento). Dano base regional em BalanceamentoCombate. A arena segue vazia.
+
+## H.3.1 · Mão livre
+
+Ajustes em `Figuras/Avatar.cs`, dentro de `Braco`. `Apoiar` orienta a manga, `EsperaAdaga` define a prontidão e `recuo` controla o contrapeso de espada e machado. O gesto do cajado acompanha a soltura. A guarda ativa continua independente.
+
+1. **F5** · Repita o ataque da imagem de costas e de perfil, parado e correndo. Segure e solte o ataque. Confira se o punho acompanha o tronco sem abrir para o lado ou atravessar a mochila. Alterne espada, machado, escudo, adagas e cajado.
+2. **F6** · Abra [Laboratorio.tscn](Laboratorio.tscn), escolha Ataques e combos, Perfil e 0,25×. Pause com Espaço e avance com as setas. Observe a troca de mão das adagas, a folga do escudo e a palma na soltura do cajado. Confira também a corda do arco e os dois punhos nas armas grandes.
+
+H.3 · Aventureiro de testes. Com Armas.AventureiroVersatil ativo, as teclas 1–3 seguem a arma da mochila ou do arsenal. Espada simples usa Aventureiro, espada com escudo usa Paladino, machado usa Guerreiro, adagas usam Ladino, arco usa Patrulheiro e cajado usa Mago. Sem arma não há habilidades. A ficha mantém sua classe. Saves antigos em exploração livre também usam habilidades e atingem inimigos com armas emprestadas fora da área de treino. Empréstimos não persistem. Build e teste de HUD com cajado na entrada, dentro e após sair das ruínas passaram. F5 em debug sem argumentos inicia como Aventureiro em partidas novas, preservando saves existentes. Antes da versão final, decidir se a regra ou a classe será removida.
+
+Arco · Uma nova pressão interrompe o retorno de 0,27 s. Durante o preparo mínimo, fica reservada uma próxima puxada. Uma flecha por soltura. Build e TesteProgressao passaram. No F5, solte e volte a segurar imediatamente.
+
+## H.3.2 · Balanceamento ofensivo
+
+- F5 · Equipe as duas adagas pela mochila. Segure o ataque e confira um alvo por estocada. O arsenal emprestado não rola críticos. Troque pelo machado ou Battleaxe e use 1 em grupo. Com 130 de mana, cabem três usos seguidos sem regeneração, restando 25.
+- F6 · Em LaboratorioProgressao.tscn, compare Agulhas, espada e machado em Equipamentos com o mesmo nível, classe e traje. O DPS inclui atributos, equipamento e chance de crítico. Os 18,23 de referência são teóricos, sem bônus de ficha, críticos, pausas ou erros de contato.
+- Ajustes em Exploracao/BalanceamentoCombate.cs (Adagas, BonusBasico e DanoHabilidade), Exploracao/Armas.cs (criticoBase) e Exploracao/Habilidades.cs (Arte.Sismo).

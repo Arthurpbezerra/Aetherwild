@@ -104,7 +104,7 @@ public partial class Terreno
         bool contato=hostil.Avancar(Mundo,Jogador.Posicao,dt,intervaloAtaque<=0,habilidades.Veu>0);
         if(contato || hostil.Acao is AcaoInseto.Perseguicao or AcaoInseto.Preparo or AcaoInseto.Golpe)
             recursos.Hostilidade();
-        if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Preparo){intervaloAtaque=.36f;SomDe(Som.Alerta);}
+        if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Preparo){intervaloAtaque=hostil.Guardiao?hostil.Preparo+hostil.DuracaoGolpe+.2f:.36f;SomDe(Som.Alerta);}
         if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Golpe)SomDe(Som.Corte,.9f);
         if(contato && !esquiva.Protegido && habilidades.Barreira<=0)
         {
@@ -117,11 +117,12 @@ public partial class Terreno
             }
             semDano=curando=0;
             float antes=vidaJogador.Atual;
-            bool morreu=vidaJogador.Ferir(BalanceamentoCombate.DanoRegional(hostil.Nivel)*atributos.DanoRecebido);
+            bool morreu=vidaJogador.Ferir(BalanceamentoCombate.DanoRegional(hostil.Nivel)*hostil.Potencia*atributos.DanoRecebido);
             Resposta(Som.Acerto,Jogador.Posicao+V.UnitZ,.85f,"Você",antes-vidaJogador.Atual);
             if(morreu)
             {
                 terceira=true;
+                if(DentroRuina)SairRuina();
                 Reiniciar();
                 Mostrar(-1);
                 vidaJogador.Restaurar(vidaJogador.Maxima);
@@ -152,13 +153,14 @@ public partial class Terreno
             AcaoInseto.Retorno=>"Voltando",
             _=>"Patrulha"
         };
-        string info=perto?$"{RotuloInimigo(alvo!)} {alvo!.Vida.Exibida}/90  ·  {estado}":AtalhosDeTeste?"U  Enfrentar Cascardo   ·   F7  Comparar":"U  Enfrentar Cascardo";
-        bool alerta=inimigos.Exists(h=>h.Acao==AcaoInseto.Preparo);
+        string info=perto?$"{RotuloInimigo(alvo!)} {alvo!.Vida.Exibida}/{alvo.Vida.Maxima}  ·  {estado}":AtalhosDeTeste?"U  Enfrentar Cascardo   ·   F7  Comparar":"U  Enfrentar Cascardo";
+        var anunciando=inimigos.Find(h=>h.Acao==AcaoInseto.Preparo);
+        bool alerta=anunciando!=null;
         painelVida.Modulate=ferido?new Color("FF7062"):
             alerta?new Color("FFD05C"):Colors.White;
         painelVida.Visible=atalhos || alerta;
         painelVida.Position=new(16,atalhos?250:14);
-        string texto=atalhos?$"{info}\n{EstadoDefesa()}   ·   L  Efeitos {efeitos}":"Investida! Afaste-se";
+        string texto=atalhos?$"{info}\n{EstadoDefesa()}   ·   L  Efeitos {efeitos}":anunciando?.AvisoGolpe??"";
         if(painelVida.Text!=texto)painelVida.Text=texto;
     }
 }

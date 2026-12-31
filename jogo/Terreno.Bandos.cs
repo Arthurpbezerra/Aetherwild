@@ -16,6 +16,17 @@ public partial class Terreno
     private void RegistrarDerrota(Cascardo h)
     {
         if(arena!=MundoAberto)return;
+        if(h.Guardiao)
+        {
+            if(entradaAtual is {} r && expedicoes.Vencer(h,Semente,Bandos.Dificuldade(r.Bioma)))
+            {
+                revisarSaque=0;
+                Premiar(Progressao.Premio(h.Nivel));
+                if(h.Id/2==1 && !inimigos.Exists(o=>o.Id/2==1 && o.Vida.Vivo))
+                    AvisoPartida("Saguão seguro · três alas para explorar");
+            }
+            return;
+        }
         int premio=Progressao.PremioDerrota(h,retornos,relogioBandos);
         if(premio==0)return;
         Registrar(h);
@@ -32,11 +43,11 @@ public partial class Terreno
     private float revisar, intervaloAtaque;
     private const int MundoAberto=-1, TreinoIndividual=-2;
     private int arena=MundoAberto;
-    private static string RotuloInimigo(Cascardo h)=>h.Nome+" "+(h.Id<0?-h.Id:h.Id+1);
+    private static string RotuloInimigo(Cascardo h)=>h.Guardiao?h.Nome:h.Nome+" "+(h.Id<0?-h.Id:h.Id+1);
 
     private void Registrar(Cascardo h)
     {
-        if(h.Id>=0 && h.Vida.Atual<Cascardo.Maxima)feridos[h.Id]=h.Vida.Atual;
+        if(!h.Guardiao && h.Id>=0 && h.Vida.Atual<Cascardo.Maxima)feridos[h.Id]=h.Vida.Atual;
     }
     private EstadoBando[] EstadosGrupos()
     {
@@ -127,13 +138,26 @@ public partial class Terreno
         return escolhido;
     }
 
+    private readonly Dictionary<Cascardo,VigiaVisual> vigias=new();
     private void PosarBandos()
     {
         int i=0;
         foreach(var h in inimigos)
         {
             var p=h.Posicao;
+            if(h.Guardiao && !h.Vida.Vivo && h.Tempo>=.5f && vigias.Remove(h,out var caido))
+                caido.Raiz.QueueFree();
             if(vista>=0 || !Mundo.Residente((int)p.X,(int)p.Y) || !h.Vida.Vivo && h.Tempo>=.5f)continue;
+            if(h.Guardiao)
+            {
+                if(!vigias.TryGetValue(h,out var vigia))
+                {
+                    vigias[h]=vigia=new VigiaVisual(h.Tipo);
+                    saloes!.AddChild(vigia.Raiz);
+                }
+                vigia.Posar(h);
+                continue;
+            }
             if(i==modelosBando.Count)
             {
                 var novo=new CascardoVisual();

@@ -24,7 +24,7 @@ public partial class Terreno
         float potencia=h.Potencia(progressao.Nivel);
         var tipo=h.Tipo;
         var centro=Jogador.Posicao;
-        float dano=CorpoACorpo?RolarArma(DanoAtual*potencia).Dano:0;
+        float dano=CorpoACorpo?RolarArma(Personagem.Perfil.DanoHabilidade*MultiplicadorFisico*potencia).Dano:0;
         if(tipo!=Arte.Veu)habilidades.Revelar();
         if(MiraNecessaria(tipo))
         {

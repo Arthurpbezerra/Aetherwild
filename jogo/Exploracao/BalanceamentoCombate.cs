@@ -4,9 +4,10 @@ using Cubetuzas.Figuras;
 namespace Cubetuzas.Exploracao;
 
 internal sealed record PerfilCombate(float Base,float Velocidade,float Preparo,float Execucao,
-    float Recuperacao,float Mobilidade,float Janela,float Pausa,float Cadencia,Golpe[] Serie)
+    float Recuperacao,float Mobilidade,float Janela,float Pausa,float Cadencia,Golpe[] Serie,float BonusBasico=1)
 {
-    internal float Dano=>Base*BalanceamentoCombate.FatorDanoArmas;
+    internal float DanoHabilidade=>Base*BalanceamentoCombate.FatorDanoArmas;
+    internal float Dano=>DanoHabilidade*BonusBasico;
     internal RitmoCorte Calcular(AjusteGolpe a,float multiplicador=1,bool ciclo=false)
     {
         float velocidade=Math.Clamp(a.AttackSpeed*multiplicador,.5f,3f)*Velocidade;
@@ -42,8 +43,8 @@ internal static class BalanceamentoCombate
         2.86f/3, [Golpe.Descendente,Golpe.DiagonalInversa]);
     internal static readonly PerfilCombate EspadaGrande=new(45,1,.19f,.24f,.31f,.75f,.50f,.30f,
         3.12f/3, [Golpe.HorizontalDireito,Golpe.HorizontalEsquerdo]);
-    internal static readonly PerfilCombate Adagas=new(18,1.2f,.10f,.15f,.18f,1f,.42f,.21f,
-        3.72f/4, [Golpe.Estocada,Golpe.Estocada]);
+    internal static readonly PerfilCombate Adagas=new(18,1.35f,.10f,.15f,.18f,1f,.42f,.21f,
+        3.72f/4, [Golpe.Estocada,Golpe.Estocada],BonusBasico:1.5f);
     internal static readonly PerfilCombate Machado=new(37.5f,1,.13f,.18f,.24f,.85f,.55f,.25f,
         3.05f/3, [Golpe.Descendente,Golpe.Vertical]);
     internal static readonly PerfilCombate Battleaxe=new(60,1,.21f,.25f,.34f,.65f,.46f,.33f,

@@ -70,10 +70,16 @@ public partial class TesteProgressao : Node
                     GD.Print($"G6 {arma.Chave} nv{nivel} DPS comum/raro/lendário {comum.Dps:F2}/{raro.Dps:F2}/{lendario.Dps:F2} golpes {raro.Golpes}");
             }
         }
+        var adagas=BalanceamentoCombate.Adagas;
+        var ciclo=adagas.Calcular(AjusteGolpe.Padrao,1,true).Duracao;
+        Exigir(Math.Abs(adagas.Dano-5.4f)<.001f && Math.Abs(adagas.DanoHabilidade-3.6f)<.001f &&
+            Math.Abs(adagas.Dano/ciclo-18.23f)<.01f,"Estocada e base independente das artes");
+        var sismo=Habilidade.Buscar(Classe.Guerreiro,0)!;
+        Exigir(sismo.Mana==35 && sismo.Alcance==3.5f && sismo.Potencia(1)==1.4f,"Golpe sísmico");
         var par=Armas.Criar("adaga.agulhas",10,Raridade.Incomum,0,new Random(42)) with {Bonus=[new(BonusItem.Critico,6)]};
         var outra=par with {Id=Guid.NewGuid(),Bonus=[new(BonusItem.Critico,4)]};
         Exigir(Armas.Calcular(par,outra)==Armas.Calcular(outra,par) &&
-            Math.Abs(Armas.Calcular(par,outra).Chance-.13f)<.0001f,"Retorno decrescente simétrico");
+            Math.Abs(Armas.Calcular(par,outra).Chance-.23f)<.0001f,"Retorno decrescente simétrico");
         foreach(bool bau in new[]{false,true})
         for(int faixa=1;faixa<=3;faixa++)
         {
@@ -83,6 +89,26 @@ public partial class TesteProgressao : Node
                 amostra.Zip(t.Pesos).All(par=>par.Second==0?par.First==0:Math.Abs(par.First-100*par.Second)<250),"Tabela de saque");
             GD.Print($"G6 {(bau?"Baú":"Cascardo")} {faixa} {string.Join("/",amostra)}");
         }
+    }
+
+    private static void ValidarArco()
+    {
+        var tiro=new Disparo();
+        var arco=BalanceamentoCombate.Arco;
+        tiro.PuxarArco();
+        tiro.Avancar(arco,true,.6f);
+        tiro.SoltarArco();
+        Exigir(tiro.Avancar(arco,false,.01f),"Primeira flecha");
+        tiro.PuxarArco();
+        Exigir(tiro.Tempo==0 && tiro.Carga==0,"Nova puxada imediata");
+        tiro.Avancar(arco,true,.08f);
+        tiro.SoltarArco();
+        tiro.PuxarArco();
+        Exigir(tiro.Avancar(arco,true,.24f),"Soltura curta preservada");
+        Exigir(!tiro.Avancar(arco,true,.5f) && tiro.Carga>0,"Puxada reservada");
+        Exigir(!tiro.Avancar(arco,true,2) && tiro.Carga==1,"Sem repetição automática");
+        tiro.SoltarArco();
+        Exigir(tiro.Avancar(arco,false,.01f) && !tiro.Avancar(arco,false,1) && !tiro.Ativo,"Uma flecha por soltura");
     }
 
     private static void ValidarRuinas(Partida partida,string caminho)
@@ -116,13 +142,32 @@ public partial class TesteProgressao : Node
         var visitas=new Expedicoes();
         visitas.Iniciar(mapa);
         visitas.Revelar(1);
+        var grupo=new List<Cascardo>();
+        grupo.AddRange(Cascardo.Guarnicao(mapa,2,0,grupo));
+        Exigir(grupo.Select(h=>h.Tipo).Distinct().Count()==5,"Cinco papéis");
+        foreach(var h in grupo.DistinctBy(h=>h.Tipo))
+        {
+            var alvo=h.Posto+V.UnitY*(h.Tipo is Papel.Conjurador or Papel.Arqueiro?6:1.4f);
+            bool avisou=false, acertou=false;
+            for(int t=0;t<200;t++)
+            {
+                bool dano=h.Avancar(mapa.Mundo,alvo,1f/60);
+                if(dano)Exigir(avisou,"Aviso anterior ao dano");
+                avisou|=h.Acao==AcaoInseto.Preparo;
+                acertou|=dano;
+            }
+            Exigir(acertou,"Contato "+h.Nome);
+        }
+        var vencido=grupo[0];
+        vencido.Receber(1000);
+        Exigir(visitas.Vencer(vencido,42,2) && !visitas.Vencer(vencido,42,2),"Recompensa única");
         visitas.Tesouro.Abrir(42,new Bau(9,mapa.Tesouro.Centro,2,5));
         (partida with {Ruinas=visitas.Capturar()}).Gravar(caminho,partida.Id);
         var salva=Partida.Ler(caminho)!;
         var retomar=new Expedicoes();
         retomar.Restaurar(salva.Ruinas);
         retomar.Iniciar(new Ruinas(42,salva.Ruinas!.Ativa));
-        Exigir(retomar.Reveladas==3 && retomar.Tesouro.Pendentes.Count==1 && salva.Pet==partida.Pet,"Retomada interna");
+        Exigir(retomar.Reveladas==3 && retomar.Tesouro.Pendentes.Count==visitas.Tesouro.Pendentes.Count && !Cascardo.Guarnicao(mapa,2,retomar.Mortos,grupo).Any(h=>h.Id==vencido.Id) && salva.Pet==partida.Pet,"Retomada interna");
         retomar.Sair();
         retomar.Iniciar(mapa);
         Exigir(retomar.Reveladas==3 && retomar.Tesouro.Aberto(9),"Reentrada");
@@ -372,6 +417,8 @@ public partial class TesteProgressao : Node
         {
             var kit=Equipamento.Inicial(classe);
             var ativa=Armas.ClasseDe(null,kit.Direita,kit.Esquerda==ItemInicial.Escudo);
+            Exigir(Armas.ClasseDe(Classe.Aventureiro,kit.Direita,kit.Esquerda==ItemInicial.Escudo)==ativa,
+                "Repertório de teste "+classe);
             var energia=new Recursos();
             energia.Restaurar(Atributos.Calcular(null,1,default));
             var fluxo=new Habilidades();
@@ -1001,6 +1048,7 @@ public partial class TesteProgressao : Node
                     ValidarMochila(lida,caminho);
                     ValidarArmas(lida,caminho);
                     ValidarTrajes(lida,caminho);
+                    ValidarArco();
                     ValidarRuinas(lida,caminho);
                     ValidarSaque(lida,caminho);
                     ValidarAcervo(lida,caminho);
@@ -1017,7 +1065,7 @@ public partial class TesteProgressao : Node
                 }
             }
             ValidarLaboratorio();
-            GD.Print("PASS H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v12 para v13, retomada e rejeição de gasto inválido");
+            GD.Print("PASS H.3, H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v12 para v13, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

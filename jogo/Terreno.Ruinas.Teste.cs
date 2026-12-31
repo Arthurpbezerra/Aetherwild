@@ -22,10 +22,23 @@ public partial class Terreno
             Verificar(portais.TryGetValue(r,out var arco) && arco.Visible,"Arco exterior");
             var original=Mundo;
             var antes=recursos.Estado;
+            void ConferirCajado()
+            {
+                AtualizarHud();
+                Verificar(ClasseInicial==null && classeHud==Classe.Mago && PodeAtingirHostis &&
+                    Enumerable.Range(0,3).All(i=>Habilidade.Buscar(ClasseAtiva,i)?.Aceita(Personagem.Arma,Personagem.Escudo)==true),
+                    "Cajado de teste na exploração livre");
+            }
+            ModeloArma.Catalogo.First(m=>m.Chave=="cajado.vulcao").Vestir(Personagem);
+            emprestada=true;
+            ConferirCajado();
             EntrarRuina(r);
+            ConferirCajado();
             Verificar(DentroRuina && Mundo!=original && animal?.Amigo==true &&
                 antes==recursos.Estado && expedicoes.Reveladas==1,"Transição interna");
             Verificar(ornamentos.Count>=6 && saloes!.GetChildCount()>expedicoes.Atual!.Salas.Length,"Relevos e modelos");
+            PosarBandos();
+            Verificar(vigias.Count==inimigos.Count && vigias.Count>=10,"Modelos da guarnição");
             var salva=CapturarPartida();
             Verificar(salva.Ruinas!.Ativa==r.Id && salva.Posicao==r.Frente && salva.Pet!=null,"Âncora exterior");
             await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
@@ -43,7 +56,9 @@ public partial class Terreno
             for(int i=0;i<24;i++)Mover(System.Numerics.Vector2.UnitY,false,1f/60);
             ComandarAtaque(false);
             Verificar(!esquiva.Ativa && corte.EmCurso,"Ataque após rolamento");
+            ModeloArma.Catalogo.First(m=>m.Chave=="cajado.vulcao").Vestir(Personagem);
             SairRuina();
+            ConferirCajado();
             Verificar(original==Mundo && Jogador.Posicao==r.Frente && animal?.Amigo==true,"Retorno");
             RetomarRuina(salva.Ruinas);
             Verificar(DentroRuina && expedicoes.Reveladas==1,"Retomada");

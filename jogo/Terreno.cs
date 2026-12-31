@@ -72,6 +72,14 @@ public partial class Terreno : Node3D
         PrepararContato();
         GetViewport().SizeChanged += Enquadrar;
         var salva=AbrirPartida();
+        if(salva==null && erroPartida==null && ClasseInicial==null && GetParent()==GetTree().Root &&
+            OS.IsDebugBuild() && OS.GetCmdlineUserArgs().Length==0 && !Automatico && !Mostruario && !Historico &&
+            Armas.AventureiroVersatil)
+        {
+            ClasseInicial=Cubetuzas.Figuras.Classe.Aventureiro;
+            VisualInicial=Cubetuzas.Figuras.Aparencia.Modelos[0].Visual;
+            NomeJogador="Aventureiro";
+        }
         Construir();
         Personagem=new Avatar(FiguraAnterior,VisualInicial?.Montar(),luzVibrante);
         if(ClasseInicial is {} classe)
@@ -495,7 +503,12 @@ public partial class Terreno : Node3D
         if(EditandoGolpe || ArsenalAberto)return;
         if (e is InputEventMouseButton {ButtonIndex:MouseButton.Left} botao)
         {
-            if(!botao.Pressed){segurandoAtaque=ataqueNaSaida=false;return;}
+            if(!botao.Pressed)
+            {
+                if(ArcoEquipado)disparo.SoltarArco();
+                segurandoAtaque=ataqueNaSaida=false;
+                return;
+            }
             if(Input.MouseMode!=Input.MouseModeEnum.Captured)Capturar(true);
             else ComandarAtaque(true);
             return;

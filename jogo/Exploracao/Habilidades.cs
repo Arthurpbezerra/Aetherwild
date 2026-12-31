@@ -27,7 +27,7 @@ internal sealed record Habilidade(string Id,string Nome,Classe Classe,int Slot,I
         Nova(Arte.Giro,Classe.Aventureiro,0,"Corte giratório",18,3,1.6f),
         Nova(Arte.Avanco,Classe.Aventureiro,1,"Investida",24,10,2),
         Nova(Arte.Tormenta,Classe.Aventureiro,2,"Tempestade de lâminas",55,4,1.25f),
-        Nova(Arte.Sismo,Classe.Guerreiro,0,"Golpe sísmico",23,4,1.9f),
+        Nova(Arte.Sismo,Classe.Guerreiro,0,"Golpe sísmico",35,3.5f,1.4f),
         Nova(Arte.Salto,Classe.Guerreiro,1,"Salto esmagador",28,6,2.4f),
         Nova(Arte.Furia,Classe.Guerreiro,2,"Fúria",50,0,1.5f),
         Nova(Arte.Rapido,Classe.Ladino,0,"Ataque veloz",14,4.5f,1.8f),
