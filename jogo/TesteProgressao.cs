@@ -53,6 +53,65 @@ public partial class TesteProgressao : Node
         a.Ligacao=default;
     }
 
+    private static void ValidarAcervo(Partida baseSalva,string caminho)
+    {
+        foreach(var classe in Enum.GetValues<Classe>())
+        {
+            var inicial=Equipamento.Inicial(classe);
+            var kit=Acervo.Inicial(inicial);
+            Exigir(Acervo.Validar(kit)==inicial && kit.Length==(inicial.Esquerda.HasValue?2:1),"Kit "+classe);
+        }
+        foreach(var visual in ModeloArma.Catalogo)
+            Exigir(ModeloItem.Buscar(visual.Chave).Visual==visual,"Modelo "+visual.Chave);
+        var par=baseSalva.Itens!;
+        Exigir(par.Length==2 && par[0].Modelo==par[1].Modelo && par[0].Id!=par[1].Id,"Adagas independentes");
+        var a=par[0] with {Nivel=3,Raridade=Raridade.Incomum,Bonus=[new(BonusItem.Forca,2)]};
+        var b=par[1] with {Nivel=2,Raridade=Raridade.Incomum,Bonus=[new(BonusItem.Destreza,3)]};
+        var grande=new Exemplar(Guid.NewGuid(),"espada.B",1,Raridade.Comum,[],LocalItem.Mochila);
+        var salvo=baseSalva with {Itens=[a,b,grande],FalouComNara=true};
+        for(int i=0;i<2;i++)
+        {
+            salvo.Gravar(caminho,salvo.Id);
+            salvo=Partida.Ler(caminho)!;
+            var bolsa=new Inventario();
+            bolsa.Restaurar(salvo);
+            var itens=bolsa.CapturarItens();
+            Exigir(itens.Length==3 && itens[0].Id==a.Id && itens[1].Id==b.Id &&
+                itens[0].Bonus.SequenceEqual(a.Bonus) && itens[1].Bonus.SequenceEqual(b.Bonus) &&
+                itens[2].Id==grande.Id && itens[2].Local==LocalItem.Mochila &&
+                !bolsa.Iniciar(Classe.Ladino) && bolsa.Quantidade(ItemInicial.Adaga)==2 &&
+                bolsa.Quantidade(Recurso.Fruta)==baseSalva.Frutas && bolsa.Quantidade(Recurso.Erva)==baseSalva.Ervas &&
+                salvo.Pet==baseSalva.Pet && salvo.FalouComNara && salvo.Encontrou==baseSalva.Encontrou &&
+                salvo.Investidos==baseSalva.Investidos && salvo.Experiencia==baseSalva.Experiencia &&
+                salvo.Visual==baseSalva.Visual && salvo.Classe==baseSalva.Classe,"Retomada do acervo");
+            salvo=salvo with {Itens=itens};
+        }
+        var original=File.ReadAllBytes(caminho);
+        void Rejeitar(params Exemplar[] invalidos)
+        {
+            try{(salvo with {Itens=invalidos}).Gravar(caminho,salvo.Id);}
+            catch(InvalidDataException)
+            {
+                Exigir(original.SequenceEqual(File.ReadAllBytes(caminho)),"Arquivo alterado após rejeição");
+                return;
+            }
+            throw new InvalidOperationException("Acervo inválido aceito");
+        }
+        Rejeitar(a,b with {Id=a.Id});
+        Rejeitar(a,b with {Modelo="inexistente"});
+        Rejeitar(a,b with {Nivel=0});
+        Rejeitar(a,b with {Local=LocalItem.Principal});
+        Rejeitar(a,b with {Bonus=[]});
+        Rejeitar(a,b with {Bonus=[new(BonusItem.Forca,float.NaN)]});
+        Rejeitar(a);
+        var pesada=grande with {Local=LocalItem.Principal};
+        Exigir(Acervo.Validar([pesada])==new Equipamento(ItemInicial.Espada),"Uma arma ocupa duas mãos");
+        var escudo=Acervo.Inicial(Equipamento.Inicial(Classe.Paladino))[1];
+        try{Acervo.Validar([pesada,escudo]);}
+        catch(InvalidDataException){return;}
+        throw new InvalidOperationException("Escudo e espada de duas mãos");
+    }
+
     private static void ValidarCiclo(Partida partida,string caminho)
     {
         var p=new Progressao();
@@ -443,7 +502,7 @@ public partial class TesteProgressao : Node
             Exigir(!recursos.EmCombate,"Fim da hostilidade");
             recursos.Restaurar(mago);
             Exigir(recursos.Estado==cheio,"Renascimento");
-            for(int v=1;v<=5;v++)
+            for(int v=1;v<=6;v++)
             {
                 baseJson["Formato"]=v;
                 if(v>=2){baseJson["VidaJogador"]=73.5; baseJson["VidaCascardo"]=90;}
@@ -454,13 +513,28 @@ public partial class TesteProgressao : Node
                     baseJson["Grupos"]=new JsonArray(new JsonObject{["Id"]=3,["Vida"]=0,["Restante"]=12.25});
                 }
                 if(v==5)baseJson["Investidos"]=System.Text.Json.JsonSerializer.SerializeToNode(default(Pontos));
+                if(v==6)baseJson["Reservas"]=System.Text.Json.JsonSerializer.SerializeToNode(
+                    EstadoRecursos.Cheio(Atributos.Calcular(Classe.Ladino,3,default)));
                 int xpAnterior=v>=4?240:0;
                 File.WriteAllText(caminho,baseJson.ToJsonString());
                 var antiga=Partida.Ler(caminho)!;
                 Exigir(antiga.Pet!=null && antiga.Experiencia==xpAnterior,"Missão anterior");
-                File.Delete(caminho);
-                antiga.Gravar(caminho,null);
+                if(v==6)
+                {
+                    var antes=File.ReadAllBytes(caminho);
+                    var ids=Partida.Ler(caminho)!.Itens!.Select(i=>i.Id);
+                    Exigir(ids.SequenceEqual(antiga.Itens!.Select(i=>i.Id)),"IDs antes da conversão");
+                    antiga.Gravar(caminho,antiga.Id);
+                    string backup=Directory.GetFiles(pasta,Path.GetFileName(caminho)+".*.v6.bak").Single();
+                    Exigir(antes.SequenceEqual(File.ReadAllBytes(backup)),"Backup v6");
+                }
+                else
+                {
+                    File.Delete(caminho);
+                    antiga.Gravar(caminho,null);
+                }
                 var nova=Partida.Ler(caminho)!;
+                Exigir(nova.Itens!.Select(i=>i.Id).SequenceEqual(antiga.Itens!.Select(i=>i.Id)),"IDs migrados");
                 Exigir(nova.Formato==Partida.Versao && nova.Pet==antiga.Pet && nova.Id==antiga.Id &&
                     nova.VidaJogador==antiga.VidaJogador && nova.Experiencia==xpAnterior && nova.Investidos==default &&
                     nova.Reservas==EstadoRecursos.Cheio(Atributos.Calcular(nova.Classe,v>=4?3:1,default)) &&
@@ -471,7 +545,7 @@ public partial class TesteProgressao : Node
                 var lida=Partida.Ler(caminho)!;
                 var relida=Partida.Ler(caminho)!;
                 Exigir(lida.Reservas==atual.Reservas && lida.Investidos==pontos && relida.VidaJogador==105.625f &&
-                    Atributos.Calcular(lida.Classe,3,lida.Investidos)==Atributos.Calcular(relida.Classe,3,relida.Investidos),"Save v6");
+                    Atributos.Calcular(lida.Classe,3,lida.Investidos)==Atributos.Calcular(relida.Classe,3,relida.Investidos),"Save v7");
                 try
                 {
                     (lida with {Investidos=new Pontos(5,0,0,0,0)}).Gravar(caminho,lida.Id);
@@ -480,10 +554,12 @@ public partial class TesteProgressao : Node
                 catch(InvalidDataException){}
                 Exigir(lida.Experiencia==240 && lida.Grupos![0].Restante==48.25 &&
                     lida.Grupos[1].Vida==72.5f,"Retomada");
-                if(v==5)
+                if(v==6)
                 {
+                    ValidarAcervo(lida,caminho);
                     var veterano=lida with {Nome="Lia",Visual=Aparencia.Modelos[0].Visual,
-                        Classe=Classe.Mago,Equipado=Equipamento.Inicial(Classe.Mago),Experiencia=Progressao.Teto,
+                        Classe=Classe.Mago,Equipado=Equipamento.Inicial(Classe.Mago),
+                        Itens=Acervo.Inicial(Equipamento.Inicial(Classe.Mago)),Experiencia=Progressao.Teto,
                         Reservas=EstadoRecursos.Cheio(Atributos.Calcular(Classe.Mago,Progressao.Limite,pontos))};
                     ValidarCiclo(veterano,caminho);
                     veterano.Gravar(caminho,lida.Id);
@@ -493,10 +569,15 @@ public partial class TesteProgressao : Node
                     Exigir(Habilidade.Buscar(retomada.Classe,0)?.Grau(progresso.Nivel)==3,"Retomar grau de fogo");
                 }
             }
-            GD.Print("PASS F.1–F.6: combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v5 para v6, retomada e rejeição de gasto inválido");
+            GD.Print("PASS G.1 e F.1–F.6: combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v6 para v7, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}
-        finally{File.Delete(caminho);}
+        finally
+        {
+            File.Delete(caminho);
+            foreach(var copia in Directory.GetFiles(pasta,Path.GetFileName(caminho)+".*.bak"))
+                File.Delete(copia);
+        }
     }
 }

@@ -1061,3 +1061,9 @@ Protocolo futuro dos [seis blocos](../ROTEIRO-IA.md#blocos-da-fase-g). Nenhuma m
 | 6 | Simulação reproduzível e isolamento F6 | Comparar níveis 1, 10 e 20 e retomar no F5 |
 
 Nas medições do autor, manter seed, encontro, percurso e perfil gráfico comparáveis. Registrar tamanho da amostra e frequências do loot separadamente dos tempos de quadro. Preservar o histórico da 24v e as pendências F7.
+
+### G.1 · Resultado técnico
+
+Build .NET sem erros ou avisos. TesteProgressao passou no Godot 4.6.1 sem janela, com arquivos temporários em .godot. Verificados os seis conjuntos iniciais, 23 referências de modelos e migrações v1–v6 para v7. A atualização direta da v6 preservou uma cópia idêntica ao arquivo anterior.
+
+Duas gravações com retomada mantiveram os IDs e bônus distintos de duas adagas, a espada na mochila, recursos, classe, aparência, XP, pontos, missão e pet. O teste rejeitou duplicidade de ID, modelo desconhecido, nível inválido, mão repetida, bônus ausente ou não finito e adaga sem par sem alterar o arquivo válido. Também rejeitou escudo com espada de duas mãos. Conferência F5 pelo autor pendente.

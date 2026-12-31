@@ -1,6 +1,6 @@
 # Estado atual
 
-**[Fase G](../ROTEIRO-IA.md#blocos-da-fase-g) · Planejamento aprovado, sem implementação.** F.6 publicada em `810c8cc` e integrada à main em `6694bf9`. Próxima entrega quando solicitada — [G.1 · Bloco 1, 37a–37f](etapas/G.1.md). Nenhuma branch da G criada. Mantidas as pendências de métricas F7, pico da 24v e balanceamento final.
+**[G.1 · Bloco 1, 37a–37f](etapas/G.1.md) implementado em `fase-g.1`.** F.6 integrada em `6694bf9`, planejamento da G publicado na main em `5f86139`. Acervo individual e save v7. Compilação limpa e TesteProgressao aprovado. Bloco 1 aprovado pelo autor. G.2 não iniciada. Mantidas as pendências de métricas F7, pico da 24v e balanceamento final.
 
 ## Histórico
 

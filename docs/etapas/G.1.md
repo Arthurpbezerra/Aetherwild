@@ -1,6 +1,6 @@
 # G.1 · Sistema de itens
 
-**Bloco 1 · Planejamento aprovado. Implementação pendente.** Branch prevista `fase-g.1`. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-g) · [Validação](../DESEMPENHO.md#fase-g)
+**Bloco 1 · 37a–37f implementadas e aprovadas pelo autor.** Branch `fase-g.1`. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-g) · [Validação](../DESEMPENHO.md#fase-g)
 
 Distinguir e salvar exemplares de um mesmo modelo.
 

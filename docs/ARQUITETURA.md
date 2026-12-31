@@ -457,3 +457,11 @@ Contratos planejados para [G.1–G.6](../ROTEIRO-IA.md#blocos-da-fase-g).
 - Calcular atributos efetivos a partir da base da F, pontos investidos e peças equipadas. A prévia usa o mesmo cálculo sem alterar a partida. Persistir as fontes dos bônus para evitar reaplicação cumulativa.
 - Gerar tabelas e posições de baús sem depender de cenas. Distinguir a origem de cada baú e cada derrota elegível, inclusive reaparecimentos. Gravar resultados pendentes e estado de coleta para impedir novos sorteios ao recarregar.
 - Isolar empréstimos do arsenal e simulações F6 da posse real. Preservar mochila, pet, missão, habilidades, saldos e grupos do formato atual na migração.
+
+### G.1 · Contrato v7
+
+[Acervo](../jogo/Exploracao/Acervo.cs) resolve as chaves estáveis dos 23 modelos visuais e valida cada exemplar. O campo Itens da partida guarda ID, chave, nível de origem, raridade, bônus e localização. O ID é único dentro da partida. Cada adaga tem o próprio ID. A espada grande, o Battleaxe e o arco ocupam as duas mãos a partir da principal. Os espaços de armadura e acessórios estão reservados até G.4.
+
+Equipado continua como resumo de compatibilidade para o combate e deve concordar com as mãos do acervo. Inventario copia os bônus ao restaurar e ao capturar. Terreno salva o que pertence à bolsa, sem ler o equipamento temporário do avatar. Na migração, o ID da partida e a mão identificam cada item inicial mesmo se o jogador sair sem salvar. Itens ausentes em v7 são erro de leitura.
+
+Futuras melhorias devem preservar o ID do exemplar. A fabricação poderá criar um novo ID. Sorteios, aplicação de bônus e efeitos exclusivos ficam para as próximas entregas.
