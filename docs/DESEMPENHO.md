@@ -1122,3 +1122,9 @@ Protocolo futuro, sem medições nesta revisão. Por bloco, compilar e verificar
 - H.2–H.4 · Validar conectividade, colisões, chaves alcançáveis, retorno e reentrada. Registrar tempo de transição e picos com sementes reproduzíveis.
 - H.5 · Verificar fases, pontos fracos, derrota e concessão única. O autor avalia legibilidade dos ataques, áudio, câmera e opções de resposta.
 - H.6 · Comparar início, meio e teto, seis classes, duração, memória e tempos de quadro em visitas repetidas. Registrar seed, perfil gráfico e hardware. Separar testes isolados das medições de jogo.
+
+## H.1 · Mapa e entradas
+
+Build sem avisos ou erros e TesteProgressao sem janela no Godot 4.6.1 aprovados. Seed 42 com 12 entradas iguais em duas gerações. Conferidos caminho central seco, degraus de até um bloco, espaço livre até três blocos de altura e portão. Testados projeção e inversa, alternância sem descoberta, descoberta única, edição e exclusão de PIN no registro, persistência e migração de v1–v11 para v12. A suíte trabalhou em arquivo de teste.
+
+Pendentes com o autor no F5 ficam legibilidade, controles de mouse, orientação visual, chegada efetiva às ruínas e gravação durante a exploração. Conferir camadas técnicas no F6. Sem medição de FPS ou varredura de todas as seeds.

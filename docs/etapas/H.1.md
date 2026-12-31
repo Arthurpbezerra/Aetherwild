@@ -1,6 +1,6 @@
 # H.1 · Mapa e entradas
 
-**Bloco 1 · Planejamento aprovado. Implementação pendente.** Branch prevista `fase-h.1`. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-h) · [Validação](../DESEMPENHO.md#fase-h)
+**Bloco 1 · 43a–43f implementadas e aprovadas pelo autor.** Branch `fase-h.1`. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-h) · [Validação](../DESEMPENHO.md#fase-h)
 
 Descobrir as Ruínas da Floresta pelo mundo e orientar-se pelos dois mapas.
 
@@ -18,3 +18,7 @@ Descobrir as Ruínas da Floresta pelo mundo e orientar-se pelos dois mapas.
 Percorrer um trecho, girar e verificar a seta nas duas vistas. Consultar uma região distante no Completo, voltar e conferir a névoa intacta. Criar e mover um PIN, descobrir uma entrada, salvar e recarregar. Remover o PIN e verificar outra partida da mesma seed. No F6 confirmar a continuidade do atlas técnico.
 
 Compilar o bloco, registrar as verificações técnicas e orientar o autor nos testes visuais. Aguardar aprovação antes de publicar ou avançar.
+
+## Entrega
+
+[Guia do mapa](../../jogo/PROJETO.md#h1--mapa-e-entradas) e [verificações técnicas](../DESEMPENHO.md#h1--mapa-e-entradas). Portões fechados nesta entrega. A quantidade de entradas varia com as condições locais. Nenhuma instância foi criada.

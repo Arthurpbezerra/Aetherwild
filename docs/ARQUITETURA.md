@@ -499,3 +499,9 @@ LaboratorioProgressao.tscn abre Equipamentos, Saque e Habilidades sem carregar T
 **Persistência.** Separar máscara de visita, entradas descobertas e PINs por partida. Um PIN tem identidade, posição e nome. Validar limites e separar partidas que compartilham seed. A futura migração de saves deve preservar o acervo v11, sem inferir regiões visitadas a partir dos setores carregados.
 
 **Instâncias.** Gerar sítios e grafos de salas em C# independente de cena. Separar seed, versão do gerador e identidade da entrada da identidade da tentativa. Isolar a descoberta das salas do histórico exterior. Manter o ponto de retorno seguro e conciliar estado, inventário e saque em uma mesma gravação. Uma vitória, chave ou recompensa deve ter identidade estável durante a tentativa. Reusar tabelas de saque da G e manter o laboratório independente do save real.
+
+## H.1 · Mapa e entradas
+
+Povoado.Ruinas.cs planeja sítios globais antes da geração dos setores. As reservas, pisos e estruturas seguem o mesmo caminho de colisão da vila. Cada uma das 16 regiões de 256 × 256 blocos admite uma entrada identificada pelo índice regional. A busca considera floresta, taiga ou selva, distância do povoado e dos outros sítios, relevo, altura, água e aproximação sem degraus acima de um bloco na faixa central.
+
+Cartografia mantém uma máscara de 256 × 256 bits, IDs descobertos e PINs da partida. Terreno registra posições reais. MapaAventura usa textura base reaproveitada e cria a versão com névoa ao abrir. A apresentação usa Y crescente para cima, a orientação do avatar em terceira pessoa e a direção da câmera em primeira. Os controles de mapa passam por projeção e inversa comuns. TesteContinentes continua independente pelo F6.

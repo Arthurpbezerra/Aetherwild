@@ -54,7 +54,7 @@ public partial class Terreno
                     {
                         Tocar(Key.P);
                         while(gravacao!=null)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
-                        Verificar(Partida.Ler(arquivoPartida)?.Gerador==3,"Atualização do gerador");
+                        Verificar(Partida.Ler(arquivoPartida)?.Gerador==Partida.VersaoGerador,"Atualização do gerador");
                     }
                     GD.Print("PASS pet, inventário e partida do gerador "+salva.Gerador);
                 }

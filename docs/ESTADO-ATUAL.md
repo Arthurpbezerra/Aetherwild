@@ -1,8 +1,11 @@
 # Estado atual
 
-**[Fase H · Planejamento aprovado](../ROTEIRO-IA.md#blocos-da-fase-h)**. A G.6 foi publicada em `1e27bed` e integrada à main em `772d6ab`. As seis fichas H.1–H.6 estão documentadas. Nenhuma implementação da H começou. A próxima entrega prevista é [H.1 · Mapa e entradas](etapas/H.1.md), incluindo as duas vistas de mapa, posição do jogador e PINs. O atlas atual permanece em uso até essa entrega.
+**[H.1 · Mapa e entradas](etapas/H.1.md) implementada em `fase-h.1`** após publicar o planejamento na main em `8684c28`. M abre Exploração ou Completo, com PINs e descoberta de entradas. Save v12 e gerador 4. Compilação limpa e TesteProgressao aprovado. [Guia F5 e F6](../jogo/PROJETO.md#h1--mapa-e-entradas). Bloco 1 aprovado pelo autor. H.2 não iniciada.
 
 ## Histórico
+
+**[Fase H · Planejamento aprovado](../ROTEIRO-IA.md#blocos-da-fase-h)**. A G.6 foi publicada em `1e27bed` e integrada à main em `772d6ab`. As seis fichas H.1–H.6 estão documentadas. Nenhuma implementação da H começou. A próxima entrega prevista é [H.1 · Mapa e entradas](etapas/H.1.md), incluindo as duas vistas de mapa, posição do jogador e PINs. O atlas atual permanece em uso até essa entrega.
+
 
 **[G.6 · Bloco 6, 42a–42f](etapas/G.6.md) implementado em `fase-g.6`.** G.5 publicada em `693c6e9` e integrada à main em `0fc0b45`. Laboratório F6, curvas e integração concluídos tecnicamente. Build limpo e TesteProgressao aprovado. [Resultados](DESEMPENHO.md#g6--laboratório). Bloco 6 aprovado pelo autor. Fase G concluída. H não iniciada.
 

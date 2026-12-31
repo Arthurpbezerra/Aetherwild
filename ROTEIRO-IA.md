@@ -256,7 +256,7 @@ Limite inicial de 20 níveis, configurável. Sem perda de XP por morte. A dificu
 
 ## Fase G · Equipamentos e recompensas
 
-**G.1 implementada e aprovada em `fase-g.1`. G.2 implementada e aprovada em `fase-g.2` com kit de teste opcional. G.3 implementada e aprovada em `fase-g.3`. G.4 implementada e aprovada em `fase-g.4`. G.5 implementada e aprovada em `fase-g.5`. G.6 implementada e aprovada em `fase-g.6`. H não iniciada.** A F.6 foi integrada à main em `6694bf9` e o planejamento da G publicado em `5f86139`. O objetivo é encontrar peças, comparar combinações e mudar a forma de jogar sem perder a identidade do personagem.
+**G.1 implementada e aprovada em `fase-g.1`. G.2 implementada e aprovada em `fase-g.2` com kit de teste opcional. G.3 implementada e aprovada em `fase-g.3`. G.4 implementada e aprovada em `fase-g.4`. G.5 implementada e aprovada em `fase-g.5`. G.6 implementada e aprovada em `fase-g.6`. H.1 aprovada.** A F.6 foi integrada à main em `6694bf9` e o planejamento da G publicado em `5f86139`. O objetivo é encontrar peças, comparar combinações e mudar a forma de jogar sem perder a identidade do personagem.
 
 ### Blocos da fase G
 
@@ -287,7 +287,7 @@ As afinidades de armadura orientam escolhas sem bloquear classes. Durabilidade f
 
 ## Fase H · Masmorras e chefes
 
-**Planejamento aprovado. Nenhum bloco iniciado.** A fase G foi integrada em `772d6ab`. A primeira masmorra será Ruínas da Floresta. O jogador descobre a entrada no mundo, explora uma instância de 6 a 12 salas, enfrenta o Guardião das Raízes e retorna com recompensas. A duração de referência é de 10 a 20 minutos.
+**H.1 implementada e aprovada em `fase-h.1`. H.2 não iniciada.** A fase G foi integrada em `772d6ab`. A primeira masmorra será Ruínas da Floresta. O jogador descobre a entrada no mundo, explora uma instância de 6 a 12 salas, enfrenta o Guardião das Raízes e retorna com recompensas. A duração de referência é de 10 a 20 minutos.
 
 ### Blocos da fase H
 

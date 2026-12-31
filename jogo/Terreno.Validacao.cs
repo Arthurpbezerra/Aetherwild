@@ -107,13 +107,11 @@ public partial class Terreno
             Tecla(Key.M);
             await Foto("mapa");
             Verificar(atlas!=null,"Abrir mapa");
-            using var esquerda=new InputEventKey{Keycode=Key.Left,Pressed=true};
-            using var direita=new InputEventKey{Keycode=Key.Right,Pressed=true};
-            atlas!._UnhandledKeyInput(esquerda);
-            await Foto("altitude");
-            atlas._UnhandledKeyInput(direita);
+            atlas!.Alternar();
+            await Foto("completo");
+            atlas.Alternar();
             await ToSignal(GetTree().CreateTimer(2),SceneTreeTimer.SignalName.Timeout);
-            Verificar(atlas.NoInicio && Jogador.Posicao==inicio,"Mapa avançou sozinho");
+            Verificar(!atlas.Completo && Jogador.Posicao==inicio,"Mapa avançou sozinho");
             Tecla(Key.M);
             Tecla(Key.Key5);
             await Foto("costa");

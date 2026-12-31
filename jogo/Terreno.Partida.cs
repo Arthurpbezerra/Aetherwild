@@ -78,7 +78,7 @@ public partial class Terreno
         V Ajustar(V pos)
         {
             if(dados.Gerador==Partida.VersaoGerador || vila==null) return pos;
-            if(dados.Gerador==2)
+            if(dados.Gerador is 2 or 3)
             {
                 try { _=new Corpo(Mundo,pos); return pos; }
                 catch(ArgumentException){return vila.Ponto(0,0);}
@@ -91,7 +91,7 @@ public partial class Terreno
         if(dados.Gerador==1)p=Ajustar(p);
         Fluxo.Planejar(p,Remover);
         Fluxo.Inicializar(Instalar);
-        if(dados.Gerador==2 && Ajustar(p) is var segura && segura!=p)
+        if(dados.Gerador is 2 or 3 && Ajustar(p) is var segura && segura!=p)
         {
             p=segura;
             Fluxo.Planejar(p,Remover);
@@ -128,7 +128,7 @@ public partial class Terreno
     private Partida CapturarPartida()=>new(Partida.Versao,Partida.VersaoGerador,partidaId,
         Semente,Jogador.Posicao,yaw,pitch,terceira,NomeJogador,VisualInicial,ClasseInicial,Equipado,
         Bolsa.Quantidade(Recurso.Fruta),Bolsa.Quantidade(Recurso.Erva),Bolsa.Fontes,encontrou,
-        animal is {Amigo:true}?animal.Posicao:null,falouComNara,vidaJogador.Atual,hostil?.Vida.Atual??Cascardo.Maxima,EstadosGrupos(),progressao.Total,investidos,recursos.Estado,Bolsa.CapturarItens(),Bolsa.KitRecebido,Bolsa.MostruarioArmas,Bolsa.KitArmaduras,Bolsa.OcultarElmo,saque.Capturar());
+        animal is {Amigo:true}?animal.Posicao:null,falouComNara,vidaJogador.Atual,hostil?.Vida.Atual??Cascardo.Maxima,EstadosGrupos(),progressao.Total,investidos,recursos.Estado,Bolsa.CapturarItens(),Bolsa.KitRecebido,Bolsa.MostruarioArmas,Bolsa.KitArmaduras,Bolsa.OcultarElmo,saque.Capturar(),carta.Capturar());
 
     private void AvisoPartida(string texto)
     {
