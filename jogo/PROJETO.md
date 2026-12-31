@@ -1130,7 +1130,7 @@ Todos ficam em [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs). O 
 
 | Ação | Distância livre | Movimento | Pico | Recuperação |
 |---|---:|---:|---:|---:|
-| Rolamento | 4 bl | 0,45 s | 13,33 bl/s | 0,18 s |
+| Rolamento | 4 bl | até 0,34 s | variável com a entrada | 0 s |
 | Dash | 3,5 bl | 0,18 s | 29,17 bl/s | 0,26 s |
 
 Parâmetros de tempo e distância em [Exploracao/Esquiva.cs](Exploracao/Esquiva.cs). 7 e 8 são controles de comparação da sessão, sem efeito permanente nas classes.
@@ -1508,8 +1508,25 @@ O laboratório calcula uma média de acertos diretos com críticos, arco totalme
 1. No **F5**, ande e abra **M**. Exploração mostra um raio de aproximadamente 24 blocos ao redor das células percorridas. A seta branca indica a direção do personagem. Arraste com o botão esquerdo e use a roda para ampliar no cursor. **Centralizar** volta ao jogador. **Ver mundo** enquadra a extensão inteira.
 2. Selecione **Ver completo**, consulte outra região e volte à exploração. A névoa deve continuar intacta. A consulta não concede descobertas.
 3. Clique com o botão direito para criar ou editar um PIN. Digite o nome e pressione Enter ou **Salvar PIN**. Para mover, escolha **Mover** e clique no destino com o esquerdo. **Apagar** remove o PIN. Esc cancela a edição. Há até 128 PINs por partida.
-4. Na seed 42, partindo do início, procure as Ruínas da Floresta 10 aproximadamente **76 blocos à direita e 10 abaixo no mapa**, com o norte para cima. Ao chegar a 16 blocos da frente do portão, confira nome e nível recomendado. Passe o cursor no losango dourado para rever. O portão fica fechado até H.2.
+4. Na seed 42, partindo do início, procure as Ruínas da Floresta 10 aproximadamente **76 blocos à direita e 10 abaixo no mapa**, com o norte para cima. Ao chegar a 16 blocos da frente do portão, confira nome e nível recomendado. Passe o cursor no losango dourado para rever. A partir da H.2, use E junto ao portão.
 5. Feche o mapa com **M** ou **Esc** fora da edição. Use **P** para salvar, retome e verifique névoa, PINs e ruínas. Partidas antigas iniciam a descoberta perto da posição atual.
 6. No **F6** com [TesteContinentes.tscn](TesteContinentes.tscn), as setas e Espaço continuam alternando as camadas de diagnóstico.
 
 [Planejamento das próximas entregas](../ROTEIRO-IA.md#blocos-da-fase-h).
+
+## H.2 · Interiores e rolamento
+
+1. **F5** na seed 42. A partir do início, procure as Ruínas da Floresta 10 cerca de 76 blocos à direita e 10 abaixo no mapa. Aproxime-se pelo lado sul do arco, em solo firme, e pressione **E**.
+2. Siga a faixa turquesa, suba a escada e pressione **M**. Verifique a revelação por sala, a câmera e o Brumelo se já for seu companheiro. Explore um desvio dourado. **E** abre o baú e outro **E** recolhe. A arena violeta está vazia.
+3. Salve com **P** no interior e retome. Você volta ao salão inicial, mantendo o mapa interno e o saque. Aproxime-se do portão dourado atrás do ponto inicial e use **E** para sair. Entre novamente e confira o baú e as salas.
+4. Mantenha **W**, depois **W + Shift**, e pressione **Q**. Segure o botão esquerdo durante o giro. A arma deve começar a atacar ao terminar a esquiva. Repita soltando antes do final para cancelar a intenção. Com arco, confira o carregamento e solte para disparar.
+
+Ajustes de duração e deslocamento em [Esquiva.cs](Exploracao/Esquiva.cs). A instância está em [Ruinas.cs](WorldGen/Ruinas.cs). O interior usa a planta v1 e o save v13.
+
+### Portal e ornamentos da H.2
+
+No F5, aproxime-se da face do arco turquesa e pressione **E**. Dentro, vire para trás para ver o portal âmbar. Confira a indicação de interação, as colunas e os relevos laterais, as juntas do piso e as faixas de mosaicos nos corredores.
+
+Os modelos em [Assets/Ruins](Assets/Ruins) são editáveis no MagicaVoxel a 16 voxels por bloco. [ruinas.py](../ferramentas/ruinas.py) reproduz os oito originais e sobrescreve os respectivos arquivos. Preserve edições manuais antes de regenerar.
+
+F5 · Entre nas ruínas e siga até o saguão. Abra M e confira as três alas. Siga jade até a arena, âmbar até o tesouro e verde até o segredo. Volte ao centro após cada percurso. Gire a câmera junto às colunas para verificar cintilação e visibilidade das lanternas.

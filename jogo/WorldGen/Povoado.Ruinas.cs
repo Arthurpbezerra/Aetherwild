@@ -61,7 +61,7 @@ internal sealed partial class Povoado
             var p=(r.X+u,r.Y+v);
             var c=baseMundo.Amostrar(p.Item1,p.Item2);
             int z=v>=-4 && Math.Abs(u)<=5?r.Piso:c.Topo;
-            byte cor=Math.Abs(u)<=2 && v<=1?(byte)(98+((u+v)&1)):c.Superficie;
+            byte cor=Math.Abs(u)<=2 && v<=1?(byte)98:c.Superficie;
             pisos[p]=new(z,cor,c.Rocha);
         }
         void Pedra(int u,int v,int h,int material)
@@ -70,26 +70,12 @@ internal sealed partial class Povoado
             if(!estruturas.TryGetValue(p,out var coluna))estruturas[p]=coluna=new();
             coluna[r.Piso+h]=(byte)material;
         }
-        // Arco escalonado, portão fechado e raízes descendo pelas ombreiras.
-        for(int u=-4;u<=4;u++)
-        {
-            int a=Math.Abs(u);
-            for(int h=1;h<=7-a/2;h++)
-            {
-                Pedra(u,1,h,a<=2 && h<=4?100:98);
-                if(a>=3 || h>=6-a/2)Pedra(u,0,h,(h+u)%3==0?80:99);
-            }
-            Pedra(u,0,8-a/2,80);
-        }
-        foreach(int s in new[]{-1,1})
-        {
-            for(int h=1;h<=6;h++)Pedra(s*4,-1,h,h%3==0?101:98);
-            for(int h=1;h<=3;h++)Pedra(s*3,-4,h,h==3?107:99);
-            Pedra(s*3,-1,4,107);
-            Pedra(s*3,-1,5,80);
-            Pedra(s*4,-2,1,101);
-        }
-        Pedra(0,-1,6,107);
-        Pedra(0,0,7,106);
+        // A grade dá sustentação ao portal. As aduelas e pilares finos vêm do modelo VOX.
+        for(int u=-3;u<=3;u++)
+        for(int h=1;h<=(Math.Abs(u)<=1?6:5);h++)
+            Pedra(u,1,h,78);
+        foreach(int lado in new[]{-1,1})
+        for(int v=-1;v<=0;v++)
+        for(int h=1;h<=3;h++)Pedra(lado*3,v,h,78);
     }
 }

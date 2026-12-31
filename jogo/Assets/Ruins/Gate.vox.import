@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://ckjsk5aqwi0dx"
+path="res://.godot/imported/Gate.vox-b4b316bec2e1cfc9a3dfa3910cd35d77.res"
+
+[deps]
+
+source_file="res://Assets/Ruins/Gate.vox"
+dest_files=["res://.godot/imported/Gate.vox-b4b316bec2e1cfc9a3dfa3910cd35d77.res"]
+
+[params]
+
+voxels_por_bloco=16

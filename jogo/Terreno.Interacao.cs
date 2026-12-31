@@ -103,10 +103,13 @@ public partial class Terreno
         var alvo=Selecionar();
         mira.Modulate=!mirar && alvo.HasValue?new Color("FFCF75"):Colors.White;
         duracao=Mathf.Max(0,duracao-dt);
+        var passagem=Portal();
+        if(passagem!=null && leitura.Text.StartsWith("Descoberta"))duracao=0;
         if(duracao<=0)
         {
             string dica="";
-            if(PodeConversar())dica=$"E   Conversar com {nara!.Nome}";
+            if(passagem is {} portal)dica=DentroRuina?"[E]   Cruzar portal · Sair":$"[E]   Entrar · {portal.Nome} · Nv. {NivelRuina(portal)}";
+            else if(PodeConversar())dica=$"E   Conversar com {nara!.Nome}";
             else if(animal is {Amigo:false} && animal.Perto(Jogador.Posicao) && Bolsa.Quantidade(Recurso.Fruta)>0)
                 dica=$"G   Oferecer fruta a {animal.Nome}";
             else if(alvo is {} a)
@@ -121,7 +124,7 @@ public partial class Terreno
             if(leitura.Text!=dica)leitura.Text=dica;
         }
         else faixa.Show();
-        faixa.Size=new(Mathf.Min(tamanho.X-24,duracao>0?560:380),duracao>0?62:46);
+        faixa.Size=new(Mathf.Min(tamanho.X-24,duracao>0 || passagem!=null?560:380),duracao>0?62:46);
         faixa.Position=new((tamanho.X-faixa.Size.X)/2,Mathf.Max(0,tamanho.Y-faixa.Size.Y-MargemHud(tamanho)-(barras.Size.Y+29)*EscalaHud(tamanho)));
     }
 }

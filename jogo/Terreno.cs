@@ -42,6 +42,12 @@ public partial class Terreno : Node3D
     private Image? mapaBase;
     private void Cartografar()
     {
+        if(expedicoes.Atual is {} planta)
+        {
+            expedicoes.Revelar(planta.Local(Jogador.Posicao));
+            saloes!.GetNode<OmniLight3D>("Lanterna").Position=MalhaGodot.World(Jogador.Posicao+V.UnitZ*2);
+            return;
+        }
         if(vila==null || Continente==null || arena!=MundoAberto)return;
         if(carta.Visitar(Jogador.Posicao,vila.Ruinas) is {} r)
             AvisoPartida($"Descoberta · {r.Nome} · Nível recomendado {NivelRuina(r)}");
@@ -115,6 +121,8 @@ public partial class Terreno : Node3D
         if(boneco!=null)PrepararEfeitos();
         if(erroPartida!=null) AvisoPartida(erroPartida+" Arquivo preservado.");
         else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
+        RetomarRuina(salva?.Ruinas);
+        if(Array.IndexOf(opcoes,"--validar-44")>=0)ValidarTravessia();
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--gravar-23")>=0) ValidarAmizade();
         else if(Teste23) ValidarRetomada();
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-24")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--retomar-24")>=0) ValidarVila(salva);
@@ -146,6 +154,7 @@ public partial class Terreno : Node3D
         FinalizarGravacao(true);
         // Desvincula os recursos exclusivos antes que a próxima câmera ocupe a janela.
         camera.Environment=null;
+        ambienteRuina.Dispose();
         atmosfera.Dispose();
     }
 
@@ -262,9 +271,9 @@ public partial class Terreno : Node3D
 
     public override void _Process(double delta)
     {
-        if (Fluxo.Pendentes>0) Fluxo.Processar(Instalar);
+        if (!DentroRuina && Fluxo.Pendentes>0) Fluxo.Processar(Instalar);
         FinalizarGravacao();
-        AtualizarVila((float)delta);
+        if(!DentroRuina)AtualizarVila((float)delta);
         AtualizarTreino((float)delta);
         ulong marca=quadrosBando>=0?Time.GetTicksUsec():0;
         ExibirEncontro();
@@ -278,10 +287,11 @@ public partial class Terreno : Node3D
         if(quadrosBando>=0)efeitosUs+=Time.GetTicksUsec()-marca;
         MedirBandos();
         AtualizarDiagnostico();
-        AtualizarHorizonte();
+        if(!DentroRuina)AtualizarHorizonte();
         AtualizarContato();
         AtualizarMissao((float)delta);
         AtualizarInteracao((float)delta);
+        AtualizarPortais();
         AtualizarSaque((float)delta);
         AtualizarHud();
     }
@@ -292,8 +302,8 @@ public partial class Terreno : Node3D
         atmosfera.FogEnabled=vista<0;
         if(horizonte!=null)
         {
-            horizonte.Visible=vista<0;
-            paisagem.Visible=vista<0;
+            horizonte.Visible=!DentroRuina && vista<0;
+            paisagem.Visible=!DentroRuina && vista<0;
             camera.Far=vista<0?alcancesVista[vistaAtual]+8:4000;
         }
         Personagem.Raiz.Visible=vista>=0 || terceira;
@@ -438,7 +448,7 @@ public partial class Terreno : Node3D
         recursos.Avancar(dt,correndo);
         if(ativoAntes!=Jogador.Nadando && !Automatico && atlas==null && vista<0 && Input.MouseMode==Input.MouseModeEnum.Captured)
             AtualizarAjuda();
-        Fluxo.Planejar(Jogador.Posicao,Remover);
+        if(!DentroRuina)Fluxo.Planejar(Jogador.Posicao,Remover);
         // A distância da esquiva não conta como uma passada.
         AnimarJogador(anterior,dt,intensidade);
         if(esquiva.Ativa)
@@ -455,7 +465,7 @@ public partial class Terreno : Node3D
     {
         if (menuGrafico is {Visible:true} || BolsaAberta || atlas!=null || Automatico || vista>=0 || Input.MouseMode!=Input.MouseModeEnum.Captured) return;
         if(EditandoGolpe || ArsenalAberto)return;
-        if(!Input.IsMouseButtonPressed(MouseButton.Left))segurandoAtaque=false;
+        if(!Input.IsMouseButtonPressed(MouseButton.Left))segurandoAtaque=ataqueNaSaida=false;
         if(pausaImpacto>0)
         {
             float pausa=Math.Min(pausaImpacto,(float)delta);
@@ -485,7 +495,7 @@ public partial class Terreno : Node3D
         if(EditandoGolpe || ArsenalAberto)return;
         if (e is InputEventMouseButton {ButtonIndex:MouseButton.Left} botao)
         {
-            if(!botao.Pressed){segurandoAtaque=false;return;}
+            if(!botao.Pressed){segurandoAtaque=ataqueNaSaida=false;return;}
             if(Input.MouseMode!=Input.MouseModeEnum.Captured)Capturar(true);
             else ComandarAtaque(true);
             return;
@@ -507,6 +517,7 @@ public partial class Terreno : Node3D
         }
         if (e is InputEventKey {Pressed:true,Echo:false} k)
         {
+            if(DentroRuina && k.Keycode is Key.U or Key.T or Key.R or Key.G or Key.F)return;
             if (k.Keycode==Key.Escape) { PararCorte(); salto=false; Capturar(false); }
             if(!AtalhosDeTeste && k.Keycode is Key.Key0 or Key.Key7 or Key.Key8 or Key.Key9
                 or Key.F4 or Key.F7 or Key.N or Key.Z or Key.R)return;
@@ -520,7 +531,7 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.Q) Esquivar();
             if (k.Keycode==Key.Key7 && !esquiva.Ativa)testarDash=!testarDash;
             if (k.Keycode==Key.Key8 && !esquiva.Ativa)testarProtecao=!testarProtecao;
-            if (k.Keycode==Key.E && !Conversar() && !UsarSaque()) Examinar();
+            if (k.Keycode==Key.E && !UsarPortal() && !Conversar() && !UsarSaque()) Examinar();
             if (k.Keycode==Key.F) Coletar();
             if (k.Keycode==Key.G) Oferecer();
             if (k.Keycode==Key.F7 && hostil!=null)CompararBandos();
@@ -659,9 +670,10 @@ public partial class Terreno : Node3D
             if(atlas==null)
             {
                 Cartografar();
-                mapaBase??=MapaAventura.TerrenoBase(vila);
                 atlas=new MapaAventura{Fechar=FecharMapa};
-                atlas.Iniciar(mapaBase,carta,vila,NivelRuina,new Vector2(Jogador.Posicao.X,Jogador.Posicao.Y),
+                if(expedicoes.Atual is {} planta)atlas.IniciarInterior(planta,expedicoes.Reveladas,
+                    new Vector2(Jogador.Posicao.X,Jogador.Posicao.Y),terceira?Personagem.Raiz.Rotation.Y-Mathf.Pi:yaw);
+                else atlas.Iniciar(mapaBase??=MapaAventura.TerrenoBase(vila),carta,vila,NivelRuina,new Vector2(Jogador.Posicao.X,Jogador.Posicao.Y),
                     terceira?Personagem.Raiz.Rotation.Y-Mathf.Pi:yaw);
                 camada.AddChild(atlas);
                 Input.MouseMode=Input.MouseModeEnum.Visible;
@@ -672,7 +684,7 @@ public partial class Terreno : Node3D
             return;
         }
         if(atlas!=null) return;
-        if(!AtalhosDeTeste)return;
+        if(DentroRuina || !AtalhosDeTeste)return;
         switch (key.Keycode)
         {
             case Key.T when compararPassadas && vista<0:

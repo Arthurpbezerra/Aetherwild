@@ -1,0 +1,56 @@
+using System;
+using System.Linq;
+using Godot;
+using Cubetuzas.Exploracao;
+using Cubetuzas.Figuras;
+using V=System.Numerics.Vector3;
+
+public partial class Terreno
+{
+    // --validar-44 usa mundo descartável, sem acesso ao arquivo de partida.
+    private async void ValidarTravessia()
+    {
+        try
+        {
+            await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+            Verificar(arquivoPartida=="" && vila!=null && animal!=null,"Isolamento");
+            var r=vila!.Ruinas.MinBy(r=>V.DistanceSquared(r.Frente,Jogador.Posicao))!;
+            Posicionar(r.X,r.Y-3,0);
+            animal!.RestaurarVinculo(r.Frente+V.UnitX);
+            encontrou=true;
+            AtualizarPortais();
+            Verificar(portais.TryGetValue(r,out var arco) && arco.Visible,"Arco exterior");
+            var original=Mundo;
+            var antes=recursos.Estado;
+            EntrarRuina(r);
+            Verificar(DentroRuina && Mundo!=original && animal?.Amigo==true &&
+                antes==recursos.Estado && expedicoes.Reveladas==1,"Transição interna");
+            Verificar(ornamentos.Count>=6 && saloes!.GetChildCount()>expedicoes.Atual!.Salas.Length,"Relevos e modelos");
+            var salva=CapturarPartida();
+            Verificar(salva.Ruinas!.Ativa==r.Id && salva.Posicao==r.Frente && salva.Pet!=null,"Âncora exterior");
+            await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+            using var tecla=new InputEventKey{Keycode=Key.M,Pressed=true};
+            _UnhandledKeyInput(tecla);
+            Verificar(atlas!=null,"Mapa interno");
+            await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+            _UnhandledKeyInput(tecla);
+            Verificar(atlas==null && DentroRuina,"Fechar mapa interno");
+            Equipamento.Inicial(Classe.Aventureiro).Vestir(Personagem);
+            Esquivar();
+            Verificar(esquiva.Ativa,"Início do rolamento");
+            ComandarAtaque(true);
+            Verificar(segurandoAtaque && !corte.EmCurso,"Reservar ataque");
+            for(int i=0;i<24;i++)Mover(System.Numerics.Vector2.UnitY,false,1f/60);
+            ComandarAtaque(false);
+            Verificar(!esquiva.Ativa && corte.EmCurso,"Ataque após rolamento");
+            SairRuina();
+            Verificar(original==Mundo && Jogador.Posicao==r.Frente && animal?.Amigo==true,"Retorno");
+            RetomarRuina(salva.Ruinas);
+            Verificar(DentroRuina && expedicoes.Reveladas==1,"Retomada");
+            SairRuina();
+            GD.Print("PASS H.2 transição, pet, recursos, ataque durante esquiva e retomada");
+            GetTree().Quit();
+        }
+        catch(Exception ex){GD.PushError(ex.ToString());GetTree().Quit(1);}
+    }
+}

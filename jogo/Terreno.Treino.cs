@@ -93,7 +93,7 @@ public partial class Terreno
     private void PrepararTreino()
     {
         if(vila==null || Automatico || FiguraAnterior || compararPassadas ||
-           Array.Exists(OS.GetCmdlineUserArgs(),x=>x.StartsWith("--validar-") || x=="--teste"))return;
+           Array.Exists(OS.GetCmdlineUserArgs(),x=>x.StartsWith("--validar-") && x!="--validar-44" || x=="--teste"))return;
         alvoTreino=vila.Ponto(3,0);
         Jogador.Boneco=alvoTreino;
         boneco=new Node3D{Name="BonecoDeTreino",Position=MalhaGodot.World(alvoTreino),
@@ -183,7 +183,7 @@ public partial class Terreno
         EncerrarGesto();
         combo.Limpar();
         Personagem.Ligacao=default;
-        if(!preservarRepeticao)segurandoAtaque=false;
+        if(!preservarRepeticao)segurandoAtaque=ataqueNaSaida=false;
         trilha?.Limpar();
         if(!corte.EmCurso && !Personagem.Guarda && !disparo.Ativo)return;
         disparo.Cancelar();
@@ -282,7 +282,7 @@ public partial class Terreno
     {
         if(boneco==null || painelTreino==null)return;
         if(!PodeExaminar || EditandoGolpe || menuGrafico is {Visible:true})PararCorte();
-        boneco.Visible=vista<0 && Mundo.Residente((int)alvoTreino.X,(int)alvoTreino.Y);
+        boneco.Visible=!DentroRuina && vista<0 && Mundo.Residente((int)alvoTreino.X,(int)alvoTreino.Y);
         painelTreino.Visible=atalhos && PodeExaminar && menuGrafico is not {Visible:true} && !Jogador.Nadando;
         if(impacto>0)
         {

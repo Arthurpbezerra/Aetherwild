@@ -287,7 +287,7 @@ internal sealed class Avatar
 	{
 		if(legado || tempo<=0 || tempo>=passo.Fim)return;
 		float u=passo.Fracao(tempo);
-		float saida=Mathf.Clamp((tempo-passo.Duracao)/passo.Recuperacao,0,1);
+		float saida=passo.Dash?Mathf.Clamp((tempo-passo.Duracao)/passo.Recuperacao,0,1):Mathf.Clamp((u-.72f)/.28f,0,1);
 		float peso=Mathf.SmoothStep(0,1,Mathf.Min(1,u*4))*(1-Mathf.SmoothStep(0,1,saida));
 		float giro=passo.Dash?.68f*peso:Mathf.Tau*u*u*(3-2*u);
 		float dobra=passo.Dash?0:Mathf.Sin(u*Mathf.Pi);

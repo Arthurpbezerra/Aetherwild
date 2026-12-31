@@ -1128,3 +1128,15 @@ Protocolo futuro, sem medições nesta revisão. Por bloco, compilar e verificar
 Build sem avisos ou erros e TesteProgressao sem janela no Godot 4.6.1 aprovados. Seed 42 com 12 entradas iguais em duas gerações. Conferidos caminho central seco, degraus de até um bloco, espaço livre até três blocos de altura e portão. Testados projeção e inversa, alternância sem descoberta, descoberta única, edição e exclusão de PIN no registro, persistência e migração de v1–v11 para v12. A suíte trabalhou em arquivo de teste.
 
 Pendentes com o autor no F5 ficam legibilidade, controles de mouse, orientação visual, chegada efetiva às ruínas e gravação durante a exploração. Conferir camadas técnicas no F6. Sem medição de FPS ou varredura de todas as seeds.
+
+## H.2 · Travessia
+
+Godot 4.6.1 sem janela. Build sem erros ou avisos. TesteProgressao conferiu repetição e variação da planta, 12 combinações de seed e entrada, travessia física de cada ligação em ambos os sentidos e pontos de chegada do pet. Verificados save v13, leitura de v1–v12, reentrada com baú aberto, máscara de descoberta e velocidade nas extremidades do rolamento em caminhada e corrida.
+
+`Terreno.tscn -- --validar-44` usa uma partida descartável. Passaram troca e restauração do mundo, ambiente interno, abertura e fechamento do mapa, presença do pet, saldo de recursos na entrada, comando de espada durante a esquiva e retomada. O ensaio chama a transição e injeta o comando de ataque diretamente. O uso real de E e do mouse, câmera, iluminação, fluidez e tempos de transição ficam com o autor. Não houve medição de FPS.
+
+### H.2 · Refinamento de portal e cantaria
+
+Oito modelos importados. Build sem erros ou avisos. O ensaio --validar-44 passou em OpenGL Compatibility, inclusive criação dos modelos e travessia. O ambiente restrito registrou falhas de gravação das preferências do editor na importação e do cache de shaders no teste. Sem erro de compilação de shader no log. Conferência visual e FPS pendentes.
+
+H.2 · Planta v2. Build limpo. TesteProgressao passou com 12 plantas, três ramificações centrais e travessia bidirecional. --validar-44 passou sem janela. Aparência e desempenho no F5 ficam com o autor.

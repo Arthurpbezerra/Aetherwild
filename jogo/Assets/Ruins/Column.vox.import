@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://c5bmgwdnbnj1y"
+path="res://.godot/imported/Column.vox-58ca41b8a6c44e0a9e03c16869621927.res"
+
+[deps]
+
+source_file="res://Assets/Ruins/Column.vox"
+dest_files=["res://.godot/imported/Column.vox-58ca41b8a6c44e0a9e03c16869621927.res"]
+
+[params]
+
+voxels_por_bloco=16

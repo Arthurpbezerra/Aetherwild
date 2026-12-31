@@ -332,3 +332,11 @@ Ruínas da Floresta combina pedra antiga, raízes, musgo e luz de cristais. Rese
 ## H.1 · Mapa e portão
 
 A seta branca com pulso dourado representa o jogador. PINs são azuis e entradas descobertas usam losangos dourados. A névoa é azul escura. O arco escalonado de pedra e musgo tem detalhes turquesa e portão fechado. Validar contraste, recorte da câmera e leitura das cores no F5.
+
+## H.2 · Interiores
+
+Pedra alternada, molduras de musgo e pilares de madeira. A faixa turquesa marca o caminho principal. O dourado identifica a saída e o desvio de tesouro, o verde marca salas secretas e o violeta identifica a arena vazia. Luz local acompanha o jogador nas escadas. O mapa esquemático revela apenas salas visitadas e indica os corredores de cada sala.
+
+### Acabamento das Ruínas da Floresta
+
+Portal de entrada em turquesa e saída em âmbar com espiral animada, losangos centrais e partículas. O arco usa aduelas, friso de bronze, cristais e trepadeiras. Colunas têm base, fuste e capitel. Painéis de parede e vergas dos corredores repetem os motivos do portal. A cantaria usa juntas desencontradas e variações de musgo. Mosaicos marcam apenas pontos do percurso para evitar o efeito de tabuleiro.

@@ -19,12 +19,14 @@ public partial class Terreno
     {
         if(viagem!=null || hostil==null || !Jogador.NoChao || Jogador.Imersao>0 || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
         var d=DirecaoTeclas();
+        float velocidade=d==D.Zero?0:Velocidade;
         if(d==D.Zero)d=new(-MathF.Sin(yaw),MathF.Cos(yaw));
-        var resultado=recursos.Tentar(Recursos.CustoEsquiva,0,()=>esquiva.Iniciar(d,testarDash,testarProtecao,corte));
+        var resultado=recursos.Tentar(Recursos.CustoEsquiva,0,()=>esquiva.Iniciar(d,testarDash,testarProtecao,corte,velocidade));
         if(resultado==Falta.Stamina)AvisoPartida($"Esquiva requer {Recursos.CustoEsquiva} de stamina");
         if(resultado!=Falta.Nenhuma)return;
         // A física verifica o botão a cada quadro, inclusive durante a recuperação.
-        PararCorte(preservarRepeticao:!ArcoEquipado);
+        PararCorte(preservarRepeticao:true);
+        ataqueNaSaida=segurandoAtaque;
         salto=false;
         resumoCorte="";
     }

@@ -85,6 +85,57 @@ public partial class TesteProgressao : Node
         }
     }
 
+    private static void ValidarRuinas(Partida partida,string caminho)
+    {
+        partida.Gravar(caminho,partida.Id);
+        var legado=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        legado["Formato"]=12;
+        legado.Remove("Ruinas");
+        File.WriteAllText(caminho,legado.ToJsonString());
+        Exigir(Partida.Ler(caminho)!.Ruinas==null,"Migração v12");
+        var mapa=new Ruinas(42,9);
+        Exigir(mapa.Salas.SequenceEqual(new Ruinas(42,9).Salas) &&
+            !mapa.Salas.SequenceEqual(new Ruinas(43,9).Salas),"Planta por seed");
+        for(int i=0;i<12;i++)
+        {
+            var planta=new Ruinas(42+i,i);
+            Exigir(planta.Salas.Length is >=8 and <=12 && planta.Salas[1].Tipo==TipoSala.Saguao && planta.Salas.Count(s=>s.Pai==1)==3 && planta.Validar() &&
+                planta.Salas.Count(s=>s.Tipo==TipoSala.Arena)==1 && Brumelo.Livre(planta.Mundo,planta.Inicio+V.UnitX*2),"Planta");
+            foreach(var b in planta.Salas.Skip(1))
+            foreach(bool volta in new[]{false,true})
+            {
+                var a=planta.Salas[b.Pai];
+                var origem=volta?b:a;
+                var destino=volta?a:b;
+                var corpo=new Corpo(planta.Mundo,origem.Centro);
+                var rumo=System.Numerics.Vector2.Normalize(new(destino.X-origem.X,destino.Y-origem.Y));
+                for(int t=0;t<144;t++)corpo.Avancar(rumo,false,1f/30);
+                Exigir(V.Distance(corpo.Posicao,destino.Centro)<.2f,"Travessia nos dois sentidos");
+            }
+        }
+        var visitas=new Expedicoes();
+        visitas.Iniciar(mapa);
+        visitas.Revelar(1);
+        visitas.Tesouro.Abrir(42,new Bau(9,mapa.Tesouro.Centro,2,5));
+        (partida with {Ruinas=visitas.Capturar()}).Gravar(caminho,partida.Id);
+        var salva=Partida.Ler(caminho)!;
+        var retomar=new Expedicoes();
+        retomar.Restaurar(salva.Ruinas);
+        retomar.Iniciar(new Ruinas(42,salva.Ruinas!.Ativa));
+        Exigir(retomar.Reveladas==3 && retomar.Tesouro.Pendentes.Count==1 && salva.Pet==partida.Pet,"Retomada interna");
+        retomar.Sair();
+        retomar.Iniciar(mapa);
+        Exigir(retomar.Reveladas==3 && retomar.Tesouro.Aberto(9),"Reentrada");
+        foreach(float velocidade in new[]{Corpo.Caminhada,Corpo.Corrida})
+        {
+            var passo=new PassoDefensivo(false,velocidade);
+            Exigir(Math.Abs(passo.Percurso(.001f)*1000-velocidade)<.1f &&
+                Math.Abs((4-passo.Percurso(passo.Fim-.001f))*1000-velocidade)<.1f &&
+                passo.Percurso(1)==4,"Rolamento contínuo");
+        }
+        partida.Gravar(caminho,partida.Id);
+    }
+
     private void ValidarMapa(Partida partida,string caminho,TerrenoContinental mundo,Povoado vila)
     {
         partida.Gravar(caminho,partida.Id);
@@ -92,6 +143,7 @@ public partial class TesteProgressao : Node
         legado["Formato"]=11;
         legado["Gerador"]=3;
         legado.Remove("Mapa");
+        legado.Remove("Ruinas");
         File.WriteAllText(caminho,legado.ToJsonString());
         Exigir(Partida.Ler(caminho)!.Mapa==null,"Migração v11");
         var carta=new Cartografia();
@@ -146,6 +198,7 @@ public partial class TesteProgressao : Node
         json["Formato"]=10;
         json.Remove("Saques");
         json.Remove("Mapa");
+        json.Remove("Ruinas");
         File.WriteAllText(caminho,json.ToJsonString());
         var antiga=Partida.Ler(caminho)!;
         Exigir(antiga.Saques==null,"Legado sem baús");
@@ -205,6 +258,7 @@ public partial class TesteProgressao : Node
         json.Remove("OcultarElmo");
         json.Remove("Saques");
         json.Remove("Mapa");
+        json.Remove("Ruinas");
         File.WriteAllText(caminho,json.ToJsonString());
         var antiga=Partida.Ler(caminho)!;
         var bolsa=new Inventario();
@@ -337,6 +391,7 @@ public partial class TesteProgressao : Node
         json.Remove("OcultarElmo");
         json.Remove("Saques");
         json.Remove("Mapa");
+        json.Remove("Ruinas");
         File.WriteAllText(caminho,json.ToJsonString());
         var v8=Partida.Ler(caminho)!;
         var inv=new Inventario();
@@ -387,6 +442,7 @@ public partial class TesteProgressao : Node
         json.Remove("OcultarElmo");
         json.Remove("Saques");
         json.Remove("Mapa");
+        json.Remove("Ruinas");
         File.WriteAllText(caminho,json.ToJsonString());
         var bolsa=new Inventario();
         bolsa.Restaurar(Partida.Ler(caminho)!);
@@ -945,6 +1001,7 @@ public partial class TesteProgressao : Node
                     ValidarMochila(lida,caminho);
                     ValidarArmas(lida,caminho);
                     ValidarTrajes(lida,caminho);
+                    ValidarRuinas(lida,caminho);
                     ValidarSaque(lida,caminho);
                     ValidarAcervo(lida,caminho);
                     var veterano=lida with {Nome="Lia",Visual=Aparencia.Modelos[0].Visual,
@@ -960,7 +1017,7 @@ public partial class TesteProgressao : Node
                 }
             }
             ValidarLaboratorio();
-            GD.Print("PASS H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v11 para v12, retomada e rejeição de gasto inválido");
+            GD.Print("PASS H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v12 para v13, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

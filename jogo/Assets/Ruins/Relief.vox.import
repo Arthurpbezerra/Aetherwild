@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://b03xqic4cu3yy"
+path="res://.godot/imported/Relief.vox-7028f427fa85774f78d23bde459f96d1.res"
+
+[deps]
+
+source_file="res://Assets/Ruins/Relief.vox"
+dest_files=["res://.godot/imported/Relief.vox-7028f427fa85774f78d23bde459f96d1.res"]
+
+[params]
+
+voxels_por_bloco=16

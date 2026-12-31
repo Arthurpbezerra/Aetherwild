@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://cxww2wt573c48"
+path="res://.godot/imported/Fern.vox-dd8c233a6515fab29808dba94bc2f095.res"
+
+[deps]
+
+source_file="res://Assets/Ruins/Fern.vox"
+dest_files=["res://.godot/imported/Fern.vox-dd8c233a6515fab29808dba94bc2f095.res"]
+
+[params]
+
+voxels_por_bloco=16
