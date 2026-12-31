@@ -1,8 +1,10 @@
 # Estado atual
 
-**[G.2 · Bloco 2, 38a–38f](etapas/G.2.md) implementado em `fase-g.2`.** G.1 publicada em `8174b5c` e integrada em `709d01e`. Inventário, manequim, kit opcional para partidas sem classe ou com classe e save v8. Build limpo e ensaio técnico aprovado. Bloco 2 aprovado pelo autor. Parada antes da G.3.
+**[G.3 · Bloco 3, 39a–39f](etapas/G.3.md) implementado em `fase-g.3`.** G.2 publicada em `2f94f0b` e integrada à main em `784a2a8`. Habilidades pela mochila na exploração sem classe, raridades, modificadores, variação, críticos, efeitos lendários e save v9. Compilação limpa e TesteProgressao aprovado. Bloco 3 aprovado pelo autor. Parada antes da G.4.
 
 ## Histórico
+
+**[G.2 · Bloco 2, 38a–38f](etapas/G.2.md) implementado em `fase-g.2`.** G.1 publicada em `8174b5c` e integrada em `709d01e`. Inventário, manequim, kit opcional para partidas sem classe ou com classe e save v8. Build limpo e ensaio técnico aprovado. Bloco 2 aprovado pelo autor. Parada antes da G.3.
 
 **[G.1 · Bloco 1, 37a–37f](etapas/G.1.md) implementado em `fase-g.1`.** F.6 integrada em `6694bf9`, planejamento da G publicado na main em `5f86139`. Acervo individual e save v7. Compilação limpa e TesteProgressao aprovado. Bloco 1 aprovado pelo autor. G.2 não iniciada. Mantidas as pendências de métricas F7, pico da 24v e balanceamento final.
 

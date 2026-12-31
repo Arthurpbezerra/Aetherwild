@@ -24,13 +24,13 @@ public partial class Terreno
         float potencia=h.Potencia(progressao.Nivel);
         var tipo=h.Tipo;
         var centro=Jogador.Posicao;
-        float dano=CorpoACorpo?DanoAtual*potencia:0;
+        float dano=CorpoACorpo?RolarArma(DanoAtual*potencia).Dano:0;
         if(tipo!=Arte.Veu)habilidades.Revelar();
         if(MiraNecessaria(tipo))
         {
             var perfil=Personagem.PerfilTiro!;
             float multiplicador=(ArcoEquipado?atributos.Fisico:atributos.Magico)*potencia;
-            perfil=perfil with {Base=perfil.Base*multiplicador,Alcance=h.Alcance};
+            perfil=perfil with {Base=RolarArma(perfil.Base*multiplicador).Dano,Alcance=h.Alcance};
             SomDe(ArcoEquipado?Som.Corda:Som.Magia);
             var rumo=V.Normalize(alvo-inicio);
             if(tipo is Arte.Chuva or Arte.Meteoro)

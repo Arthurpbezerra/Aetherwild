@@ -1071,3 +1071,7 @@ Duas gravações com retomada mantiveram os IDs e bônus distintos de duas adaga
 ### G.2 · Resultado técnico
 
 Compilação sem erros ou avisos. TesteProgressao passou no Godot 4.6.1 sem janela. Inclui uma partida v7 sem classe, kit único, mochila cheia, espada e escudo, arma de duas mãos, par de adagas, troca de anéis, descarte, posições, rejeição de célula duplicada e restauração do Battleaxe Eclipse em v8. Testes visuais, arraste real, cancelamento por Esc e legibilidade pelo autor ainda pendentes.
+
+### G.3 · Resultado técnico
+
+Build .NET sem erros ou avisos. TesteProgressao passou no Godot 4.6.1 sem janela. Foram verificadas 115 combinações de modelo e raridade, compatibilidade dos modificadores, 18 validações de habilidade com o conjunto equivalente sem classe, dez trocas comum/rara, remoção de bônus, limites de variação e crítico, gatilho da espada lendária e retomada do mostruário com migração v8 para v9. A suíte também exercitou saves anteriores. Verificação visual dos impactos, cadência, HUD e demais efeitos pelo autor ainda pendente.

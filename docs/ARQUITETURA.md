@@ -471,3 +471,9 @@ Futuras melhorias devem preservar o ID do exemplar. A fabricação poderá criar
 [Inventario.Equipar](../jogo/Exploracao/Inventario.Equipar.cs) prepara a troca numa cópia e valida o conjunto antes de substituir os itens. Há 28 células para equipamentos e uma faixa separada para pilhas de recursos. O item deslocado recebe primeiro a célula liberada. A segunda peça procura outra vaga. Arrastar uma peça guardada sobre outra troca suas posições. A prévia e o jogador usam o mesmo método Vestir. O equipamento persistido independe da classe no formato v8.
 
 [Terreno.Mochila](../jogo/Terreno.Mochila.cs) usa os perfis atuais para comparar dano base e bloqueio frontal. Capacete, peitoral, luvas, calças, botas e colar reservam espaço para G.4. Os dois encaixes de anel aceitam as peças de teste.
+
+### G.3 · Cálculo de armas
+
+[Armas.cs](../jogo/Exploracao/Armas.cs) concentra geração de modificadores, perfil das mãos, resolução de dano e escolha de habilidades sem classe. Inventario recompõe o perfil a partir dos exemplares em cada troca ou restauração. Prever executa a mesma troca numa cópia. O bônus nunca é gravado nos atributos investidos. O efeito é derivado da categoria e raridade.
+
+O contato corpo a corpo básico resolve o dano por alvo. Disparos fixam dano e crítico ao sair e seguem com a velocidade e o alcance originais. Habilidades ofensivas compartilham uma rolagem por emissão entre os impactos. Somente ataques básicos geram os efeitos ofensivos lendários. Ondas e disparos adicionais recebem dano já calculado e não voltam ao ponto de ativação. A guarda arcana verifica o bloqueio frontal. O HUD, a aba Habilidades e a execução consultam ClasseAtiva.

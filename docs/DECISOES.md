@@ -336,3 +336,9 @@ A G.1 grava o formato v7 e lê v1–v7. O gerador continua na versão 3. O conju
 O botão de teste entrega 13 exemplares uma vez por partida, mediante clique e com 13 vagas disponíveis. X continua emprestando armas. Uma partida sem classe pode possuir e vestir peças sem receber uma classe, novas habilidades ou progresso. As restrições de combate da exploração livre permanecem. Três anéis permitem ensaiar as trocas antes da G.4. Seus bônus são demonstrativos.
 
 O formato v8 registra se o kit foi recebido e a célula de cada equipamento guardado. Saves v1–v7 são lidos sem conceder kit automaticamente. Na primeira gravação da migração, a cópia de segurança conserva o formato de origem.
+
+### G.3 · Armas e exploração livre
+
+A partir da G.3, equipar pela mochila em partida sem classe libera as três habilidades do conjunto em todo o mundo. A classe gravada permanece vazia e o crescimento de atributos continua o da exploração livre. Em personagens com classe, permanece a regra da F.5 de exigir o equipamento compatível. Empréstimos de X seguem as restrições de treino e não herdam os bônus das peças guardadas.
+
+O mostruário opcional usa dez vagas uma vez por partida. O save v9 registra o recebimento, preserva os modificadores e lê v1–v8. Efeitos lendários são fixos por categoria. O escudo devolve mana ao bloquear de frente. Não foi introduzida janela de bloqueio perfeito. Os valores são iniciais e ficam para calibração na G.6. Anéis continuam demonstrativos.

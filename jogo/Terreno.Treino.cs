@@ -11,6 +11,23 @@ public partial class Terreno
     private readonly Combo combo=new();
     private bool manual;
     private bool CorpoACorpo=>Personagem.Arma is ItemInicial.Espada or ItemInicial.Adaga or ItemInicial.Machado;
+    private Armas ArmaAtiva=>emprestada?Armas.Neutras:Bolsa.PerfilArmas;
+    private float RitmoEquipado=>ArmaAtiva.Ritmo(atributos.Ritmo);
+    private AcertoArma RolarArma(float dano,bool basico=false)=>emprestada?
+        new(dano,false,Lenda.Nenhuma):ArmaAtiva.Resolver(dano,Random.Shared.NextSingle(),Random.Shared.NextSingle(),basico);
+
+    // Efeitos derivados vão direto ao dano, sem gerar outra rolagem ou outro gatilho.
+    private void AcertarBasico(Cascardo? alvo,V ponto)
+    {
+        var golpe=RolarArma(DanoAtual,true);
+        Acertar(alvo==null?ContatoTiro.Boneco:ContatoTiro.Cascardo,golpe.Dano,ponto,PesoArma,
+            hostil:alvo,critico:golpe.Critico);
+        if(golpe.Efeito==Lenda.Folego && alvo is {Vida.Vivo:false})
+            recursos.RecuperarLenda(15,0);
+        if(golpe.Efeito==Lenda.Abalo && golpe.Critico)
+            Impactar(Arte.Sismo,ponto,golpe.Dano*.35f,2.5f);
+    }
+
     private float DanoAtual=>Personagem.Perfil.Dano*atributos.Fisico*habilidades.Multiplicador;
 
     private void AtualizarGuarda()
@@ -145,7 +162,7 @@ public partial class Terreno
     {
         if(animando!=null || esquiva.Ativa || boneco==null || !CorpoACorpo || Personagem.Arma is not {} arma || Jogador.Nadando ||
            Personagem.Natacao.Peso>0 || !combo.Solicitar(corte,arma,Personagem.Escudo,
-               Personagem.Dupla,painelGolpes!.Ajuste,manual && arma==ItemInicial.Espada,atributos.Ritmo))return;
+               Personagem.Dupla,painelGolpes!.Ajuste,manual && arma==ItemInicial.Espada,RitmoEquipado))return;
         Personagem.Guarda=false;
         Personagem.GolpeEsquerdo=combo.Esquerda;
         tocouParede=false;
@@ -230,8 +247,7 @@ public partial class Terreno
                                alvo!=null,alvo?.Id??-100,arma,unica))return;
                         if(!unica)
                         {
-                            Acertar(alvo==null?ContatoTiro.Boneco:ContatoTiro.Cascardo,
-                                DanoAtual,corte.Contato,PesoArma,hostil:alvo);
+                            AcertarBasico(alvo,corte.Contato);
                             return;
                         }
                         float distancia=V.DistanceSquared(pes,ate);
@@ -240,8 +256,7 @@ public partial class Terreno
                     if(vidaTreino.Vivo)Testar(alvoTreino,null);
                     foreach(var h in inimigos)if(h.Vida.Vivo)Testar(h.Posicao,h);
                     if(float.IsFinite(menor) && corte.Registrar(escolhido?.Id??-100,true))
-                        Acertar(escolhido==null?ContatoTiro.Boneco:ContatoTiro.Cascardo,
-                            DanoAtual,ponto,PesoArma,hostil:escolhido);
+                        AcertarBasico(escolhido,ponto);
                 }
                 if(ativo && ComEfeito && !tocouParede && !corte.Acertou)
                 {
@@ -304,7 +319,7 @@ public partial class Terreno
             string nome=Personagem.ModeloTeste?.Nome??Personagem.EspadaAtiva?.Titulo??(Personagem.Arma==ItemInicial.Adaga?"Adagas":"Machado");
             string modo=Personagem.EspadaAtiva==null?"Combo":manual?$"0  Manual · Z  {painelGolpes!.Nome}":"0  Combo";
             texto=$"{nome}   ·   9  Arsenal   ·   Clique  Atacar{(Personagem.Escudo?"   ·   Direito  Guarda":"")}   ·   Y  Mira {assistencia}\n"+
-                  $"{modo}   ·   Z  {Math.Clamp(painelGolpes!.Ajuste.AttackSpeed*atributos.Ritmo,.5f,3f):0.00}×   ·   Alvo {vidaTreino.Exibida}/90   ·   Acertos {acertos}   ·   {fase}\n"+
+                  $"{modo}   ·   Z  {Math.Clamp(painelGolpes!.Ajuste.AttackSpeed*RitmoEquipado,.5f,3f):0.00}×   ·   Alvo {vidaTreino.Exibida}/90   ·   Acertos {acertos}   ·   {fase}\n"+
                   leituraMira;
         }
         if(painelTreino.Text!=texto)painelTreino.Text=texto;

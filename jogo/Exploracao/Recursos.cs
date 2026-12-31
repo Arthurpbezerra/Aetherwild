@@ -40,6 +40,13 @@ internal sealed class Recursos
         limites=a;
     }
 
+    internal void RecuperarLenda(float vigor,float mana)
+    {
+        float stamina=Math.Min(limites.StaminaMaxima,Estado.Stamina+vigor);
+        Estado=Estado with {Stamina=stamina,Exausto=Estado.Exausto && stamina<Retomar,
+            Mana=Math.Min(limites.ManaMaxima,Estado.Mana+mana)};
+    }
+
     internal void Hostilidade()=>Estado=Estado with {Combate=Seguranca};
 
     // Reserva síncrona. Uma ação recusada devolve o saldo e os tempos de recuperação.

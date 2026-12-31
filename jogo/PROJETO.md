@@ -1443,3 +1443,24 @@ A leitura aceita v1–v7. Ao atualizar uma partida antiga, procure a cópia `par
 4. Entre em C e volte com I. Confira foco, prévia e leitura em janela pequena. Salve com P e reabra pelo F5. Confira posições, equipamento, recursos e ausência de entrega repetida.
 
 Gravação v8, leitura v1–v8. Sem armaduras ou efeitos novos de combate nesta entrega. Os testes técnicos usam arquivos temporários independentes da partida real.
+
+## G.3 · Armas e raridades
+
+**Teste no F5**
+
+1. Entre em **I → Testar raridades** com dez vagas. A entrega opcional inclui quatro espadas A de nível 5, escudo, Battleaxe, par de adagas, arco e cajado. Só pode ser recebida uma vez por partida. O kit da G.2 fornece as peças comuns. Cores da borda indicam raridade.
+2. Na exploração sem classe, equipe pela mochila e confira **1, 2, 3** e **C → Habilidades**. Espada sozinha usa Aventureiro, espada e escudo usam Paladino, machado usa Guerreiro, adagas usam Ladino, arco usa Patrulheiro e cajado usa Mago. Retirar a arma remove as habilidades temporárias. Uma classe escolhida na criação mantém as habilidades próprias e seus requisitos. X continua sendo empréstimo de treino.
+3. Compare espadas no mesmo alvo com T. Confira dano variável, críticos e ritmo. Teste os gatilhos abaixo, salve com P e reabra. O formato v9 lê as versões 1–8. O mostruário não é concedido automaticamente.
+
+| Lendário | Gatilho |
+|---|---|
+| Espada · Gume solar | Crítico básico causa 25% a mais. |
+| Machado · Abalo | Crítico básico gera onda de 35% do dano em 2,5 blocos. |
+| Adagas · Fôlego | Derrota de inimigo com estocada básica recupera 15 de stamina. |
+| Arco · Flecha gêmea | Carga plena lança uma flecha extra com 45% do dano. |
+| Cajado · Prisma | Disparo básico lança dois fragmentos com 25% cada. |
+| Escudo · Guarda arcana | Bloqueio frontal recupera 6 de mana. |
+
+**Ajustes** em [Armas.cs](Exploracao/Armas.cs). Cada nível de arma acima do primeiro soma 4,5% ao fator de nível. Adagas usam o nível médio do par. A variação é de ±8% sobre o dano antes do crítico. Chance inicial de 5%, limitada a 65%, com multiplicador inicial de 1,5. A mochila compara o ataque básico sem buffs, considerando carga plena para o arco. Força ou Inteligência somam 2% por ponto ao fator ofensivo da arma. Destreza e Ritmo somam 1% por ponto ao fator de velocidade. Crítico e DanoCritico são pontos percentuais. Os modificadores das mãos não aumentam a mana máxima nem alteram pontos investidos.
+
+Os [perfis base](Exploracao/BalanceamentoCombate.cs) permanecem separados. A raridade determina zero a quatro bônus diferentes. Os efeitos exclusivos dos lendários não se propagam recursivamente. Sem loot novo, armaduras ou aplicação dos bônus dos anéis nesta entrega.
