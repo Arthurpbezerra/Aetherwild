@@ -59,7 +59,7 @@ internal sealed class TiroVisual
     internal static float Peso(PerfilDisparo perfil,float t)=>t<0?0:
         Mathf.SmoothStep(0,1,Mathf.Clamp(Mathf.Min(t/perfil.Preparo,(perfil.Ciclo-t)/perfil.Retorno),0,1));
 
-    private float Puxada(float t)
+    internal float Puxada(float t)
     {
         var p=BalanceamentoCombate.Arco;
         float carga=Mathf.Clamp((t-p.Preparo)/p.Sustentacao,0,1);
@@ -75,13 +75,27 @@ internal sealed class TiroVisual
         return new(eixo,mao+eixo*new Vector3(0,.65f,-Puxada(t))*escala);
     }
 
-    internal void Atualizar(float t)
+    private Node3D[]? extras;
+    internal void Atualizar(float t,Arte? arte=null)
     {
         var p=arco?BalanceamentoCombate.Arco:BalanceamentoCombate.Cajado;
         carga.Visible=t>=0 && t<p.Soltura;
         carga.Scale=Vector3.One*(1f/(float)Escalas.VoxelFigura)*(arco?1:.25f+.75f*Peso(p,t));
         if(!arco){carga.Position=Vector3.Up*(Gema(estilo)*Unidade);return;}
         var centro=new Vector3(Puxada(t),.65f,0);
+        if(arte==Arte.Leque && extras==null)
+        {
+            extras=[Criar(true,estilo),Criar(true,estilo)];
+            foreach(var seta in extras)suporte.AddChild(seta);
+        }
+        if(extras!=null)for(int i=0;i<2;i++)
+        {
+            var seta=extras[i];
+            seta.Visible=arte==Arte.Leque && carga.Visible;
+            seta.Scale=carga.Scale;
+            seta.Position=centro;
+            seta.Rotation=new(0,-Mathf.Pi/2,(i==0?-1:1)*.14f);
+        }
         carga.Position=centro;
         carga.Rotation=new(0,-Mathf.Pi/2,0);
         for(int i=0;i<2;i++)

@@ -101,7 +101,7 @@ public partial class Laboratorio : Node3D
 		var corte=new CorteEspada();
 		while(atual.Arma is {} arma && combo.Solicitar(corte,arma,atual.Escudo,atual.Dupla,painelGolpes.Ajuste,false))
 		{
-			if(combo.Etapa==1 && serie.Count>0)break;
+			if(serie.Count==2*atual.Perfil.Serie.Length)break;
 			serie.Add((corte.Ritmo,combo.Esquerda));
 			cicloCombo+=corte.Ritmo.Duracao;
 			corte.Avancar(corte.Ritmo.Duracao);
@@ -114,6 +114,7 @@ public partial class Laboratorio : Node3D
 
 	private void PosarCombo()
 	{
+		atual.Ligacao=default;
 		float t=fase*cicloCombo-.6f;
 		if(atual.PerfilTiro is {} p)
 		{
@@ -133,6 +134,14 @@ public partial class Laboratorio : Node3D
 				atual.GolpeEsquerdo=esquerda;
 				atual.TempoCorte=t;
 				atual.RitmoGolpe=ritmo;
+				if(t>=ritmo.Fim && i+1<serie.Count)
+					atual.Ligacao=TransicaoCombo.Amostrar(ritmo,serie[i+1].Ritmo,esquerda,serie[i+1].Esquerda,t-ritmo.Fim);
+				else if(t<ritmo.Inicio && i>0)
+				{
+					var anterior=serie[i-1];
+					atual.Ligacao=TransicaoCombo.Amostrar(anterior.Ritmo,ritmo,anterior.Esquerda,esquerda,
+						anterior.Ritmo.Duracao-anterior.Ritmo.Fim+t);
+				}
 				string mao=atual.Dupla?"Duas mãos":esquerda?"Esquerda":"Direita";
 				etapa.Text=$"{i+1}/{serie.Count}   ·   {mao}   ·   {ritmo.Fase(t)}";
 				break;

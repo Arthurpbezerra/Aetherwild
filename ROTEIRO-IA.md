@@ -215,7 +215,7 @@ Consolidar o combate no mundo procedural e medir o custo antes da progressão.
 
 ## Fase F · Progressão e habilidades
 
-[Bloco 1 implementado](jogo/PROJETO.md#f1--experiência-e-níveis) em `fase-f.1`, aprovado pelo autor. [Bloco 2](jogo/PROJETO.md#f2--atributos) implementado em `fase-f.2`, aprovado pelo autor. [Bloco 3](jogo/PROJETO.md#f3--recursos) implementado em `fase-f.3`, aprovado pelo autor. Blocos 3.1 a 3.3 implementados juntos e aprovados. F.3 integrada em f798eec. Bloco 4 implementado em fase-f.4 com Bola de fogo, aprovado pelo autor. Blocos 5 e 6 pendentes. O combate continua em tempo real, a aparência permanece livre, a arma determina o ataque básico e a classe define as habilidades e seus requisitos de equipamento.
+[Bloco 1 implementado](jogo/PROJETO.md#f1--experiência-e-níveis) em `fase-f.1`, aprovado pelo autor. [Bloco 2](jogo/PROJETO.md#f2--atributos) implementado em `fase-f.2`, aprovado pelo autor. [Bloco 3](jogo/PROJETO.md#f3--recursos) implementado em `fase-f.3`, aprovado pelo autor. Blocos 3.1 a 3.3 implementados juntos e aprovados. F.3 integrada em f798eec. Bloco 4 implementado em fase-f.4 com Bola de fogo, aprovado pelo autor. F.4 integrada em d628a6b. Bloco 5 e complementos 5.1–5.7 implementados e aprovados na fase-f.5. Bloco 6 pendente. O combate continua em tempo real, a aparência permanece livre, a arma determina o ataque básico e a classe define as habilidades e seus requisitos de equipamento.
 
 ### Blocos da fase F
 
@@ -229,6 +229,13 @@ Consolidar o combate no mundo procedural e medir o custo antes da progressão.
 | 3.3 | [F.3 · Personagem](docs/etapas/F.3.md) | 33i | Ficha separada, prévia 3D, atributos e bônus em caixas. |
 | 4 | [F.4 · Sistema de habilidades](docs/etapas/F.4.md) | 34a–34f | Permitir que as seis classes usem o mesmo sistema de ativação e evolução. |
 | 5 | [F.5 · Habilidades das seis classes](docs/etapas/F.5.md) | 35a–35f | Entregar duas habilidades e uma especial por classe, com requisitos de arma e evolução por nível. |
+| 5.1 | [F.5 · Poses de habilidade](docs/etapas/F.5.md) | 35g | Separar a animação das habilidades do ataque básico e preservar empunhaduras e mobilidade. |
+| 5.2 | [F.5 · Gestos das seis classes](docs/etapas/F.5.md) | 35h | Definir movimentos próprios para as 18 habilidades, incluindo benefícios e conjurações. |
+| 5.3 | [F.5 · Sincronização](docs/etapas/F.5.md) | 35i | Coordenar poses, sons, soltura, pulsos e impactos. Entregar os três complementos juntos antes da F.6. |
+| 5.4 | [F.5 · Continuidade dos combos](docs/etapas/F.5.md) | 35j | Ligar recuperação e preparo sem voltar à guarda entre golpes encadeados. |
+| 5.5 | [F.5 · Combos por arma](docs/etapas/F.5.md) | 35k | Refinar as seis categorias corpo a corpo no F5 e laboratório F6. Entregar com 5.4 antes do bloco 6. |
+| 5.6 | [F.5 · Ciclos básicos](docs/etapas/F.5.md) | 35l | Dois golpes por categoria, com retorno contínuo e cadência média preservada. |
+| 5.7 | [F.5 · Contato](docs/etapas/F.5.md) | 35m | Conferir alcance comum, convergência das adagas e contato próximo dos Battleaxes. Entregue com 5.6. |
 | 6 | [F.6 · Interface, balanceamento e integração](docs/etapas/F.6.md) | 36a–36f | Fechar o ciclo de evolução no F5 e permitir comparações rápidas pelo F6. |
 
 A numeração dos blocos recomeça na F. Os blocos principais incluem as seis etapas da ficha. Os complementos 3.1 a 3.3 formam uma entrega conjunta na fase-f.3 antes da F.4. Trabalhar em uma branch por subfase (`fase-f.1` a `fase-f.6`) a partir da última entrega integrada. Compilar uma vez ao concluir o conjunto, registrar verificações essenciais e entregar um roteiro curto ao autor. Aguardar aprovação e instrução para publicar e seguir.

@@ -8,7 +8,7 @@ Os guias históricos abaixo também descrevem testes antigos. Esta tabela tem pr
 
 | Uso | Teclas |
 |---|---|
-| Habilidades | 1 Bola de fogo do Mago, 2 e 3 reservadas |
+| Habilidades | 1 e 2 habilidades da classe, 3 especial |
 | Aventura | I mochila, C personagem, M mapa, Tab missão, P salvar, E interagir, F colher, G oferecer |
 | Combate | Clique esquerdo atacar, direito guarda ou mira, Q esquivar |
 | Controles e opções | V câmera, F1 ajuda, F3 gráficos, L efeitos, Y assistência, Esc cursor |
@@ -1347,4 +1347,65 @@ Parâmetros em [Recursos.cs](Exploracao/Recursos.cs). A corrida terrestre em com
 3. **Recusas** — afaste-se além de 18 blocos, mire em uma parede ou use Q durante o preparo. Confira que a mana não cai. Com Mago, teste uma arma incompatível pelo X e depois restaure o cajado. Repita até faltar mana e confira a recusa.
 4. **Evolução** — graus I, II e III nos níveis 1, 5 e 10. Multiplicadores de 2, 2,5 e 3 sobre a base do cajado com bônus mágico. Ao salvar e retomar um Mago, confira o grau anunciado.
 
-Ajustes em [Habilidades.cs](Exploracao/Habilidades.cs). Para remapear, abra Projeto → Configurações do Projeto → Mapa de Entrada. As ações são `habilidade_1` (1), `habilidade_2` (2) e `habilidade_especial` (3). As duas últimas estão reservadas. Evite atribuir teclas já usadas pelo jogo.
+Ajustes em [Habilidades.cs](Exploracao/Habilidades.cs). Para remapear, abra Projeto → Configurações do Projeto → Mapa de Entrada. As ações são `habilidade_1` (1), `habilidade_2` (2) e `habilidade_especial` (3). A partir da F.5 as três estão ativas. Evite atribuir teclas já usadas pelo jogo.
+
+## F.5 · Habilidades das seis classes
+
+No F5 sem classe, abra **X**, equipe uma arma e use **T** para testar no boneco ou **U** para enfrentar o Cascardo. Use a linha numérica **1, 2, 3** com o cursor capturado. Com classe definida, a arma emprestada não muda sua classe. Use Criacao.tscn pelo F6 para entrar com uma classe específica. O laboratório de habilidades fica para o bloco 6.
+
+| Classe e equipamento | 1 · mana | 2 · mana | 3 · mana |
+|---|---|---|---|
+| Aventureiro · espada | Corte giratório 18 | Investida 24 | Tempestade de lâminas 55 |
+| Guerreiro · machado | Golpe sísmico 23 | Salto esmagador 30 | Fúria 50 |
+| Ladino · adagas | Ataque veloz 14 | Invisibilidade 30 | Dança das adagas 50 |
+| Patrulheiro · arco | Disparo múltiplo 18 | Flecha perfurante 25 | Chuva de flechas 55 |
+| Mago · cajado | Bola de fogo 40 | Teleporte 24 | Meteoro 65 |
+| Paladino · espada e escudo | Impacto de escudo 18 | Cura 32 | Barreira sagrada 55 |
+
+1. **Corpo a corpo** — compare o anel de corte, os rastros da investida e os cinco pulsos da tempestade em 1,52 s num raio de 4 blocos. No machado, confira fissuras, impacto do salto e dano aumentado durante 6 s. Use os deslocamentos em direção a uma parede. Teleporte e avanço exigem apoio. Salto esmagador também aceita ativação no ar.
+2. **Defesa** — em U, teste sumir e atacar para quebrar a invisibilidade. Compare estocada com os sete cortes da dança em 0,72 s num raio de 3 blocos. Com escudo, confira impacto frontal, cura após perder vida e bloqueio temporário de dano. Repita após terminar o efeito.
+3. **Distância** — use mira livre com e sem inimigo. Compare três flechas em leque, perfuração em linha e sete ondas de chuva. Confira o rastro de fogo, luz, explosão de raio 2,8 e queda do meteoro. Chuva e meteoro usam o ponto da mira, limitado pelo alcance e pelo primeiro obstáculo. Use L para comparar efeitos completos e reduzidos.
+4. **Controle** — confira gasto único, interrupção por Q durante o preparo, pausa em I, rejeição por arma e mana, aliados intactos e retorno ao ataque básico. Sem recarga adicional. Custos e graus em [Habilidades.cs](Exploracao/Habilidades.cs), áreas e tempos em [Terreno.Artes.cs](Terreno.Artes.cs).
+
+### Revisão de combate da F.5
+
+- Em T, teste Investida junto ao boneco e saltando use 1 com espada. O giro funciona no ar. A tempestade acompanha o personagem e cobre uma região maior. A dança do Ladino concentra sete ataques ao redor do jogador em menos tempo.
+- Em piso irregular, compare investida até contato, salto em arco e teleporte para o último apoio válido. Se não houver espaço à frente para o salto, ele tenta subir e descer no lugar.
+- Com machado, confira o ponto de impacto à frente e o contador da Fúria. Durante 6 s, o bônus físico é de 50%, 87,5% ou 125% conforme o grau. Invisibilidade e Barreira também exibem tempo.
+- Com adagas, encadeie clique, 1 e clique. Alcance de 4,5 blocos. No arco e no cajado, disparar no vazio também gasta mana. Mire no chão para escolher o centro da chuva e do meteoro.
+
+### F.5 · Alcance e golpes aéreos
+
+- Aventureiro — mire de lado no treino e use 2. A Investida percorre até 10 blocos e verifica os contatos durante o trajeto, com margem de 1,65 bloco para cada lado e um acerto por alvo.
+- Guerreiro — pule e pressione 1. O sismo espera o pouso para cobrar mana e emitir a onda. Pule novamente e pressione 2 no ar para ganhar altura e distância até o impacto. O impulso extra só pode ser usado uma vez antes de pousar.
+- Mago — em terreno aberto teste 2. Alcance de 12, 15 e 18 blocos nos graus I, II e III. Obstáculos e falta de apoio podem encurtar o trajeto.
+- Contra dois inimigos juntos, teste adaga e machado. Estocada e Ataque veloz priorizam um alvo por golpe. Dança mantém a área. Machado pode atingir ambos uma vez por golpe. Ajustes em Exploracao/CorteEspada.cs.
+
+## Gestos das habilidades
+
+No F5 sem classe use **X**, equipe uma arma, pressione **T** e compare o clique básico com **1/2/3**, parado e correndo. Use L para habilitar efeitos completos. Confira de lado, em terceira pessoa, com a câmera afastada.
+
+| Classe | 1 | 2 | 3 |
+|---|---|---|---|
+| Aventureiro | Espada estendida no giro | Corpo inclinado na investida | Espada erguida e movimento circular com cinco pulsos |
+| Guerreiro | Duas mãos e descida do machado | Joelhos recolhidos, machado armado e impacto no pouso | Peito aberto, cabeça levantada e som grave |
+| Ladino | Estocada curta | Recolhimento e agachamento | Sete cortes alternados |
+| Patrulheiro | Arco inclinado com três flechas | Puxada firme e recuo | Flecha luminosa para o alto |
+| Mago | Fogo na mão livre | Cajado recolhido e reaparição | Cajado erguido e mão comandando a queda |
+| Paladino | Avanço do escudo | Oração com espada baixa | Escudo erguido e barreira |
+
+Para Cura, perca vida antes em **U**. Compare escudo, espadas e machados grandes. Teste Q durante o preparo e outro ataque durante a parte final da Tempestade. Verifique se os pulsos continuam sem travar a movimentação. Ajustes em [GestoArte.cs](Figuras/GestoArte.cs) e [SonsCombate.cs](Figuras/SonsCombate.cs).
+
+**Esquiva e ataque contínuo** — segure o botão esquerdo com espada ou cajado e role com Q. Confira a retomada ao fim da recuperação. Repita soltando o botão durante o rolamento e confira que nenhum novo ataque começa. O arco continua com carga manual.
+
+**Machados** — no F5, use X e T. Compare de perfil as teclas 1 e 2 com machado de uma mão e Battleaxe. Confira a descida do fio e a origem da onda junto à lâmina em piso plano e degraus.
+
+## Continuidade dos combos
+
+1. **F5** — abra X, escolha espada curta ou grande, adagas, machado, Battleaxe ou espada com escudo. Use T. Segure o ataque por duas séries. Solte durante um golpe e confira a volta à guarda. Repita com cliques perto do fim dos cortes e com Q segurando o ataque.
+2. **F6 em Laboratorio.tscn** — escolha Ataques e combos, Perfil e 0,25×. Espaço pausa, setas percorrem quadros e L alterna locomoção. Observe o punho seguinte das adagas, a posição do escudo e os dois punhos nas armas grandes. O laboratório mostra duas séries com repouso no fim. O F5 permite repetir sem pausa.
+3. Observe se a arma atravessa o tronco ou se a troca ainda parece brusca. A trajetória está em [TransicaoCombo.cs](Figuras/TransicaoCombo.cs). Dano e tempos continuam em [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs).
+
+### Ciclos de dois golpes · 35l e 35m
+
+No F5, teste com X e T. Com adagas, afaste-se até dois blocos e mire um pouco para cada lado. Verifique se as duas mãos acertam e cada estocada atinge só um alvo. Aproxime-se com o Battleaxe Geada e confira os dois sentidos. Com o machado curto, compare o corte diagonal e o vertical. No F6, confira a passagem do golpe 2 ao 3 em câmera lenta.

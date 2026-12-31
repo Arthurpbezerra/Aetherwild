@@ -300,3 +300,21 @@ Bola de fogo do Mago foi escolhida para testar mana, mira e colisão. Valores pr
 Reservar 1, 2 e 3 para habilidades. Isolar diagnósticos e comparações antigas com AtalhosDeTeste, desativado por padrão. Manter X, T e U enquanto a fase F precisa do arsenal, boneco e encontro. Reavaliar esses três ao fechar a fase. Preservar o F7 no modo de teste para as medições pendentes.
 
 A Bola de fogo depende da mana e do ciclo do cajado. A recarga extra foi zerada. O sistema mantém suporte a recargas opcionais.
+
+## F.5 · Valores para teste
+
+Todas as habilidades estão liberadas para comparação no nível 1. O grau II aumenta a potência em 25% e o III em 50%. O parâmetro afeta dano, cura, alcance do teleporte, multiplicador de Fúria ou duração defensiva. Sem recarga adicional. Ataques básicos grátis. O arsenal só simula outra classe quando a partida não possui classe e está em treino. Valores sujeitos ao balanceamento da F.6.
+
+F.5 — a mira de arco e magia admite disparos sem alvo. O gasto ocorre mesmo se errar. O teleporte pode passar por atores, preserva o destino livre e verifica o terreno. A investida usa a locomoção física, o salto verifica o arco e o giro pode integrar o combo aéreo.
+
+## F.5 · Animações de classe
+
+Conservar as janelas de ação e o custo das habilidades. Dar prioridade ao próximo comando sobre a pose residual. Os pulsos já lançados continuam mesmo se o personagem iniciar outro movimento. Efeitos sonoros usam o sintetizador local do combate e as opções de intensidade existentes. Sem alteração no formato de salvamento.
+
+## F.5 · Blocos 5.4 e 5.5
+
+A inércia é visual. Manter a ordem das séries, Attack Speed, mobilidade, recuperação, janelas de acerto e regras de alvo. Segurar antecipa a pose sem enfileirar um ataque extra. Um clique já reservado continua válido. A postura do escudo durante a ligação não concede bloqueio automático.
+
+## F.5 · Blocos 5.6 e 5.7
+
+Cada ciclo básico tem dois golpes de mesma duração, usando a média dos fatores temporais da sequência anterior. O dano por golpe e o multiplicador de velocidade permanecem. O modo manual conserva os tempos por gesto. Sem alteração nos saves.

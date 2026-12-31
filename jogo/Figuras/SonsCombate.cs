@@ -3,7 +3,7 @@ using System;
 
 namespace Cubetuzas.Figuras;
 
-internal enum Som { Vento, Corte, Corda, Magia, Acerto, Pedra, Defesa, Alerta, Nivel }
+internal enum Som { Vento, Corte, Corda, Magia, Acerto, Pedra, Defesa, Alerta, Nivel, Furia, Abalo, Cura, Barreira, Dobra, Adaga }
 
 // Efeitos curtos sintetizados uma vez. Quatro vozes com teto de amplitude por voz.
 internal sealed class SonsCombate
@@ -36,6 +36,9 @@ internal sealed class SonsCombate
             Som.Vento=>(0,0,1f,160),Som.Corte=>(1350,190,.96f,148),
             Som.Corda=>(610,170,.28f,135),Som.Magia=>(980,310,.12f,245),
             Som.Acerto=>(160,48,.41f,126),Som.Pedra=>(410,110,.83f,86),
+            Som.Furia=>(95,185,.24f,490),Som.Abalo=>(122,32,.32f,380),
+            Som.Cura=>(520,1050,.02f,520),Som.Barreira=>(850,660,.04f,550),
+            Som.Dobra=>(1640,180,.15f,200),Som.Adaga=>(880,380,.73f,82),
             Som.Nivel=>(490,1540,.015f,420),
             Som.Defesa=>(1320,1240,.16f,280),_=>(112,242,.26f,340)};
         const int taxa=24000;
@@ -49,6 +52,12 @@ internal sealed class SonsCombate
             sopro=Mathf.Lerp(sopro,2*rng.NextSingle()-1,som==Som.Corte?.2f:.77f);
             float tom=.68f*Mathf.Sin(fase)+.32f*Mathf.Sin(fase*2.43f);
             float env=Math.Min(1,i/65f)*(1-t)*(1-t);
+            if(som is Som.Abalo or Som.Furia)
+            {
+                grave+=.036f*(sopro-grave);
+                sopro=grave*2;
+                tom*=.8f+.2f*Mathf.Sin(54*t);
+            }
             if(som==Som.Corte)env*=Math.Min(1,4*t);
             if(som==Som.Vento)
             {

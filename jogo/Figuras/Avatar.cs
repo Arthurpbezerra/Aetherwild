@@ -219,6 +219,8 @@ internal sealed class Avatar
 	}
 
 	internal Espada? EspadaAtiva {get;set;}
+	internal TransicaoCombo Ligacao {get;set;}
+	internal GestoArte? ArteAtiva {get;set;}
 	internal float TempoCorte {get;set;}=-1;
 
 	internal TiroVisual? Tiro {get;set;}
@@ -247,7 +249,9 @@ internal sealed class Avatar
 		if(Arma==ItemInicial.Machado)
 		{
 			int x=-(ModeloTeste?.Raio??7), y=ModeloTeste?.Centro??15, h=ModeloTeste?.Gume??5;
-			return new(Ponto(new Vector3(x,y-h,0)*ModeloArma.UnidadeMachado),Ponto(new Vector3(x,y+h,0)*ModeloArma.UnidadeMachado));
+			// O Battleaxe tem dois gumes. No retorno, o oposto passa à frente.
+			if(Dupla && TempoCorte>=0 && RitmoGolpe.Tipo==Golpe.HorizontalEsquerdo && ArteAtiva==null)x=-x;
+			return new(Ponto(new Vector3(x,y-h,0)*ModeloArma.UnidadeMachado),Ponto(new Vector3(x,y+h,0)*ModeloArma.UnidadeMachado),Dupla);
 		}
 		if(Arma==ItemInicial.Adaga)
 			return new(Ponto(new Vector3(0,6,0)*.43f),Ponto(new Vector3(0,ModeloTeste?.Ponta??18,0)*.43f));
@@ -320,6 +324,11 @@ internal sealed class Avatar
 		if(Movimento.Fase<.5f) esquerdo.Z-=recuo;
 		else direito.Z-=recuo;
 		alto-=1.1f*pouso+.35f*aereo;
+		var arte=ArteAtiva.GetValueOrDefault();
+		float pesoArte=arte.Peso*(1-Natacao.Peso);
+		alto+=pesoArte*arte.Altura;
+		direito+=new Vector3(0,2,1)*arte.Joelhos*pesoArte;
+		esquerdo+=new Vector3(0,1,-1)*arte.Joelhos*pesoArte;
 		var subida=Vector3.Up*alto;
 		this[Osso.PeD].Position=repouso[(int)Osso.PeD]+direito;
 		this[Osso.PeE].Position=repouso[(int)Osso.PeE]+esquerdo;
@@ -346,19 +355,35 @@ internal sealed class Avatar
 		float correr=Movimento.Corrida;
 		var peito=new Basis(Vector3.Right,Mathf.DegToRad((2+8*correr)*peso+(Movimento.Agil?15:5)*corrida+aereo*(16-9*Movimento.Queda)+11*pouso))*
 			new Basis(Vector3.Up,(.07f+.05f*correr)*peso*Mathf.Cos(fase));
+		if(pesoArte>0)peito=Basis.Identity.Slerp(arte.Tronco,pesoArte)*peito;
 		var ritmo=RitmoGolpe;
 		bool machado=Arma==ItemInicial.Machado;
 		bool adagas=Arma==ItemInicial.Adaga;
 		bool dupla=Dupla;
 		float pesoCorte=ritmo.Peso(TempoCorte);
+		float unir=ArteAtiva==null && !Guarda?Ligacao.Peso:0;
+		var troncoBase=peito;
 		if(pesoCorte>0)
 		{
 			var gesto=GestoEspada.Tronco(ritmo,TempoCorte,dupla);
 			if(adagas)gesto=new Basis(Vector3.Up,(GolpeEsquerdo?-.32f:.32f)*pesoCorte)*gesto;
 			peito=gesto*peito;
 		}
+		if(unir>0)
+		{
+			peito=peito.Slerp(Ligacao.Tronco(dupla,adagas)*troncoBase,unir);
+			pesoCorte=Mathf.Lerp(pesoCorte,1,unir);
+		}
 		var cabo=EspadaAtiva==null && !machado?Transform3D.Identity:
-			GestoEspada.Cabo(dupla,ritmo,TempoCorte,ar,Mathf.Cos(fase)*(peso+andar+corrida),machado);
+			GestoEspada.Cabo(dupla,ritmo,TempoCorte,ar,Mathf.Cos(fase)*(peso+andar+corrida),machado,Escudo);
+		if(unir>0 && !adagas)cabo=cabo.InterpolateWith(Ligacao.Cabo(dupla,machado,Escudo),unir);
+		if(pesoArte>0 && (machado || EspadaAtiva!=null))
+		{
+			var empunhar=arte.Direita;
+			if(dupla && !machado)
+				empunhar.Origin+=empunhar.Basis.Y*(Espada.Separacao*Espada.Unidade*CompensacaoPunho*.5f);
+			cabo=cabo.InterpolateWith(empunhar,pesoArte);
+		}
 		if(machado)
 		{
 			// O fio do machado está no lado -X. A segunda mão fica antes da cabeça.
@@ -374,10 +399,16 @@ internal sealed class Avatar
 			}
 		}
 		cabo.Origin+=new Vector3(0,.85f,1.25f)*aereo*(1-pesoCorte);
+		if(machado && arte.Batida>0)
+		{
+			float raio=(ModeloTeste?.Raio??7)*ModeloArma.UnidadeMachado*CompensacaoPunho;
+			float apoio=raio-repouso[(int)Osso.Peito].Y-alto;
+			cabo.Origin.Y=Mathf.Lerp(cabo.Origin.Y,apoio,arte.Batida*pesoArte);
+		}
 		var centro=repouso[(int)Osso.Peito];
 		this[Osso.Peito].Transform=new Transform3D(peito,centro+subida);
 		this[Osso.Cabeca].Position=centro+subida+peito*(repouso[(int)Osso.Cabeca]-centro);
-		this[Osso.Cabeca].Rotation=new Vector3(.024f*ar-.65f*Natacao.Angulo+.14f*aereo*(2*Movimento.Queda-1)+.08f*pouso,.028f*peso*Mathf.Cos(fase),0);
+		this[Osso.Cabeca].Rotation=new Vector3(arte.Cabeca*pesoArte+.024f*ar-.65f*Natacao.Angulo+.14f*aereo*(2*Movimento.Queda-1)+.08f*pouso,.028f*peso*Mathf.Cos(fase),0);
 
 		void Braco(Osso ombro,Osso mao,float sentido)
 		{
@@ -400,8 +431,24 @@ internal sealed class Avatar
 			item?.Animar(ref giro,ref trajeto,ar,andar,corrida,balanco,Natacao.Peso,Movimento.Variante);
 			var origem=repouso[(int)mao]+subida+trajeto;
 			var pose=new Transform3D(giro,origem);
+			var repousoMao=pose;
 			bool direita=mao==Osso.MaoD;
-			if(Tiro!=null && PerfilTiro is {} perfil && TempoTiro>=0 && Natacao.Peso==0 &&
+			if(pesoArte>0 && !((machado || EspadaAtiva!=null) && (direita || dupla)))
+			{
+				var alvo=direita?arte.Direita:arte.Esquerda;
+				if(!direita && machado && arte.Tipo is Arte.Sismo or Arte.Salto)
+					alvo=new(cabo.Basis,cabo.Origin+cabo.Basis.Y*3.7f);
+				if(!direita && Arma==ItemInicial.Arco && Tiro!=null)
+					alvo.Origin=arte.Direita.Origin+alvo.Basis*new Vector3(0,.65f,-Tiro.Puxada(arte.Corda))*CompensacaoPunho;
+				alvo.Origin+=centro+subida;
+				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
+				pose=pose.InterpolateWith(alvo*encaixe.Transform.AffineInverse(),pesoArte);
+				var eixo=alvo.Origin-pos;
+				var manga=new Basis(Vector3.Up,Mathf.Atan2(eixo.X,eixo.Z))*
+					new Basis(Vector3.Right,-Mathf.Atan2(new Vector2(eixo.X,eixo.Z).Length(),-eixo.Y));
+				this[ombro].Basis=rot.Slerp(manga,.8f*pesoArte);
+			}
+			else if(Tiro!=null && PerfilTiro is {} perfil && TempoTiro>=0 && Natacao.Peso==0 &&
 			   (direita || Arma==ItemInicial.Arco))
 			{
 				var alvo=Tiro.Punho(direita,TempoTiro,AnguloTiro,CompensacaoPunho);
@@ -417,13 +464,14 @@ internal sealed class Avatar
 				pose=alvo*EmpunhaduraE.Transform.AffineInverse();
 				this[ombro].Basis=peito*new Basis(Vector3.Right,-1.05f);
 			}
-			else if(adagas && pesoCorte>0 && direita!=GolpeEsquerdo)
+			else if(adagas && ritmo.Peso(TempoCorte)>0 && direita!=GolpeEsquerdo)
 			{
 				var alvo=GestoEspada.Estocar(ritmo,TempoCorte,!direita);
 				alvo.Origin+=centro+subida;
 				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
-				pose=pose.InterpolateWith(alvo*encaixe.Transform.AffineInverse(),pesoCorte);
-				this[ombro].Basis=rot.Slerp(peito*new Basis(Vector3.Right,-.81f),pesoCorte);
+				float estocada=ritmo.Peso(TempoCorte);
+				pose=pose.InterpolateWith(alvo*encaixe.Transform.AffineInverse(),estocada);
+				this[ombro].Basis=rot.Slerp(peito*new Basis(Vector3.Right,-.81f),estocada);
 			}
 			else if((machado || EspadaAtiva!=null) && (direita || dupla) && Natacao.Peso<1)
 			{
@@ -437,7 +485,7 @@ internal sealed class Avatar
 				var eixo=alvo.Origin-pos;
 				float erguer=Mathf.Atan2(eixo.Z,-eixo.Y);
 				var manga=new Basis(Vector3.Up,Mathf.Atan2(eixo.X,eixo.Z))*new Basis(Vector3.Right,-erguer);
-				this[ombro].Basis=rot.Slerp(manga,firme*(dupla?.72f:.30f+.48f*pesoCorte));
+				this[ombro].Basis=rot.Slerp(manga,firme*(dupla?.72f:.30f+.48f*Mathf.Max(pesoCorte,pesoArte)));
 			}
 			else if(!direita && pesoCorte>0 && !adagas)
 			{
@@ -445,6 +493,24 @@ internal sealed class Avatar
 				var apoio=new Transform3D(new Basis(Vector3.Right,-.18f),centro+subida+new Vector3(9.2f,.4f,1.2f));
 				pose=pose.InterpolateWith(apoio,pesoCorte);
 				this[ombro].Basis=rot.Slerp(peito*new Basis(Vector3.Right,-.32f),pesoCorte);
+			}
+			if(unir>0 && adagas)
+			{
+				var encaixe=direita?EmpunhaduraD:EmpunhaduraE;
+				var baseMao=repousoMao*encaixe.Transform;
+				baseMao.Origin-=centro+subida;
+				var alvo=Ligacao.Adaga(!direita,baseMao);
+				alvo.Origin+=centro+subida;
+				var alvoMao=alvo*encaixe.Transform.AffineInverse();
+				pose=unir==1?alvoMao:pose.InterpolateWith(alvoMao,unir);
+				float ativo=(!direita==Ligacao.MaoAnterior)?1-Ligacao.Progresso:Ligacao.Progresso;
+				this[ombro].Basis=this[ombro].Basis.Slerp(rot.Slerp(peito*new Basis(Vector3.Right,-.81f),ativo),unir);
+			}
+			if(unir>0 && !direita && Escudo)
+			{
+				var protecao=new Transform3D(Basis.Identity,centro+subida+new Vector3(6,2,6));
+				pose=pose.InterpolateWith(protecao*EmpunhaduraE.Transform.AffineInverse(),
+					unir*Mathf.Sin(Mathf.Pi*Ligacao.Progresso));
 			}
 			// Ampliar em torno da empunhadura para preservar o ponto de contato.
 			if(EscalaVisual!=PorteVisual.Original)
@@ -458,7 +524,7 @@ internal sealed class Avatar
 		}
 		Braco(Osso.OmbroD,Osso.MaoD,1);
 		Braco(Osso.OmbroE,Osso.MaoE,-1);
-		Tiro?.Atualizar(Natacao.Peso>0?-1:TempoTiro);
+		Tiro?.Atualizar(Natacao.Peso>0?-1:ArteAtiva?.Corda??TempoTiro,ArteAtiva?.Tipo);
 		if(EspadaExibida is {} modelo)ExporCabo(modelo,centro+subida);
 	}
 }

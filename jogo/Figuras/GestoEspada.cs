@@ -7,7 +7,7 @@ namespace Cubetuzas.Figuras;
 // A malha tem largura em X e comprimento em Y. O fio segue a tangente do arco.
 internal static class GestoEspada
 {
-    internal static Transform3D Cabo(bool dupla,RitmoCorte ritmo,float t,float folego,float passo,bool machado=false)
+    internal static Transform3D Cabo(bool dupla,RitmoCorte ritmo,float t,float folego,float passo,bool machado=false,bool escudo=false)
     {
         float peso=ritmo.Peso(t);
         var origem=dupla?new Vector3(-2.9f,1.55f,8.5f):new Vector3(-8.2f,-.55f,4.4f);
@@ -39,7 +39,7 @@ internal static class GestoEspada
                 _=>Vector3.Right
             };
             // Limitar o extremo inferior das diagonais para não enterrar a ponta.
-            float amplitude=machado?(dupla?1.52f:1.23f):dupla?1.48f:1.30f;
+            float amplitude=escudo?1.05f:machado?(dupla?1.52f:1.23f):dupla?1.48f:1.30f;
             float baixo=dupla?.60f:.66f;
             (float inicio,float fim)=tipo switch {
                 Golpe.Vertical=>(dupla?-1.32f:-1.15f,.32f),
@@ -56,7 +56,7 @@ internal static class GestoEspada
             float raio=machado?(dupla?5.8f:6.2f):dupla?5.2f:6.6f;
             punho=new Vector3(dupla?-.45f:-1.25f,3.2f,dupla?4.6f:2.2f)+raio*eixo;
             // Abrir o arco pelos lados e elevar a preparação sem aumentar o alcance frontal.
-            float abrir=dupla?1.65f:.65f;
+            float abrir=escudo?.25f:dupla?1.65f:.65f;
             punho.X+=abrir*eixo.X;
             if(eixo.Y>0)
             {
@@ -74,7 +74,7 @@ internal static class GestoEspada
         float lado=esquerda?1:-1;
         bool alta=ritmo.Tipo==Golpe.PontaAlta, longa=ritmo.Tipo==Golpe.PontaLonga;
         var origem=new Vector3(lado*6.4f,alta?-.55f:1.65f,3.5f);
-        var fim=new Vector3(lado*1.3f,alta?3.9f:esquerda?2.35f:1.65f,longa?13.6f:11.8f);
+        var fim=new Vector3(lado*2.8f,alta?3.9f:esquerda?2.35f:1.65f,longa?13.6f:11.8f);
         var eixo=(fim-origem).Normalized();
         var fio=eixo.Cross(Vector3.Up).Normalized();
         return new(new Basis(fio,eixo,fio.Cross(eixo)),origem.Lerp(fim,u));

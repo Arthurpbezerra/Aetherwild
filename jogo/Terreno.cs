@@ -301,7 +301,7 @@ public partial class Terreno : Node3D
         bool ativo=Input.MouseMode==Input.MouseModeEnum.Captured;
         ajuda.Text=vista>=0 ? "Alt + 1–3  Vistas     4  Explorar" :
             ativo && Jogador.Nadando ? "WASD  Nadar   Shift  Acelerar   Espaço  Subir / sair   Ctrl  Mergulhar   M  Mapa" :
-            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Usar   I  Mochila   C  Personagem   P  Salvar   V  Câmera   1  Habilidade   M  Mapa   F3  Gráficos   Esc  Cursor" :
+            ativo ? "WASD  Andar   Shift  Correr   Espaço  Pular   E  Usar   I  Mochila   C  Personagem   P  Salvar   V  Câmera   1–3  Habilidades   M  Mapa   F3  Gráficos   Esc  Cursor" :
             "Clique para explorar    ·    Passe o cursor sobre a barra de XP";
     }
 
@@ -368,7 +368,7 @@ public partial class Terreno : Node3D
         float distancia=orbita.Resolver(Mundo,alvo,new V(eixo.X,-eixo.Z,eixo.Y),dt);
         // Aproximar no mergulho sem reescrever o zoom nem ultrapassar a colisão.
         distancia=Mathf.Lerp(distancia,Mathf.Min(distancia,2.65f),mergulhoCamera);
-        Personagem.Raiz.Visible=distancia>=1.15f;
+        Personagem.Raiz.Visible=distancia>=1.15f && habilidades.Veu<=0;
         camera.Position=MalhaGodot.World(alvo)+eixo*distancia;
         AtualizarVisao(dt);
     }
@@ -411,7 +411,8 @@ public partial class Terreno : Node3D
             anterior=Jogador.Posicao;
             if(!Jogador.NoChao || Jogador.Imersao>0)esquiva.Interromper();
         }
-        if(dt>trecho)
+        if(viagem!=null)MoverArte(dt);
+        else if(dt>trecho)
         {
             bool saltoLivre=pular && !esquiva.Ativa;
             Jogador.Avancar(direcao,saltoLivre,dt-trecho,Historico ? 6 : ritmo,subir || saltoLivre,mergulhar);
@@ -454,7 +455,7 @@ public partial class Terreno : Node3D
             Input.IsPhysicalKeyPressed(Key.Space),Input.IsPhysicalKeyPressed(Key.Ctrl));
         ulong marca=quadrosBando>=0?Time.GetTicksUsec():0;
         tempoInforme=Math.Max(0,tempoInforme-(float)delta);
-        habilidades.Avancar((float)delta);
+        AvancarArtes((float)delta);
         AvancarTiros((float)delta);
         AvancarEncontro((float)delta);
         if(quadrosBando>=0)simulacaoUs+=Time.GetTicksUsec()-marca;

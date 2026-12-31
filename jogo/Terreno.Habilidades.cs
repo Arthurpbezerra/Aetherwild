@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Cubetuzas.Exploracao;
 using Cubetuzas.Figuras;
 using Godot;
@@ -10,14 +11,14 @@ public partial class Terreno
     private readonly Habilidades habilidades=new();
     private readonly Label informeMagia=new(){HorizontalAlignment=HorizontalAlignment.Center,
         MouseFilter=Control.MouseFilterEnum.Ignore};
-    private float tempoInforme;
-    private int segundosHud=-1;
-    private bool fogoHud;
-
-    // Sem classe, o empréstimo só autoriza a prova contra o boneco.
-    private Classe? ClasseAtiva=>ClasseInicial??(emprestada && Personagem.Arma==ItemInicial.Cajado
-        && V.DistanceSquared(Jogador.Posicao,alvoTreino)<32*32?Classe.Mago:null);
-
+    private float tempoInforme,gesto,soltura,fimGesto;
+    private bool emendarAdaga,aguardaSolo;
+    private Habilidade? animando;
+    private bool PodeAtingirHostis=>ClasseInicial!=null || arena!=MundoAberto;
+    private Classe? ClasseAtiva=>ClasseInicial??(emprestada && (arena!=MundoAberto || V.DistanceSquared(Jogador.Posicao,alvoTreino)<32*32)
+        ?Personagem.ModeloTeste?.Classe:null);
+    private V FrenteArte=>new(-MathF.Sin(yaw),MathF.Cos(yaw),0);
+    private static bool MiraNecessaria(Arte a)=>a is Arte.Fogo or Arte.Meteoro or Arte.Chuva or Arte.Perfurante or Arte.Leque;
     private void InformarMagia(string texto)
     {
         informeMagia.Text=texto;
@@ -32,15 +33,33 @@ public partial class Terreno
         for(int i=0;i<comandos.Length;i++)
         {
             if(!e.IsActionPressed(comandos[i],false))continue;
-            if(Habilidade.Buscar(ClasseAtiva,i) is not {} h)
-                InformarMagia("Sem habilidade neste espaço");
+            if(Habilidade.Buscar(ClasseAtiva,i) is not {} h)InformarMagia("Escolha uma classe ou teste uma arma em T");
             else
             {
                 string erro=ConferirMagia(h,false,out _,out _);
                 if(erro!="")InformarMagia(erro);
                 else if(habilidades.Preparar(h))
                 {
-                    disparo.Comecar(true);
+                    if(corte.EmCurso)corte.Cancelar();
+                    combo.Limpar();
+                    Personagem.Ligacao=default;
+                    segurandoAtaque=false;
+                    Personagem.Guarda=false;
+                    animando=h;
+                    gesto=0;
+                    aguardaSolo=h.Tipo==Arte.Sismo && !Jogador.NoChao;
+                    soltura=h.Tipo switch {
+                        Arte.Salto when !Jogador.NoChao=>.025f,Arte.Rapido=>.085f,Arte.Teleporte or Arte.Avanco=>.12f,
+                        Arte.Fogo=>.36f,Arte.Meteoro=>.55f,Arte.Chuva=>.42f,
+                        Arte.Sismo=>.3f,_=>.21f};
+                    fimGesto=soltura+(h.Tipo switch {
+                        Arte.Rapido=>.09f,Arte.Fogo=>.48f,Arte.Tormenta or Arte.Danca=>.78f,
+                        Arte.Salto=>.55f,_=>.32f});
+                    Personagem.GolpeEsquerdo=false;
+                    Personagem.TempoCorte=Personagem.TempoTiro=-1;
+                    Personagem.ArteAtiva=null;
+                    continuacao=null;
+                    tempoVisual=0;
                     InformarMagia($"{h.Nome}   ·   Grau {h.Grau(progressao.Nivel)}");
                 }
             }
@@ -49,52 +68,157 @@ public partial class Terreno
         return false;
     }
 
-    private string ConferirMagia(Habilidade h,bool soltura,out V inicio,out V direcao)
+    private string ConferirMagia(Habilidade h,bool soltar,out V inicio,out V alvo)
     {
-        inicio=direcao=default;
-        bool livre=boneco!=null && vidaJogador.Vivo && PodeExaminar && !esquiva.Ativa &&
-            !Jogador.Nadando && Personagem.Natacao.Peso==0 && !corte.EmCurso &&
-            Personagem.Tiro!=null && (soltura || !disparo.Ativo);
+        inicio=Jogador.Posicao+V.UnitZ*1.1f;
+        alvo=inicio;
         var classe=ClasseAtiva;
+        bool livre=boneco!=null && vidaJogador.Vivo && PodeExaminar && !esquiva.Ativa &&
+            !Jogador.Nadando && Personagem.Natacao.Peso==0 && (!corte.EmCurso ||
+                (h.Tipo is Arte.Rapido or Arte.Giro && corte.Tempo>=corte.Ritmo.Inicio)) && !disparo.Ativo &&
+            (soltar || animando==null) && viagem==null;
         string Validar(float d,bool linha)=>habilidades.Validar(h,classe,progressao.Nivel,Personagem.Arma,
-            livre,recursos,d,linha);
+            livre,recursos,d,linha,Personagem.Escudo);
         string erro=Validar(0,true);
         if(erro!="")return erro;
+        if(h.Tipo==Arte.Cura && vidaJogador.Atual>=vidaJogador.Maxima)return "Vida cheia";
+        if(h.Tipo is Arte.Avanco or Arte.Salto or Arte.Teleporte)
+        {
+            if(h.Tipo==Arte.Salto && danoPouso>0)return "Aguarde a aterrissagem";
+            if(!Jogador.NoChao)return h.Tipo==Arte.Salto?"":"Use a partir do chão";
+            if(h.Tipo==Arte.Avanco){alvo=Jogador.Posicao+FrenteArte*h.Alcance;return "";}
+            if(h.Tipo==Arte.Teleporte)return "";
+            if(Jogador.PlanejarArte(h.Tipo,FrenteArte,h.Alcance,out alvo))return "";
+            alvo=Jogador.Posicao;
+            return Jogador.TrechoLivre(alvo+V.UnitZ*2.5f)?"":"Teto baixo demais";
+        }
+        if(!MiraNecessaria(h.Tipo))return "";
+        if(Personagem.Tiro==null)return "Arma incompatível";
+        if(!soltar)return "";
         var olho=Simular(camera.Position);
         var raio=Simular(camera.ProjectRayNormal(CentroMira()));
-        var contato=Projetil.Rastrear(Mundo,olho,olho+raio*64,alvoTreino,inimigos,out var alvo,out var inimigo);
-        if(contato==ContatoTiro.Parede)return "Mira bloqueada";
-        if(contato==ContatoTiro.Livre)return Validar(float.PositiveInfinity,false);
-        if(contato==ContatoTiro.Boneco && !vidaTreino.Vivo)return "Aguarde o retorno do boneco";
-        if(ClasseInicial==null && contato!=ContatoTiro.Boneco)return "Treino apenas no boneco";
-        var peito=Jogador.Posicao+V.UnitZ*1.2f;
-        inicio=soltura?Simular(Personagem.Tiro!.Origem):peito;
-        if(Projetil.Rastrear(Mundo,peito,inicio,alvoTreino,inimigos,out _,out _)!=ContatoTiro.Livre)
-            return "Cajado bloqueado";
-        var delta=alvo-inicio;
-        if(delta.LengthSquared()<.0001f)return "Alvo próximo demais";
-        direcao=V.Normalize(delta);
-        var linha=Projetil.Rastrear(Mundo,inicio,alvo+direcao*.02f,alvoTreino,inimigos,out _,out var atingido);
-        return Validar(Math.Max(delta.Length(),V.Distance(peito,alvo)),linha==contato && atingido==inimigo);
+        var peito=inicio;
+        var contato=Projetil.Rastrear(Mundo,olho,olho+raio*(h.Alcance+V.Distance(olho,peito)),
+            alvoTreino,inimigos,out alvo,out _);
+        var delta=alvo-peito;
+        if(V.Dot(delta,raio)<.1f)alvo=peito+raio*h.Alcance;
+        else if(delta.Length()>h.Alcance)alvo=peito+V.Normalize(delta)*h.Alcance;
+        if(h.Tipo is Arte.Meteoro or Arte.Chuva)
+        {
+            // A mira livre escolhe o terreno mesmo sem alvo. Nunca lança além da primeira parede.
+            delta=alvo-peito;
+            if(Interacao.Primeiro(Mundo,peito,V.Normalize(delta),delta.Length(),true,true) is {} trava)
+                alvo=trava.Ponto-V.Normalize(delta)*.12f;
+            if(contato is ContatoTiro.Livre or ContatoTiro.Parede)
+            {
+                if(Interacao.Primeiro(Mundo,alvo+V.UnitZ*.1f,-V.UnitZ,48,true,true) is {} chao)
+                    alvo=chao.Ponto+V.UnitZ*.3f;
+            }
+            return "";
+        }
+        inicio=h.Tipo==Arte.Fogo?Simular(Personagem.EmpunhaduraE.GlobalPosition)+V.UnitZ*.16f:
+            Simular(Personagem.Tiro.Origem);
+        if(Projetil.Rastrear(Mundo,peito,inicio,alvoTreino,inimigos,out _,out _)!=ContatoTiro.Livre ||
+           V.Dot(alvo-inicio,raio)<=.01f)inicio=peito;
+        return "";
     }
 
-    private void SoltarMagia(Habilidade h,PerfilDisparo perfil)
+    private Node3D? esferaPreparo;
+    private Arte? continuacao;
+    private float tempoVisual;
+
+    private void EncerrarGesto(bool manterPose=false)
     {
-        string erro=ConferirMagia(h,true,out var inicio,out var direcao);
-        if(erro!="")
+        if(animando==null && continuacao==null)return;
+        if(esferaPreparo!=null)esferaPreparo.Hide();
+        habilidades.Interromper();
+        emendarAdaga=false;
+        continuacao=manterPose?animando?.Tipo:null;
+        animando=null;
+        if(continuacao==null)
         {
-            habilidades.Interromper();
-            InformarMagia(erro);
-            return;
+            Personagem.ArteAtiva=null;
+            Personagem.Reaplicar();
         }
-        float baseMagica=perfil.Base*atributos.Magico*h.Graus[h.Grau(progressao.Nivel)-1].Potencia;
-        if(habilidades.Executar(recursos,()=>{
-            EmitirTiro(inicio,direcao,perfil with {Base=baseMagica,Alcance=h.Alcance},false,true);
-            return true;
-        }))
+    }
+
+    // A janela de controle termina independentemente da duração dos efeitos.
+    private bool PosarArte(Arte tipo,float preparo,float retorno)
+    {
+        float voo=0;
+        switch(tipo)
         {
-            SomDe(Som.Magia);
-            InformarMagia($"{h.Nome}   ·   -{h.Mana} mana");
+            case Arte.Tormenta: retorno=(tempoVisual-4*GestoArte.IntervaloTormenta)/.22f;break;
+            case Arte.Danca: retorno=(tempoVisual-6*GestoArte.IntervaloDanca)/.15f;break;
+            case Arte.Avanco: retorno=(tempoVisual-.29f)/.14f;break;
+            case Arte.Salto:
+                if(viagem!=null)voo=viagem.Tempo/viagem.Duracao;
+                else if(danoPouso>0)voo=Mathf.Clamp((10.5f-Jogador.Vertical)/21,0,.96f);
+                else if(habilidades.Preparo==null)voo=1;
+                if(voo<1)tempoPouso=tempoVisual;
+                retorno=(tempoVisual-tempoPouso)/.2f;
+                break;
         }
+        float angulo=Mathf.Clamp(Mathf.Asin(camera.ProjectRayNormal(CentroMira()).Y),-.85f,.85f);
+        Personagem.ArteAtiva=GestoArte.Amostrar(tipo,preparo,tempoVisual,Mathf.Clamp(retorno,0,1),
+            angulo,Personagem.CompensacaoPunho,voo);
+        Personagem.Reaplicar();
+        return retorno<1;
+    }
+    private float tempoPouso;
+
+    private void AvancarArtes(float dt)
+    {
+        habilidades.Avancar(dt);
+        AtualizarArtes(dt);
+        if(continuacao is {} arte)
+        {
+            tempoVisual+=dt;
+            if(corte.EmCurso || disparo.Ativo || esquiva.Ativa || Personagem.Guarda || !PosarArte(arte,1,1))
+                EncerrarGesto();
+        }
+        if(animando is not {} h)return;
+        if(habilidades.Preparo==null)tempoVisual+=dt;
+        gesto+=dt*atributos.Ritmo;
+        if(h.Tipo==Arte.Sismo && habilidades.Preparo!=null)
+        {
+            if(!Jogador.NoChao)
+            {
+                aguardaSolo=true;
+                gesto=Math.Min(gesto,soltura*.8f);
+            }
+            else if(aguardaSolo)gesto=soltura;
+        }
+        float preparo=Math.Min(1,gesto/soltura);
+        float retorno=Math.Max(0,(gesto-soltura)/(fimGesto-soltura));
+        float giro=h.Tipo==Arte.Giro?Mathf.Tau*Mathf.SmoothStep(0,1,Mathf.Clamp((gesto-soltura+.1f)/.36f,0,1)):0;
+        Personagem.Raiz.Rotation=new(0,yaw+Mathf.Pi+giro,0);
+        bool continuar=PosarArte(h.Tipo,preparo,retorno);
+        if(h.Tipo==Arte.Fogo && ComEfeito && habilidades.Preparo!=null)
+        {
+            if(esferaPreparo==null)
+            {
+                esferaPreparo=TiroVisual.Criar(false,1);
+                AddChild(esferaPreparo);
+            }
+            esferaPreparo.Visible=preparo<1;
+            esferaPreparo.GlobalPosition=Personagem.EmpunhaduraE.GlobalPosition+Vector3.Up*.16f;
+            esferaPreparo.Scale=Vector3.One*(.1f+preparo);
+            esferaPreparo.Rotation=new(preparo*3,preparo*6,0);
+        }
+        if(gesto>=soltura && habilidades.Preparo!=null)
+        {
+            string erro=ConferirMagia(h,true,out var inicio,out var alvo);
+            if(erro!=""){InformarMagia(erro);EncerrarGesto();return;}
+            if(habilidades.Executar(recursos,()=>AplicarArte(h,inicio,alvo)))
+                InformarMagia($"{h.Nome}   ·   -{h.Mana} mana");
+            else InformarMagia("Ação interrompida");
+        }
+        if(h.Tipo==Arte.Rapido && emendarAdaga && habilidades.Preparo==null)
+        {
+            EncerrarGesto();
+            IniciarCorte();
+        }
+        else if(gesto>=fimGesto)EncerrarGesto(continuar);
     }
 }

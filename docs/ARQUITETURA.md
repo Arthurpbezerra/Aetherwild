@@ -427,3 +427,19 @@ Inventario.Pilhas fornece apenas recursos e equipamento inicial possuídos. Terr
 ## F.4 · Habilidades
 
 Exploracao/Habilidades.cs contém catálogo, validações, preparo e recargas por ID. Terreno.Habilidades liga Input Map, mira, validação do trajeto a partir do peito e da arma e retorno visual. Terreno.Disparo consome o preparo na soltura e reutiliza Projetil, Acertar e a recuperação normal. A simulação avança as recargas no mesmo relógio da física. Recursos.Tentar estorna uma emissão recusada. O save v6 já contém classe e experiência para reconstituir desbloqueios automáticos.
+
+## F.5 · Execução das artes
+
+Exploracao/Habilidades mantém definições, condições de área, custos e temporizadores. Corpo.TrechoLivre verifica o volume a cada 0,1 bloco. Terreno.Habilidades controla preparo, soltura e recuperação separados do ataque básico. Terreno.Artes executa deslocamentos, pulsos e impactos, Terreno.Disparo conduz projéteis e Terreno.Rastros anima lotes MultiMesh no relógio da física. Ataques em área verificam linha de visão por vítima e passam pelo mesmo Acertar do combate. Estados temporários não entram no save v6.
+
+## F.5 · Gestos das habilidades
+
+Figuras/GestoArte.cs amostra pose local por tipo, preparo, tempo desde a emissão, retorno e voo. Avatar combina a pose com a locomoção, os encaixes e a escala existente. TiroVisual só conserva o controle da corda e das flechas. Terreno.Habilidades separa a janela de comando da continuação visual. Terreno.Artes usa os mesmos intervalos da pose para os pulsos e dispara o áudio junto dos eventos. Cancelar o gesto limpa a camada e a prévia de fogo.
+
+## F.5 · Continuidade dos combos
+
+Combo calcula o próximo ritmo sem iniciar o ataque. TransicaoCombo amostra as poses entre o fim da janela ativa e o começo da próxima. Avatar aplica a curva ao tronco e ao cabo comum ou aos punhos alternados. Terreno.Treino controla a mistura conforme repetição e reserva. Laboratorio amostra a mesma transição pela posição na série. CorteEspada mantém a autoridade sobre contato e dano.
+
+## F.5 · Blocos 5.6 e 5.7
+
+Combo solicita a cadência de ciclo de PerfilCombate. Avatar.Fio seleciona o gume dianteiro do Battleaxe. CorteEspada estende o contato para dentro em até 0,95 bloco nas armas pesadas de machado, preservando o fio real para trilha e testes de obstrução. A consulta das adagas mantém a seleção do alvo mais próximo.
