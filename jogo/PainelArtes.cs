@@ -63,7 +63,7 @@ public partial class Terreno
         avisoBolsa.Text=previaPontos!=investidos?"Há pontos em prévia na ficha.":"";
         if(classe==null)
         {
-            paginaArtes.AddChild(Texto("Exploração livre   ·   Escolha uma classe ou experimente uma arma no treino.",18,Ouro));
+            paginaArtes.AddChild(Texto("Exploração livre   ·   Equipe uma arma na mochila ou experimente uma no treino.",18,Ouro));
             return;
         }
         paginaArtes.AddChild(Texto($"{classe}    ·    Nível {progressao.Nivel}    ·    Evolução automática por nível",20,Ouro));

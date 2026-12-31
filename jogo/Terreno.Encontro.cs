@@ -110,7 +110,8 @@ public partial class Terreno
             if(Personagem.Guarda && Combo.Frontal(hostil.Posicao-Jogador.Posicao,Personagem.Raiz.Rotation.Y-Mathf.Pi))
             {
                 Resposta(Som.Defesa,Jogador.Posicao+V.UnitZ-hostil.Frente*.6f,.65f);
-                AvisoPartida("Bloqueio frontal");
+                if(ArmaAtiva.Guarda)recursos.RecuperarLenda(0,6);
+                AvisoPartida(ArmaAtiva.Guarda?"Guarda arcana":"Bloqueio frontal");
                 return false;
             }
             semDano=curando=0;

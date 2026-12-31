@@ -12,6 +12,7 @@ public partial class Terreno
     private readonly Dictionary<LocalItem,Button> encaixes=new();
     private readonly Dictionary<Recurso,Button> materiais=new();
     private readonly Button receberKit=new(){Text="Receber kit de teste",TooltipText="13 peças permanentes, uma vez por partida. Use P para salvar."};
+    private readonly Button botaoRaridades=new(){Text="Testar raridades",TooltipText="Receber 10 armas e escudos de nível 5 uma vez por partida."};
     private readonly Button devolver=new(){Text="Devolver empréstimo"};
     private readonly Button trocarAnel=new();
     private readonly RichTextLabel diferenca=new(){BbcodeEnabled=true,FitContent=true,ScrollActive=false};
@@ -70,7 +71,12 @@ public partial class Terreno
         mochila.AddChild(topo);
         ocupacao.SizeFlagsHorizontal=Control.SizeFlags.ExpandFill;
         topo.AddChild(ocupacao);
-        foreach(var b in new[]{receberKit,devolver}){Botao(b);topo.AddChild(b);}
+        foreach(var b in new[]{receberKit,botaoRaridades,devolver}){Botao(b);topo.AddChild(b);}
+        botaoRaridades.Pressed+=()=>{
+            string erro=Bolsa.ReceberArmas();
+            AtualizarBolsa(erro==""?"Mostruário recebido. Cores indicam raridade. P para salvar.":erro);
+            celulas[0].GrabFocus();
+        };
         receberKit.Pressed+=()=>{
             var erro=Bolsa.ReceberKit();
             AtualizarBolsa(erro==""?"Kit recebido. Selecione uma peça e use Equipar. P salva a partida.":erro);
@@ -184,6 +190,7 @@ public partial class Terreno
         pilhas.AddRange(Bolsa.Pilhas());
         ocupacao.Text=$"Mochila   {Bolsa.Pecas.Count(i=>i.Local==LocalItem.Mochila)} / {Capacidade}";
         receberKit.Visible=!Bolsa.KitRecebido;
+        botaoRaridades.Visible=!Bolsa.MostruarioArmas;
         devolver.Visible=emprestada;
         foreach(var (tipo,b) in materiais)
         {
@@ -197,7 +204,12 @@ public partial class Terreno
             b.TooltipText=p==null?"":$"{Modelo(p).Nome}   ·   Nv. {p.Nivel}   ·   {p.Raridade}";
             if(p!=null)foreach(var bonus in p.Bonus)b.TooltipText+=$"   +{bonus.Valor} {bonus.Tipo}";
             b.Text="";
-            b.AddThemeColorOverride("icon_normal_color",p?.Raridade==Raridade.Incomum?new Color(Verde):Colors.White);
+            var cor=new Color(p?.Raridade switch {
+                Raridade.Incomum=>"87EE98",Raridade.Raro=>"68BBFF",Raridade.Epico=>"DB94FF",
+                Raridade.Lendario=>"FFAC46",_=>"FFFFFF"});
+            b.AddThemeColorOverride("icon_normal_color",cor);
+            var borda=p==null?"45535B":cor.ToHtml(false);
+            b.AddThemeStyleboxOverride("normal",Caixa("101A22",borda,2,2));
         }
         for(int i=0;i<celulas.Length;i++)Pintar(celulas[i],Bolsa.Pecas.FirstOrDefault(p=>p.Celula==i));
         foreach(var (l,b) in encaixes)Pintar(b,Bolsa.Em(l));
@@ -219,11 +231,14 @@ public partial class Terreno
     private LocalItem Destino(Exemplar p)=>p.Local!=LocalItem.Mochila?LocalItem.Mochila:
         Modelo(p).Anel?dedo:Modelo(p).Categoria==ItemInicial.Escudo?LocalItem.Secundaria:LocalItem.Principal;
 
-private static float DanoBase(Exemplar? p)
+    private float MediaBase(Inventario inv)
     {
-        if(p==null || Modelo(p).Categoria is null or ItemInicial.Escudo)return 0;
-        var visual=Modelo(p).Visual!;
-        return visual.Disparo?.Dano??visual.Perfil.Dano;
+        if(inv.Em(LocalItem.Principal) is not {} p)return 0;
+        var modelo=Modelo(p);
+        var visual=modelo.Visual!;
+        float dano=visual.Disparo?.Dano??BalanceamentoCombate.Obter(modelo.Categoria,
+            inv.Equipado?.Esquerda==ItemInicial.Escudo,modelo.DuasMaos).Dano;
+        return dano*(modelo.Categoria==ItemInicial.Cajado?atributos.Magico:atributos.Fisico)*inv.PerfilArmas.Potencia;
     }
 
     private string Comparar(Exemplar p)
@@ -240,7 +255,17 @@ private static float DanoBase(Exemplar? p)
         var partes=new List<string>();
         if(anterior!=null)partes.Add("vs. "+Modelo(anterior).Nome);
         partes.Add(Valor("Nv.",p.Nivel,anterior?.Nivel??0));
-        partes.Add(Valor("Dano base",DanoBase(p),DanoBase(anterior)));
+        if(!m.Anel)
+        {
+            var previa=Bolsa.Prever(p,local);
+            var stats=previa.PerfilArmas;
+            float media=MediaBase(previa);
+            partes.Add(Valor("Dano médio",media,MediaBase(Bolsa)));
+            partes.Add($"{media*(1-Armas.Dispersao):0.##}–{media*(1+Armas.Dispersao):0.##}");
+            partes.Add(Valor("Ritmo ×",stats.Ritmo(atributos.Ritmo),Bolsa.PerfilArmas.Ritmo(atributos.Ritmo)));
+            partes.Add(Valor("Crítico %",100*stats.Chance,100*Bolsa.PerfilArmas.Chance));
+            partes.Add(Valor("Crítico ×",stats.Multiplicador,Bolsa.PerfilArmas.Multiplicador));
+        }
         // A guarda do escudo só bloqueia contatos frontais. Não é defesa passiva.
         if(!m.Anel)
         {
@@ -256,7 +281,8 @@ private static float DanoBase(Exemplar? p)
             partes.Add(Valor(tipo==BonusItem.Forca?"Força":tipo.ToString(),
                 p.Bonus.Where(b=>b.Tipo==tipo).Sum(b=>b.Valor),antes.Where(b=>b.Tipo==tipo).Sum(b=>b.Valor)));
         if(m.Anel)partes.Add("Bônus de demonstração");
-        return string.Join("    ·    ",partes);
+        string efeito=Armas.Descricao(Armas.Efeito(p));
+        return string.Join("   ·   ",partes)+(efeito==""?"":"\n[color=#FFAC46]"+efeito+"[/color]");
     }
 
     private void DetalharBolsa()

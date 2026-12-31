@@ -14,9 +14,10 @@ public partial class Terreno
     private float tempoInforme,gesto,soltura,fimGesto;
     private bool emendarAdaga,aguardaSolo;
     private Habilidade? animando;
-    private bool PodeAtingirHostis=>ClasseInicial!=null || arena!=MundoAberto;
-    private Classe? ClasseAtiva=>ClasseInicial??(emprestada && (arena!=MundoAberto || V.DistanceSquared(Jogador.Posicao,alvoTreino)<32*32)
-        ?Personagem.ModeloTeste?.Classe:null);
+    private bool PodeAtingirHostis=>ClasseInicial!=null || !emprestada && Equipado.HasValue || arena!=MundoAberto;
+    private Classe? ClasseAtiva=>emprestada
+        ?ClasseInicial??(arena!=MundoAberto || V.DistanceSquared(Jogador.Posicao,alvoTreino)<32*32?Personagem.ModeloTeste?.Classe:null)
+        :Armas.ClasseDe(ClasseInicial,Equipado?.Direita,Equipado?.Esquerda==ItemInicial.Escudo);
     private V FrenteArte=>new(-MathF.Sin(yaw),MathF.Cos(yaw),0);
     private static bool MiraNecessaria(Arte a)=>a is Arte.Fogo or Arte.Meteoro or Arte.Chuva or Arte.Perfurante or Arte.Leque;
     private void InformarMagia(string texto)
@@ -33,7 +34,7 @@ public partial class Terreno
         for(int i=0;i<comandos.Length;i++)
         {
             if(!e.IsActionPressed(comandos[i],false))continue;
-            if(Habilidade.Buscar(ClasseAtiva,i) is not {} h)InformarMagia("Escolha uma classe ou teste uma arma em T");
+            if(Habilidade.Buscar(ClasseAtiva,i) is not {} h)InformarMagia("Equipe uma arma pela mochila ou teste em T");
             else
             {
                 string erro=ConferirMagia(h,false,out _,out _);
@@ -179,7 +180,7 @@ public partial class Terreno
         }
         if(animando is not {} h)return;
         if(habilidades.Preparo==null)tempoVisual+=dt;
-        gesto+=dt*atributos.Ritmo;
+        gesto+=dt*RitmoEquipado;
         if(h.Tipo==Arte.Sismo && habilidades.Preparo!=null)
         {
             if(!Jogador.NoChao)

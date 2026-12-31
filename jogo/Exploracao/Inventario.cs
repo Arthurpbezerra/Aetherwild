@@ -35,6 +35,7 @@ internal sealed partial class Inventario
     {
         Equipado=Acervo.Validar(origem,true);
         itens=System.Array.ConvertAll(origem,i=>i with {Bonus=[..i.Bonus]});
+        PerfilArmas=Armas.Calcular(Em(LocalItem.Principal),Em(LocalItem.Secundaria));
     }
 
     internal Fonte[] Fontes=>[..colhidas];
@@ -43,6 +44,7 @@ internal sealed partial class Inventario
     {
         CarregarItens(dados.Itens!);
         KitRecebido=dados.KitRecebido;
+        MostruarioArmas=dados.MostruarioArmas;
         recursos[Recurso.Fruta]=dados.Frutas;
         recursos[Recurso.Erva]=dados.Ervas;
         colhidas.Clear();

@@ -8,6 +8,32 @@ namespace Cubetuzas.Exploracao;
 internal sealed partial class Inventario
 {
     internal const int Capacidade=28;
+    internal Armas PerfilArmas {get;private set;}=Armas.Neutras;
+    internal Inventario Prever(Exemplar candidato,LocalItem destino)
+    {
+        if(candidato.Local!=LocalItem.Mochila)return this;
+        var copia=new Inventario();
+        copia.CarregarItens(itens);
+        return copia.Mover(candidato.Id,destino)==""?copia:this;
+    }
+
+    internal bool MostruarioArmas {get;private set;}
+    internal string ReceberArmas()
+    {
+        if(MostruarioArmas)return "Mostruário já recebido.";
+        string[] chaves=["espada.A","espada.A","espada.A","espada.A","escudo.sol","battleaxe.geada",
+            "adaga.cristal","adaga.cristal","arco.mare","cajado.boreal"];
+        var vagas=Enumerable.Range(0,Capacidade).Except(itens.Select(i=>i.Celula??-1)).ToArray();
+        if(vagas.Length<chaves.Length)return $"Libere {chaves.Length-vagas.Length} espaços.";
+        var sorteio=new Random(3903);
+        var novos=new List<Exemplar>(itens);
+        for(int i=0;i<chaves.Length;i++)
+            novos.Add(Armas.Criar(chaves[i],5,(Raridade)Math.Min(i+1,4),vagas[i],sorteio));
+        CarregarItens(novos.ToArray());
+        MostruarioArmas=true;
+        return "";
+    }
+
     internal bool KitRecebido {get;private set;}
     internal IReadOnlyList<Exemplar> Pecas=>itens;
     internal Exemplar? Em(LocalItem local)=>itens.FirstOrDefault(p=>p.Local==local);
@@ -105,7 +131,7 @@ internal sealed partial class Inventario
                     Por(outra,LocalItem.Mochila);
                 if(modelo.Categoria==ItemInicial.Adaga)
                 {
-                    var dupla=itens.FirstOrDefault(i=>i.Id!=id && i.Modelo==p.Modelo);
+                    var dupla=itens.Where(i=>i.Id!=id && i.Modelo==p.Modelo).OrderByDescending(i=>i.Raridade==p.Raridade).FirstOrDefault();
                     if(dupla==null)return "É preciso um par do mesmo modelo.";
                     Por(dupla,destino==LocalItem.Principal?LocalItem.Secundaria:LocalItem.Principal);
                 }

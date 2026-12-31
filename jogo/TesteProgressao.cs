@@ -53,6 +53,75 @@ public partial class TesteProgressao : Node
         a.Ligacao=default;
     }
 
+    private static void ValidarArmas(Partida partida,string caminho)
+    {
+        var sorteio=new Random(39);
+        foreach(var visual in ModeloArma.Catalogo)
+        foreach(var raridade in Enum.GetValues<Raridade>())
+        {
+            var p=Armas.Criar(visual.Chave,20,raridade,0,sorteio);
+            Acervo.Validar([p],true);
+            Exigir(p.Bonus.Select(b=>b.Tipo).Distinct().Count()==(int)raridade &&
+                !p.Bonus.Any(b=>b.Tipo==(visual.Classe==Classe.Mago?BonusItem.Forca:BonusItem.Inteligencia)),
+                "Afixos "+visual.Nome);
+            Exigir((Armas.Efeito(p)!=Lenda.Nenhuma)==(raridade==Raridade.Lendario),"Lenda exclusiva");
+        }
+        foreach(var classe in Enum.GetValues<Classe>())
+        {
+            var kit=Equipamento.Inicial(classe);
+            var ativa=Armas.ClasseDe(null,kit.Direita,kit.Esquerda==ItemInicial.Escudo);
+            var energia=new Recursos();
+            energia.Restaurar(Atributos.Calcular(null,1,default));
+            var fluxo=new Habilidades();
+            for(int i=0;i<3;i++)
+            {
+                var arte=Habilidade.Buscar(ativa,i);
+                Exigir(ativa==classe && arte!=null && fluxo.Validar(arte,ativa,1,kit.Direita,true,energia,0,true,
+                    kit.Esquerda==ItemInicial.Escudo)=="","Habilidade da mochila "+classe);
+            }
+        }
+        Exigir(Armas.ClasseDe(null,null,false)==null && Armas.ClasseDe(Classe.Mago,ItemInicial.Espada,false)==Classe.Mago,
+            "Classe persistente");
+        var json=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        json["Formato"]=8;
+        json.Remove("MostruarioArmas");
+        File.WriteAllText(caminho,json.ToJsonString());
+        var v8=Partida.Ler(caminho)!;
+        var inv=new Inventario();
+        inv.Restaurar(v8);
+        Exigir(inv.ReceberArmas()=="" && inv.ReceberArmas()!="","Entrega única");
+        var comum=inv.Pecas.First(p=>p.Modelo=="espada.A" && p.Raridade==Raridade.Comum);
+        var rara=inv.Pecas.First(p=>p.Modelo=="espada.A" && p.Raridade==Raridade.Raro);
+        var lendaria=inv.Pecas.First(p=>p.Modelo=="espada.A" && p.Raridade==Raridade.Lendario);
+        Exigir(inv.Mover(comum.Id,LocalItem.Principal)=="","Equipar comum");
+        var inicial=inv.PerfilArmas;
+        var previsto=inv.Prever(rara,LocalItem.Principal).PerfilArmas;
+        Exigir(previsto.Potencia>inicial.Potencia && inv.PerfilArmas==inicial,"Comparação isolada");
+        for(int i=0;i<10;i++)
+        {
+            Exigir(inv.Mover(rara.Id,LocalItem.Principal)=="" && inv.PerfilArmas==previsto,"Sem empilhar");
+            Exigir(inv.Mover(comum.Id,LocalItem.Principal)=="" && inv.PerfilArmas==inicial,"Restaurar perfil");
+        }
+        Exigir(inv.Mover(comum.Id,LocalItem.Mochila)=="" && inv.PerfilArmas==Armas.Neutras,"Retirar bônus");
+        Exigir(inv.Mover(lendaria.Id,LocalItem.Principal)=="","Equipar lendária");
+        var dados=inv.PerfilArmas;
+        float baseDano=6*dados.Potencia;
+        var minimo=dados.Resolver(6,0,1);
+        var maximo=dados.Resolver(6,1,1);
+        var critico=dados.Resolver(6,.5f,0);
+        var habilidade=dados.Resolver(6,.5f,0,false);
+        Exigir(!minimo.Critico && !maximo.Critico && Math.Abs(minimo.Dano-baseDano*.92f)<.001f &&
+            Math.Abs(maximo.Dano-baseDano*1.08f)<.001f && !dados.Resolver(6,.5f,dados.Chance).Critico,"Variação");
+        Exigir(critico.Critico && critico.Efeito==Lenda.Gume && habilidade.Efeito==Lenda.Nenhuma &&
+            Math.Abs(critico.Dano-habilidade.Dano*1.25f)<.001f &&
+            Math.Abs(habilidade.Dano-baseDano*dados.Multiplicador)<.001f,"Gatilho do gume");
+        var salvo=v8 with {Equipado=inv.Equipado,Itens=inv.CapturarItens(),MostruarioArmas=true};
+        salvo.Gravar(caminho,partida.Id);
+        var volta=Partida.Ler(caminho)!;
+        inv.Restaurar(volta);
+        Exigir(volta.Formato==9 && inv.PerfilArmas==dados && inv.ReceberArmas()!="","Retomada do mostruário");
+    }
+
     private static void ValidarMochila(Partida referencia,string caminho)
     {
         var livre=referencia with {Gerador=Partida.VersaoGerador,Classe=null,Visual=null,Nome="",Equipado=null,Itens=[],
@@ -61,6 +130,7 @@ public partial class TesteProgressao : Node
         var json=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
         json["Formato"]=7;
         json.Remove("KitRecebido");
+        json.Remove("MostruarioArmas");
         File.WriteAllText(caminho,json.ToJsonString());
         var bolsa=new Inventario();
         bolsa.Restaurar(Partida.Ler(caminho)!);
@@ -98,7 +168,7 @@ public partial class TesteProgressao : Node
         registro.Gravar(caminho,livre.Id);
         var volta=Partida.Ler(caminho)!;
         teste.Restaurar(volta);
-        Exigir(volta.Formato==8 && volta.Classe==null && teste.ReservaSegunda && teste.ReceberKit()!="" &&
+        Exigir(volta.Formato==Partida.Versao && volta.Classe==null && teste.ReservaSegunda && teste.ReceberKit()!="" &&
             teste.Pecas.Select(p=>(p.Id,p.Local,p.Celula)).SequenceEqual(bolsa.Pecas.Select(p=>(p.Id,p.Local,p.Celula))),
             "Retomada sem classe, posições e kit");
         var figura=new Avatar();
@@ -617,6 +687,7 @@ public partial class TesteProgressao : Node
                 if(v==6)
                 {
                     ValidarMochila(lida,caminho);
+                    ValidarArmas(lida,caminho);
                     ValidarAcervo(lida,caminho);
                     var veterano=lida with {Nome="Lia",Visual=Aparencia.Modelos[0].Visual,
                         Classe=Classe.Mago,Equipado=Equipamento.Inicial(Classe.Mago),
@@ -630,7 +701,7 @@ public partial class TesteProgressao : Node
                     Exigir(Habilidade.Buscar(retomada.Classe,0)?.Grau(progresso.Nivel)==3,"Retomar grau de fogo");
                 }
             }
-            GD.Print("PASS G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v7 para v8, retomada e rejeição de gasto inválido");
+            GD.Print("PASS G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v8 para v9, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

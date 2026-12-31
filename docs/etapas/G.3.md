@@ -1,6 +1,6 @@
 # G.3 · Armas, raridades e modificadores
 
-**Bloco 3 · Planejamento aprovado. Implementação pendente.** Branch prevista `fase-g.3`. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-g) · [Validação](../DESEMPENHO.md#fase-g)
+**Bloco 3 · 39a–39f implementadas e aprovadas.** Branch `fase-g.3`. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-g) · [Validação](../DESEMPENHO.md#fase-g)
 
 Transformar o arsenal em equipamento de aventura com atributos variáveis.
 
