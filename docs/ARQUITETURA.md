@@ -477,3 +477,7 @@ Futuras melhorias devem preservar o ID do exemplar. A fabricação poderá criar
 [Armas.cs](../jogo/Exploracao/Armas.cs) concentra geração de modificadores, perfil das mãos, resolução de dano e escolha de habilidades sem classe. Inventario recompõe o perfil a partir dos exemplares em cada troca ou restauração. Prever executa a mesma troca numa cópia. O bônus nunca é gravado nos atributos investidos. O efeito é derivado da categoria e raridade.
 
 O contato corpo a corpo básico resolve o dano por alvo. Disparos fixam dano e crítico ao sair e seguem com a velocidade e o alcance originais. Habilidades ofensivas compartilham uma rolagem por emissão entre os impactos. Somente ataques básicos geram os efeitos ofensivos lendários. Ondas e disparos adicionais recebem dano já calculado e não voltam ao ponto de ativação. A guarda arcana verifica o bloqueio frontal. O HUD, a aba Habilidades e a execução consultam ClasseAtiva.
+
+## G.4 · Equipamento modular
+
+`Inventario.ComTraje` deriva a ficha efetiva dos pontos e exemplares vestidos. `Aparato` projeta apenas o visual. `Avatar.TrocarTraje` usa o Modelo D da aparência original para substituir as malhas nos nós existentes. Preserva ossos, pivôs, colisão e encaixes. Ocultar o capacete restaura o cabelo e as orelhas sem remover a peça da ficha.

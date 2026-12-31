@@ -12,11 +12,12 @@ internal enum BonusItem { Vitalidade,Forca,Destreza,Inteligencia,Resistencia,Rit
 internal readonly record struct Modificador(BonusItem Tipo,float Valor);
 internal sealed record Exemplar(Guid Id,string Modelo,int Nivel,Raridade Raridade,Modificador[] Bonus,LocalItem Local,int? Celula=null);
 
-internal sealed record ModeloItem(string Chave,string Nome,ModeloArma? Visual,ItemInicial? Categoria,bool DuasMaos)
+internal sealed record ModeloItem(string Chave,string Nome,ModeloArma? Visual,ItemInicial? Categoria,bool DuasMaos,
+    LocalItem? Encaixe=null,EstiloArmadura Estilo=EstiloArmadura.Nenhum,int Defesa=0)
 {
-    internal bool Anel=>Categoria==null;
+    internal bool Anel=>Categoria==null && Encaixe==null;
     internal string Descricao=>Categoria switch {
-        null=>"Anel de teste para comparar os dois espaços.",
+        null=>Anel?"Anel de treino.":Encaixe==LocalItem.Colar?"Amuleto de resistência.":$"Proteção +{Defesa}",
         ItemInicial.Adaga=>"Adaga para estocadas alternadas em par.",
         ItemInicial.Escudo=>"Escudo de proteção frontal para a mão secundária.",
         ItemInicial.Arco=>"Arco de disparo carregado.",
@@ -27,9 +28,9 @@ internal sealed record ModeloItem(string Chave,string Nome,ModeloArma? Visual,It
     internal bool Permite(LocalItem local)=>local switch {
         LocalItem.Mochila=>true,
         LocalItem.Anel1 or LocalItem.Anel2=>Anel,
-        LocalItem.Principal=>!Anel && Categoria!=ItemInicial.Escudo,
+        LocalItem.Principal=>Categoria!=null && Categoria!=ItemInicial.Escudo,
         LocalItem.Secundaria=>Categoria is ItemInicial.Adaga or ItemInicial.Escudo,
-        _=>false
+        _=>local==Encaixe
     };
 
     private static ModeloItem Definir(ModeloArma visual)
@@ -38,7 +39,7 @@ internal sealed record ModeloItem(string Chave,string Nome,ModeloArma? Visual,It
         return new(visual.Chave,visual.Nome,visual,tipo,visual.Dupla || tipo==ItemInicial.Arco);
     }
     private static readonly Dictionary<string,ModeloItem> Catalogo=
-        ModeloArma.Catalogo.Select(Definir).Append(new ModeloItem("anel.teste","Anel de treino",null,null,false)).ToDictionary(m=>m.Chave,StringComparer.Ordinal);
+        ModeloArma.Catalogo.Select(Definir).Concat(Armaduras.Catalogo()).Append(new ModeloItem("anel.teste","Anel de treino",null,null,false)).ToDictionary(m=>m.Chave,StringComparer.Ordinal);
 
     internal static ModeloItem Buscar(string chave)=>chave!=null && Catalogo.TryGetValue(chave,out var m)
         ?m:throw new InvalidDataException("Modelo de equipamento desconhecido.");
@@ -88,6 +89,9 @@ internal static class Acervo
                item.Bonus==null || item.Bonus.Length!=(int)item.Raridade ||
                item.Bonus.Any(b=>!Enum.IsDefined(b.Tipo) || !float.IsFinite(b.Valor) || b.Valor<=0))
                 throw new InvalidDataException("Nível, raridade ou bônus inválido.");
+            if(m.Categoria==null && item.Bonus.Any(b=>b.Tipo>BonusItem.Resistencia ||
+                b.Valor>100 || b.Valor!=MathF.Truncate(b.Valor)))
+                throw new InvalidDataException("Bônus de traje inválido.");
             if(!m.Permite(item.Local))
                 throw new InvalidDataException("Equipamento incompatível com o espaço.");
             if(item.Local==LocalItem.Mochila)
@@ -98,7 +102,7 @@ internal static class Acervo
             }
             if(item.Celula!=null || !ocupados.Add(item.Local))
                 throw new InvalidDataException("Espaço de equipamento repetido.");
-            if(m.Anel)continue;
+            if(m.Categoria==null)continue;
             if(item.Local==LocalItem.Principal && principal==null)principal=m;
             else if(item.Local==LocalItem.Secundaria && secundaria==null)secundaria=m;
             else throw new InvalidDataException("Mão ocupada mais de uma vez.");

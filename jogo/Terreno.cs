@@ -61,7 +61,7 @@ public partial class Terreno : Node3D
             if(salva==null) Bolsa.Iniciar(classe);
             Bolsa.Vestir(Personagem);
         }
-        else if(Equipado!=null)Bolsa.Vestir(Personagem);
+        else if(salva!=null)Bolsa.Vestir(Personagem);
         IluminarFigura(Personagem.Raiz);
         AddChild(Personagem.Raiz);
         AddChild(camada);

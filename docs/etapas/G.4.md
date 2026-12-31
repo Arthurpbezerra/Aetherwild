@@ -1,6 +1,6 @@
 # G.4 · Armaduras e acessórios
 
-**Bloco 4 · Planejamento aprovado. Implementação pendente.** Branch prevista `fase-g.4`. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-g) · [Validação](../DESEMPENHO.md#fase-g)
+**Bloco 4 · 40a–40f implementadas. Bloco e ajustes aprovados pelo autor.** Branch `fase-g.4`. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-g) · [Validação](../DESEMPENHO.md#fase-g)
 
 Vestir peças modulares no Modelo D e aplicar bônus defensivos e utilitários.
 
@@ -18,3 +18,5 @@ Vestir peças modulares no Modelo D e aplicar bônus defensivos e utilitários.
 Vestir e retirar conjuntos em personagens de classes diferentes. Conferir colisão e proporções originais, capacete oculto após retomada e ausência de cura ou mana gratuita por trocas repetidas.
 
 Ao concluir, compilar o bloco, atualizar o guia e o estado e deixar a validação visual com o autor. Aguardar aprovação antes de publicar ou avançar.
+
+Compilação limpa e TesteProgressao aprovado. A comparação automática cobre os encaixes e ossos das seis aparências com os quatro conjuntos. Conferir visualmente sobreposições e movimento conforme o [guia do jogo](../../jogo/PROJETO.md#g4--armaduras-e-acessórios).

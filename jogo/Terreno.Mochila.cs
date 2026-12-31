@@ -12,6 +12,8 @@ public partial class Terreno
     private readonly Dictionary<LocalItem,Button> encaixes=new();
     private readonly Dictionary<Recurso,Button> materiais=new();
     private readonly Button receberKit=new(){Text="Receber kit de teste",TooltipText="13 peças permanentes, uma vez por partida. Use P para salvar."};
+    private readonly Button vestirTeste=new(){Text="Testar armaduras",TooltipText="Quatro trajes de cinco peças e um colar. Requer 21 vagas."};
+    private readonly Button ocultarElmo=new(){Text="Ocultar capacete",ToggleMode=true};
     private readonly Button botaoRaridades=new(){Text="Testar raridades",TooltipText="Receber 10 armas e escudos de nível 5 uma vez por partida."};
     private readonly Button devolver=new(){Text="Devolver empréstimo"};
     private readonly Button trocarAnel=new();
@@ -83,8 +85,25 @@ public partial class Terreno
             celulas[0].GrabFocus();
         };
         devolver.Pressed+=()=>{DevolverEquipamento();Personagem.Reaplicar();AtualizarBolsa();abaBolsa.GrabFocus();};
+        var trajes=new HBoxContainer();
+        mochila.AddChild(trajes);
+        foreach(var b in new[]{vestirTeste,ocultarElmo}){Botao(b);trajes.AddChild(b);}
+        vestirTeste.Pressed+=()=>{
+            string erro=Bolsa.ReceberArmaduras();
+            AtualizarBolsa(erro==""?"Trajes e colar recebidos. Role a grade para ver todas as peças.":erro);
+            var primeira=Bolsa.Pecas.FirstOrDefault(p=>Modelo(p).Encaixe!=null);
+            if(primeira?.Celula is int n)celulas[n].GrabFocus();
+        };
+        ocultarElmo.Toggled+=ocultar=>{
+            Bolsa.OcultarElmo=ocultar;
+            Personagem.TrocarTraje(Bolsa.Aparato);
+            AtualizarBolsa("Preferência atualizada. P para salvar.");
+        };
+        var rolagem=new ScrollContainer{CustomMinimumSize=new(470,242),FollowFocus=true,
+            HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled};
+        mochila.AddChild(rolagem);
         var grade=new GridContainer{Columns=7};
-        mochila.AddChild(grade);
+        rolagem.AddChild(grade);
         for(int i=0;i<celulas.Length;i++)
             grade.AddChild(celulas[i]=Espaco(LocalItem.Mochila,i));
         var pilhasVisuais=new HBoxContainer();
@@ -137,9 +156,38 @@ public partial class Terreno
             b.AddChild(legenda);
         }
         Exemplar? Aqui()=>grade?Bolsa.Pecas.FirstOrDefault(i=>i.Celula==pos):Bolsa.Em(local);
+        Exemplar? Alvo()=>Aqui()??(local==LocalItem.Secundaria && Bolsa.ReservaSegunda?Bolsa.Em(LocalItem.Principal):null);
+        void Rapido(Exemplar item)
+        {
+            if(Modelo(item).Anel && item.Local==LocalItem.Mochila && pecaSelecionada!=item.Id)
+                dedo=Bolsa.Em(LocalItem.Anel1)==null?LocalItem.Anel1:LocalItem.Anel2;
+            Transferir(item,Destino(item),null);
+        }
+        bool duplo=false;
+        Guid? primeiro=null;
+        b.GuiInput+=evento=>{
+            if(evento is not InputEventMouseButton {Pressed:true} mouse)return;
+            if(mouse.ButtonIndex==MouseButton.Left)
+            {
+                duplo=mouse.DoubleClick;
+                if(!duplo)primeiro=Alvo()?.Id;
+            }
+            else if(mouse.ButtonIndex==MouseButton.Right && Alvo() is {} item)
+            {
+                b.AcceptEvent();
+                Rapido(item);
+            }
+        };
         b.Pressed+=()=>{
-            var p=Aqui();
-            if(p==null && local==LocalItem.Secundaria && Bolsa.ReservaSegunda)p=Bolsa.Em(LocalItem.Principal);
+            var p=Alvo();
+            if(duplo)
+            {
+                duplo=false;
+                // Um primeiro clique em encaixe vazio já pode ter equipado a peça.
+                if(p!=null && p.Id==primeiro)Rapido(p);
+                else DetalharBolsa();
+                return;
+            }
             if(p==null && !grade && Escolhida is {Local:LocalItem.Mochila} origem)
             {
                 Transferir(origem,local,null);
@@ -152,6 +200,7 @@ public partial class Terreno
         };
         Variant Arrastar(Vector2 ponto)
         {
+            duplo=false;
             if(Aqui() is not {} p)return default;
             confirmarDescarte=false;
             DetalharBolsa();
@@ -172,8 +221,16 @@ public partial class Terreno
         if(erro!=""){DetalharBolsa();avisoBolsa.Text=erro;return;}
         if(p.Local!=LocalItem.Mochila || local!=LocalItem.Mochila)
         {
-            emprestada=manual=false;
-            Bolsa.Vestir(Personagem);
+            if(Modelo(p).Categoria==null)
+            {
+                RecalcularAtributos(true);
+                Personagem.TrocarTraje(Bolsa.Aparato);
+            }
+            else
+            {
+                emprestada=manual=false;
+                Bolsa.Vestir(Personagem);
+            }
             Personagem.Reaplicar();
             IluminarFigura(Personagem.Raiz);
         }
@@ -189,6 +246,9 @@ public partial class Terreno
         pilhas.Clear();
         pilhas.AddRange(Bolsa.Pilhas());
         ocupacao.Text=$"Mochila   {Bolsa.Pecas.Count(i=>i.Local==LocalItem.Mochila)} / {Capacidade}";
+        vestirTeste.Visible=!Bolsa.KitArmaduras;
+        ocultarElmo.SetPressedNoSignal(Bolsa.OcultarElmo);
+        ocultarElmo.Text=Bolsa.OcultarElmo?"Mostrar capacete":"Ocultar capacete";
         receberKit.Visible=!Bolsa.KitRecebido;
         botaoRaridades.Visible=!Bolsa.MostruarioArmas;
         devolver.Visible=emprestada;
@@ -199,15 +259,17 @@ public partial class Terreno
         }
         void Pintar(Button b,Exemplar? p)
         {
-            string nome=p==null?"":Modelo(p).Categoria?.ToString()??"Anel";
+            string nome=p==null?"":Modelo(p).Categoria?.ToString()??Modelo(p).Encaixe?.ToString()??"Anel";
             b.Icon=p==null?null:Desenho(nome);
-            b.TooltipText=p==null?"":$"{Modelo(p).Nome}   ·   Nv. {p.Nivel}   ·   {p.Raridade}";
+            b.TooltipText=p==null?"":$"{Modelo(p).Nome}   ·   Nv. {p.Nivel}   ·   {p.Raridade}\nClique direito ou duplo clique para {(p.Local==LocalItem.Mochila?"equipar":"retirar")}";
             if(p!=null)foreach(var bonus in p.Bonus)b.TooltipText+=$"   +{bonus.Valor} {bonus.Tipo}";
             b.Text="";
             var cor=new Color(p?.Raridade switch {
                 Raridade.Incomum=>"87EE98",Raridade.Raro=>"68BBFF",Raridade.Epico=>"DB94FF",
                 Raridade.Lendario=>"FFAC46",_=>"FFFFFF"});
-            b.AddThemeColorOverride("icon_normal_color",cor);
+            b.AddThemeColorOverride("icon_normal_color",p==null?cor:Modelo(p).Estilo switch {
+                EstiloArmadura.Leve=>new Color("8DF6AE"),EstiloArmadura.Medio=>new Color("FFAC70"),
+                EstiloArmadura.Pesado=>new Color("AECFFF"),EstiloArmadura.Mistico=>new Color("DA98FF"),_=>cor});
             var borda=p==null?"45535B":cor.ToHtml(false);
             b.AddThemeStyleboxOverride("normal",Caixa("101A22",borda,2,2));
         }
@@ -229,7 +291,7 @@ public partial class Terreno
     }
 
     private LocalItem Destino(Exemplar p)=>p.Local!=LocalItem.Mochila?LocalItem.Mochila:
-        Modelo(p).Anel?dedo:Modelo(p).Categoria==ItemInicial.Escudo?LocalItem.Secundaria:LocalItem.Principal;
+        Modelo(p).Encaixe is {} encaixe?encaixe:Modelo(p).Anel?dedo:Modelo(p).Categoria==ItemInicial.Escudo?LocalItem.Secundaria:LocalItem.Principal;
 
     private float MediaBase(Inventario inv)
     {
@@ -255,7 +317,7 @@ public partial class Terreno
         var partes=new List<string>();
         if(anterior!=null)partes.Add("vs. "+Modelo(anterior).Nome);
         partes.Add(Valor("Nv.",p.Nivel,anterior?.Nivel??0));
-        if(!m.Anel)
+        if(m.Categoria!=null)
         {
             var previa=Bolsa.Prever(p,local);
             var stats=previa.PerfilArmas;
@@ -267,7 +329,7 @@ public partial class Terreno
             partes.Add(Valor("Crítico ×",stats.Multiplicador,Bolsa.PerfilArmas.Multiplicador));
         }
         // A guarda do escudo só bloqueia contatos frontais. Não é defesa passiva.
-        if(!m.Anel)
+        if(m.Categoria!=null)
         {
             bool guarda=Bolsa.Equipado?.Esquerda==ItemInicial.Escudo;
             bool nova=m.Categoria==ItemInicial.Escudo ||
@@ -280,7 +342,15 @@ public partial class Terreno
         foreach(var tipo in p.Bonus.Concat(antes).Select(b=>b.Tipo).Distinct())
             partes.Add(Valor(tipo==BonusItem.Forca?"Força":tipo.ToString(),
                 p.Bonus.Where(b=>b.Tipo==tipo).Sum(b=>b.Valor),antes.Where(b=>b.Tipo==tipo).Sum(b=>b.Valor)));
-        if(m.Anel)partes.Add("Bônus de demonstração");
+        if(m.Categoria==null)
+        {
+            var simulada=Bolsa.Prever(p,local).ComTraje(Atributos.Calcular(ClasseInicial,progressao.Nivel,investidos));
+            partes.Add(Valor("Armadura",m.Defesa,anterior==null?0:Modelo(anterior).Defesa));
+            partes.Add(Valor("Defesa total %",(1-simulada.DanoRecebido)*100,(1-atributos.DanoRecebido)*100));
+            if(simulada.VidaMaxima!=atributos.VidaMaxima)partes.Add(Valor("Vida máx.",simulada.VidaMaxima,atributos.VidaMaxima));
+            if(simulada.ManaMaxima!=atributos.ManaMaxima)partes.Add(Valor("Mana máx.",simulada.ManaMaxima,atributos.ManaMaxima));
+            if(simulada.StaminaMaxima!=atributos.StaminaMaxima)partes.Add(Valor("Stamina máx.",simulada.StaminaMaxima,atributos.StaminaMaxima));
+        }
         string efeito=Armas.Descricao(Armas.Efeito(p));
         return string.Join("   ·   ",partes)+(efeito==""?"":"\n[color=#FFAC46]"+efeito+"[/color]");
     }
@@ -304,7 +374,7 @@ public partial class Terreno
             trocarAnel.Visible=m.Anel && p.Local==LocalItem.Mochila;
             trocarAnel.Text="Destino   "+Titulo(dedo);
             equiparItem.Text=p.Local==LocalItem.Mochila?"Equipar":"Retirar";
-            string requisito=m.Anel?"Anel 1 ou 2":m.DuasMaos?"Duas mãos":m.Categoria switch {
+            string requisito=m.Encaixe is {} slot?Titulo(slot):m.Anel?"Anel 1 ou 2":m.DuasMaos?"Duas mãos":m.Categoria switch {
                 ItemInicial.Escudo=>"Espada de uma mão",ItemInicial.Adaga=>"Par do mesmo modelo",_=>"Mão principal"};
             descricaoItem.Text=$"{m.Nome}    ·    {p.Raridade}    ·    {requisito}    ·    {m.Descricao}";
             diferenca.Text=Comparar(p);
@@ -319,7 +389,7 @@ public partial class Terreno
             diferenca.Text=recursoSelecionado switch {
                 Recurso.Fruta=>"Ofereça ao Brumelo com G durante a exploração.",
                 Recurso.Erva=>"Erva colhida no campo.",
-                _=>"Os bônus e a defesa das peças ainda não modificam o combate."};
+                _=>"Use a roda do mouse para percorrer a mochila. A ficha C inclui os bônus das peças vestidas."};
         }
     }
 

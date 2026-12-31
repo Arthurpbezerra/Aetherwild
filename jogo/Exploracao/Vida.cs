@@ -7,12 +7,12 @@ internal sealed class Vida
     internal const float MaximaJogador=100f;
     private float maxima;
     internal float Maxima=>maxima;
-    internal void AjustarMaxima(float limite)
+    internal void AjustarMaxima(float limite,bool manterSaldo=false)
     {
         if(!float.IsFinite(limite) || Quantizar(limite)<=0)throw new ArgumentOutOfRangeException(nameof(limite));
         float anterior=maxima;
         maxima=Quantizar(limite);
-        if(Vivo)Restaurar(Atual+maxima-anterior);
+        if(Vivo)Restaurar(manterSaldo?Atual:Atual+maxima-anterior);
     }
     internal float Atual {get;private set;}
     internal float Fracao=>Atual/maxima;

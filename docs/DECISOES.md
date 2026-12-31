@@ -342,3 +342,9 @@ O formato v8 registra se o kit foi recebido e a célula de cada equipamento guar
 A partir da G.3, equipar pela mochila em partida sem classe libera as três habilidades do conjunto em todo o mundo. A classe gravada permanece vazia e o crescimento de atributos continua o da exploração livre. Em personagens com classe, permanece a regra da F.5 de exigir o equipamento compatível. Empréstimos de X seguem as restrições de treino e não herdam os bônus das peças guardadas.
 
 O mostruário opcional usa dez vagas uma vez por partida. O save v9 registra o recebimento, preserva os modificadores e lê v1–v8. Efeitos lendários são fixos por categoria. O escudo devolve mana ao bloquear de frente. Não foi introduzida janela de bloqueio perfeito. Os valores são iniciais e ficam para calibração na G.6. Anéis continuam demonstrativos.
+
+## G.4 · Trajes e save v10
+
+O formato 10 lê v1–v9 e grava a retirada do kit e a preferência de ocultar o capacete. Os pontos investidos continuam separados dos bônus. As trocas preservam os saldos absolutos de vida, mana e stamina até o novo limite. O multiplicador de dano recebido é 100 / (100 + resistência + defesa).
+
+A mochila passou de 28 a 56 espaços com rolagem para acomodar os kits. O kit de armaduras é opcional, uma vez por partida. A distribuição por saque fica para G.5.

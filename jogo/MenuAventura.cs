@@ -67,6 +67,12 @@ internal static class MenuAventura
     internal static Texture2D Icone(string id,int escala=3)
     {
         string desenho=id switch {
+            "Capacete"=>"...wwwww/..wwwwwww/.wwwwwwwww/.wwwwwwwww/wwwwwwwwwww/..ww.w.ww/.ww..w..ww/.ww.....ww/.w.......w",
+            "Peitoral"=>"..ww...ww/.wwww.wwww/wwwwwwwwwww/ww.wwwww.ww/...wwwww/...ww.ww/...wwwww/...wwwww/..wwwwwww",
+            "Calcas"=>".wwwwwwww/.wwwwwwww/.www..www/.www..www/.www..www/.www..www/.www..www/.www..www",
+            "Luvas"=>"..w.w.w/.wwwwwww/.wwwwwww/.wwwwwww..w/.wwwwwwwww/..wwwwwww/...wwwww/...wwwww",
+            "Botas"=>"..wwwww/..wwwww/...www/...www/...wwwww/...wwwwwww/..wwwwwwww/..wwwwwwww",
+            "Colar"=>"w.........w/ww.......ww/.ww.....ww/..ww...ww/...ww.ww/....yyy/...ycccy/...ycccy/....yyy/.....y",
             "Anel"=>"....cc/..yywwyy/.yy....yy/.y......y/.y......y/.yy....yy/..yy..yy/...yyyy",
             "Fruta"=>"......g/.....ggg/.....b/..rrr.rrr/.rwwrrrrrr/.rwrrrrrrd/.rrrrrrrdd/.rrrrrrrdd/..rrrrrdd/...dd.dd",
             "Erva"=>".........g/.......ggg/..g...gggg/..gg.gggv/..ggggvv/..vgggv..gg/...vvgggggg/.ggg.gggvv/...ggg../....v/....v",

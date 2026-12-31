@@ -53,6 +53,107 @@ public partial class TesteProgressao : Node
         a.Ligacao=default;
     }
 
+    private void ValidarTrajes(Partida referencia,string caminho)
+    {
+        var json=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        json["Formato"]=9;
+        json.Remove("KitArmaduras");
+        json.Remove("OcultarElmo");
+        File.WriteAllText(caminho,json.ToJsonString());
+        var antiga=Partida.Ler(caminho)!;
+        var bolsa=new Inventario();
+        bolsa.Restaurar(antiga);
+        Exigir(bolsa.ReceberArmaduras()=="" && bolsa.ReceberArmaduras()!="","Kit de armaduras único");
+        var ficha=Atributos.Calcular(antiga.Classe,3,antiga.Investidos);
+        var vida=new Vida(ficha.VidaMaxima);
+        vida.Ferir(23);
+        float hp=vida.Atual;
+        var reserva=new Recursos();
+        reserva.Restaurar(ficha);
+        reserva.Tentar(20,30,()=>true);
+        var inicio=reserva.Estado;
+        void Trocar(Exemplar p,LocalItem slot)
+        {
+            Exigir(bolsa.Mover(p.Id,slot)=="","Troca "+p.Modelo);
+            var efetivo=bolsa.ComTraje(ficha);
+            vida.AjustarMaxima(efetivo.VidaMaxima,true);
+            reserva.Ajustar(efetivo,true);
+            Exigir(vida.Atual==hp && reserva.Estado==inicio,"Saldo gratuito na troca");
+        }
+        var aneis=bolsa.Pecas.Where(i=>i.Modelo=="anel.teste").ToArray();
+        foreach(var p in aneis.Where(i=>i.Local!=LocalItem.Mochila))Trocar(p,LocalItem.Mochila);
+        Trocar(aneis[0],LocalItem.Anel1);
+        Trocar(aneis[1],LocalItem.Anel2);
+        Trocar(bolsa.Pecas.Single(p=>p.Modelo=="colar.aurora"),LocalItem.Colar);
+        var acessorios=bolsa.ComTraje(ficha);
+        Exigir(acessorios.Valores.Forca==ficha.Valores.Forca+aneis.Sum(i=>(int)i.Bonus[0].Valor) &&
+            acessorios.Valores.Resistencia==ficha.Valores.Resistencia+3,"Anéis e colar");
+        var trajes=new List<Traje>();
+        foreach(var estilo in new[]{EstiloArmadura.Leve,EstiloArmadura.Medio,EstiloArmadura.Mistico,EstiloArmadura.Pesado})
+        {
+            var pecas=bolsa.Pecas.Where(i=>Inventario.Modelo(i).Estilo==estilo).ToArray();
+            Exigir(pecas.Length==5,"Cinco peças por traje");
+            foreach(var p in pecas)Trocar(p,Inventario.Modelo(p).Encaixe!.Value);
+            trajes.Add(bolsa.Aparato);
+            var efetivo=bolsa.ComTraje(ficha);
+            Exigir(efetivo.Defesa==pecas.Sum(i=>Inventario.Modelo(i).Defesa) &&
+                efetivo.DanoRecebido<acessorios.DanoRecebido,"Defesa do conjunto");
+            if(estilo==EstiloArmadura.Mistico)Exigir(efetivo.ManaMaxima>ficha.ManaMaxima,"Mana do Lume");
+        }
+        var completa=bolsa.ComTraje(ficha);
+        bolsa.OcultarElmo=true;
+        Exigir(bolsa.Aparato.Cabeca==EstiloArmadura.Nenhum && bolsa.ComTraje(ficha)==completa,"Ocultar sem perder bônus");
+        var salvo=antiga with {Itens=bolsa.CapturarItens(),KitArmaduras=true,OcultarElmo=true,
+            VidaJogador=completa.VidaMaxima,Reservas=EstadoRecursos.Cheio(completa)};
+        salvo.Gravar(caminho,referencia.Id);
+        var volta=Partida.Ler(caminho)!;
+        bolsa.Restaurar(volta);
+        Exigir(volta.Formato==10 && bolsa.OcultarElmo && bolsa.KitArmaduras && bolsa.ComTraje(ficha)==completa &&
+            volta.Investidos==referencia.Investidos && volta.VidaJogador==completa.VidaMaxima,"Retomada v10");
+        foreach(var p in bolsa.Pecas.Where(i=>i.Local!=LocalItem.Mochila && Inventario.Modelo(i).Categoria==null).ToArray())
+            Trocar(p,LocalItem.Mochila);
+        Exigir(bolsa.ComTraje(ficha)==ficha,"Retirar todos os bônus");
+        foreach(var modelo in Aparencia.Modelos)
+        {
+            var a=new Avatar(visual:modelo.Visual.Montar());
+            var baseD=new Avatar(visual:modelo.Visual.Montar());
+            AddChild(a.Raiz);
+            AddChild(baseD.Raiz);
+            try
+            {
+                Equipamento.Inicial(Classe.Paladino).Vestir(a);
+                Equipamento.Inicial(Classe.Paladino).Vestir(baseD);
+                void Posar(Action<Avatar> aplicar)
+                {
+                    aplicar(a);
+                    aplicar(baseD);
+                    foreach(var osso in Enum.GetValues<Osso>())
+                        Exigir(a[osso].GlobalTransform.IsEqualApprox(baseD[osso].GlobalTransform),"Pose "+osso);
+                    Exigir(a.Raiz.GlobalTransform.IsEqualApprox(baseD.Raiz.GlobalTransform) &&
+                        a.EmpunhaduraD.GlobalTransform.IsEqualApprox(baseD.EmpunhaduraD.GlobalTransform) &&
+                        a.EmpunhaduraE.GlobalTransform.IsEqualApprox(baseD.EmpunhaduraE.GlobalTransform) && a.Escudo,"Porte e encaixes");
+                }
+                foreach(var traje in trajes)
+                {
+                    baseD.TempoCorte=a.TempoCorte=-1;
+                    Posar(p=>p.Reiniciar(0));
+                    a.TrocarTraje(traje);
+                    Posar(p=>p.Reaplicar());
+                    Posar(p=>p.Amostrar(.25f,true));
+                    Posar(p=>p.Avancar(V.Zero,false,.1f,0,false,4));
+                    Posar(p=>p.PosarEsquiva(new PassoDefensivo(false),.2f));
+                    baseD.TempoCorte=a.TempoCorte=a.RitmoGolpe.Inicio;
+                    Posar(p=>p.Reaplicar());
+                    baseD.TempoCorte=a.TempoCorte=-1;
+                    Posar(p=>p.Avancar(V.UnitX,true,.3f,0,true));
+                }
+                a.TrocarTraje(default);
+                Posar(p=>p.Reiniciar(0));
+            }
+            finally {a.Raiz.Free(); baseD.Raiz.Free();}
+        }
+    }
+
     private static void ValidarArmas(Partida partida,string caminho)
     {
         var sorteio=new Random(39);
@@ -85,6 +186,8 @@ public partial class TesteProgressao : Node
         var json=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
         json["Formato"]=8;
         json.Remove("MostruarioArmas");
+        json.Remove("KitArmaduras");
+        json.Remove("OcultarElmo");
         File.WriteAllText(caminho,json.ToJsonString());
         var v8=Partida.Ler(caminho)!;
         var inv=new Inventario();
@@ -119,7 +222,7 @@ public partial class TesteProgressao : Node
         salvo.Gravar(caminho,partida.Id);
         var volta=Partida.Ler(caminho)!;
         inv.Restaurar(volta);
-        Exigir(volta.Formato==9 && inv.PerfilArmas==dados && inv.ReceberArmas()!="","Retomada do mostruário");
+        Exigir(volta.Formato==Partida.Versao && inv.PerfilArmas==dados && inv.ReceberArmas()!="","Retomada do mostruário");
     }
 
     private static void ValidarMochila(Partida referencia,string caminho)
@@ -131,6 +234,8 @@ public partial class TesteProgressao : Node
         json["Formato"]=7;
         json.Remove("KitRecebido");
         json.Remove("MostruarioArmas");
+        json.Remove("KitArmaduras");
+        json.Remove("OcultarElmo");
         File.WriteAllText(caminho,json.ToJsonString());
         var bolsa=new Inventario();
         bolsa.Restaurar(Partida.Ler(caminho)!);
@@ -688,6 +793,7 @@ public partial class TesteProgressao : Node
                 {
                     ValidarMochila(lida,caminho);
                     ValidarArmas(lida,caminho);
+                    ValidarTrajes(lida,caminho);
                     ValidarAcervo(lida,caminho);
                     var veterano=lida with {Nome="Lia",Visual=Aparencia.Modelos[0].Visual,
                         Classe=Classe.Mago,Equipado=Equipamento.Inicial(Classe.Mago),
@@ -701,7 +807,7 @@ public partial class TesteProgressao : Node
                     Exigir(Habilidade.Buscar(retomada.Classe,0)?.Grau(progresso.Nivel)==3,"Retomar grau de fogo");
                 }
             }
-            GD.Print("PASS G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v8 para v9, retomada e rejeição de gasto inválido");
+            GD.Print("PASS G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v9 para v10, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

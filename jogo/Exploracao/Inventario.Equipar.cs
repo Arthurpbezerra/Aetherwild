@@ -7,7 +7,7 @@ namespace Cubetuzas.Exploracao;
 
 internal sealed partial class Inventario
 {
-    internal const int Capacidade=28;
+    internal const int Capacidade=56;
     internal Armas PerfilArmas {get;private set;}=Armas.Neutras;
     internal Inventario Prever(Exemplar candidato,LocalItem destino)
     {
@@ -42,6 +42,7 @@ internal sealed partial class Inventario
 
     internal void Vestir(Avatar avatar)
     {
+        avatar.TrocarTraje(Aparato);
         if(Equipado is {} kit)
         {
             var principal=Modelo(Em(LocalItem.Principal)!).Visual!;
@@ -114,7 +115,7 @@ internal sealed partial class Inventario
         {
             if(p.Local!=LocalItem.Mochila)return "Retire a peça antes de mudar de espaço.";
             var modelo=Modelo(p);
-            if(modelo.Anel)
+            if(modelo.Categoria==null)
             {
                 if(Em(destino) is {} anel)Por(anel,LocalItem.Mochila,p.Celula);
             }

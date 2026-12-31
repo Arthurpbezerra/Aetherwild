@@ -45,6 +45,8 @@ internal sealed partial class Inventario
         CarregarItens(dados.Itens!);
         KitRecebido=dados.KitRecebido;
         MostruarioArmas=dados.MostruarioArmas;
+        KitArmaduras=dados.KitArmaduras;
+        OcultarElmo=dados.OcultarElmo;
         recursos[Recurso.Fruta]=dados.Frutas;
         recursos[Recurso.Erva]=dados.Ervas;
         colhidas.Clear();
