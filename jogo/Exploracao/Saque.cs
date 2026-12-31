@@ -10,7 +10,7 @@ namespace Cubetuzas.Exploracao;
 
 internal record Achado(Vector3 Ponto,Exemplar Item);
 internal record EstadoSaque(int Derrotas,int[] Abertos,Achado[] Pendentes);
-internal record Bau(int Setor,Vector3 Ponto,int Regiao,int Nivel);
+internal record Bau(int Setor,Vector3 Ponto,int Regiao,int Nivel,bool Especial=false);
 
 // Pesos em porcentagem. A coluna vazia também avança a sequência de derrotas.
 internal record TabelaSaque(int Vazio,int Comum,int Incomum,int Raro,int Epico,int Lendario)
@@ -99,7 +99,8 @@ internal sealed class Saque
     {
         if(!abertos.Add(b.Setor))return false;
         var r=new Random(unchecked(seed*19349663+b.Setor*73856093));
-        var p=Tabela(true,b.Regiao).Sortear(r,b.Nivel,b.Regiao)!;
+        var tabela=b.Especial?new TabelaSaque(0,0,0,80,19,1):Tabela(true,b.Regiao);
+        var p=tabela.Sortear(r,b.Nivel,b.Regiao)!;
         pendentes.Add(new(b.Ponto,p with {Celula=null}));
         return true;
     }

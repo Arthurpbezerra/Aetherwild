@@ -6,7 +6,7 @@ using Cubetuzas.WorldGen;
 
 namespace Cubetuzas.Exploracao;
 
-internal record Visita(int Entrada,int Versao,int Salas,EstadoSaque Bau,int Mortos=0);
+internal record Visita(int Entrada,int Versao,int Salas,EstadoSaque Bau,int Mortos=0,Marco Marcos=Marco.Nenhum);
 internal record EstadoRuinas(int Ativa,Visita[] Visitas);
 
 internal sealed class Expedicoes
@@ -15,6 +15,7 @@ internal sealed class Expedicoes
     internal Ruinas? Atual {get;private set;}
     internal int Reveladas {get;private set;}
     internal Saque Tesouro {get;private set;}=new();
+    internal Mecanismos Desafios {get;private set;}=null!;
     internal int Mortos {get;private set;}
     internal bool Vencer(Cascardo h,int seed,int bioma)
     {
@@ -35,6 +36,7 @@ internal sealed class Expedicoes
         Atual=mapa;
         var visita=historico.GetValueOrDefault(Ativa);
         Mortos=visita?.Versao==Ruinas.Versao?visita.Mortos:0;
+        Desafios=new(mapa,visita?.Versao==Ruinas.Versao?visita.Marcos:Marco.Nenhum);
         Reveladas=visita?.Versao==Ruinas.Versao?visita.Salas|1:1;
         Tesouro=new Saque();
         Tesouro.Restaurar(visita?.Bau);
@@ -45,7 +47,7 @@ internal sealed class Expedicoes
     }
     private void Registrar()
     {
-        if(Atual!=null)historico[Ativa]=new(Ativa,Ruinas.Versao,Reveladas,Tesouro.Capturar(),Mortos);
+        if(Atual!=null)historico[Ativa]=new(Ativa,Ruinas.Versao,Reveladas,Tesouro.Capturar(),Mortos,Desafios.Estado);
     }
     internal void Sair(){Registrar();Atual=null;}
     internal EstadoRuinas Capturar()
@@ -63,7 +65,8 @@ internal sealed class Expedicoes
         foreach(var v in e.Visitas)
         {
             Saque.Validar(v.Bau,itens);
-            if(v.Bau.Abertos.Any(i=>i!=v.Entrada) || (uint)v.Mortos>=1<<24 ||
+            if((uint)v.Marcos>7 || (v.Marcos & (Marco.Chave|Marco.Portao))==Marco.Portao ||
+                v.Bau.Abertos.Any(i=>i!=v.Entrada && i!=v.Entrada+16 && i!=v.Entrada+32) || (uint)v.Mortos>=1<<24 ||
                 v.Bau.Derrotas!=System.Numerics.BitOperations.PopCount((uint)v.Mortos) ||
                 v.Bau.Pendentes.Length>v.Bau.Abertos.Length+v.Bau.Derrotas ||
                 v.Bau.Pendentes.Any(a=>!ids.Add(a.Item.Id)))throw new InvalidDataException("Tesouro repetido.");

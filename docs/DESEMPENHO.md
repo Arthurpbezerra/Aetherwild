@@ -1148,3 +1148,7 @@ Build sem erros ou avisos. TesteProgressao sem janela passou pelos cinco tipos c
 ## H.3 · Bloco 3.2
 
 Build sem avisos e TesteProgressao sem janela aprovados. Conferidos DPS básico teórico de 18,23, base das artes de 3,6, soma de afixos críticos e parâmetros do Sismo. Testes de jogo e laboratório ficam com o autor.
+
+## H.4 · Mecanismos
+
+Build sem avisos ou erros. TesteProgressao passou em 12 plantas com trancas, exigência de chave, rota principal independente, alavanca e travessia após abertura. Verificados aviso, evasão e rearme da runa, gravação com chave, retomada após abrir a grade, derrota do guarda, mochila cheia e bloqueio de segunda recompensa. --validar-44 passou sem janela. Composição, alcance percebido e ritmo do combate ficam para o autor no F5.

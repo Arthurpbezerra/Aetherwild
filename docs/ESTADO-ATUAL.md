@@ -1,12 +1,14 @@
 # Estado atual
 
-**H.3 · Bloco 3.2 implementado** em `fase-h.3`. Adagas e Golpe Sísmico rebalanceados. Build e TesteProgressao passaram. [F5 e F6 do autor](../jogo/PROJETO.md#h32--balanceamento-ofensivo) aprovados. H.4 não iniciada.
+**[H.4 · Mecanismos e desafios](etapas/H.4.md)** implementada em `fase-h.4`. H.3 publicada em `a203178` e integrada à main em `d573891`. Chave de jade, passagem secreta, runas, elite e guarda da arena. Compilação e testes técnicos aprovados. [F5 do autor](../jogo/PROJETO.md#h4--mecanismos-e-desafios) aprovado. H.5 não iniciada.
+
+**H.3 · Bloco 3.2 implementado** em `fase-h.3`. Adagas e Golpe Sísmico rebalanceados. Build e TesteProgressao passaram. [F5 e F6 do autor](../jogo/PROJETO.md#h32--balanceamento-ofensivo) aprovados. H.3 aprovada.
 
 Arco · Uma nova pressão interrompe o retorno de 0,27 s. Durante o preparo mínimo, fica reservada uma próxima puxada. Uma flecha por soltura. Build e TesteProgressao passaram. No F5, solte e volte a segurar imediatamente.
 
 H.3 · Aventureiro de testes. Com Armas.AventureiroVersatil ativo, as teclas 1–3 seguem a arma da mochila ou do arsenal. Espada simples usa Aventureiro, espada com escudo usa Paladino, machado usa Guerreiro, adagas usam Ladino, arco usa Patrulheiro e cajado usa Mago. Sem arma não há habilidades. A ficha mantém sua classe. Saves antigos em exploração livre também usam habilidades e atingem inimigos com armas emprestadas fora da área de treino. Empréstimos não persistem. Build e teste de HUD com cajado na entrada, dentro e após sair das ruínas passaram. F5 em debug sem argumentos inicia como Aventureiro em partidas novas, preservando saves existentes. Antes da versão final, decidir se a regra ou a classe será removida.
 
-**[H.3 · Inimigos e navegação](etapas/H.3.md) implementada em `fase-h.3`**. H.2 publicada em `fe6bf57` e integrada em `4df884d`. Cinco vigias, combate territorial, saguão seguro após limpeza e derrotas persistentes. Build e verificações técnicas passaram. [F5 do autor](../jogo/PROJETO.md#h3--vigias-das-ruínas) aprovado. H.4 não iniciada. Bloco 3.1 implementado e compilado. [Mão livre no F5 e F6](../jogo/PROJETO.md#h31--mão-livre) aprovado.
+**[H.3 · Inimigos e navegação](etapas/H.3.md) implementada em `fase-h.3`**. H.2 publicada em `fe6bf57` e integrada em `4df884d`. Cinco vigias, combate territorial, saguão seguro após limpeza e derrotas persistentes. Build e verificações técnicas passaram. [F5 do autor](../jogo/PROJETO.md#h3--vigias-das-ruínas) aprovado. H.3 aprovada. Bloco 3.1 implementado e compilado. [Mão livre no F5 e F6](../jogo/PROJETO.md#h31--mão-livre) aprovado.
 
 **[H.2 · Interiores procedurais](etapas/H.2.md) implementada em `fase-h.2`**. H.1 publicada em `d44bb92` e integrada à main em `ecec8e8`. Salas, escadas, tesouro opcional, mapa interno e save v13. Refinamento visual com oito modelos VOX, portais animados e cantaria. Planta v2 com saguão central e três alas. Ajustes de colunas e luzes aprovados. Rolamento contínuo e retomada do ataque segurado. Build limpo, TesteProgressao e travessia sem janela aprovados. [Teste visual do autor](../jogo/PROJETO.md#h2--interiores-e-rolamento) aprovado.
 

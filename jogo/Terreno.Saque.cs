@@ -17,7 +17,7 @@ public partial class Terreno
 
     private static V LocalSaque(object o)=>o is Bau b?b.Ponto:((Achado)o).Ponto;
     private static string NomeSaque(object o)=>o is Achado a?
-        $"{ModeloItem.Buscar(a.Item.Modelo).Nome} · {a.Item.Raridade} · Nv. {a.Item.Nivel}":"Baú";
+        $"{ModeloItem.Buscar(a.Item.Modelo).Nome} · {a.Item.Raridade} · Nv. {a.Item.Nivel}":o is Bau {Especial:true}?"Baú de relíquias":"Baú";
     private Texture2D SpriteSaque(Exemplar item)
     {
         string nome=IconePeca(item),chave="saque."+nome;
@@ -54,13 +54,19 @@ public partial class Terreno
                     Transparency=luz?BaseMaterial3D.TransparencyEnum.Alpha:BaseMaterial3D.TransparencyEnum.Disabled},
                 CastShadow=luz?GeometryInstance3D.ShadowCastingSetting.Off:GeometryInstance3D.ShadowCastingSetting.On});
         }
-        if(o is Bau)
+        if(o is Bau bau)
         {
             Bloco(new(0,.22f,0),new(.92f,.44f,.6f),new("824328"));
             Bloco(new(0,.52f,0),new(.94f,.15f,.62f),new("C0783B"));
             Bloco(new(0,.64f,0),new(.87f,.1f,.46f),new("99542B"));
             foreach(float x in new[]{-.32f,.32f})Bloco(new(x,.34f,0),new(.08f,.7f,.64f),new("413438"));
             Bloco(new(0,.43f,0),new(.15f,.19f,.66f),cor);
+            if(bau.Especial)
+            {
+                Bloco(new(0,.3f,0),new(.97f,.065f,.67f),cor);
+                Bloco(new(0,.68f,0),new(.32f,.14f,.29f),new("54FFDF"),true);
+                foreach(float x in new[]{-.445f,.445f})Bloco(new(x,.3f,0),new(.065f,.61f,.65f),cor);
+            }
         }
         else
         {
@@ -115,6 +121,14 @@ public partial class Terreno
         if(expedicoes.Atual is {} planta && entradaAtual is {} r)
         {
             if(!SaqueLocal.Aberto(r.Id))ativos.Add(new Bau(r.Id,planta.Tesouro.Centro,Bandos.Dificuldade(r.Bioma),NivelRuina(r)));
+            var d=expedicoes.Desafios;
+            void Especial(Passagem porta,int id)
+            {
+                if(d.Feito(porta.Abertura) && d.Vencido(porta,expedicoes.Mortos) && !SaqueLocal.Aberto(id))
+                    ativos.Add(new Bau(id,porta.Destino.Centro,Bandos.Dificuldade(r.Bioma),NivelRuina(r),true));
+            }
+            Especial(d.Secreta,r.Id+16);
+            Especial(d.Arena,r.Id+32);
             foreach(var a in SaqueLocal.Pendentes)ativos.Add(a);
         }
         else if(arena==MundoAberto && vista<0)

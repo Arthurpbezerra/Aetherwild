@@ -521,3 +521,7 @@ Os oito arquivos de `jogo/Assets/Ruins` usam o importador VOX da vila a 16 voxel
 ## H.3 · Guarnições
 
 `Exploracao/Guarnicao.cs` especializa o agente Cascardo por papel. A planta define território e postos. O passo consulta a grade sólida, a ocupação e o piso adjacente. Em obstrução, uma busca local limitada a 360 células escolhe o próximo desvio. Perder a visão mantém a última posição por 1,6 s. A janela compartilhada de ataque inclui preparo e golpe. Apenas o jogador é alvo. `VigiaVisual` lê a simulação e fica sob a raiz da instância. A saída limpa a lista antes de restabelecer a simulação externa.
+
+## H.4 · Mecanismos
+
+Expedicoes cria Mecanismos para a planta atual. As grades ocupam vãos de 3 × 6 na grade de colisão após a extração da malha estática. A representação móvel fica sob a raiz interna. Abrir remove as células e oculta o modelo. Cada armadilha usa tempo da simulação. O alcance da placa é 1,85 bloco. O dano usa duas vezes o dano regional com defesa, barreira e proteção da esquiva. A morte segue o mesmo fluxo dos encontros.

@@ -10,6 +10,7 @@ internal enum Papel { Exterior, Sentinela, Bastiao, Arqueiro, Conjurador, Esprei
 
 internal sealed partial class Cascardo
 {
+    internal bool Elite {get;init;}
     internal Papel Tipo {get;init;}
     internal bool Guardiao=>Tipo!=Papel.Exterior;
     internal float Preparo=>Tipo switch {
@@ -36,8 +37,8 @@ internal sealed partial class Cascardo
         for(int i=1;i<mapa.Salas.Length;i++)
         {
             var sala=mapa.Salas[i];
-            if(sala.Tipo==TipoSala.Arena)continue;
-            for(int j=0;j<2;j++)
+            bool especial=sala.Tipo is TipoSala.Arena or TipoSala.Segredo;
+            for(int j=0;j<(sala.Tipo==TipoSala.Arena?1:2);j++)
             {
                 int id=2*i+j;
                 if((mortos&(1<<id))!=0)continue;
@@ -46,11 +47,13 @@ internal sealed partial class Cascardo
                     (2,0)=>Papel.Bastiao,(3,1)=>Papel.Conjurador,(4,0)=>Papel.Espreitador,
                     (_,0)=>i%2==0?Papel.Sentinela:Papel.Espreitador,
                     _=>i%2==0?Papel.Conjurador:Papel.Arqueiro};
+                bool elite=especial && j==0;
+                if(elite)papel=sala.Tipo==TipoSala.Arena?Papel.Bastiao:Papel.Espreitador;
                 var posto=sala.Centro+(j==0?-1:1)*(Vector3.UnitX*(i==1?4:2)+Vector3.UnitY);
                 var h=new Cascardo(posto,Vector3.UnitY){Id=id,Tipo=papel,planta=mapa,
-                    Nome=papel==Papel.Bastiao?"Bastião":papel.ToString(),Nivel=nivel,Vizinhos=grupo};
+                    Elite=elite,Nome=elite?(sala.Tipo==TipoSala.Arena?"Guardião da arena":"Espreitador de elite"):papel==Papel.Bastiao?"Bastião":papel.ToString(),Nivel=elite?Math.Min(Progressao.Limite,nivel+2):nivel,Vizinhos=grupo};
                 float baseVida=papel switch {Papel.Bastiao=>115,Papel.Sentinela=>80,Papel.Espreitador=>65,_=>55};
-                h.Vida.AjustarMaxima(baseVida+4*(nivel-1));
+                h.Vida.AjustarMaxima((baseVida+4*(h.Nivel-1))*(elite?1.65f:1));
                 yield return h;
             }
         }

@@ -1555,3 +1555,11 @@ Arco · Uma nova pressão interrompe o retorno de 0,27 s. Durante o preparo mín
 - F5 · Equipe as duas adagas pela mochila. Segure o ataque e confira um alvo por estocada. O arsenal emprestado não rola críticos. Troque pelo machado ou Battleaxe e use 1 em grupo. Com 130 de mana, cabem três usos seguidos sem regeneração, restando 25.
 - F6 · Em LaboratorioProgressao.tscn, compare Agulhas, espada e machado em Equipamentos com o mesmo nível, classe e traje. O DPS inclui atributos, equipamento e chance de crítico. Os 18,23 de referência são teóricos, sem bônus de ficha, críticos, pausas ou erros de contato.
 - Ajustes em Exploracao/BalanceamentoCombate.cs (Adagas, BonusBasico e DanoHabilidade), Exploracao/Armas.cs (criticoBase) e Exploracao/Habilidades.cs (Arte.Sismo).
+
+## H.4 · Mecanismos e desafios
+
+1. Entre pelo F5 e use **E** na chave no centro do saguão. Ela pertence às ruínas e não ocupa espaço na mochila. Siga o mosaico turquesa. Salve com P antes de abrir a grade e verifique se a chave continua disponível ao carregar.
+2. Contorne as placas laranja ou saia do círculo quando ficar vermelho. Também é possível saltar ou rolar no momento do disparo. A placa escurece por três segundos.
+3. Use **E** no portão de jade. Derrote o guardião coroado da arena, abra o baú central com **E** e use **E** novamente para recolher a peça. A rota verde pode permanecer fechada.
+4. Na ala verde, procure a alavanca lateral na última sala antes da grade. Use **E** e vença o Espreitador de elite para liberar outro baú. A ala âmbar mantém o baú comum.
+5. Com mochila cheia, o item continua no piso. Saia e retorne ou salve e carregue. Confira portas abertas, inimigos derrotados e coleta única. A retomada começa no salão de entrada.

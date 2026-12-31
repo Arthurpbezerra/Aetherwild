@@ -119,20 +119,22 @@ public partial class Terreno
             float antes=vidaJogador.Atual;
             bool morreu=vidaJogador.Ferir(BalanceamentoCombate.DanoRegional(hostil.Nivel)*hostil.Potencia*atributos.DanoRecebido);
             Resposta(Som.Acerto,Jogador.Posicao+V.UnitZ,.85f,"Você",antes-vidaJogador.Atual);
-            if(morreu)
-            {
-                terceira=true;
-                if(DentroRuina)SairRuina();
-                Reiniciar();
-                Mostrar(-1);
-                vidaJogador.Restaurar(vidaJogador.Maxima);
-                recursos.Restaurar(atributos);
-                resumoCorte="";
-                AvisoPartida("Você renasceu no início. Seus itens foram preservados.");
-                return true;
-            }
+            if(morreu)return Renascer();
         }
         return false;
+    }
+
+    private bool Renascer()
+    {
+        terceira=true;
+        if(DentroRuina)SairRuina();
+        Reiniciar();
+        Mostrar(-1);
+        vidaJogador.Restaurar(vidaJogador.Maxima);
+        recursos.Restaurar(atributos);
+        resumoCorte="";
+        AvisoPartida("Você renasceu no início. Seus itens foram preservados.");
+        return true;
     }
 
     private void ExibirEncontro()
