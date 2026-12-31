@@ -1293,10 +1293,10 @@ Atualizar os comandos e caminhos de balanceamento ao concluir cada bloco. Não h
 
 ## F.1 · Experiência e níveis
 
-Ajustes em [Progressao.cs](Exploracao/Progressao.cs) e [Bandos.cs](Exploracao/Bandos.cs). Nível 1 com 0/100 XP. Cada próximo patamar custa mais 25. O nível 20 fecha a barra em 6.175 XP acumulados. A morte mantém XP. A identificação N indica nível do jogador. O nível natural usa a distância do centro do setor ao início em faixas de 56 blocos e dificuldade de terreno de 1 a 3. Nesta entrega, o nível determina o prêmio, sem alterar dano ou vida.
+Ajustes em [Progressao.cs](Exploracao/Progressao.cs) e [Bandos.cs](Exploracao/Bandos.cs). Nível 1 com 0/100 XP. Cada próximo patamar custa mais 25. O nível 20 fecha a barra em 6.175 XP acumulados. A morte mantém XP. A identificação N indica nível do jogador. O nível natural usa a distância do centro do setor ao início em faixas de 56 blocos e dificuldade de terreno de 1 a 3. Desde F.6, o nível também afeta o dano do Cascardo.
 
 1. **F5** — confira a barra de XP dourada na base do HUD. Se ainda não tiver o pet, colete fruta com F e ofereça com G. Confira +100 XP, aviso e som de nível com efeitos ativos. Saves com pet mantêm o vínculo e começam sem XP retroativo.
-2. Explore fora da vila. Derrote um Cascardo natural com nível visível. Espere 25 XP no nível 1 e mais 5 por nível adicional. T, U e F7 não rendem XP.
+2. Explore fora da vila. Derrote um Cascardo natural com nível visível. Espere 25 XP no nível 1 e mais 5 por nível adicional e outro ponto por nível acima de 5. T, U e F7 não rendem XP.
 3. Salve com P e reabra pelo F5. Confira XP, missão e ausência do derrotado. O posto pode voltar após 120 s de simulação e a partir de 18 blocos de distância horizontal, com espaço livre. Fechar o jogo não desconta o tempo. Confira o mesmo nível no retorno e a preservação do XP ao morrer.
 
 Verificação técnica isolada dentro de jogo após compilar — `& $godot --headless res://TesteProgressao.tscn`. Usa arquivo temporário na pasta .godot.
@@ -1316,7 +1316,7 @@ Verificação técnica isolada dentro de jogo após compilar — `& $godot --hea
 
 Na exploração sem classe, os bônus iniciais são zero e os aumentos automáticos vão para Vitalidade e Força. A aparência e a arma de treino não mudam a classe.
 
-**Ajustes** em [Atributos.cs](Exploracao/Atributos.cs). Cada ponto de Vitalidade acrescenta 4 de vida. Força acrescenta 2% do dano físico base, inclusive arco. Inteligência acrescenta 2% do dano de cajado e 5 de mana máxima. Destreza acrescenta 0,3% ao movimento terrestre e 1% ao ritmo de ataque. O multiplicador de ataque combina com o ajuste Z e mantém os limites de [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs). Resistência acrescenta 3 de stamina máxima e multiplica o dano recebido por 100 dividido por (100 + Resistência). Capacidades partem de 100. F.3 utiliza as capacidades calculadas na ficha.
+**Ajustes** em [Atributos.cs](Exploracao/Atributos.cs). Cada ponto de Vitalidade acrescenta 4 de vida. Força acrescenta 2% do dano físico base, inclusive arco. Inteligência acrescenta 2% do dano de cajado e 5 de mana máxima. Acima de 10, cada ponto adicional de Força ou Inteligência acrescenta 2,5% em vez de 2% ao respectivo dano. Destreza acrescenta 0,3% ao movimento terrestre e 1% ao ritmo de ataque. O multiplicador de ataque combina com o ajuste Z e mantém os limites de [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs). Resistência acrescenta 3 de stamina máxima e multiplica o dano recebido por 100 dividido por (100 + Resistência). Capacidades partem de 100. F.3 utiliza as capacidades calculadas na ficha.
 
 1. **F5** — com ao menos um nível ganho, abra C, use +1 e confira os bônus. Desfazer prévia ou fechar descarta os pontos ainda não confirmados. A confirmação é definitiva na partida em curso. Use P para salvar e reabra pelo F5. Saves antigos recebem todo o saldo correspondente ao nível.
 2. **T e 9** — compare o dano no treino antes e depois de trocar e reequipar a mesma arma. Confira a vida máxima no HUD e o ritmo de ataque com Z.
@@ -1356,10 +1356,10 @@ No F5 sem classe, abra **X**, equipe uma arma e use **T** para testar no boneco 
 | Classe e equipamento | 1 · mana | 2 · mana | 3 · mana |
 |---|---|---|---|
 | Aventureiro · espada | Corte giratório 18 | Investida 24 | Tempestade de lâminas 55 |
-| Guerreiro · machado | Golpe sísmico 23 | Salto esmagador 30 | Fúria 50 |
+| Guerreiro · machado | Golpe sísmico 23 | Salto esmagador 28 | Fúria 50 |
 | Ladino · adagas | Ataque veloz 14 | Invisibilidade 30 | Dança das adagas 50 |
 | Patrulheiro · arco | Disparo múltiplo 18 | Flecha perfurante 25 | Chuva de flechas 55 |
-| Mago · cajado | Bola de fogo 40 | Teleporte 24 | Meteoro 65 |
+| Mago · cajado | Bola de fogo 40 | Teleporte 24 | Meteoro 60 |
 | Paladino · espada e escudo | Impacto de escudo 18 | Cura 32 | Barreira sagrada 55 |
 
 1. **Corpo a corpo** — compare o anel de corte, os rastros da investida e os cinco pulsos da tempestade em 1,52 s num raio de 4 blocos. No machado, confira fissuras, impacto do salto e dano aumentado durante 6 s. Use os deslocamentos em direção a uma parede. Teleporte e avanço exigem apoio. Salto esmagador também aceita ativação no ar.
@@ -1409,3 +1409,19 @@ Para Cura, perca vida antes em **U**. Compare escudo, espadas e machados grandes
 ### Ciclos de dois golpes · 35l e 35m
 
 No F5, teste com X e T. Com adagas, afaste-se até dois blocos e mire um pouco para cada lado. Verifique se as duas mãos acertam e cada estocada atinge só um alvo. Aproxime-se com o Battleaxe Geada e confira os dois sentidos. Com o machado curto, compare o corte diagonal e o vertical. No F6, confira a passagem do golpe 2 ao 3 em câmera lenta.
+
+## F.6 · Evolução e laboratório
+
+1. **F5** — com um personagem de classe definida, ganhe XP em encontros naturais ou na missão do Brumelo. Pressione C, distribua pontos, confira os valores antes e depois, desfaça e confirme. Confira a aba Habilidades, os graus automáticos nos níveis 1, 5 e 10 e o requisito de arma. I continua abrindo a mochila.
+2. **Combate** — use 1, 2 e 3. Confira ícone, atalho e mana. Vermelho indica saldo insuficiente e X indica equipamento incompatível. A contagem aparece só com recarga real, atualmente zero nas 18 habilidades. Salve com P fora dos menus e reabra. Confira nível, graus, pontos, inventário, pet e missão. Em janela menor, confira legibilidade, foco e Esc.
+3. **F6** — abra [LaboratorioProgressao.tscn](LaboratorioProgressao.tscn). Compare dois perfis entre os níveis 1, 10 e 20. Troque classe e arma, clique nas habilidades e na esquiva até o recurso acabar. Cada troca repõe o painel alterado. É uma simulação de custos sem efeitos, regeneração, pontos investidos ou gravação. O dano básico usa o arco totalmente carregado.
+
+### Ajustes iniciais da F.6
+
+| Arquivo | Ajuste |
+|---|---|
+| [Progressao.cs](Exploracao/Progressao.cs) | Custo de nível preservado. Prêmios naturais de 25, 75 e 135 XP nos níveis 1, 10 e 20. |
+| [BalanceamentoCombate.cs](Exploracao/BalanceamentoCombate.cs) | Dano bruto regional de 5, 6,8 e 8,8 nesses níveis, antes da resistência. |
+| [Atributos.cs](Exploracao/Atributos.cs) | Crescimento ofensivo acima de 10 pontos. |
+| [Habilidades.cs](Exploracao/Habilidades.cs) | Salto 28 mana. Meteoro 60 mana e multiplicador inicial 4,8. |
+| [Terreno.Habilidades.cs](Terreno.Habilidades.cs) | Soltura do Meteoro em 0,50 s e da Chuva em 0,38 s. |

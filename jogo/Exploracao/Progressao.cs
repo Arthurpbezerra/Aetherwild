@@ -39,8 +39,9 @@ internal sealed class Progressao
     internal static int PremioDerrota(Cascardo inimigo,Dictionary<int,double> retornos,double agora)
     {
         if(inimigo.Id<0 || inimigo.Vida.Vivo || !retornos.TryAdd(inimigo.Id,agora+Intervalo))return 0;
-        return 25+5*(inimigo.Nivel-1);
+        return Premio(inimigo.Nivel);
     }
+    internal static int Premio(int nivel)=>25+5*(nivel-1)+Math.Max(0,nivel-5);
     internal static bool PodeVoltar(double restante,Vector3 posto,Vector3 jogador)=>
         restante<=0 && Vector2.DistanceSquared(new(posto.X,posto.Y),new(jogador.X,jogador.Y))>=DistanciaSegura*DistanciaSegura;
 }

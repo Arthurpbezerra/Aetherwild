@@ -1042,3 +1042,7 @@ Build sem erros ou avisos e TesteProgressao headless aprovado. Amostragem dos mo
 ## F.5 · 35l e 35m
 
 Build limpo e TesteProgressao aprovado no Godot 4.6.1 .NET sem janela. Em 17 modelos, quatro golpes consecutivos contra dois volumes de alvo em quatro posições deram 544 contatos esperados e confirmados. Piso plano, 60 Hz, alvos centrados a 0,8 e 1,5 bloco e deslocados ±0,4 a dois blocos. São consultas independentes por posição. Movimento de inimigos, terreno irregular e fluidez visual ficam para o autor no F5/F6.
+
+## F.6 · Bloco 6
+
+Build .NET sem avisos ou erros. Godot 4.6.1 sem janela aprovou TesteProgressao, incluindo níveis 1 a 20, distribuição no nível 5, golpe de grau 2, mana, gravação temporária e retomada, além das migrações v1–v5. LaboratorioProgressao inicializou sem erros em dois quadros. Teste visual, sensação de dificuldade e medições de desempenho ficam com o autor.

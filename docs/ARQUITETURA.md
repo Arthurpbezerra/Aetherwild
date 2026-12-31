@@ -443,3 +443,7 @@ Combo calcula o próximo ritmo sem iniciar o ataque. TransicaoCombo amostra as p
 ## F.5 · Blocos 5.6 e 5.7
 
 Combo solicita a cadência de ciclo de PerfilCombate. Avatar.Fio seleciona o gume dianteiro do Battleaxe. CorteEspada estende o contato para dentro em até 0,95 bloco nas armas pesadas de machado, preservando o fio real para trilha e testes de obstrução. A consulta das adagas mantém a seleção do alvo mais próximo.
+
+## F.6 · Bloco 6
+
+PainelArtes compartilha os símbolos e as descrições de grau entre HUD, ficha e laboratório. LaboratorioProgressao.tscn cria duas reservas independentes e calcula valores a partir dos mesmos perfis do jogo. Não instancia Terreno nem lê ou grava Partida.

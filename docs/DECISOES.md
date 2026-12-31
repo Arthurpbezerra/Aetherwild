@@ -318,3 +318,7 @@ A inércia é visual. Manter a ordem das séries, Attack Speed, mobilidade, recu
 ## F.5 · Blocos 5.6 e 5.7
 
 Cada ciclo básico tem dois golpes de mesma duração, usando a média dos fatores temporais da sequência anterior. O dano por golpe e o multiplicador de velocidade permanecem. O modo manual conserva os tempos por gesto. Sem alteração nos saves.
+
+## F.6 · Bloco 6
+
+Preservados formato v6, teto de 6.175 XP, custos de nível e pontos livres. A curva de ganho muda nas recompensas após o nível 5. Atributos ofensivos e dano regional são derivados ao jogar. Os graus continuam automáticos e as habilidades atuais permanecem sem recarga adicional.

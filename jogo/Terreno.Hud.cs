@@ -27,6 +27,7 @@ public partial class Terreno
     private Font cedro=null!;
     private readonly Label estadosAtivos=new(){HorizontalAlignment=HorizontalAlignment.Center,
         MouseFilter=Control.MouseFilterEnum.Ignore,Visible=false};
+    private int slotsHud;
     private Classe? classeHud;
     private bool atalhos;
     private readonly Recursos recursos=new();
@@ -56,8 +57,16 @@ public partial class Terreno
             habilidades.Barreira>0?$"Barreira   dano bloqueado   {Math.Ceiling(habilidades.Barreira)} s":"";
         estadosAtivos.Visible=estado!="";
         if(estadosAtivos.Text!=estado)estadosAtivos.Text=estado;
-        if(classeHud!=ClasseAtiva)
+        int estadoSlots=0;
+        for(int i=0;i<3;i++)
+            if(Habilidade.Buscar(ClasseAtiva,i) is {} arte)
+            {
+                if(!arte.Aceita(Personagem.Arma,Personagem.Escudo))estadoSlots|=1<<i;
+                if(habilidades.Restante(arte)>0)estadoSlots|=8<<i;
+            }
+        if(classeHud!=ClasseAtiva || slotsHud!=estadoSlots || estadoSlots>=8)
         {
+            slotsHud=estadoSlots;
             classeHud=ClasseAtiva;
             barras.QueueRedraw();
         }
@@ -228,7 +237,7 @@ public partial class Terreno
         }
         Medidor(4,vidaHud,(int)vidaJogador.Maxima,"932921","CF6450","541418");
         Medidor(32,manaHud,atributos.ManaMaxima,"225289","5E9AC7","153251");
-        // Identificação provisória da prova até o HUD completo da F.6.
+        // Atalho e custo permanecem visíveis durante a recarga.
         for(int i=0;i<3;i++)
         {
             int x=338+i*54;
@@ -237,8 +246,17 @@ public partial class Terreno
             Caixa(x+5,9,39,39,"272725");
             if(Habilidade.Buscar(classeHud,i) is {} arte)
             {
-                Texto((i+1).ToString(),x,25,49,16,"FFCE85");
-                Texto(arte.Mana.ToString("0"),x,44,49,16,arte.Mana>manaHud?"FF8274":"A5DFFF");
+                bool aceita=(slotsHud&(1<<i))==0;
+                float restante=habilidades.Restante(arte);
+                PainelArtes.Desenhar(barras,arte,x+17,9,3,aceita && manaHud>=arte.Mana?
+                    PainelArtes.Cor(arte.Classe):new Color("847E76"));
+                if(restante>0)
+                {
+                    Caixa(x+4,8,41,26,"111318DA");
+                    Texto(Math.Ceiling(restante).ToString("0"),x,28,49,17,"FFFFFF");
+                }
+                Texto((i+1).ToString(),x+2,22,15,15,"FFCE85");
+                Texto(aceita?arte.Mana.ToString("0"):"X",x,47,49,15,!aceita || arte.Mana>manaHud?"FF8274":"A5DFFF");
             }
             for(int j=0;j<2;j++)
             {

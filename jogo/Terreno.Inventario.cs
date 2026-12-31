@@ -41,6 +41,12 @@ public partial class Terreno
             abas.AddChild(b);
             b.Pressed+=()=>Pagina(ficha);
         }
+        Botao(abaArtes);
+        abaArtes.Pressed+=AbrirArtes;
+        abas.AddChild(abaArtes);
+        paginaArtes.Visible=false;
+        paginaArtes.AddThemeConstantOverride("separation",12);
+        coluna.AddChild(paginaArtes);
         coluna.AddChild(paginaBolsa);
         coluna.AddChild(paginaFicha);
         paginaBolsa.AddThemeConstantOverride("separation",10);
@@ -191,6 +197,8 @@ public partial class Terreno
 
     private void Pagina(bool ficha)
     {
+        paginaArtes.Visible=false;
+        abaArtes.SetPressedNoSignal(false);
         paginaBolsa.Visible=!ficha;
         paginaFicha.Visible=ficha;
         abaFicha.SetPressedNoSignal(ficha);

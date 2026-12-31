@@ -158,22 +158,22 @@ public partial class Terreno
             aumentar[i].Disabled=livres==0;
             int extra=depois[i]-antes[i];
             diminuir[i].Disabled=extra==0;
-            linhasPontos[i].Text=extra==0?$"{antes[i]}  ":$"{antes[i]} + {extra}  ";
+            linhasPontos[i].Text=extra==0?$"{antes[i]}  ":$"{antes[i]} > {depois[i]}  ";
             linhasPontos[i].Modulate=new Color(extra==0?MenuCedro.Texto:MenuCedro.Ativo);
         }
         confirmarPontos.Disabled=limparPontos.Disabled=!mudou;
-        string[] nomes=["Vida","Defesa","Físico","Mágico","Agilidade","Ritmo","Mana","Stamina"];
+        string[] nomes=["Vida máx.","Defesa","Físico","Mágico","Agilidade","Ritmo","Mana","Stamina"];
         string[] Valores(Atributos a)=>[
-            $"{vidaJogador.Exibida+(int)(a.VidaMaxima-atributos.VidaMaxima)}/{a.VidaMaxima:0}",
-            $"{(1-a.DanoRecebido)*100:0.#}%", $"+{(a.Fisico-1)*100:0}%", $"+{(a.Magico-1)*100:0}%",
-            $"+{(a.Agilidade-1)*100:0.#}%", $"+{(a.Ritmo-1)*100:0}%",
+            $"{a.VidaMaxima:0}",
+            $"{(1-a.DanoRecebido)*100:0.#}%", $"+{(a.Fisico-1)*100:0.#}%", $"+{(a.Magico-1)*100:0.#}%",
+            $"+{(a.Agilidade-1)*100:0.#}%", $"+{(a.Ritmo-1)*100:0.#}%",
             $"{a.ManaMaxima}",$"{a.StaminaMaxima}"];
         var atual=Valores(atributos);
         var futuro=Valores(proposta);
         for(int i=0;i<bonus.Length;i++)
         {
             bool mudouValor=atual[i]!=futuro[i];
-            bonus[i].Text=$"{nomes[i]}  {futuro[i]}";
+            bonus[i].Text=mudouValor?$"{nomes[i]}  {atual[i]} > {futuro[i]}":$"{nomes[i]}  {atual[i]}";
             bonus[i].TooltipText=mudouValor?$"Atual  {atual[i]}   ·   Prévia  {futuro[i]}":nomes[i];
             bonus[i].AddThemeColorOverride("font_color",new Color(mudouValor?Verde:Claro));
         }

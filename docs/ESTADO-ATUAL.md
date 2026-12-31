@@ -139,3 +139,7 @@ F.5 — corrigida a orientação dos machados em Sismo e Salto esmagador. Build 
 ## F.5 · Blocos 5.6 e 5.7
 
 35l e 35m implementados juntos na fase-f.5. Ciclos de dois golpes nas seis categorias e ajustes de contato. Blocos 5 a 5.7 aprovados pelo autor. Bloco 6 não iniciado.
+
+## F.6 · Bloco 6
+
+F.5 aprovada e publicada em e718f63, merge na main em bfb327f. F.6 implementada na fase-f.6. Build limpo e TesteProgressao aprovado. Bloco 6 aprovado pelo autor. [Guia de testes](../jogo/PROJETO.md#f6--evolução-e-laboratório). Ajustes de dificuldade provisórios. Fase G não iniciada.

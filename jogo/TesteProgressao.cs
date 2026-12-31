@@ -53,6 +53,40 @@ public partial class TesteProgressao : Node
         a.Ligacao=default;
     }
 
+    private static void ValidarCiclo(Partida partida,string caminho)
+    {
+        var p=new Progressao();
+        var gastos=default(Pontos);
+        var fogo=Habilidade.Fogo;
+        var energia=new Recursos();
+        var magia=new Habilidades();
+        var alvo=new Cascardo(V.Zero,V.UnitX);
+        for(int n=1;n<=Progressao.Limite;n++)
+        {
+            Exigir(p.Nivel==n && gastos.Validos(n),"Curva de experiência");
+            if(n==5)
+            {
+                gastos=gastos.Investir(Atributo.Inteligencia,n);
+                var ficha=Atributos.Calcular(Classe.Mago,n,gastos);
+                energia.Restaurar(ficha);
+                Exigir(fogo.Grau(n)==2 && magia.Preparar(fogo) && magia.Executar(energia,()=>{
+                    alvo.Receber(BalanceamentoCombate.Cajado.Dano*ficha.Magico*fogo.Potencia(n));
+                    return true;
+                }) && alvo.Vida.Atual<Cascardo.Maxima,"Combate no segundo grau");
+                var save=partida with {VidaJogador=ficha.VidaMaxima,Experiencia=p.Total,Investidos=gastos,Reservas=energia.Estado};
+                save.Gravar(caminho,save.Id);
+                var volta=Partida.Ler(caminho)!;
+                var retomada=new Progressao();
+                retomada.Receber(volta.Experiencia);
+                Exigir(retomada.Nivel==n && volta.Investidos==gastos && volta.Reservas==energia.Estado &&
+                    volta.Pet==save.Pet && energia.Estado.Mana==ficha.ManaMaxima-fogo.Mana,"Retomada do ciclo");
+            }
+            if(!p.Maximo)p.Receber(Progressao.Custo(n));
+        }
+        Exigir(p.Total==Progressao.Teto && Progressao.Premio(20)==135 &&
+            Math.Abs(BalanceamentoCombate.DanoRegional(20)-8.8f)<.001f,"Teto regional");
+    }
+
     private static void ValidarCombos(Avatar a)
     {
         var perfis=new HashSet<PerfilCombate>();
@@ -451,6 +485,7 @@ public partial class TesteProgressao : Node
                     var veterano=lida with {Nome="Lia",Visual=Aparencia.Modelos[0].Visual,
                         Classe=Classe.Mago,Equipado=Equipamento.Inicial(Classe.Mago),Experiencia=Progressao.Teto,
                         Reservas=EstadoRecursos.Cheio(Atributos.Calcular(Classe.Mago,Progressao.Limite,pontos))};
+                    ValidarCiclo(veterano,caminho);
                     veterano.Gravar(caminho,lida.Id);
                     var retomada=Partida.Ler(caminho)!;
                     var progresso=new Progressao();
@@ -458,7 +493,7 @@ public partial class TesteProgressao : Node
                     Exigir(Habilidade.Buscar(retomada.Classe,0)?.Grau(progresso.Nivel)==3,"Retomar grau de fogo");
                 }
             }
-            GD.Print("PASS F.1–F.5: combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v5 para v6, retomada e rejeição de gasto inválido");
+            GD.Print("PASS F.1–F.6: combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v5 para v6, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}
