@@ -1,6 +1,6 @@
 # Estado atual
 
-**[H.6 · Persistência e balanceamento](etapas/H.6.md)** implementada em `fase-h.6`. H.5 aprovada, publicada em `5a6684c` e integrada à main em `b4daf18`. Save v14, tentativas por entrada e laboratório isolado. H.6 aprovada pelo autor. [Pendências de desempenho](DESEMPENHO.md#h6--tentativas) mantidas. Fase I em revisão, sem implementação.
+**[H.6 · Persistência e balanceamento](etapas/H.6.md)** implementada em `fase-h.6`. H.5 aprovada, publicada em `5a6684c` e integrada à main em `b4daf18`. Save v14, tentativas por entrada e laboratório isolado. H.6 aprovada pelo autor. [Pendências de desempenho](DESEMPENHO.md#h6--tentativas) mantidas. H.6 publicada em `4eb04bb` e integrada em `28b3b42`. [H.7](../ROTEIRO-IA.md#blocos-da-fase-h7) e [I](../ROTEIRO-IA.md#blocos-da-fase-i) planejadas e aprovadas. Próximo bloco H.7.1. Nenhuma implementação iniciada.
 
 **[H.4 · Mecanismos e desafios](etapas/H.4.md)** implementada em `fase-h.4`. H.3 publicada em `a203178` e integrada à main em `d573891`. Chave de jade, passagem secreta, runas, elite e guarda da arena. Compilação e testes técnicos aprovados. [F5 do autor](../jogo/PROJETO.md#h4--mecanismos-e-desafios) aprovado. H.4 aprovada.
 

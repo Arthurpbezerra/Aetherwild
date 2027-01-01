@@ -1581,3 +1581,7 @@ Na saída do F5, procure **H.6 saída** no console. Informe tempo da visita, pic
 3. Mire na coroa com arco, cajado ou golpe aéreo. Ao aparecer “Núcleo exposto”, ataque o peito pela frente. O bônus de 80% substitui o contato normal no mesmo golpe. Para comparar abordagens antes de vencer, saia da sala e invoque de novo. O chefe retorna com vida cheia.
 4. Recolha com **E** o machado lendário **Seiva Ancestral** onde o chefe caiu. Equipe pela mochila. Cada acerto básico em inimigo fora do treino recupera 2 de vida. Se não houver vaga, salve com P e volte após liberar espaço. O portal no lugar do altar leva ao exterior. A vitória é única por tentativa em cada entrada.
 5. Ajustes de tempos, dano e vida ficam em Exploracao/Raizes.cs e Exploracao/Guarnicao.cs. Modelo e marcas em Figuras/GuardiaoVisual.cs. Altar, câmera e HUD em Terreno.Chefe.cs e Terreno.cs.
+
+## Próximos blocos planejados
+
+[H.7](../ROTEIRO-IA.md#blocos-da-fase-h7) cobre seres voxel e dificuldade. [I](../ROTEIRO-IA.md#blocos-da-fase-i) cobre assentamentos e companheiros. As [pranchas](../docs/DIRECAO-ARTISTICA.md#seres-voxel) são referências de produção. Controles, modelos e combate seguem na H.6.

@@ -400,3 +400,7 @@ Mantido o save v13. O posto par da arena permanece reservado ao guarda da H.4. O
 ## H.6 · Vitória por tentativa
 
 Save v14. Partidas v13 assumem tentativa 1 e itens sem marca de resgate. A planta continua na versão 2. Uma planta incompatível preserva o histórico no exterior até reinício confirmado. Derrota e saída mantêm o progresso lógico. Sobreviventes e chefe ainda vivo voltam inteiros. Nova tentativa mantém a planta, o mapa externo e os PINs, renova as salas, os inimigos e os baús e altera a seed do saque. Cada pendência conserva o identificador original e passa ao ponto de resgate. A Seiva Ancestral continua garantida por vitória.
+
+## H.7 e I · Planejamento
+
+Adotar a [regra de seres voxel](DIRECAO-ARTISTICA.md#seres-voxel). Aumentar dificuldade primeiro por aproximação, cadência e coordenação com avisos legíveis. Evitar inflar vida e dano como resposta à lentidão. Valores finais dependem de testes. Manter compatibilidade dos saves e medir o impacto antes de ampliar a população.

@@ -1175,3 +1175,7 @@ DPS básico teórico do laboratório com arma comum, traje médio, sem habilidad
 | Paladino | 12,7 | 17,8 | 21,6 |
 
 Para moderar o tempo de ataque contínuo das classes com menor DPS no teto, o Guardião mantém 280 PV iniciais e ganha 20 por nível em vez de 22. Baús especiais sobem de 19% a 28% de épico, descontados do raro, com 1% lendário. Verificar em jogo com as seis classes, especialmente arco e adagas. Pendentes duração de 10–20 min, leitura visual, comandos de confirmação e perfil com GPU pelo autor.
+
+## Pressão dos inimigos
+
+H.7 · Comparar a mesma seed, nível, equipamento e grupo antes e depois. No F5, repetir parado atacando, recuando em linha reta com ataque básico e usando esquiva ativa. Registrar tempo até primeira ameaça, golpes sofridos e duração. Se as duas primeiras estratégias vencerem sistematicamente sem risco, revisar aproximação, alcance e intervalos. Manter vitórias sem dano possíveis por domínio da esquiva. Travar a direção após o aviso, impedir golpes através de paredes e preservar recuperação punível. No F6, comparar poses e sinais isolados quando disponíveis. Acompanhar as pausas e o RSS da H.6.

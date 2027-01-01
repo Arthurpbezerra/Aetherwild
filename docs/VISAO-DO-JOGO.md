@@ -69,7 +69,7 @@ O jogador explora uma região mais perigosa, conquista uma peça e decide se o b
 
 Todas as classes podem equipar todas as categorias. A escolha de arma preserva a classe e a aparência. Um mago com espada usa os golpes da espada e precisa voltar ao cajado para habilidades que o exigem. A afinidade das armaduras com atributos dá ao jogador motivos para experimentar combinações.
 
-Os [seis blocos aprovados](../ROTEIRO-IA.md#blocos-da-fase-g) preparam recompensas para masmorras e chefes da H. Cidades, comércio e expansão dos pets permanecem na proposta da I.
+Os [seis blocos aprovados](../ROTEIRO-IA.md#blocos-da-fase-g) preparam recompensas para masmorras e chefes da H. A [fase I](../ROTEIRO-IA.md#blocos-da-fase-i) prevê cidades, moradores, comércio e expansão dos pets após o refinamento visual e de dificuldade da H.7.
 
 ## Fase H · Ruínas da Floresta
 

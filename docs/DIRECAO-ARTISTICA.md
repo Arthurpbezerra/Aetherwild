@@ -340,3 +340,27 @@ Pedra alternada, molduras de musgo e pilares de madeira. A faixa turquesa marca 
 ### Acabamento das Ruínas da Floresta
 
 Portal de entrada em turquesa e saída em âmbar com espiral animada, losangos centrais e partículas. O arco usa aduelas, friso de bronze, cristais e trepadeiras. Colunas têm base, fuste e capitel. Painéis de parede e vergas dos corredores repetem os motivos do portal. A cantaria usa juntas desencontradas e variações de musgo. Mosaicos marcam apenas pontos do percurso para evitar o efeito de tabuleiro.
+
+## Seres voxel
+
+Aplica-se a H.7, I e futuros seres. Construir silhuetas originais em camadas menores que o bloco do terreno. Preferir módulos MagicaVoxel com pivôs nas juntas. Compartilhar malhas e materiais, eliminar faces internas e simplificar à distância mantendo os traços de identificação. Proibido usar BoxMesh para compor o corpo ou equipamento integrado à figura. Preservar colisão independente e comparar frente, perfil e costas com o Modelo D na câmera de jogo.
+
+Pranchas conceituais para avaliação. As bases servem à apresentação. As proporções devem respeitar o alcance em jogo.
+
+### Mapa
+
+![Três estudos de carapaça](conceitos/H.7/mapa.png)
+
+Cascardo com placas foliares e mandíbulas móveis. Corredor e Couraçado são estudos opcionais de silhueta, sem compromisso de adicionar espécies.
+
+### Vigias
+
+![Cinco funções da guarnição](conceitos/H.7/vigias.png)
+
+Máscaras e bronze unem a família. Espada, escudo, arco, manto e postura baixa distinguem os papéis até em escala de cinza. Elites ganham cristas e placas extras.
+
+### Guardião das Raízes
+
+![Vigília e fúria](conceitos/H.7/guardiao.png)
+
+Máscara de pedra, chifres de galhos, placas sobrepostas, dedos segmentados e coração em losango. Na fúria, abrir as raízes e acender fissuras âmbar. Reservar um sinal distinto para a janela de vulnerabilidade.

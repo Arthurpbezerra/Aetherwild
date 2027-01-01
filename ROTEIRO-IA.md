@@ -42,6 +42,16 @@ Nas fases A a D.4, cada identificador representa uma entrega independente. Nas f
 | [H.4 · Mecanismos e desafios](docs/etapas/H.4.md) | Bloco 4 · 46a–46f |
 | [H.5 · Guardião das Raízes](docs/etapas/H.5.md) | Bloco 5 · 47a–47f |
 | [H.6 · Persistência e balanceamento](docs/etapas/H.6.md) | Bloco 6 · 48a–48f |
+| [H.7.1 · Inimigos do mapa](docs/etapas/H.7.1.md) | 48g–48i |
+| [H.7.2 · Vigias e elites](docs/etapas/H.7.2.md) | 48j–48l |
+| [H.7.3 · Guardião das Raízes](docs/etapas/H.7.3.md) | 48m–48o |
+| [H.7.4 · Animação e dificuldade](docs/etapas/H.7.4.md) | 48p–48r |
+| [I.1 · Civilizações](docs/etapas/I.1.md) | 49a–49f |
+| [I.2 · Arquitetura](docs/etapas/I.2.md) | 50a–50f |
+| [I.3 · Habitantes](docs/etapas/I.3.md) | 51a–51f |
+| [I.4 · Economia](docs/etapas/I.4.md) | 52a–52f |
+| [I.5 · Companheiros](docs/etapas/I.5.md) | 53a–53f |
+| [I.6 · Integração](docs/etapas/I.6.md) | 54a–54f |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
@@ -308,9 +318,33 @@ Uma entrega por bloco, com seis etapas. Criar a branch correspondente de `fase-h
 
 Em H.1, **M** abre Exploração por padrão. Completo permite consultar o terreno inteiro na mesma partida para testes. Ambos localizam o jogador e compartilham os PINs pessoais. A troca de vista não altera o histórico de visita. Calor, umidade e demais diagnósticos permanecem no atlas técnico pelo F6. Em H.2, o interior ganha um mapa próprio revelado por salas.
 
-### Depois da fase H
+## Blocos da fase H.7
 
-A fase I permanece proposta para cidades, moradores, comércio e expansão dos pets. Outros temas de masmorra ficam para revisão posterior. Ver [visão do RPG](docs/VISAO-DO-JOGO.md).
+Planejamento aprovado. Implementação pendente.
+
+| Bloco | Etapas | Entrega |
+|---|---|---|
+| [H.7.1 · Inimigos do mapa](docs/etapas/H.7.1.md) | 48g–48i | Remodelar o Cascardo com carapaça segmentada e patas articuladas. Ajustar perseguição, aceleração e investida curta com aviso. |
+| [H.7.2 · Vigias e elites](docs/etapas/H.7.2.md) | 48j–48l | Diferenciar os cinco vigias. Sentinela encurta distância, Bastião protege a frente, Arqueiro antecipa trajetórias, Conjurador controla espaço e Espreitador flanqueia. |
+| [H.7.3 · Guardião das Raízes](docs/etapas/H.7.3.md) | 48m–48o | Reconstruir o chefe por articulação. Alternar aproximação, golpes e controle de zona conforme distância. Reduzir pausas na fúria. |
+| [H.7.4 · Animação e dificuldade](docs/etapas/H.7.4.md) | 48p–48r | Sincronizar antecipação, impacto, som e recuperação. Ajustar pressão por nível e grupo. Revisar LOD e custo das malhas. |
+
+Aplicar a [direção artística](docs/DIRECAO-ARTISTICA.md#seres-voxel) e o [protocolo de combate](docs/DESEMPENHO.md#pressão-dos-inimigos).
+
+## Blocos da fase I
+
+Planejamento aprovado. Implementação pendente.
+
+| Bloco | Etapas | Entrega |
+|---|---|---|
+| [I.1 · Civilizações](docs/etapas/I.1.md) | 49a–49f | Distribuir assentamentos por seed, bioma, água, relevo e distância. Ligar por estradas e pontes e revelar no mapa. |
+| [I.2 · Arquitetura](docs/etapas/I.2.md) | 50a–50f | Montar bairros, praça, moradias, taverna, ferraria e mercado com módulos voxel, interiores e móveis na escala do jogador. |
+| [I.3 · Habitantes](docs/etapas/I.3.md) | 51a–51f | Definir identidade estável, aparência, profissão, trajetos, rotina e diálogo contextual por morador. |
+| [I.4 · Economia](docs/etapas/I.4.md) | 52a–52f | Definir moeda, preços, estoque, compra, venda e serviços. Integrar mochila e salvamento. |
+| [I.5 · Companheiros](docs/etapas/I.5.md) | 53a–53f | Planejar espécies, domesticação, escolha do pet ativo, vínculo, progressão e comportamento. |
+| [I.6 · Integração](docs/etapas/I.6.md) | 54a–54f | Conectar moradores, missões locais, comércio e companheiros. Revisar migrações, balanceamento e desempenho em cidades. |
+
+Proposta inicial de escala em construções por assentamento — acampamento 2–4, vilarejo 5–10 e cidade 12–25. Validar densidade na I.1. Outros temas de masmorra ficam para revisão posterior.
 
 ## O projeto
 
