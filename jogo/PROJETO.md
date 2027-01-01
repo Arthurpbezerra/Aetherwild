@@ -1712,3 +1712,10 @@ Alterne Longo, tranças, elmo e armadura. Confira orelhas, pescoço e mochila. C
 Na seed 42, use E com Nilo do Vale em Vila Cedro. Confira o rosto do próprio morador, o saldo e o catálogo de carpintaria. Troque entre arco e cajado, arraste a prévia e confira as diferenças com sua arma equipada. Selecionar não deve cobrar. Clique em Comprar, confira Vender, saia com Esc e use I para conferir a mochila. Salve com P fora da loja.
 
 Em Alta Pedra compare as cores de feira e ferraria. Confira também o painel de recuperação de Lia Pedraverde. Revise enquadramento, textos e rotação na resolução habitual.
+
+## I.5 — Companheiros pelo F5
+
+1. Se ainda não tiver o Brumelo, colha uma fruta com F e ofereça com G perto dele. Uma partida antiga com o pet já começa com a amizade.
+2. Colha uma erva com F. No exterior, olhe para uma clareira seca e pressione G. Aproxime-se do Luneco e pressione G novamente. Apenas a oferta consome a erva. Se sair de perto antes de domar, ultrapasse 24 blocos e tente novamente.
+3. G alterna os dois no mundo aberto. Confira nome, visual e trilha com Tab. Percorra 100 blocos com um deles e compare os níveis. Contorne árvores e paredes.
+4. Entre na ruína, sofra uma derrota e confira o retorno do ativo. Salve com P, reabra e confira as duas trilhas após sair pelo portal.

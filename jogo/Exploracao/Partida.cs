@@ -14,9 +14,9 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
     Equipamento? Equipado,int Frutas,int Ervas,Fonte[] Colhidas,bool Encontrou,Vector3? Pet,bool FalouComNara=false,
     float VidaJogador=Vida.MaximaJogador,float VidaCascardo=Cascardo.Maxima,EstadoBando[]? Grupos=null,int Experiencia=0,Pontos Investidos=default,EstadoRecursos? Reservas=null,
     Exemplar[]? Itens=null,bool KitRecebido=false,bool MostruarioArmas=false,
-    bool KitArmaduras=false,bool OcultarElmo=false,EstadoSaque? Saques=null,EstadoMapa? Mapa=null,EstadoRuinas? Ruinas=null,Economia? Comercio=null)
+    bool KitArmaduras=false,bool OcultarElmo=false,EstadoSaque? Saques=null,EstadoMapa? Mapa=null,EstadoRuinas? Ruinas=null,Economia? Comercio=null,Companheiros Vinculos=default)
 {
-    internal const int Versao=16,VersaoGerador=7;
+    internal const int Versao=17,VersaoGerador=7;
     private const int Lado=Escalas.Mapa*Escalas.BlocosPorCelula;
     private static readonly JsonSerializerOptions Opcoes=new()
     {
@@ -27,7 +27,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
         {
             Modifiers={info=>{
                 if(info.Kind==JsonTypeInfoKind.Object && Nullable.GetUnderlyingType(info.Type)==null)
-                    foreach(var campo in info.Properties) campo.IsRequired=!(info.Type==typeof(Aparencia) && campo.Name is nameof(Aparencia.Estilo) or nameof(Aparencia.PaletaComum)) && campo.Name is not (nameof(Visita.Tentativa) or nameof(Achado.Resgate) or nameof(Visita.Marcos) or nameof(Visita.Mortos) or nameof(Comercio) or nameof(Ruinas) or nameof(Mapa) or nameof(Saques) or nameof(FalouComNara) or nameof(VidaJogador) or nameof(VidaCascardo) or nameof(Grupos) or nameof(Experiencia) or nameof(Investidos) or nameof(Reservas) or nameof(Itens) or nameof(KitArmaduras) or nameof(OcultarElmo) or nameof(MostruarioArmas) or nameof(KitRecebido) or nameof(Exemplar.Celula) or nameof(EstadoBando.Restante));
+                    foreach(var campo in info.Properties) campo.IsRequired=!(info.Type==typeof(Aparencia) && campo.Name is nameof(Aparencia.Estilo) or nameof(Aparencia.PaletaComum)) && campo.Name is not (nameof(Visita.Tentativa) or nameof(Achado.Resgate) or nameof(Visita.Marcos) or nameof(Visita.Mortos) or nameof(Vinculos) or nameof(Comercio) or nameof(Ruinas) or nameof(Mapa) or nameof(Saques) or nameof(FalouComNara) or nameof(VidaJogador) or nameof(VidaCascardo) or nameof(Grupos) or nameof(Experiencia) or nameof(Investidos) or nameof(Reservas) or nameof(Itens) or nameof(KitArmaduras) or nameof(OcultarElmo) or nameof(MostruarioArmas) or nameof(KitRecebido) or nameof(Exemplar.Celula) or nameof(EstadoBando.Restante));
             }}
         }
     };
@@ -37,7 +37,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
 
     private void Validar()
     {
-        if(Formato is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or Versao) || Gerador is not (1 or 2 or 3 or 4 or 5 or 6 or VersaoGerador))
+        if(Formato is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or Versao) || Gerador is not (1 or 2 or 3 or 4 or 5 or 6 or VersaoGerador))
             throw new InvalidDataException("Versão de partida ou gerador incompatível.");
         if(Experiencia<0 || Experiencia>Progressao.Teto || Formato<4 && Experiencia!=0)
             throw new InvalidDataException("Experiência fora dos limites.");
@@ -55,6 +55,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
             throw new InvalidDataException("Acervo ausente ou divergente do equipamento.");
         var ficha=Armaduras.Aplicar(Atributos.Calcular(Classe,xp.Nivel,Investidos),Itens);
         if(Mapa!=null)Cartografia.Validar(Mapa);
+        Vinculos.Validar(Pet.HasValue);
         if(Comercio!=null)Inventario.ValidarEconomia(Comercio,Itens,Semente);
         var posse=Comercio==null?Itens:Itens.Concat(Comercio.Bancas.SelectMany(b=>b.Pecas)).ToArray();
         if(Saques!=null)Saque.Validar(Saques,posse);
@@ -78,7 +79,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
             Colhidas.Distinct().Count()!=Colhidas.Length ||
             Colhidas.Any(f=>(uint)f.X>=Lado || (uint)f.Y>=Lado || (uint)f.Z>=Escalas.Altura || !Enum.IsDefined(f.Tipo)) ||
             Colhidas.Count(f=>f.Tipo==Recurso.Fruta)<Frutas+(Pet.HasValue?1:0) ||
-            Colhidas.Count(f=>f.Tipo==Recurso.Erva)<Ervas)
+            Colhidas.Count(f=>f.Tipo==Recurso.Erva)<Ervas+(Vinculos.LunecoDomado?1:0))
             throw new InvalidDataException("Inventário inválido.");
     }
 
@@ -92,7 +93,8 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
             if(raiz.ValueKind!=JsonValueKind.Object ||
                 !raiz.TryGetProperty("Formato",out var formato) || !raiz.TryGetProperty("Gerador",out var gerador) ||
                 formato.ValueKind!=JsonValueKind.Number || gerador.ValueKind!=JsonValueKind.Number ||
-                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or Versao) || g is not (1 or 2 or 3 or 4 or 5 or 6 or VersaoGerador) ||
+                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or Versao) || g is not (1 or 2 or 3 or 4 or 5 or 6 or VersaoGerador) ||
+                (f>=17)!=raiz.TryGetProperty(nameof(Vinculos),out var vinculos) || f>=17 && vinculos.ValueKind!=JsonValueKind.Object ||
                 (f>=16)!=raiz.TryGetProperty(nameof(Comercio),out var comercio) || f>=16 && comercio.ValueKind!=JsonValueKind.Object ||
                 f>=15 && raiz.TryGetProperty(nameof(Visual),out var visual) && visual.ValueKind==JsonValueKind.Object &&
                     !visual.TryGetProperty(nameof(Aparencia.Estilo),out _) ||

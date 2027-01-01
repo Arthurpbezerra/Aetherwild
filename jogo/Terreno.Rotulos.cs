@@ -29,6 +29,8 @@ public partial class Terreno
             .CompareTo(V.DistanceSquared(b.Posicao,Jogador.Posicao)));
         foreach(var h in proximos)
             Exibir(h.Id<0?h.Nome:$"{h.Nome}  ·  Nv. {h.Nivel}",h.Posicao,h.Elite?2.02f:1.64f,h.Vida.Fracao);
+        if(visitanteLua!=null && figuraLua?.Raiz.Visible==true)
+            Exibir("Luneco",visitanteLua.Posicao,1.65f*Escalas.PorteBrumelo,marcador:true);
         if(animal!=null && figuraAnimal?.Raiz.Visible==true)
             Exibir(animal.Nome,animal.Posicao,1.5f*Escalas.PorteBrumelo,marcador:!animal.Amigo);
 

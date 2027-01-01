@@ -26,6 +26,8 @@ public partial class Terreno
                 "Descarga dos moradores");
             GD.Print("PASS I.3 avatares da vila e transição exterior");
             animal!.RestaurarVinculo(r.Frente+V.UnitX);
+            vinculos=new(EspeciePet.Luneco,true,32,125);
+            AvancarBrumelo(0);
             encontrou=true;
             AtualizarPortais();
             Verificar(portais.TryGetValue(r,out var arco) && arco.Visible,"Arco exterior");
@@ -50,6 +52,7 @@ public partial class Terreno
             Verificar(inimigos.Count>=10 && vigias.Count<inimigos.Count &&
                 inimigos.All(h=>vigias.ContainsKey(h)==(V.DistanceSquared(h.Posicao,Jogador.Posicao)<=72*72)),"Modelos da guarnição");
             var salva=CapturarPartida();
+            Verificar(salva.Vinculos.Ativo==EspeciePet.Luneco && animal?.Especie==EspeciePet.Luneco,"Luneco no portal");
             Verificar(salva.Ruinas!.Ativa==r.Id && salva.Posicao==r.Frente && salva.Pet!=null,"Âncora exterior");
             await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
             using var tecla=new InputEventKey{Keycode=Key.M,Pressed=true};
@@ -142,6 +145,9 @@ public partial class Terreno
             ModeloArma.Seiva.Vestir(Personagem);
             int derrotados=expedicoes.Mortos;
             Renascer();
+            Verificar(animal is {Amigo:true,Especie:EspeciePet.Luneco} && vinculos.TrilhaLuneco>=125 &&
+                vinculos.TrilhaBrumelo==32,"Vínculo após derrota");
+            GD.Print("PASS I.5 portal, retorno, reentrada e derrota");
             Verificar(Jogador.Posicao==expedicoes.Atual!.Inicio && VitoriaRaiz && expedicoes.Mortos==derrotados,"Derrota");
             SairRuina();
             EntrarRuina(r,true);

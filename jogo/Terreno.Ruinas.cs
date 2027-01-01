@@ -82,6 +82,7 @@ public partial class Terreno
         corpo.Hostis=inimigos;
         inimigos.AddRange(Cascardo.Guarnicao(planta,NivelRuina(r),expedicoes.Mortos,inimigos));
         exterior=Mundo;
+        DispensarVisitante();
         petExterior=animal;
         treinoExterior=alvoTreino;
         alvoTreino=new(-500,-500,0);
