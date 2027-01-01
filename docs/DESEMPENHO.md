@@ -1191,3 +1191,7 @@ Build sem avisos ou erros. TesteProgressao sem janela carregou os cinco papéis 
 ## H.7.3 · Guardião
 
 Build sem erros ou avisos. TesteProgressao verificou seis ataques, salto da onda, direção anunciada, reação a oito blocos nas duas fases, coroa, núcleo, Seiva e recuperação de pendências. A cena principal com --validar-44 em memória carregou as duas formas, venceu e reiniciou a instância. O editor registrou um erro de gravação segura durante a importação, sem identificar o arquivo. Os 17 módulos foram importados e carregados. Avaliação visual e dificuldade real com o autor. Manter pendências da H.6.
+
+## H.7.4 · Salas e baús
+
+Build sem avisos ou erros. TesteProgressao passou nas 12 plantas, travessias nos dois sentidos, trancas laterais e migração de pendências v2. Cena principal sem janela --validar-44 passou com os dois baús e reinício preservando o ID da Seiva. Seed 42, entrada 9, perfil 0/1/1/1/1/1. Entradas de 448,6 / 285,5 / 296,1 ms e RSS de 345,3 a 438,5 MiB em transições encadeadas. Investigar na H.7.7 a pausa, estabilização da memória e aviso ObjectDB ao sair. O importador gerou os três recursos mas não pôde gravar preferências globais do editor. Testes visuais com o autor.

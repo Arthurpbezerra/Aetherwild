@@ -372,3 +372,7 @@ A [prancha dos vigias](conceitos/H.7/vigias.png) orienta os módulos em `jogo/As
 ## H.7.3 · Vigília e Fúria
 
 A [prancha](conceitos/H.7/guardiao.png) orienta os módulos de `jogo/Assets/Guardiao`. Na Fúria, trocar tronco, galhos e punhos por versões fissuradas, afastar as raízes e acender olhos e joia em âmbar. Reservar o branco-dourado do coração para a recuperação. Galhos e folhas são ornamentais. A coroa concentra o alvo alto.
+
+## H.7.4 · Cantaria e baús
+
+Manter a escala dos relevos e dos pilares. LintelWide prolonga o arco central. BauCarvalho usa madeira, cintas de ferro e fechadura de latão. BauGuardiao combina placas azul-petróleo, filetes de ouro, galhos e cristais de jade em um corpo maior. Os três arquivos ficam em `jogo/Assets/Ruins`.

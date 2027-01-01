@@ -254,6 +254,13 @@ public partial class TesteProgressao : Node
             var portas=new Mecanismos(planta,Marco.Nenhum);
             portas.Instalar();
             bool Livre(Passagem p)=>Interacao.CaminhoLivre(planta.Mundo,p.Frente+V.UnitZ,p.Centro+p.Rumo+V.UnitZ);
+            foreach(var porta in new[]{portas.Arena,portas.Secreta})
+            for(int u=-Ruinas.Vao;u<=Ruinas.Vao;u++)
+            {
+                var lateral=V.Cross(porta.Rumo,V.UnitZ)*u;
+                Exigir(!Interacao.CaminhoLivre(planta.Mundo,porta.Frente+lateral+V.UnitZ,
+                    porta.Centro+lateral+porta.Rumo+V.UnitZ),"Portão sem brecha lateral");
+            }
             Exigir(!Livre(portas.Arena) && !Livre(portas.Secreta) && !portas.Ativar(Marco.Portao),"Trancas");
             Exigir(portas.Ativar(Marco.Chave) && portas.Ativar(Marco.Portao) && Livre(portas.Arena) &&
                 !Livre(portas.Secreta),"Arena sem abrir o segredo");
@@ -266,7 +273,7 @@ public partial class TesteProgressao : Node
                 var destino=volta?a:b;
                 var corpo=new Corpo(planta.Mundo,origem.Centro);
                 var rumo=System.Numerics.Vector2.Normalize(new(destino.X-origem.X,destino.Y-origem.Y));
-                for(int t=0;t<144;t++)corpo.Avancar(rumo,false,1f/30);
+                for(int t=0;t<Ruinas.Passo*6;t++)corpo.Avancar(rumo,false,1f/30);
                 Exigir(V.Distance(corpo.Posicao,destino.Centro)<.2f,"Travessia nos dois sentidos");
             }
         }
@@ -344,7 +351,8 @@ public partial class TesteProgressao : Node
         v13["Formato"]=13;
         foreach(var visita in v13["Ruinas"]!["Visitas"]!.AsArray())
         {
-            visita!.AsObject().Remove("Tentativa");
+            visita!["Versao"]=2;
+            visita.AsObject().Remove("Tentativa");
             foreach(var item in visita["Bau"]!["Pendentes"]!.AsArray())item!.AsObject().Remove("Resgate");
         }
         File.WriteAllText(caminho,v13.ToJsonString());
@@ -354,6 +362,9 @@ public partial class TesteProgressao : Node
         retomar.Restaurar(salva.Ruinas);
         retomar.Iniciar(new Ruinas(42,salva.Ruinas!.Ativa));
         Exigir(retomar.Reveladas==3 && retomar.Tesouro.Pendentes.Count==visitas.Tesouro.Pendentes.Count && !Cascardo.Guarnicao(mapa,2,retomar.Mortos,grupo).Any(h=>h.Id==vencido.Id) && salva.Pet==partida.Pet,"Retomada interna");
+        Exigir(retomar.Tesouro.Pendentes.All(a=>a.Resgate && a.Ponto==mapa.Inicio+V.UnitX*3) &&
+            retomar.Tesouro.Pendentes.Select(a=>a.Item.Id).SequenceEqual(visitas.Tesouro.Pendentes.Select(a=>a.Item.Id)),
+            "Migração de saque da planta 2");
         retomar.Sair();
         retomar.Iniciar(mapa);
         Exigir(retomar.Reveladas==3 && retomar.Tesouro.Aberto(9),"Reentrada");

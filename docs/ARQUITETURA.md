@@ -533,3 +533,7 @@ A simulação em Exploracao/Raizes.cs compartilha o agente de combate e a grade 
 ## H.6 · Ciclo da instância
 
 `Expedicoes` registra a tentativa por entrada em `Visita`. A troca exige instância inativa. `Terreno.Tentativa` controla confirmação, retorno após derrota e telemetria. `Terreno.Saque` exibe uma pendência de resgate por vez. `LaboratorioRuinas` usa Ruinas, Expedicoes, Guarnicao, Comparacao e Saque em memória sem instanciar Terreno ou ler Partida.
+
+## H.7.4 · Instância ampliada
+
+Ruinas separa a versão espacial da topologia. A construção escreve nas grades de 32³ apenas nas seções necessárias, antes da primeira extração de malha. As trancas continuam usando Secoes.Editar depois da geração. M e o laboratório usam Ruinas.Lado. Expedicoes migra cada visita ao entrar e Terreno.Saque distingue a recompensa pelo identificador do modelo.

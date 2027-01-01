@@ -19,7 +19,7 @@ internal sealed class Expedicoes
     internal int Tentativa {get;private set;}=1;
     internal int SementeSaque(int seed)=>unchecked(seed^(Tentativa-1)*104729);
     internal bool Visitada(int entrada)=>historico.ContainsKey(entrada);
-    internal bool Compativel(int entrada)=>!historico.TryGetValue(entrada,out var v) || v.Versao==Ruinas.Versao;
+    internal bool Compativel(int entrada)=>!historico.TryGetValue(entrada,out var v) || v.Versao is Ruinas.Topologia or Ruinas.Versao;
     internal int Numero(int entrada)=>historico.GetValueOrDefault(entrada)?.Tentativa??1;
 
     // A confirmação é feita no portal. Nunca reiniciar uma visita na saída comum.
@@ -54,6 +54,13 @@ internal sealed class Expedicoes
         Tentativa=Numero(mapa.Entrada);
         Atual=mapa;
         var visita=historico.GetValueOrDefault(Ativa);
+        // Mesma árvore e IDs na v2, mas coordenadas antigas não são mais transitáveis.
+        if(visita is {Versao:Ruinas.Topologia})
+        {
+            var ponto=mapa.Inicio+System.Numerics.Vector3.UnitX*3;
+            var pendentes=visita.Bau.Pendentes.Select(a=>a with {Ponto=ponto,Resgate=true}).ToArray();
+            visita=visita with {Versao=Ruinas.Versao,Bau=visita.Bau with {Pendentes=pendentes}};
+        }
         Mortos=visita?.Versao==Ruinas.Versao?visita.Mortos:0;
         Desafios=new(mapa,visita?.Versao==Ruinas.Versao?visita.Marcos:Marco.Nenhum);
         Reveladas=visita?.Versao==Ruinas.Versao?visita.Salas|1:1;

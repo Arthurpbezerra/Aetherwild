@@ -1521,7 +1521,7 @@ O laboratório calcula uma média de acertos diretos com críticos, arco totalme
 3. Salve com **P** no interior e retome. Você volta ao salão inicial, mantendo o mapa interno e o saque. Aproxime-se do portão dourado atrás do ponto inicial e use **E** para sair. Entre novamente e confira o baú e as salas.
 4. Mantenha **W**, depois **W + Shift**, e pressione **Q**. Segure o botão esquerdo durante o giro. A arma deve começar a atacar ao terminar a esquiva. Repita soltando antes do final para cancelar a intenção. Com arco, confira o carregamento e solte para disparar.
 
-Ajustes de duração e deslocamento em [Esquiva.cs](Exploracao/Esquiva.cs). A instância está em [Ruinas.cs](WorldGen/Ruinas.cs). O interior usa a planta v2 e o save v14.
+Ajustes de duração e deslocamento em [Esquiva.cs](Exploracao/Esquiva.cs). A instância está em [Ruinas.cs](WorldGen/Ruinas.cs). O interior usa a planta v3 e o save v14.
 
 ### Portal e ornamentos da H.2
 
@@ -1619,3 +1619,10 @@ Modelos em [Vigias](Assets/Vigias), poses em [VigiaVisual.cs](Figuras/VigiaVisua
 3. Abaixo de 50% de vida, confira fissuras, galhos, braços e mudança de ritmo. Recolha a Seiva Ancestral com E. A vitória continua única por tentativa.
 
 [Ajustes de combate](Exploracao/Raizes.cs) · [Articulações e sinais](Figuras/GuardiaoVisual.cs) · [Módulos](Assets/Guardiao)
+
+## H.7.4 · Salas e baús
+
+1. **F5** · Retome uma visita anterior antes de reiniciar. Confira no mapa M as salas exploradas, o estado dos portões e os itens de resgate ao lado da entrada. Salve com P para registrar a migração.
+2. Corra pelo saguão e pelas três alas. Confira portas, degraus, pilares, iluminação e teto. Abra o baú de carvalho com E e recolha o item. O baú de relíquias do guarda fica na lateral da arena.
+3. Vá até o altar no fundo da arena. Após a vitória, abra o baú grande de jade com E para receber a Seiva diretamente. Se a mochila estiver cheia, ele deve permanecer disponível. Para repetir uma vitória já registrada, use R e Enter no portal.
+4. **F6** · Abra LaboratorioRuinas.tscn e confira o enquadramento da planta. O laboratório mostra o esquema, sem renderizar os baús em 3D.

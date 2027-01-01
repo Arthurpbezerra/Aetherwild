@@ -104,14 +104,14 @@ public partial class Terreno
             var n=Base(porta.Centro);
             var cor=segredo?folha:jade;
             n.Rotation=new(0,Mathf.Atan2(-porta.Rumo.X,porta.Rumo.Y),0);
-            Bloco(n,new(0,3,0),new(2.99f,5.98f,.54f),pedra);
-            for(int i=-3;i<=3;i++)
+            Bloco(n,new(0,3,0),new(6.99f,5.98f,.54f),pedra);
+            for(int i=-8;i<=8;i++)
             {
-                Bloco(n,new(i*.43f,3,.33f),new(.10f,5.98f,.13f),bronze);
-                Bloco(n,new(i*.43f,4.8f-.19f*Math.Abs(i),.41f),new(.17f,.17f,.07f),cor,.785f);
+                Bloco(n,new(i*.4f,3,.33f),new(.10f,5.98f,.13f),bronze);
+                Bloco(n,new(i*.4f,4.8f-.19f*Math.Abs(i),.41f),new(.17f,.17f,.07f),cor,.785f);
             }
             foreach(float y in new[]{.25f,.5f,3.6f,5.5f})
-                Bloco(n,new(0,y,.42f),new(2.98f,.13f,.13f),bronze);
+                Bloco(n,new(0,y,.42f),new(6.98f,.13f,.13f),bronze);
             Bloco(n,new(0,2,.46f),new(1.22f,1.22f,.17f),bronze,.785f);
             Bloco(n,new(0,2,.56f),new(1.02f,1.02f,.08f),pedra,.785f);
             Bloco(n,new(0,2.15f,.64f),new(.38f,.38f,.12f),cor,.785f);

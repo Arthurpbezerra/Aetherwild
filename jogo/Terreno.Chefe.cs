@@ -22,7 +22,7 @@ public partial class Terreno
     {
         var d=expedicoes.Desafios;
         if(altar!=null || !d.Vencido(d.Arena,expedicoes.Mortos))return;
-        var p=d.Arena.Destino.Centro+d.Arena.Rumo*6;
+        var p=d.Arena.Destino.Centro+d.Arena.Rumo*(d.Arena.Destino.Raio-3);
         bool ganhou=VitoriaRaiz;
         altar=new Node3D{Position=MalhaGodot.World(p)};
         saloes!.AddChild(altar);

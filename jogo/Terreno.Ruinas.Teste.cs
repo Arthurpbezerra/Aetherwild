@@ -69,7 +69,7 @@ public partial class Terreno
             guarda.Receber(10000);
             RegistrarDerrota(guarda);
             AtualizarChefe();
-            Jogador=new Corpo(Mundo,d.Arena.Destino.Centro+d.Arena.Rumo*6);
+            Jogador=new Corpo(Mundo,d.Arena.Destino.Centro+d.Arena.Rumo*(d.Arena.Destino.Raio-3));
             Verificar(altar!=null && UsarAltar() && chefe!=null,"Invocação");
             figuraChefe!.Posar(chefe!);
             chefe!.Receber(chefe.Vida.Maxima*.51f);
@@ -79,6 +79,12 @@ public partial class Terreno
             chefe.Avancar(Mundo,Jogador.Posicao,1);
             AtualizarChefe();
             Verificar(VitoriaRaiz && chefe==null && altar!=null,"Saída da arena");
+            var seiva=SaqueLocal.Pendentes.Single(a=>PremioChefe(a));
+            revisarSaque=0;
+            AtualizarSaque(0);
+            Verificar(sinais.ContainsKey(seiva) && sinais.Keys.OfType<Bau>().Any(b=>!b.Especial) &&
+                ornamentos.ContainsKey("BauCarvalho") && ornamentos.ContainsKey("BauGuardiao"),
+                "Baús distintos na instância");
             ModeloArma.Seiva.Vestir(Personagem);
             int derrotados=expedicoes.Mortos;
             Renascer();
@@ -86,11 +92,11 @@ public partial class Terreno
             SairRuina();
             EntrarRuina(r,true);
             Verificar(expedicoes.Tentativa==2 && !VitoriaRaiz && expedicoes.Mortos==0 &&
-                expedicoes.Tesouro.Pendentes.Any(a=>a.Resgate),"Reinício");
+                expedicoes.Tesouro.Pendentes.Any(a=>a.Resgate && a.Item.Id==seiva.Item.Id),"Reinício");
             SairRuina();
             sons?.Silenciar();
             await ToSignal(GetTree().CreateTimer(.15),SceneTreeTimer.SignalName.Timeout);
-            GD.Print("PASS H.2–H.6 transição, pet, esquiva, invocação, vitória e saída");
+            GD.Print("PASS H.7.4 baús, resgate, transição, pet, esquiva, invocação, vitória e saída");
             GetTree().Quit();
         }
         catch(Exception ex){GD.PushError(ex.ToString());GetTree().Quit(1);}

@@ -50,7 +50,7 @@ public partial class Terreno
         expedicoes.Restaurar(estado);
         if(estado==null || estado.Ativa<0 || vila==null || erroPartida!=null)return;
         var r=vila.Ruinas.FirstOrDefault(r=>r.Id==estado.Ativa);
-        if(r!=null && estado.Visitas.Any(v=>v.Entrada==r.Id && v.Versao==Ruinas.Versao))EntrarRuina(r);
+        if(r!=null && expedicoes.Visitada(r.Id) && expedicoes.Compativel(r.Id))EntrarRuina(r);
         else AvisoPartida("Planta alterada · retorno seguro ao exterior");
     }
 
@@ -121,7 +121,7 @@ public partial class Terreno
                 TipoSala.Arena=>"DE7DF8",TipoSala.Tesouro or TipoSala.Entrada=>"FFBD62",
                 TipoSala.Segredo=>"A4F58A",_=>"58DFDD"};
             saloes.AddChild(new OmniLight3D{Position=MalhaGodot.World(sala.Centro+V.UnitZ*(sala.Tipo==TipoSala.Saguao?7:4)),
-                OmniRange=sala.Tipo==TipoSala.Saguao?24:14,OmniAttenuation=.65f,LightColor=new(cor),LightEnergy=4.1f});
+                OmniRange=sala.Raio*1.7f+3,OmniAttenuation=.65f,LightColor=new(cor),LightEnergy=4.1f});
         }
         saloes.AddChild(new OmniLight3D{Name="Lanterna",OmniRange=8,LightEnergy=1.8f,LightColor=new("FFE5B5")});
         camera.Environment=ambienteRuina;

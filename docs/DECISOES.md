@@ -416,3 +416,7 @@ Reutilizar os IDs, a composição dos encontros, a vida e o dano existentes. Eli
 ## H.7.3 · Guardião
 
 Manter vida, dano, coroa vulnerável, núcleo frontal na recuperação e regras de recompensa da H.6. Acima de 3,3 blocos, alternar aproximação e ataques de área ou investida. Congelar direção ao anunciar. A recuperação passa de 1,55 para 1,22 s na Vigília e de 1,15 para 0,82 s na Fúria. Save v14 preservado.
+
+## H.7.4 · Planta v3
+
+A seed continua usando a topologia 2 com as mesmas escolhas aleatórias e ordem de salas. Conservar tentativas, marcos, salas descobertas, mortes e baús abertos. Na primeira entrada de uma visita v2, as pendências passam ao resgate na entrada com os mesmos IDs. Versões desconhecidas continuam protegidas. O formato da partida permanece v14. O baú do chefe representa o próprio item pendente e entrega a Seiva com E sem repetir o sorteio.

@@ -1,13 +1,21 @@
-# H.7.4 · Animação e dificuldade
+# H.7.4 · Salas, corredores e baús
 
-48p–48r · Planejamento aprovado, execução pendente. [Roteiro](../../ROTEIRO-IA.md)
+48p–48r · Implementado em `fase-h.7`. Aprovado pelo autor. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-h7)
 
 ## Escopo
 
-Sincronizar antecipação, impacto, som e recuperação. Ajustar pressão por nível e grupo. Revisar LOD e custo das malhas.
+Ampliar a planta, reposicionar cantaria e iluminação, atualizar o mapa e distinguir baús comuns e do Guardião.
 
 ## Aceitação
 
-Comparar seis classes nos níveis 1, 10 e 20 por amostragem. Registrar tempo, acertos sofridos, esquivas, memória e picos frente à H.6.
+Verificar circulação, portões, escadas e migração da planta v2 para v3. Preservar os itens pendentes e a vitória por tentativa.
 
-Aplicar a [direção artística](../DIRECAO-ARTISTICA.md#seres-voxel). Compilar e documentar. Deixar a avaliação visual e as medições com o autor conforme o [protocolo](../DESEMPENHO.md). Aguardar aprovação antes de avançar.
+Aplicar a [direção artística](../DIRECAO-ARTISTICA.md#seres-voxel). Compilar e documentar. Avaliação visual com o autor conforme o [protocolo](../DESEMPENHO.md).
+
+## Entrega
+
+48p · Planta de 256 × 256, saguão de 45, arena de 39, salas comuns de 25, tesouro de 21 e segredo de 17 blocos de lado. Corredores de 9 com passagem livre de 7 nos portões.
+
+48q · Arcos, pilares, luminárias, relevos, mosaicos, altar e baús. O baú do Guardião contém a Seiva e o da elite mantém sua tabela de relíquias.
+
+48r · Topologia e IDs estáveis, mapa M e laboratório F6 ajustados. [Guia F5](../../jogo/PROJETO.md#h74--salas-e-baús).

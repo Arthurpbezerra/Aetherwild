@@ -16,7 +16,9 @@ public partial class Terreno
         !ArsenalAberto && !EditandoGolpe && menuGrafico is not {Visible:true};
 
     private static V LocalSaque(object o)=>o is Bau b?b.Ponto:((Achado)o).Ponto;
-    private static string NomeSaque(object o)=>o is Achado a?
+    // O baú do chefe representa a própria peça pendente, inclusive após resgate.
+    private static bool PremioChefe(object o)=>o is Achado a && a.Item.Modelo==Cubetuzas.Figuras.ModeloArma.Seiva.Chave;
+    private static string NomeSaque(object o)=>PremioChefe(o)?"Baú do Guardião · Seiva Ancestral":o is Achado a?
         (a.Resgate?"Resgate · ":"")+$"{ModeloItem.Buscar(a.Item.Modelo).Nome} · {a.Item.Raridade} · Nv. {a.Item.Nivel}":o is Bau {Especial:true}?"Baú de relíquias":"Baú";
     private Texture2D SpriteSaque(Exemplar item)
     {
@@ -54,19 +56,13 @@ public partial class Terreno
                     Transparency=luz?BaseMaterial3D.TransparencyEnum.Alpha:BaseMaterial3D.TransparencyEnum.Disabled},
                 CastShadow=luz?GeometryInstance3D.ShadowCastingSetting.Off:GeometryInstance3D.ShadowCastingSetting.On});
         }
-        if(o is Bau bau)
+        bool premio=PremioChefe(o);
+        if(o is Bau || premio)
         {
-            Bloco(new(0,.22f,0),new(.92f,.44f,.6f),new("824328"));
-            Bloco(new(0,.52f,0),new(.94f,.15f,.62f),new("C0783B"));
-            Bloco(new(0,.64f,0),new(.87f,.1f,.46f),new("99542B"));
-            foreach(float x in new[]{-.32f,.32f})Bloco(new(x,.34f,0),new(.08f,.7f,.64f),new("413438"));
-            Bloco(new(0,.43f,0),new(.15f,.19f,.66f),cor);
-            if(bau.Especial)
-            {
-                Bloco(new(0,.3f,0),new(.97f,.065f,.67f),cor);
-                Bloco(new(0,.68f,0),new(.32f,.14f,.29f),new("54FFDF"),true);
-                foreach(float x in new[]{-.445f,.445f})Bloco(new(x,.3f,0),new(.065f,.61f,.65f),cor);
-            }
+            var modelo=new MeshInstance3D{Mesh=Ornamento(premio?"BauGuardiao":"BauCarvalho")};
+            raiz.AddChild(modelo);
+            if(o is Bau {Especial:true})
+                Bloco(new(0,.91f,0),new(.23f,.16f,.23f),new("54FFDF"),true);
         }
         else
         {
@@ -79,7 +75,7 @@ public partial class Terreno
             Bloco(new(0,.79f,0),new(.03f,.36f,.03f),new Color(cor,.36f),true);
         }
         var texto=new Label3D{Modulate=cor,OutlineSize=6,FontSize=32,PixelSize=.0032f,
-            Billboard=BaseMaterial3D.BillboardModeEnum.Enabled,Position=Vector3.Up*1.12f};
+            Billboard=BaseMaterial3D.BillboardModeEnum.Enabled,Position=Vector3.Up*(premio?2.05f:o is Bau?1.32f:1.12f)};
         raiz.AddChild(texto);
         return (raiz,texto);
     }
@@ -125,7 +121,12 @@ public partial class Terreno
             void Especial(Passagem porta,int id)
             {
                 if(d.Feito(porta.Abertura) && d.Vencido(porta,expedicoes.Mortos) && !SaqueLocal.Aberto(id))
-                    ativos.Add(new Bau(id,porta.Destino.Centro,Bandos.Dificuldade(r.Bioma),NivelRuina(r),true));
+                {
+                    // Reservar o centro da arena para o Guardião e a recompensa da vitória.
+                    var ponto=porta.Destino.Centro;
+                    if(porta==d.Arena)ponto+=V.Cross(porta.Rumo,V.UnitZ)*6-porta.Rumo*10;
+                    ativos.Add(new Bau(id,ponto,Bandos.Dificuldade(r.Bioma),NivelRuina(r),true));
+                }
             }
             Especial(d.Secreta,r.Id+16);
             Especial(d.Arena,r.Id+32);
@@ -167,7 +168,7 @@ public partial class Terreno
         foreach(var (o,sinal) in sinais)
         {
             sinal.Texto.Visible=PodeSaquear && V.DistanceSquared(Jogador.Posicao,LocalSaque(o))<9*9;
-            if(sinal.Texto.Visible)sinal.Texto.Text=NomeSaque(o)+(o==foco?(o is Bau?" · [E] Abrir":" · [E] Recolher"):"");
+            if(sinal.Texto.Visible)sinal.Texto.Text=NomeSaque(o)+(o==foco?(o is Bau || PremioChefe(o)?" · [E] Abrir":" · [E] Recolher"):"");
         }
     }
 }

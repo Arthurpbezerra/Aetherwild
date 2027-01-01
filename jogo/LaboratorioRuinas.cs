@@ -109,7 +109,7 @@ public partial class LaboratorioRuinas : Control
         if(planta==null)return;
         float lado=Math.Max(120,Math.Min(Size.X-370,Size.Y-120));
         resumo.Position=new(lado+42,110);
-        Vector2 P(Sala s)=>new Vector2(20,100)+new Vector2(s.X,128-s.Y)*(lado/128);
+        Vector2 P(Sala s)=>new Vector2(20,100)+new Vector2(s.X,Ruinas.Lado-s.Y)*(lado/Ruinas.Lado);
         foreach(var s in planta.Salas.Skip(1))DrawLine(P(s),P(planta.Salas[s.Pai]),new Color("927653"),6);
         for(int i=0;i<planta.Salas.Length;i++)
         {
