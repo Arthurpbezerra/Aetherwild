@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://dqdsvbj4m8d1l"
+path="res://.godot/imported/PunhoFuria.vox-710ea7dd0dcc9c91256ae080605d2816.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/PunhoFuria.vox"
+dest_files=["res://.godot/imported/PunhoFuria.vox-710ea7dd0dcc9c91256ae080605d2816.res"]
+
+[params]
+
+voxels_por_bloco=16

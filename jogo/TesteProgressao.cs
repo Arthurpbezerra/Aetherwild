@@ -133,6 +133,23 @@ public partial class TesteProgressao : Node
             if(visto.Count==6 && h.Acao==AcaoInseto.Recuperacao)break;
         }
         Exigir(visto.Count==6 && golpes.Count==5 && pulou && !golpes.Contains(InvestidaRaiz.Ruptura),"Seis ações e salto");
+        foreach(bool furia in new[]{false,true})
+        {
+            var longe=Cascardo.Invocar(mapa,2,grupo);
+            if(furia)longe.Receber(longe.Vida.Maxima*.51f);
+            var alvo=longe.Posicao+V.UnitX*8;
+            float x=longe.Posicao.X;
+            for(int i=0;i<140 && longe.Acao!=AcaoInseto.Preparo;i++)
+                longe.Avancar(mapa.Mundo,alvo,1f/60);
+            Exigir(longe.Acao==AcaoInseto.Preparo && (furia?
+                longe.AcaoRaiz==InvestidaRaiz.Ruptura && longe.PausaRaiz<1:
+                longe.AcaoRaiz==InvestidaRaiz.Investida && longe.Posicao.X>x),
+                "Resposta do Guardião ao recuo");
+            var frente=longe.Frente;
+            longe.Avancar(mapa.Mundo,alvo+V.UnitY*2,1f/60);
+            Exigir(longe.Frente==frente,"Direção fixa após aviso");
+        }
+        GD.Print("PASS H.7.3 seis golpes, resposta a distância e direção anunciada");
         var peito=h.Posicao+V.UnitZ*1.6f;
         var origem=peito+h.Frente*2;
         var fio=new Lamina(origem,peito);

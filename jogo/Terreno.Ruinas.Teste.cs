@@ -72,6 +72,9 @@ public partial class Terreno
             Jogador=new Corpo(Mundo,d.Arena.Destino.Centro+d.Arena.Rumo*6);
             Verificar(altar!=null && UsarAltar() && chefe!=null,"Invocação");
             figuraChefe!.Posar(chefe!);
+            chefe!.Receber(chefe.Vida.Maxima*.51f);
+            figuraChefe.Posar(chefe);
+            Verificar(chefe.Furioso && chefe.Acao==AcaoInseto.Recuperacao,"Forma de fúria");
             Acertar(ContatoTiro.Cascardo,10000,chefe!.Posicao+V.UnitZ*3,hostil:chefe);
             chefe.Avancar(Mundo,Jogador.Posicao,1);
             AtualizarChefe();

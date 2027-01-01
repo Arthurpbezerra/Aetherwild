@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://k0d0dk45pkns"
+path="res://.godot/imported/TroncoFuria.vox-41af62c931dd39568d89a3859599ce34.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/TroncoFuria.vox"
+dest_files=["res://.godot/imported/TroncoFuria.vox-41af62c931dd39568d89a3859599ce34.res"]
+
+[params]
+
+voxels_por_bloco=16

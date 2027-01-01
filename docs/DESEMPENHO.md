@@ -1187,3 +1187,7 @@ Build sem avisos ou erros. Godot 4.6.1 sem janela, TesteProgressao aprovado, inc
 ## H.7.2 · Vigias
 
 Build sem avisos ou erros. TesteProgressao sem janela carregou os cinco papéis comuns e com ornamentos de elite. Validou aviso antes do contato, previsão fixa do Arqueiro, defesa frontal e flanco do Espreitador. O importador gerou os 18 recursos. O Godot não conseguiu gravar as preferências globais do editor durante a importação. Pendentes avaliação visual e pressão dos grupos no F5. Manter acompanhamento da H.6.
+
+## H.7.3 · Guardião
+
+Build sem erros ou avisos. TesteProgressao verificou seis ataques, salto da onda, direção anunciada, reação a oito blocos nas duas fases, coroa, núcleo, Seiva e recuperação de pendências. A cena principal com --validar-44 em memória carregou as duas formas, venceu e reiniciou a instância. O editor registrou um erro de gravação segura durante a importação, sem identificar o arquivo. Os 17 módulos foram importados e carregados. Avaliação visual e dificuldade real com o autor. Manter pendências da H.6.

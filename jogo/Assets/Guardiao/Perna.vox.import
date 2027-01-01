@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://d4ahwodff38kt"
+path="res://.godot/imported/Perna.vox-d036aa0a0715e4a5180a1febd61ca9ed.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/Perna.vox"
+dest_files=["res://.godot/imported/Perna.vox-d036aa0a0715e4a5180a1febd61ca9ed.res"]
+
+[params]
+
+voxels_por_bloco=16

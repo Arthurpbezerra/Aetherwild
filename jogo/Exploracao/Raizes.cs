@@ -14,13 +14,14 @@ internal sealed partial class Cascardo
     internal InvestidaRaiz AcaoRaiz {get;private set;}
     internal float RaioCorpo=>Chefe?1.05f:.61f;
     internal float Topo=>Chefe?3.65f:1.51f;
-    internal float Onda=>Tempo*9;
+    internal float PausaRaiz=>Furioso?.82f:1.22f;
+    internal float Onda=>Tempo*(Furioso?11:9);
     internal float AlcanceCarga {get;private set;}
     internal float AvisoRaiz=>(AcaoRaiz switch {
-        InvestidaRaiz.Ruptura=>1.4f, InvestidaRaiz.Raizes=>1.35f,
-        InvestidaRaiz.Varredura=>1f,_=>1.15f})*(Furioso?.86f:1);
+        InvestidaRaiz.Ruptura=>1.18f, InvestidaRaiz.Raizes=>1.08f,
+        InvestidaRaiz.Varredura=>.94f,InvestidaRaiz.Investida=>.88f,_=>.98f})*(Furioso?.85f:1);
     internal float JanelaRaiz=>AcaoRaiz switch {
-        InvestidaRaiz.Investida=>.65f,InvestidaRaiz.Ruptura=>2f,_=>.38f};
+        InvestidaRaiz.Investida=>.65f,InvestidaRaiz.Ruptura=>Furioso?1.65f:2f,_=>.38f};
     internal string Instrucao=>AcaoRaiz switch {
         InvestidaRaiz.Esmagamento=>"Esmagamento · saia da marca",
         InvestidaRaiz.Varredura=>"Varredura · recue",
@@ -28,6 +29,10 @@ internal sealed partial class Cascardo
         InvestidaRaiz.Raizes=>"Raízes · saia dos círculos",
         InvestidaRaiz.Ruptura=>"Ruptura · pule a onda",
         _=>"Estilhaços · entre nas brechas"};
+    // Cada padrão reserva uma investida e uma resposta de área contra o recuo.
+    private static readonly InvestidaRaiz[] longe=[
+        InvestidaRaiz.Investida,InvestidaRaiz.Raizes,InvestidaRaiz.Estilhacos,
+        InvestidaRaiz.Investida,InvestidaRaiz.Ruptura,InvestidaRaiz.Raizes];
     private int proxima;
     private float avancou;
     internal static Cascardo Invocar(Ruinas mapa,int nivel,System.Collections.Generic.List<Cascardo> grupo)
@@ -76,7 +81,7 @@ internal sealed partial class Cascardo
         bool visao=Interacao.CaminhoLivre(m,olho,jogador+Vector3.UnitZ);
         if(Acao==AcaoInseto.Recuperacao)
         {
-            if(Tempo>=(Furioso?1.15f:1.55f))Entrar(AcaoInseto.Perseguicao);
+            if(Tempo>=PausaRaiz)Entrar(AcaoInseto.Perseguicao);
             return false;
         }
         if(Acao==AcaoInseto.Perseguicao)
@@ -84,16 +89,23 @@ internal sealed partial class Cascardo
             if(oculto || !visao || r<.01f)return false;
             Frente=d/r;
             if(!livre)return false;
-            AcaoRaiz=(InvestidaRaiz)(proxima%6);
-            if(AcaoRaiz is InvestidaRaiz.Esmagamento or InvestidaRaiz.Varredura && r>3.3f)
+            int fase=proxima%6;
+            if(r>3.3f && fase is 0 or 1 or 3 &&
+                Tempo<(Furioso?.52f:.78f) && AndarChefe(m,Posicao+Frente*dt*(Furioso?7.4f:5.9f),jogador))
+                return false;
+            bool afastado=r>3.3f;
+            var escolhido=afastado?longe[fase]:(InvestidaRaiz)fase;
+            // Atravessar o limiar entre golpes não deve repetir a mesma ameaça.
+            if(proxima>0 && escolhido==AcaoRaiz)
             {
-                if(Tempo<2.4f && AndarChefe(m,Posicao+Frente*dt*(Furioso?4.8f:3.6f),jogador))return false;
-                AcaoRaiz=InvestidaRaiz.Raizes;
+                fase=(fase+1)%6;
+                escolhido=afastado?longe[fase]:(InvestidaRaiz)fase;
             }
-            proxima++;
+            AcaoRaiz=escolhido;
+            proxima=fase+1;
             Marca=new(jogador.X,jogador.Y,Posicao.Z);
             avancou=0;
-            AlcanceCarga=Math.Min(10,r+2);
+            AlcanceCarga=Math.Min(Furioso?12:10,r+2);
             Entrar(AcaoInseto.Preparo);
             return false;
         }
@@ -111,10 +123,10 @@ internal sealed partial class Cascardo
         switch(AcaoRaiz)
         {
             case InvestidaRaiz.Investida:
-                float passo=Math.Min(AlcanceCarga-avancou,dt*16);
+                float passo=Math.Min(AlcanceCarga-avancou,dt*(Furioso?20:16));
                 if(passo>0 && AndarChefe(m,Posicao+Frente*passo,jogador))avancou+=passo;
                 else avancou=AlcanceCarga;
-                atingiu=r<1.9f;
+                atingiu=Plano(jogador-Posicao).LengthSquared()<1.9f*1.9f;
                 break;
             case InvestidaRaiz.Ruptura:
                 atingiu=Math.Abs(r-Onda)<.5f && jogador.Z-Posicao.Z<.55f;

@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://cr84wwdgaxpyd"
+path="res://.godot/imported/Punho.vox-41473f7ff6d2f26647aaa007ec469a3b.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/Punho.vox"
+dest_files=["res://.godot/imported/Punho.vox-41473f7ff6d2f26647aaa007ec469a3b.res"]
+
+[params]
+
+voxels_por_bloco=16

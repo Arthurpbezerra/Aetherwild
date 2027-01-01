@@ -1611,3 +1611,11 @@ Ajustes em [Cascardo.cs](Exploracao/Cascardo.cs). Modelos em [Assets/Cascardos](
 3. Compare a coroa e as ombreiras do Bastião da arena e do Espreitador da sala secreta com as versões comuns. Observe encaixe de armas e mantos em movimento.
 
 Modelos em [Vigias](Assets/Vigias), poses em [VigiaVisual.cs](Figuras/VigiaVisual.cs) e parâmetros em [Guarnicao.cs](Exploracao/Guarnicao.cs).
+
+## H.7.3 · Vigília e Fúria
+
+1. **F5** · Se já venceu nesta tentativa, use R e Enter no portal para reiniciar. Pegue a chave, siga pela ala turquesa, derrote o Bastião da arena e use E no altar.
+2. Compare combate próximo e recuo a oito blocos. Desvie após a marca, pule a onda e confira se a direção anunciada se mantém. Teste a coroa em qualquer momento e o peito pela frente enquanto o coração brilha branco-dourado.
+3. Abaixo de 50% de vida, confira fissuras, galhos, braços e mudança de ritmo. Recolha a Seiva Ancestral com E. A vitória continua única por tentativa.
+
+[Ajustes de combate](Exploracao/Raizes.cs) · [Articulações e sinais](Figuras/GuardiaoVisual.cs) · [Módulos](Assets/Guardiao)

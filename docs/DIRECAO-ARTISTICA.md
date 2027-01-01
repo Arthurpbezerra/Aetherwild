@@ -368,3 +368,7 @@ Máscara de pedra, chifres de galhos, placas sobrepostas, dedos segmentados e co
 ## H.7.2 · Aplicação nas ruínas
 
 A [prancha dos vigias](conceitos/H.7/vigias.png) orienta os módulos em `jogo/Assets/Vigias`. O visor muda de cor no preparo. A coroa e as ombreiras distinguem as elites mesmo sem cor. Preservar a leitura da área do Conjurador e da linha de investida do Espreitador.
+
+## H.7.3 · Vigília e Fúria
+
+A [prancha](conceitos/H.7/guardiao.png) orienta os módulos de `jogo/Assets/Guardiao`. Na Fúria, trocar tronco, galhos e punhos por versões fissuradas, afastar as raízes e acender olhos e joia em âmbar. Reservar o branco-dourado do coração para a recuperação. Galhos e folhas são ornamentais. A coroa concentra o alvo alto.

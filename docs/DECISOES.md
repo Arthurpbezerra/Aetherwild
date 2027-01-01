@@ -412,3 +412,7 @@ Os postos do bando seguem a ordem Folha, Corredor e Couraçado. O resto do ID po
 ## H.7.2 · Funções dos vigias
 
 Reutilizar os IDs, a composição dos encontros, a vida e o dano existentes. Elite recebe coroa, ombreiras, 10% de velocidade adicional de perseguição e recuperação 12% menor. A previsão da posição termina ao iniciar o aviso. Preservar o intervalo compartilhado de ataques. Sem alteração no save v14 ou no Guardião das Raízes.
+
+## H.7.3 · Guardião
+
+Manter vida, dano, coroa vulnerável, núcleo frontal na recuperação e regras de recompensa da H.6. Acima de 3,3 blocos, alternar aproximação e ataques de área ou investida. Congelar direção ao anunciar. A recuperação passa de 1,55 para 1,22 s na Vigília e de 1,15 para 0,82 s na Fúria. Save v14 preservado.

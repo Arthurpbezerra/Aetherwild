@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://dom6fwgilbppt"
+path="res://.godot/imported/Raiz.vox-cc9ff53481fb517dd4dd90ad761dcc93.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/Raiz.vox"
+dest_files=["res://.godot/imported/Raiz.vox-cc9ff53481fb517dd4dd90ad761dcc93.res"]
+
+[params]
+
+voxels_por_bloco=16

@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://c5dpbab3mbneu"
+path="res://.godot/imported/GalhoFuria.vox-9582f38b147bf9235263a9d1d9f27a70.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/GalhoFuria.vox"
+dest_files=["res://.godot/imported/GalhoFuria.vox-9582f38b147bf9235263a9d1d9f27a70.res"]
+
+[params]
+
+voxels_por_bloco=16

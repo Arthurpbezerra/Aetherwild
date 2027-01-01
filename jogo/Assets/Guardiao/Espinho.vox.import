@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://bmyomqjek5qjh"
+path="res://.godot/imported/Espinho.vox-9d5821fb74b0ebfcd7bf04adda6a7ea5.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/Espinho.vox"
+dest_files=["res://.godot/imported/Espinho.vox-9d5821fb74b0ebfcd7bf04adda6a7ea5.res"]
+
+[params]
+
+voxels_por_bloco=16

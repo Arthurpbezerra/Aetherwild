@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://ctw3l3dnmburj"
+path="res://.godot/imported/Moldura.vox-525c159a125c407c119dbbe42402b45c.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/Moldura.vox"
+dest_files=["res://.godot/imported/Moldura.vox-525c159a125c407c119dbbe42402b45c.res"]
+
+[params]
+
+voxels_por_bloco=16

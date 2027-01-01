@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://c0ot38xb6cct3"
+path="res://.godot/imported/Dedo.vox-fd55788a7ff44b8a444cabacb06fa689.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/Dedo.vox"
+dest_files=["res://.godot/imported/Dedo.vox-fd55788a7ff44b8a444cabacb06fa689.res"]
+
+[params]
+
+voxels_por_bloco=16

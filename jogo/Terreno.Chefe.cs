@@ -91,7 +91,7 @@ public partial class Terreno
             b.DrawStringOutline(cedro,new(x,y),t,HorizontalAlignment.Center,w,18,4,Colors.Black);
             b.DrawString(cedro,new(x,y),t,HorizontalAlignment.Center,w,18,Colors.White);
         }
-        Texto(h.Nome+(h.Furioso?"  II":"  I")+"   "+h.Vida.Exibida+"/"+h.Vida.Maxima,26);
+        Texto(h.Nome+(h.Furioso?" · Fúria":" · Vigília")+"   "+h.Vida.Exibida+"/"+h.Vida.Maxima,26);
         Texto(dica,72);
     }
 
