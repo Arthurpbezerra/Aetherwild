@@ -376,3 +376,21 @@ A [prancha](conceitos/H.7/guardiao.png) orienta os módulos de `jogo/Assets/Guar
 ## H.7.4 · Cantaria e baús
 
 Manter a escala dos relevos e dos pilares. LintelWide prolonga o arco central. BauCarvalho usa madeira, cintas de ferro e fechadura de latão. BauGuardiao combina placas azul-petróleo, filetes de ouro, galhos e cristais de jade em um corpo maior. Os três arquivos ficam em `jogo/Assets/Ruins`.
+
+## Propostas femininas
+
+Três conceitos aprovados. A prancha é uma ilustração de referência. I.3.1 aplicada aos NPCs gerados, avaliação visual pendente.
+
+![A Vareli com coque alto, B Silvane com trança lateral e C Brumor com tranças curtas](referencias/I.3-femininas.png)
+
+| Espécie | Proposta | Conferir no Modelo D |
+|---|---|---|
+| A · Vareli | Coque alto com presilha, franja lateral, túnica turquesa com barra dourada. Variação com rabo alto. | Manter a pele, a espécie e o ofício da moradora existente. Conferir o volume do coque com elmo. |
+| B · Silvane | Trança dourada sobre um ombro, túnica verde, queixo estreito e pernas alongadas. | Orelhas visíveis e pescoço discreto. Lia do Vale mantém o cabelo roxo com trança lateral. |
+| C · Brumor | Duas tranças curtas cor de cobre, maxilar largo, pernas curtas, avental índigo. | Preservar o porte compacto e a largura característica, inclusive com armadura. |
+
+A imagem orienta cabelo, rosto, cor e roupa. Conservar a escala, as mãos flutuantes, o rig e as proporções de jogo. Cores, acessórios e roupas são exemplos editáveis. Manter Nara como referência independente. Sem vínculo obrigatório entre estilo, classe e profissão.
+
+## I.3.2 · Estilos do jogador
+
+Os dois estilos compartilham os penteados e os três corpos. O esbelto estreita visualmente o tronco sem deslocar as mãos. A leitura feminina usa sobrancelhas, acabamento e barra da túnica. O avental da Brumor acompanha o traje de couro. O jogador conserva a escolha de roupa e paleta do modelo. A galeria do editor continua planejada para I.3.3.

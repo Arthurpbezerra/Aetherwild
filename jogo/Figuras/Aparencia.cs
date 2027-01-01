@@ -5,17 +5,18 @@ using System.Collections.Generic;
 namespace Cubetuzas.Figuras;
 
 internal enum Especie { Vareli, Silvane, Brumor }
-internal enum CorpoVisual { Regular, Robusto }
-internal enum Corte { Raspado, Franja, Longo, Coque }
+internal enum EstiloVisual { Masculino, Feminino }
+internal enum CorpoVisual { Regular, Robusto, Esbelto }
+internal enum Corte { Raspado, Franja, Longo, Coque, CoqueAlto, RaboAlto, TrancaLateral, TrancasCurtas, Medio }
 internal enum BarbaVisual { Nenhuma, Curta, Cheia }
 internal enum RoupaVisual { Tunica, Faixa, Couro, Manto, Placas, Gala }
 internal enum Olhar { Aberto, Estreito }
 
 internal record PaletaEspecie(string[] Peles,string[] Cabelos,string[] Olhos);
 
-// Índices na paleta da espécie. Um modelo é apenas um ponto de partida.
+// Fichas antigas e NPCs conservam a paleta da espécie.
 internal sealed record Aparencia(Especie Especie,CorpoVisual Corpo,Corte Corte,BarbaVisual Barba,
-    int Pele,int Cabelo,int Olhos,RoupaVisual Roupa,Olhar Olhar=Olhar.Aberto)
+    int Pele,int Cabelo,int Olhos,RoupaVisual Roupa,Olhar Olhar=Olhar.Aberto,EstiloVisual Estilo=EstiloVisual.Masculino)
 {
     internal static readonly IReadOnlyDictionary<Especie,PaletaEspecie> Paletas=
         new Dictionary<Especie,PaletaEspecie>
@@ -31,6 +32,10 @@ internal sealed record Aparencia(Especie Especie,CorpoVisual Corpo,Corte Corte,B
                 ["38AAA6","8EBA4A","FFAB38","688ED7"])
         };
 
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool PaletaComum {get;init;}
+    internal PaletaEspecie Cores=>Paletas[PaletaComum?Especie.Vareli:Especie];
+
     internal static readonly IReadOnlyList<(string Nome,Aparencia Visual)> Modelos=
     [
         ("Aventureiro",new(Especie.Vareli,CorpoVisual.Regular,Corte.Franja,BarbaVisual.Nenhuma,0,0,0,RoupaVisual.Tunica)),
@@ -41,15 +46,37 @@ internal sealed record Aparencia(Especie Especie,CorpoVisual Corpo,Corte Corte,B
         ("Paladino",new(Especie.Brumor,CorpoVisual.Regular,Corte.Franja,BarbaVisual.Nenhuma,0,5,1,RoupaVisual.Gala))
     ];
 
+    // Pontos de partida da criação. O carregamento usa sempre as peças gravadas.
+    internal static Aparencia Inicial(int modelo,EstiloVisual estilo)
+    {
+        var baseVisual=modelo<0
+            ?new Aparencia(Especie.Vareli,CorpoVisual.Regular,Corte.Raspado,BarbaVisual.Nenhuma,0,5,0,RoupaVisual.Tunica)
+            :Modelos[modelo].Visual;
+        baseVisual=baseVisual with {PaletaComum=true};
+        if(estilo==EstiloVisual.Masculino)return baseVisual;
+        return baseVisual with {
+            Estilo=estilo, Barba=BarbaVisual.Nenhuma,
+            Corpo=baseVisual.Especie switch {
+                Especie.Silvane=>CorpoVisual.Esbelto,Especie.Brumor=>CorpoVisual.Robusto,_=>CorpoVisual.Regular},
+            Corte=baseVisual.Especie switch {
+                Especie.Silvane=>Corte.TrancaLateral,Especie.Brumor=>Corte.TrancasCurtas,
+                _=>modelo==2?Corte.RaboAlto:Corte.CoqueAlto}
+        };
+    }
+
     internal ModeloD Montar()
     {
-        var p=Paletas[Especie];
+        var p=Cores;
         string tecido=Roupa switch {
             RoupaVisual.Faixa=>"448044", RoupaVisual.Couro=>"303148", RoupaVisual.Manto=>"713DA2",
             RoupaVisual.Placas=>"BA3534", RoupaVisual.Gala=>"416DA0", _=>"118F98"
         };
         return new ModeloD {
             Visual=this,
+            Penteado=Corte switch {
+                Corte.CoqueAlto=>PenteadoLocal.CoqueAlto,Corte.RaboAlto=>PenteadoLocal.RaboAlto,
+                Corte.TrancaLateral=>PenteadoLocal.TrancaLateral,Corte.TrancasCurtas=>PenteadoLocal.TrancasCurtas,
+                _=>PenteadoLocal.Original},
             Paleta=new(){Pele=new(p.Peles[Pele]),Cabelo=new(p.Cabelos[Cabelo]),Tunica=new(tecido)},
             Mochila=Roupa is RoupaVisual.Tunica or RoupaVisual.Faixa
         };

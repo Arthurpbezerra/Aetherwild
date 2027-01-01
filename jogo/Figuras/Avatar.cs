@@ -202,7 +202,7 @@ internal sealed class Avatar
 		foreach(int lado in new[]{-1,1})
 		{
 			Vincular(lado<0?Osso.PeD:Osso.PeE,new(lado*2.25f,2,0),$"Bota{lado}");
-			Vincular(lado<0?Osso.OmbroD:Osso.OmbroE,new(lado*(modelo.Robusto?7.5f:6.5f),11+delta,0),$"Manga{lado}");
+			Vincular(lado<0?Osso.OmbroD:Osso.OmbroE,new(lado*modelo.DistanciaOmbro*.5f,11+delta,0),$"Manga{lado}");
 			var punho=partes.GetNode<Node3D>($"Mao{lado}");
 			var centro=punho.Transform*(Vector3.Up*3);
 			Vincular(lado<0?Osso.MaoD:Osso.MaoE,centro,punho.Name);

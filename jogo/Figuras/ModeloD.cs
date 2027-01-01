@@ -16,13 +16,19 @@ internal enum AjusteD
 }
 
 // Duas células de desenho por voxel da figura. Compartilhado entre F5 e o estúdio.
+internal enum PenteadoLocal { Original, CoqueAlto, RaboAlto, TrancaLateral, TrancasCurtas }
+
 internal sealed class ModeloD
 {
+    internal PenteadoLocal Penteado { get; set; }
     internal Aparencia? Visual {get;init;}
     public AjusteD Ajustes=AjusteD.Proposta;
     public PaletaD Paleta=new();
     public float AberturaMaos=15,InclinacaoMaos=17;
     internal bool TonsDeCinza;
+    internal bool Morador { get; set; }
+    private bool Jogadora=>!Morador && Visual?.Estilo==EstiloVisual.Feminino;
+    internal int DistanciaOmbro=>(Robusto?15:13)-(Jogadora?1:0);
     internal bool Robusto=>Visual?.Corpo==CorpoVisual.Robusto;
     internal int DeltaPerna=>(Visual?.Especie switch {Especie.Silvane=>2,Especie.Brumor=>-2,_=>0})-(Robusto?1:0);
     internal int Pescoco=>Visual?.Especie==Especie.Silvane?1:0;
@@ -79,6 +85,8 @@ internal sealed class ModeloD
         string pele=Pele.ToHtml(false),couro=PaletaD.Couro,ouro=PaletaD.Ouro;
         bool fino=Visual?.Especie==Especie.Silvane, baixo=Visual?.Especie==Especie.Brumor;
         bool forte=Robusto;
+        bool feminino=Visual?.Estilo==EstiloVisual.Feminino;
+        bool esbelto=Visual?.Corpo==CorpoVisual.Esbelto;
         int pernas=DeltaPerna;
         int pescoco=Pescoco;
         var roupa=Visual?.Roupa??RoupaVisual.Tunica;
@@ -88,7 +96,7 @@ internal sealed class ModeloD
             RoupaVisual.Placas=>"48404E", RoupaVisual.Faixa=>"ACCD67", _=>ouro
         };
         string Borda(string original)=>roupa==RoupaVisual.Tunica?original:Tunica.Darkened(.32f).ToHtml(false);
-        string irisCor=Visual==null?PaletaD.IrisClara:Aparencia.Paletas[Visual.Especie].Olhos[Visual.Olhos];
+        string irisCor=Visual==null?PaletaD.IrisClara:Visual.Cores.Olhos[Visual.Olhos];
         string fundoIris=irisCor==PaletaD.IrisClara?PaletaD.IrisEscura:new Color(irisCor).Darkened(.52f).ToHtml(false);
         static (string,string,string) Cores(EstiloArmadura e)=>e switch {
             EstiloArmadura.Leve=>("36725D","213F3E","C1DD74"),
@@ -170,6 +178,14 @@ internal sealed class ModeloD
                 for(int x=8+(z-26)/2;x<10;x++)
                     grade[32+x,32+y,z]=grade[31-x,32+y,z]=0;
             }
+            if(Jogadora)
+            {
+                queixo=Math.Min(queixo,raio-3);
+                for(int z=26;z<30;z++)
+                for(int y=-10;y<9;y++)
+                for(int x=queixo+(z-25)/2;x<raio;x++)
+                    grade[32+x,32+y,z]=grade[31-x,32+y,z]=0;
+            }
             Pintar(-queixo,-10,26,2*queixo,1,1,Pele.Lerp(new Color(PaletaD.SombraQueixo),.4f).ToHtml(false));
 
             foreach(int lado in new[]{-1,1})
@@ -183,7 +199,19 @@ internal sealed class ModeloD
                 Pintar(iris,-10,31+recuo,4,1,3-recuo,irisCor);
                 Pintar(iris,-10,35,2,1,2,PaletaD.Reflexo);
                 string sobrancelha=Cabelo.Darkened(.47f).ToHtml(false);
-                Pintar(x,-11,37,6,2,2,sobrancelha);
+                if(Jogadora)
+                {
+                    Pintar(x+1,-10,38,4,1,1,Cabelo.Darkened(.2f).ToHtml(false));
+                    Pintar(x,-11,36,6,1,1,sobrancelha);
+                    Pintar(lado<0?x-1:x+6,-11,37,1,1,1,sobrancelha);
+                }
+                else if(feminino)
+                {
+                    Pintar(x,-11,37,6,2,1,sobrancelha);
+                    Pintar(x+1,-11,38,4,2,1,sobrancelha);
+                    Pintar(lado<0?x-1:x+5,-11,36,2,1,1,sobrancelha);
+                }
+                else Pintar(x,-11,37,6,2,2,sobrancelha);
                 Pintar(x,-10,29,4,1,1,Pele.Lerp(new Color(PaletaD.Rubor),.3f).ToHtml(false));
                 int orelha=lado<0?-14:raio;
                 Pintar(orelha,-4,30,14-raio,5,5,pele,1);
@@ -191,7 +219,8 @@ internal sealed class ModeloD
                     Pintar(lado<0?-14:12,-5,31,2,2,3,pele);
                 Pintar(lado<0?-14:13,-3,31,1,3,3,Pele.Darkened(.23f).ToHtml(false));
             }
-            Pintar(-2,-10,28,4,1,1,Pele.Lerp(new Color(PaletaD.SombraQueixo),.88f).ToHtml(false));
+            if(Jogadora) Pintar(-1,-10,28,2,1,1,Pele.Lerp(new Color(PaletaD.Rubor),.65f).ToHtml(false));
+            else Pintar(-2,-10,28,4,1,1,Pele.Lerp(new Color(PaletaD.SombraQueixo),.88f).ToHtml(false));
             string medio=Cabelo.Darkened(.12f).ToHtml(false);
             string claro=Cabelo.Lightened(.07f).ToHtml(false);
             int limite=Usar(AjusteD.Cabelo)?12:13;
@@ -306,11 +335,47 @@ internal sealed class ModeloD
                 for(int y=18;y<48;y++) grade[x,y,z]=grade[x,y,z+2];
                 if(Visual?.Corte!=Corte.Raspado)
                 {
-                    Faixa(37,4,13,-9,9,3,medio);
-                    foreach(int x in new[]{-13,11}) Pintar(x,-8,33,2,4,6,roxo);
-                    Pintar(-12,6,31,24,4,8,medio,1);
+                    // A testa Brumor chega até x=-13 e x=12. Fechar a linha do cabelo
+                    // depois de baixar a coroa, sem cobrir as orelhas (z=30..34).
+                    Faixa(37,4,13,-9,9,1,medio);
+                    foreach(int lado in new[]{-1,1})
+                    {
+                        void Mecha(int externo,int largura,int y,int z,int p,int h,string cor)
+                            =>Pintar(lado<0?-externo:externo-largura,y,z,largura,p,h,cor);
+                        Mecha(13,3,-10,36,5,5,medio);
+                        Mecha(13,2,-9,34,5,5,roxo);
+                        Mecha(13,2,-5,35,13,5,medio);
+                        Mecha(13,3,1,32,8,6,sombra);
+                        Mecha(13,4,4,30,5,8,medio);
+                        Mecha(14,2,-7,37,9,4,roxo);
+                        Mecha(14,2,-4,36,8,2,roxo);
+                        Mecha(14,2,2,34,5,4,roxo);
+                        Mecha(14,2,4,32,4,3,medio);
+                        Mecha(13,4,7,31,3,7,roxo);
+                        Mecha(13,3,-8,40,12,2,claro);
+                    }
+                    Pintar(-12,6,30,24,4,5,medio,1);
+                    Pintar(-10,8,29,20,3,3,sombra,1);
                 }
                 else Faixa(39,2,13,-10,6,2,medio);
+            }
+            if(Visual?.Corte==Corte.Medio || (Jogadora && Visual?.Corte==Corte.Longo))
+            {
+                bool longo=Visual.Corte==Corte.Longo;
+                if(!longo) Pintar(-10,8,27,20,5,10,medio,2);
+                foreach(int lado in new[]{-1,1})
+                {
+                    int ponta=(longo?21:27)+(lado>0?1:0);
+                    int borda=raio+1;
+                    void Fio(int r,int y,int z,int largura,int profundidade,int topo,string cor)
+                        =>Pintar(lado<0?-r:r-largura,y,z,largura,profundidade,topo-z,cor);
+                    Fio(borda,-9,29,3,4,39,medio);
+                    Fio(borda,-11,ponta+3,2,4,36,roxo);
+                    Fio(borda-1,-11,ponta,2,3,ponta+6,medio);
+                    Fio(borda,-12,ponta+5,1,1,33,claro);
+                    Fio(borda,4,27,3,6,36,medio);
+                    Fio(borda-1,6,longo?24:26,3,5,34,roxo);
+                }
             }
             if(Visual?.Corte==Corte.Longo)
             {
@@ -329,13 +394,57 @@ internal sealed class ModeloD
                     Pintar(-9+i*4,13,baseZ+3,1,1,10,claro);
                 }
             }
-            if(Visual?.Corte==Corte.Coque)
+            if(Penteado!=PenteadoLocal.Original)
+            {
+                // A raiz contorna a face pela frente da orelha. A ponta acompanha a cabeça.
+                void Tranca(int lado,int voltas)
+                {
+                    int x=lado*(baixo?12:10);
+                    Pintar(x-2,-10,29,5,5,9,medio,1);
+                    Pintar(x-1,-11,31,3,3,6,roxo,1);
+                    for(int i=0;i<voltas;i++)
+                    {
+                        int centro=x-lado*Math.Min(3,i)+lado*(i%2);
+                        int y=-12-Math.Min(i,2),z=28-i*3;
+                        Pintar(centro-2,y,z,5,5,4,i%2==0?roxo:medio,1);
+                        Pintar(centro-1,y-1,z+1,3,2,2,claro,1);
+                    }
+                    int ponta=x-lado*Math.Min(3,voltas-1)+lado*((voltas-1)%2);
+                    int fim=28-voltas*3;
+                    Pintar(ponta-2,-14,fim+1,5,5,2,ouro,1);
+                    Pintar(ponta-1,-13,fim-2,3,3,3,medio);
+                }
+                if(Penteado==PenteadoLocal.TrancaLateral)Tranca(-1,6);
+                if(Penteado==PenteadoLocal.TrancasCurtas){Tranca(-1,4);Tranca(1,4);}
+                if(Penteado==PenteadoLocal.RaboAlto && traje.Cabeca==EstiloArmadura.Nenhum)
+                {
+                    Pintar(-4,6,42,8,7,5,ouro,1);
+                    for(int i=0;i<6;i++)
+                    {
+                        int y=10+Math.Min(i,2)*2;
+                        Pintar(-5+i/2,y,44-i*3,10-i,6,5,i%2==0?roxo:medio,2);
+                        Pintar(-3+i/2,y+5,45-i*3,2,1,3,claro);
+                    }
+                }
+                if(Penteado is PenteadoLocal.CoqueAlto or PenteadoLocal.RaboAlto)
+                {
+                    Pintar(-11,-10,30,3,4,9,medio,1);
+                    Pintar(-11,-10,32,2,2,6,roxo);
+                    foreach(int x in new[]{-14,12})Pintar(x,-5,29,2,2,2,ouro);
+                }
+            }
+            if(Visual?.Corte is Corte.Coque or Corte.CoqueAlto)
             {
                 int z=baixo?43:45;
                 Pintar(-4,4,z-2,8,8,5,ouro,2);
                 Pintar(-6,3,z+2,12,12,5,medio,3);
                 Pintar(-5,4,z+7,10,10,2,roxo,2);
                 Pintar(-3,5,z+9,6,7,1,claro,1);
+                if(Penteado==PenteadoLocal.CoqueAlto)
+                {
+                    Pintar(-6,3,z,12,10,2,ouro,2);
+                    Pintar(-6,4,z+3,3,6,4,roxo,1);
+                }
             }
             if(fino)
             foreach(int lado in new[]{-1,1})
@@ -394,14 +503,16 @@ internal sealed class ModeloD
             }
             if(forte) Pintar(-11,-7,18,22,14,8,tecido,2);
             // Túnica e cinto
-            Pintar(-8,-5,14,16,10,12,tecido,1);
-            Pintar(-9,-6,20,18,12,6,tecido,2);
+            int cintura=(esbelto?7:8)-(Jogadora?1:0);
+            Pintar(-cintura,-5,14,2*cintura,10,12,tecido,1);
+            Pintar(-cintura-1,-6,20,2*cintura+2,12,6,tecido,2);
             Pintar(-9,-6,14,18,12,1,Borda(PaletaD.Barra),1);
             Pintar(-5,-7,25,10,12,1,Borda(PaletaD.Gola),1);
             Pintar(-3,-7,24,6,2,2,Borda(PaletaD.Decote));
             Pintar(-2,-7,25,4,2,1,Visual is {Pele:>0}?pele:PaletaD.Colo);
             Pintar(-1,-7,23,2,1,1,ouro);
-            Pintar(-9,-6,15,18,12,3,couro,1);
+            int cinto=Jogadora?(forte?9:cintura+1):9;
+            Pintar(-cinto,-6,15,2*cinto,12,3,couro,1);
             Pintar(-3,-7,14,6,2,5,ouro);
             Pintar(-2,-7,15,4,1,3,PaletaD.Fivela);
             if(Mochila) Pintar(-5,6,25,10,6,1,Borda(PaletaD.GolaClara),1);
@@ -423,6 +534,31 @@ internal sealed class ModeloD
                 for(int i=0;i<4;i++)
                 foreach(int lado in new[]{-1,1}) Pintar(lado*(2+i*2)-1,-9,21+i,3,2,1,acabamento);
                 Pintar(-1,-9,20,2,2,3,ouro);
+            }
+            if(feminino)
+            {
+                string friso=fino?"F5E0AE":ouro;
+                if(baixo && roupa==RoupaVisual.Couro)
+                {
+                    const string avental="303958";
+                    Pintar(-7,-8,18,14,2,6,avental);
+                    Pintar(-7,-7,11,14,2,4,avental);
+                    foreach(int x in new[]{-7,5})
+                    {
+                        Pintar(x,-9,23,2,3,3,couro);
+                        Pintar(x,-9,22,2,1,1,ouro);
+                    }
+                    Pintar(-4,-8,12,8,1,2,"465377");
+                }
+                else if(!metal && roupa!=RoupaVisual.Manto)
+                {
+                    Pintar(-10,-6,12,20,12,3,tecido,2);
+                    Pintar(-10,-6,12,20,12,1,friso,2);
+                    if(!fino)
+                        for(int i=0;i<3;i++)
+                            foreach(int lado in new[]{-1,1})
+                                Pintar(lado*(4-i)-1,-8,25-i,2,1,1,ouro);
+                }
             }
             if(traje.Peito!=EstiloArmadura.Nenhum)Couraca();
             if(traje.Colar)
@@ -475,10 +611,10 @@ internal sealed class ModeloD
         {
             foreach(int lado in new[]{-1,1})
             {
-                int extra=Usar(AjusteD.Ombros)?1:0;
+                int extra=!Jogadora && Usar(AjusteD.Ombros)?1:0;
                 int inicio=lado<0?-3-extra:-3;
                 Pintar(inicio,-4,0,6+extra,9,5,tecido,1);
-                Pintar(inicio,-4,0,6+extra,9,1,acabamento,1);
+                Pintar(inicio,-4,0,6+extra,9,1,feminino && !baixo?(fino?"F5E0AE":ouro):acabamento,1);
                 Pintar(-2,-3,5,4,7,1,Borda(PaletaD.Ombro),1);
                 if(metal)
                 {
@@ -494,7 +630,7 @@ internal sealed class ModeloD
                     Pintar(1-r,1-r,6,r*2-2,r*2-1,1,escuro,2);
                     Pintar(-1,-r-1,3,2,2,2,friso);
                 }
-                Montar($"Manga{lado}",new(lado*(forte?15:13),20+pernas,0),lado*24);
+                Montar($"Manga{lado}",new(lado*DistanciaOmbro,20+pernas,0),lado*24);
                 // O centro do punho serve de pivô.
                 Pintar(-3,-3,0,6,6,6,pele,Usar(AjusteD.Punhos)?0:1);
                 Pintar(-1,-3,1,2,2,2,PaletaD.Punho);
@@ -512,7 +648,8 @@ internal sealed class ModeloD
         }
         void Bolsa()
         {
-            foreach(int x in new[]{-8,6}) Pintar(x,-6,18,2,12,8,couro);
+            int alca=Jogadora?(esbelto?6:7):8;
+            foreach(int x in new[]{-alca,alca-2}) Pintar(x,-6,18,2,12,8,couro);
             Pintar(-7,5,14,14,7,11,couro,1);
             Pintar(-7,6,21,14,7,4,PaletaD.Aba,1);
             Pintar(-5,11,15,10,2,5,PaletaD.Bolso);

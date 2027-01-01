@@ -23,6 +23,7 @@ public partial class Terreno
     private void PrepararVila()
     {
         if(vila==null || Automatico) return;
+        moradores.AddRange(Habitante.Gerar(vila,Semente));
         var visual=VisualNara();
         nara=new Avatar(visual:visual,iluminado:luzVibrante){Nome="Nara"};
         nara.Raiz.Position=MalhaGodot.World(Casa);
@@ -46,7 +47,15 @@ public partial class Terreno
 
     private bool Conversar()
     {
-        if(!PodeConversar()) return false;
+        if(!PodeConversar())
+        {
+            if(FocoMorador() is not {} h)return false;
+            string fala=h.Conversar(animal?.Amigo==true,Bolsa.Quantidade(Recurso.Fruta)>0);
+            leitura.Text=$"{h.Ficha.Nome}  ·  {h.Ficha.Profissao}\n{fala}";
+            duracao=5;
+            AtualizarInteracao(0);
+            return true;
+        }
         bool conhecida=falouComNara;
         falouComNara=true;
         leitura.Text=animal?.Amigo==true
@@ -61,6 +70,7 @@ public partial class Terreno
     private void AtualizarVila(float dt)
     {
         if(vila==null || nara==null || guia==null) return;
+        AtualizarMoradores(dt);
         var delta=Casa-Jogador.Posicao;
         nara.Raiz.Visible=Mundo.Residente((int)Casa.X,(int)Casa.Y);
         if(nara.Raiz.Visible && PodeExaminar) nara.Avancar(V.Zero,true,dt);

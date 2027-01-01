@@ -14,8 +14,17 @@ public partial class Terreno
         {
             await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
             Verificar(arquivoPartida=="" && vila!=null && animal!=null,"Isolamento");
+            // Exercitar o ciclo exterior antes de trocar de instância.
+            var praca=vila!.Celula(0,0);
+            Posicionar(praca.X,praca.Y,0);
+            for(int i=0;i<4;i++)AtualizarMoradores(0);
+            Verificar(vizinhosVisiveis.Count==4 && nara?.Nome=="Nara","Moradores da vila inicial");
             var r=vila!.Ruinas.MinBy(r=>V.DistanceSquared(r.Frente,Jogador.Posicao))!;
             Posicionar(r.X,r.Y-3,0);
+            AtualizarMoradores(0);
+            Verificar(vizinhosVisiveis.Keys.All(h=>V.DistanceSquared(h.Posicao,Jogador.Posicao)<=42*42),
+                "Descarga dos moradores");
+            GD.Print("PASS I.3 avatares da vila e transição exterior");
             animal!.RestaurarVinculo(r.Frente+V.UnitX);
             encontrou=true;
             AtualizarPortais();

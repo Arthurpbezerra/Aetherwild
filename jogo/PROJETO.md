@@ -1664,3 +1664,39 @@ No F5 da seed 42, abra M e marque Alta Pedra (363, 913) ou Vale da Lua (745, 902
 3. Compare as residências das extremidades de Alta Pedra com um acampamento. Confira a escala da mobília, o espaço de passagem e a câmera. Não há atendimento comercial nesta etapa.
 
 Na revisão de espaço da I.2, compare a praça de Alta Pedra e a de Vale da Lua. Corra entre os prédios e gire a câmera junto à fonte. Os centros da seed 42 permanecem nos mesmos pontos. A Vila Cedro e os acampamentos mantêm o tamanho anterior.
+
+## I.3 · Habitantes
+
+1. Abra o F5 na seed 42. Em Vila Cedro, procure quatro moradores nas casas laterais e na rua. Confira Nara na casa do telhado azul.
+2. Aponte para um morador próximo e pressione E. Observe a pausa, converse novamente e compare as falas com uma fruta na mochila ou com o Brumelo como pet.
+3. Em Alta Pedra ou Vale da Lua, compare a taverna, o mercado e a ferraria. Se o prédio estiver vazio, procure a pessoa na rua. Atravesse a porta enquanto ela passa.
+4. Salve com P e reabra o F5. Confira nome, aparência e profissão. A rotina reinicia, então a pessoa pode estar em outro ponto do trajeto. As transações ficam para a I.4.
+
+## Prévia no editor em planejamento
+
+Hoje o laboratório monta os avatares ao executar a cena. A [I.3.3](../docs/etapas/I.3.3.md) propõe uma galeria na aba 3D com controles no Inspetor, sem precisar iniciar o jogo. A galeria ainda não existe. [Propostas visuais das três espécies](../docs/DIRECAO-ARTISTICA.md#propostas-femininas).
+
+## I.3.1 · Moradoras
+
+No F5 com a seed 42, procure Lia do Vale na casa a noroeste da praça de Vila Cedro, porta (389, 710), ou no trajeto até a rua. Confira a trança roxa lateral e o rosto sem barba durante a caminhada. Use E e compare com Nara na casa do telhado azul. Confira coques e rabos altos nas Vareli e tranças duplas nas Brumor. Ao retomar uma partida anterior, os NPCs recebem o visual atualizado sem recriar o mundo.
+
+## I.3.1.1 · Nomes dos NPCs
+
+No F5, observe a praça de Alta Pedra na seed 42. Alinhe dois ou três moradores na câmera e alterne a mira. Aproxime-se para ler o nome completo e recue para conferir a abreviação e o desaparecimento. Compare fundos claros e escuros e confira o marcador da Nara em Vila Cedro quando a missão estiver disponível.
+
+## I.3.2 · Estilos do jogador
+
+1. Abra Criacao.tscn e pressione F6. Compare Masculino e Feminino nos seis modelos e em Manual. Arraste a prévia e use a roda para ampliar.
+2. Experimente Esbelto, tranças, barba e olhar. Escolha uma classe, alterne entre as opções e volte à aparência para conferir suas escolhas.
+3. Confirme para explorar. Compare o cabelo com e sem elmo e use uma arma de duas mãos. F2 retorna à criação.
+4. F5 retoma a partida salva. O teste de criação usa o mesmo espaço de salvamento. Se quiser preservar outra partida, não confirme sua substituição. A primeira atualização de uma partida antiga para v15 mantém o backup anterior.
+
+No F6 de Criacao.tscn, escolha Guerreiro feminino (espécie Anão) com tranças curtas. Gire até o perfil e confira têmporas, orelhas e nuca. Alterne somente a espécie e compare pele, cabelo e íris com as amostras.
+
+I.3.2.1 — F6 em Criacao.tscn. Use Aventureiro feminino, Humano regular, Longo escuro, sem barba, olhar aberto, íris âmbar e túnica. Compare frente e perfil com Médio e Franja. Confira ombros em movimento e encaixe do elmo pelo F5.
+
+## I.3.3 — Galeria no editor
+
+Abra res://Galeria.tscn na aba 3D, selecione a raiz Galeria e use F para centralizar. Aproxime com a roda. No Inspetor, Comparar oferece Estilos, Espécies, Jogador e morador, Três vistas, Só jogador e Só morador. Estilos mantém o mesmo cabelo e roupa. Espécies mantém o mesmo corpo. Três vistas fixa os ângulos. Selecione Morador em um dos modos com NPC. Elmo e armadura afetam apenas o jogador.
+
+Alterne Longo, tranças, elmo e armadura. Confira orelhas, pescoço e mochila. Clique em Atualizar várias vezes e reabra a cena. Confira se a quantidade permanece estável e veja os milissegundos de montagem na Saída. A galeria é estática. Para validar movimento, use F6 em Laboratorio.tscn para andar, correr, nadar e atacar. No F5 confira moradores, portas, diálogos e retomada de partida.

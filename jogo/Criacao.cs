@@ -15,7 +15,7 @@ public partial class Criacao : Control
     private readonly List<Button> abas=new();
     private readonly List<Button> avancos=new();
     private readonly List<Button[]> cores=new();
-    private Aparencia visual=Aparencia.Modelos[0].Visual;
+    private Aparencia visual=Aparencia.Inicial(0,EstiloVisual.Masculino);
     private Avatar previa=null!;
     private Terreno? mundo;
     private Label titulo=null!,aviso=null!;
@@ -92,14 +92,14 @@ public partial class Criacao : Control
     private void Amostras(string rotulo,int y,Func<PaletaEspecie,string[]> obter,Func<int> ler,Func<int,Aparencia> alterar)
     {
         Texto(rotulo,596,y+5,130,15,Tinta);
-        var botoes=new Button[obter(Aparencia.Paletas[visual.Especie]).Length];
+        var botoes=new Button[obter(visual.Cores).Length];
         for(int i=0;i<botoes.Length;i++)
         {
             int id=i;
             var b=botoes[i]=Botao("",736+58*i,y,46,36,()=>Editar(alterar(id)));
             b.Name=rotulo+(i+1);
             atualizar.Add(()=>{
-                string cor=obter(Aparencia.Paletas[visual.Especie])[id];
+                string cor=obter(visual.Cores)[id];
                 b.Text=ler()==id?"✓":"";
                 Estilo(b,cor,new Color(cor).V>.45f?Fundo:Tinta,ler()==id?Tinta:"");
             });
@@ -110,9 +110,21 @@ public partial class Criacao : Control
     private void Selecionar(int i)
     {
         modelo=i;
-        visual=i<0?new(Especie.Vareli,CorpoVisual.Regular,Corte.Raspado,BarbaVisual.Nenhuma,0,5,0,RoupaVisual.Tunica)
-            :Aparencia.Modelos[i].Visual;
+        visual=Aparencia.Inicial(i,visual.Estilo);
         Atualizar();
+    }
+
+    private void MudarEstilo(EstiloVisual estilo)
+    {
+        if(visual.Estilo==estilo)return;
+        var anterior=Aparencia.Inicial(modelo,visual.Estilo);
+        var novo=Aparencia.Inicial(modelo,estilo);
+        Editar(visual with {
+            Estilo=estilo,
+            Corte=visual.Corte==anterior.Corte?novo.Corte:visual.Corte,
+            Corpo=visual.Corpo==anterior.Corpo?novo.Corpo:visual.Corpo,
+            Barba=visual.Barba==anterior.Barba?novo.Barba:visual.Barba
+        });
     }
 
     private void Editar(Aparencia a)
@@ -128,7 +140,7 @@ public partial class Criacao : Control
         for(int i=0;i<abas.Count;i++)
             Estilo(abas[i],modelo==i-1?Verde:"323934",modelo==i-1?Fundo:Tinta);
         titulo.Text=modelo<0?"Criação manual":Aparencia.Modelos[modelo].Nome+
-            (visual==Aparencia.Modelos[modelo].Visual?"":"  ·  editado");
+            (visual==Aparencia.Inicial(modelo,visual.Estilo)?"":"  ·  editado");
         previa?.Raiz.Free();
         previa=new Avatar(visual:visual.Montar());
         vitrine.AddChild(previa.Raiz);
@@ -197,7 +209,12 @@ public partial class Criacao : Control
         int inicio=pagina.GetChildCount();
         Texto("A E T H E R W I L D",38,16,400,14,Verde);
         Texto("Crie seu personagem",36,38,680,32,Tinta);
-        Texto("Escolha um modelo ou comece do zero.",650,49,465,17,Suave);
+        Texto("Estilo",664,44,100,16,Suave);
+        foreach(var estilo in Enum.GetValues<EstiloVisual>())
+        {
+            var b=Botao(estilo.ToString(),766+(int)estilo*180,36,170,44,()=>MudarEstilo(estilo));
+            atualizar.Add(()=>Estilo(b,visual.Estilo==estilo?Verde:"323934",visual.Estilo==estilo?Fundo:Tinta));
+        }
         for(int i=-1;i<6;i++)
         {
             int id=i;
@@ -213,9 +230,9 @@ public partial class Criacao : Control
         nome.AddThemeStyleboxOverride("focus",Caixa("00000000",Verde));
         Colocar(nome,590,207,494,44);
         nome.TextChanged+=_=>aviso.Text="";
-        Escolha("Espécie",590,263,Enum.GetNames<Especie>(),()=>(int)visual.Especie,i=>visual with{Especie=(Especie)i});
+        Escolha("Espécie",590,263,new[]{"Humano","Elfo","Anão"},()=>(int)visual.Especie,i=>visual with{Especie=(Especie)i});
         Escolha("Corpo",848,263,Enum.GetNames<CorpoVisual>(),()=>(int)visual.Corpo,i=>visual with{Corpo=(CorpoVisual)i});
-        Escolha("Cabelo",590,341,Enum.GetNames<Corte>(),()=>(int)visual.Corte,i=>visual with{Corte=(Corte)i});
+        Escolha("Cabelo",590,341,["Raspado","Franja","Longo","Coque","Coque alto","Rabo alto","Trança lateral","Tranças curtas","Médio"],()=>(int)visual.Corte,i=>visual with{Corte=(Corte)i});
         Escolha("Barba",848,341,Enum.GetNames<BarbaVisual>(),()=>(int)visual.Barba,i=>visual with{Barba=(BarbaVisual)i});
         Escolha("Olhar",590,419,Enum.GetNames<Olhar>(),()=>(int)visual.Olhar,i=>visual with{Olhar=(Olhar)i});
         Escolha("Vestuário",848,419,["Túnica","Faixa","Couro","Manto","Placas","Gala"],()=>(int)visual.Roupa,i=>visual with{Roupa=(RoupaVisual)i});
@@ -291,6 +308,7 @@ public partial class Criacao : Control
         MontarTela();
         Resized+=Ajustar;
         Ajustar();
+        if(OS.GetCmdlineUserArgs().Contains("--validar-51k")){ValidarEstilos();return;}
         if(OS.GetCmdlineUserArgs().Contains("--gravar-23"))
         {
             nome.Text="Lia da Serra";
