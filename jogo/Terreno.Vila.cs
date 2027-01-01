@@ -55,10 +55,7 @@ public partial class Terreno
             if(Atende(h.Ficha))
             {
                 PararCorte();
-                AbrirBolsa(true);
-                vendedor=h.Ficha;
-                abaLoja.Visible=true;
-                MostrarLoja(false,fala);
+                AbrirLoja(h.Ficha,fala);
                 return true;
             }
             duracao=5;

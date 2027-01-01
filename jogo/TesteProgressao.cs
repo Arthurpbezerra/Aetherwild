@@ -414,6 +414,11 @@ public partial class TesteProgressao : Node
         var f=Habitante.Identidade(new Relevo(p.Semente),p.Semente,405,694,0,9,"Vila Cedro",Oficio.Carpintaria);
         var item=inv.Estoque(f)[0];
         int valor=Inventario.Preco(item);
+        var antes=inv.CapturarItens();
+        var teste=inv.SimularEquipamento(item,LocalItem.Principal,out string falha);
+        Exigir(falha=="" && teste.Em(LocalItem.Principal)?.Id==item.Id &&
+            inv.Pecas.Select(i=>i.Id).SequenceEqual(antes.Select(i=>i.Id)) &&
+            inv.Moedas==Inventario.SaldoInicial && inv.Estoque(f).Contains(item),"Prévia comercial isolada");
         inv.Negociar(f,item.Id,true);
         inv.Negociar(f,item.Id,true);
         Exigir(inv.Moedas==Inventario.SaldoInicial-valor && inv.Pecas.Count(i=>i.Id==item.Id)==1,"Compra única");
@@ -430,6 +435,8 @@ public partial class TesteProgressao : Node
         var outro=inv.Estoque(f)[0];
         while(inv.GuardarSaque(item with {Id=Guid.NewGuid()})){}
         int saldo=inv.Moedas;
+        Exigir(inv.SimularEquipamento(outro,LocalItem.Principal,out falha)==inv &&
+            falha!="","Limite da prévia comercial");
         inv.Negociar(f,outro.Id,true);
         Exigir(saldo>=Inventario.Preco(outro) && inv.Moedas==saldo && inv.Estoque(f).Contains(outro),"Sem espaço");
         inv.Restaurar(dados with {Comercio=dados.Comercio! with {Moedas=0}});

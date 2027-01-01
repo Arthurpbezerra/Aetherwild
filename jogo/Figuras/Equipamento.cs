@@ -71,7 +71,7 @@ internal readonly record struct Equipamento(ItemInicial Direita,ItemInicial? Esq
     }
 
     // O centro da grade coincide com a empunhadura. Z é a altura da peça.
-    private static MeshInstance3D Esculpir(ItemInicial tipo,ModeloArma? variante)
+    internal static MeshInstance3D Esculpir(ItemInicial tipo,ModeloArma? variante)
     {
         var g=new Grade(32,24,variante is {Grande:true}?14+variante.Centro+variante.Gume:50);
         int estilo=variante?.Estilo??0;

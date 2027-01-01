@@ -307,7 +307,7 @@ public partial class Terreno
         return dano*(modelo.Categoria==ItemInicial.Cajado?atributos.Magico:atributos.Fisico)*inv.PerfilArmas.Potencia;
     }
 
-    private string Comparar(Exemplar p)
+    private string Comparar(Exemplar p,Inventario? simulacao=null)
     {
         var m=Modelo(p);
         var local=Destino(p);
@@ -316,14 +316,14 @@ public partial class Terreno
         {
             float d=atual-antes;
             string cor=d>0?Verde:"FF887C";
-            return $"{titulo} {atual:0.##}"+(d==0 || anterior==null?"":$" [color=#{cor}]({d:+0.##;-0.##})[/color]");
+            return $"{titulo} {atual:0.##}"+(d==0 || (anterior==null && simulacao==null)?"":$" [color=#{cor}]({d:+0.##;-0.##})[/color]");
         }
         var partes=new List<string>();
         if(anterior!=null)partes.Add("vs. "+Modelo(anterior).Nome);
-        partes.Add(Valor("Nv.",p.Nivel,anterior?.Nivel??0));
+        if(anterior!=null || simulacao==null)partes.Add(Valor("Nv.",p.Nivel,anterior?.Nivel??0));
         if(m.Categoria!=null)
         {
-            var previa=Bolsa.Prever(p,local);
+            var previa=simulacao??Bolsa.Prever(p,local);
             var stats=previa.PerfilArmas;
             float media=MediaBase(previa);
             partes.Add(Valor("Dano médio",media,MediaBase(Bolsa)));
@@ -348,7 +348,7 @@ public partial class Terreno
                 p.Bonus.Where(b=>b.Tipo==tipo).Sum(b=>b.Valor),antes.Where(b=>b.Tipo==tipo).Sum(b=>b.Valor)));
         if(m.Categoria==null)
         {
-            var simulada=Bolsa.Prever(p,local).ComTraje(Atributos.Calcular(ClasseInicial,progressao.Nivel,investidos));
+            var simulada=(simulacao??Bolsa.Prever(p,local)).ComTraje(Atributos.Calcular(ClasseInicial,progressao.Nivel,investidos));
             partes.Add(Valor("Armadura",m.Defesa,anterior==null?0:Modelo(anterior).Defesa));
             partes.Add(Valor("Defesa total %",(1-simulada.DanoRecebido)*100,(1-atributos.DanoRecebido)*100));
             if(simulada.VidaMaxima!=atributos.VidaMaxima)partes.Add(Valor("Vida máx.",simulada.VidaMaxima,atributos.VidaMaxima));

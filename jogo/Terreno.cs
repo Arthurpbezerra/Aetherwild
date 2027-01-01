@@ -662,6 +662,12 @@ public partial class Terreno : Node3D
             GetViewport().SetInputAsHandled();
             return;
         }
+        if(vendedor!=null)
+        {
+            if(key.Keycode==Key.Escape)FecharLoja();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if(key.Keycode==Key.P && (BolsaAberta || PodeExaminar))
         {
             GetViewport().SetInputAsHandled();

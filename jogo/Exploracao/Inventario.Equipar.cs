@@ -12,9 +12,20 @@ internal sealed partial class Inventario
     internal Inventario Prever(Exemplar candidato,LocalItem destino)
     {
         if(candidato.Local!=LocalItem.Mochila)return this;
+        return SimularEquipamento(candidato,destino,out _);
+    }
+
+    internal Inventario SimularEquipamento(Exemplar candidato,LocalItem destino,out string erro)
+    {
         var copia=new Inventario();
         copia.CarregarItens(itens);
-        return copia.Mover(candidato.Id,destino)==""?copia:this;
+        if(!itens.Any(i=>i.Id==candidato.Id) && !copia.GuardarSaque(candidato))
+        {
+            erro="Sem espaço na mochila.";
+            return this;
+        }
+        erro=copia.Mover(candidato.Id,destino);
+        return erro==""?copia:this;
     }
 
     internal bool MostruarioArmas {get;private set;}
