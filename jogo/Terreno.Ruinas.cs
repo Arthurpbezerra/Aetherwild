@@ -50,7 +50,7 @@ public partial class Terreno
         expedicoes.Restaurar(estado);
         if(estado==null || estado.Ativa<0 || vila==null || erroPartida!=null)return;
         var r=vila.Ruinas.FirstOrDefault(r=>r.Id==estado.Ativa);
-        if(r!=null && estado.Visitas.Any(v=>v.Entrada==r.Id && v.Versao==Ruinas.Versao))EntrarRuina(r);
+        if(r!=null && expedicoes.Visitada(r.Id) && expedicoes.Compativel(r.Id))EntrarRuina(r);
         else AvisoPartida("Planta alterada · retorno seguro ao exterior");
     }
 
@@ -71,6 +71,7 @@ public partial class Terreno
     {
         long inicio=System.Diagnostics.Stopwatch.GetTimestamp();
         segundosRuina=picoRuina=0;
+        acertosRuina=esquivasRuina=facesRuina=0;
         var planta=new Ruinas(Semente,r.Id);
         var corpo=new Corpo(planta.Mundo,planta.Inicio);
         PrepararTravessia();
@@ -105,9 +106,10 @@ public partial class Terreno
         saloes=new Node3D{Name="RuinasDaFloresta"};
         AddChild(saloes);
         var pedra=new ShaderMaterial{Shader=GD.Load<Shader>("res://Cantaria.gdshader")};
-        foreach(var (chave,malha) in Mundo.Atualizar(Cores))
+        foreach(var (chave,malha) in Mundo.Atualizar(Cores,paralelo:true))
         {
             if(malha.Faces==0)continue;
+            facesRuina+=malha.Faces;
             var no=MalhaSecao(chave,malha,new Malha(),null);
             no.MaterialOverride=pedra;
             saloes.AddChild(no);
@@ -121,7 +123,7 @@ public partial class Terreno
                 TipoSala.Arena=>"DE7DF8",TipoSala.Tesouro or TipoSala.Entrada=>"FFBD62",
                 TipoSala.Segredo=>"A4F58A",_=>"58DFDD"};
             saloes.AddChild(new OmniLight3D{Position=MalhaGodot.World(sala.Centro+V.UnitZ*(sala.Tipo==TipoSala.Saguao?7:4)),
-                OmniRange=sala.Tipo==TipoSala.Saguao?24:14,OmniAttenuation=.65f,LightColor=new(cor),LightEnergy=4.1f});
+                OmniRange=sala.Raio*1.7f+3,OmniAttenuation=.65f,LightColor=new(cor),LightEnergy=4.1f});
         }
         saloes.AddChild(new OmniLight3D{Name="Lanterna",OmniRange=8,LightEnergy=1.8f,LightColor=new("FFE5B5")});
         camera.Environment=ambienteRuina;

@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://bswfde8schv7j"
+path="res://.godot/imported/BauCarvalho.vox-b25d249d0081a9da133b8efa3ddf7ba3.res"
+
+[deps]
+
+source_file="res://Assets/Ruins/BauCarvalho.vox"
+dest_files=["res://.godot/imported/BauCarvalho.vox-b25d249d0081a9da133b8efa3ddf7ba3.res"]
+
+[params]
+
+voxels_por_bloco=16

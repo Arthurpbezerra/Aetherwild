@@ -4,17 +4,26 @@ using Cubetuzas.Voxels;
 
 namespace Cubetuzas.Exploracao;
 
+internal enum Casco { Folha, Corredor, Couracado }
 internal enum AcaoInseto { Patrulha, Perseguicao, Preparo, Golpe, Recuperacao, Retorno, Derrotado }
 
 internal sealed partial class Cascardo
 {
-    internal string Nome {get;init;}="Cascardo";
+    internal Casco Variante {get;init;}
+    private readonly string? nome;
+    internal string Nome {get=>nome??(Variante switch {
+        Casco.Corredor=>"Cascardo Corredor",Casco.Couracado=>"Cascardo Couraçado",_=>"Cascardo"});init=>nome=value;}
+    internal float Antecipacao=>Variante switch {Casco.Corredor=>.38f,Casco.Couracado=>.62f,_=>Aviso};
+    private float CorridaInseto=>Variante switch {Casco.Corredor=>9f,Casco.Couracado=>6.2f,_=>7.5f};
+    private float AlcanceCargaInseto=>Variante switch {Casco.Corredor=>5.6f,Casco.Couracado=>5.45f,_=>5.3f};
+    private float ritmoInseto;
+    private bool cargaInterrompida;
     internal int Nivel {get;init;}=1;
     internal Vector3 Posto=>origem;
     internal int Id {get;init;}=-1;
     internal System.Collections.Generic.List<Cascardo>? Vizinhos {get;init;}
     internal const float Maxima=90f;
-    internal const float Aviso=.78f, Janela=.18f;
+    internal const float Aviso=.46f, Janela=.24f;
     internal readonly Vida Vida=new(Maxima);
     internal Vector3 Posicao {get;private set;}
     internal Vector3 Frente {get;private set;}
@@ -48,7 +57,8 @@ internal sealed partial class Cascardo
         else if(Chefe && !Furioso && Vida.Fracao<.5f)
         {
             Furioso=true;
-            proxima=4;
+            proxima=2;
+            Elo=0;
             Entrar(AcaoInseto.Recuperacao);
         }
     }
@@ -56,6 +66,8 @@ internal sealed partial class Cascardo
     private void Entrar(AcaoInseto acao)
     {
         Acao=acao;
+        ritmoInseto=0;
+        cargaInterrompida=false;
         proximaBusca=0;
         desvio=default;
         Tempo=0;
@@ -74,9 +86,9 @@ internal sealed partial class Cascardo
             if(Posicao!=origem || Acao!=AcaoInseto.Patrulha)Repor(Vida.Atual,jogador);
             return false;
         }
-        if(!Brumelo.Livre(mundo,Posicao))return false;
+        if(!mundo.Residente((int)Posicao.X,(int)Posicao.Y) || Id<0 && !Brumelo.Livre(mundo,Posicao))return false;
         var delta=jogador-Posicao;
-        bool perto=Vector3.DistanceSquared(origem,jogador)<=36 && Math.Abs(delta.Z)<1.35f;
+        bool perto=Vector3.DistanceSquared(origem,jogador)<=(Id>=0?121:36) && Math.Abs(delta.Z)<1.35f;
         bool ve=!oculto && perto && Interacao.CaminhoLivre(mundo,Posicao+Vector3.UnitZ,jogador+Vector3.UnitZ);
         delta.Z=0;
         float distancia=delta.Length();
@@ -84,28 +96,48 @@ internal sealed partial class Cascardo
         switch(Acao)
         {
             case AcaoInseto.Preparo:
-                if(Tempo>=Aviso)Entrar(AcaoInseto.Golpe);
+                if(Tempo>=Antecipacao)Entrar(AcaoInseto.Golpe);
                 break;
             case AcaoInseto.Golpe:
-                if(Tempo>=Janela)Entrar(AcaoInseto.Recuperacao);
-                else if(!atingiu && ve && distancia<=2.05f && Vector3.Dot(Frente,rumo)>.62f)
+                // Percurso em subpassos, sem redirecionar após o aviso ou atravessar obstáculos.
+                float trecho=AlcanceCargaInseto*Math.Clamp(Janela-Tempo+dt,0,dt)/Janela;
+                bool contato=false;
+                while(trecho>0 && !cargaInterrompida)
                 {
-                    atingiu=true;
-                    return true;
+                    float passo=Math.Min(.09f,trecho);
+                    var direcao=Frente;
+                    cargaInterrompida=!Mover(mundo,Posicao+direcao,jogador,passo);
+                    Frente=direcao;
+                    trecho-=passo;
+                    var alvo=jogador-Posicao;
+                    alvo.Z=0;
+                    float frente=Vector3.Dot(alvo,Frente);
+                    float largura=Variante==Casco.Couracado?1.02f:.82f;
+                    if(ve && frente>=0 && frente<=1.45f && alvo.LengthSquared()-frente*frente<=largura*largura &&
+                       Interacao.CaminhoLivre(mundo,Posicao+Vector3.UnitZ,jogador+Vector3.UnitZ))
+                        contato=cargaInterrompida=true;
                 }
-                break;
+                if(Tempo>=Janela || cargaInterrompida)Entrar(AcaoInseto.Recuperacao);
+                return contato;
             case AcaoInseto.Recuperacao:
-                if(Tempo>=1.1f)Entrar(ve?AcaoInseto.Perseguicao:AcaoInseto.Retorno);
+                if(Tempo>=(Variante switch {Casco.Corredor=>.49f,Casco.Couracado=>.88f,_=>.65f}))
+                    Entrar(ve?AcaoInseto.Perseguicao:AcaoInseto.Retorno);
                 break;
             case AcaoInseto.Perseguicao:
                 if(!ve){Entrar(AcaoInseto.Retorno);break;}
                 Frente=rumo;
-                if(distancia<=1.55f){if(atacar)Entrar(AcaoInseto.Preparo);}
-                else if(!Mover(mundo,jogador,jogador,3.2f*dt))Entrar(AcaoInseto.Retorno);
+                if(atacar && distancia<=(Variante==Casco.Corredor?3.1f:2.25f))
+                    Entrar(AcaoInseto.Preparo);
+                else if(distancia>1.25f)
+                {
+                    ritmoInseto=Math.Min(CorridaInseto,ritmoInseto+dt*36);
+                    for(float falta=ritmoInseto*dt;falta>0;falta-=.09f)
+                        if(!Mover(mundo,jogador,jogador,Math.Min(falta,.09f)))break;
+                }
                 break;
             case AcaoInseto.Retorno:
                 if(Vector3.DistanceSquared(Posicao,origem)<.01f)Entrar(AcaoInseto.Patrulha);
-                else if(ve && distancia<1.6f)Entrar(AcaoInseto.Perseguicao);
+                else if(ve)Entrar(AcaoInseto.Perseguicao);
                 else Mover(mundo,origem,jogador,2.6f*dt);
                 break;
             case AcaoInseto.Patrulha:
@@ -138,9 +170,25 @@ internal sealed partial class Cascardo
         var p=Posicao+Frente*Math.Min(d.Length(),Math.Min(.10f,passo));
         // Faixa livre entre as casas. Não contornar paredes entrando em interiores.
         var offset=p-origem;
-        if(Math.Abs(Vector3.Dot(offset,eixo))>5.4f ||
-           Math.Abs(offset.X*eixo.Y-offset.Y*eixo.X)>2.7f ||
-           Vector3.DistanceSquared(p,jogador)<.94f || !Brumelo.Livre(mundo,p))return false;
+        if(Id>=0 ? offset.LengthSquared()>121 :
+           Math.Abs(Vector3.Dot(offset,eixo))>5.4f || Math.Abs(offset.X*eixo.Y-offset.Y*eixo.X)>2.7f)return false;
+        if(Id<0)
+        {
+            if(!Brumelo.Livre(mundo,p))return false;
+        }
+        else
+        {
+            // A carga não sobe nem desce degraus. A marcha aceita um bloco de desnível.
+            if(!Piso(mundo,ref p) || Acao==AcaoInseto.Golpe && p.Z!=Posicao.Z)return false;
+            for(int x=(int)(p.X-.42f);x<=p.X+.42f;x++)
+            for(int y=(int)(p.Y-.42f);y<=p.Y+.42f;y++)
+            {
+                int z=(int)p.Z;
+                if(!mundo.Residente(x,y) || mundo.Ler(x,y,z+1)!=0 ||
+                    !Liquido.Bloqueia(mundo.Ler(x,y,z-1)) && !Liquido.Bloqueia(mundo.Ler(x,y,z-2)))return false;
+            }
+        }
+        if(Vector3.DistanceSquared(p,jogador)<.94f)return false;
         if(Vizinhos!=null)foreach(var outro in Vizinhos)
             if(outro!=this && outro.Vida.Vivo && Vector3.DistanceSquared(p,outro.Posicao)<1.65f &&
                 Vector3.DistanceSquared(p,outro.Posicao)<Vector3.DistanceSquared(Posicao,outro.Posicao))return false;

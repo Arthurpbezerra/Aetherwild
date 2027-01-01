@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://dlhrde0v5v831"
+path="res://.godot/imported/Adaga.vox-be6a1c3c31579aee265b4e20c9fbf911.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Adaga.vox"
+dest_files=["res://.godot/imported/Adaga.vox-be6a1c3c31579aee265b4e20c9fbf911.res"]
+
+[params]
+
+voxels_por_bloco=16

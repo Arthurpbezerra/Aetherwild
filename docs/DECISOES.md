@@ -404,3 +404,29 @@ Save v14. Partidas v13 assumem tentativa 1 e itens sem marca de resgate. A plant
 ## H.7 e I · Planejamento
 
 Adotar a [regra de seres voxel](DIRECAO-ARTISTICA.md#seres-voxel). Aumentar dificuldade primeiro por aproximação, cadência e coordenação com avisos legíveis. Evitar inflar vida e dano como resposta à lentidão. Valores finais dependem de testes. Manter compatibilidade dos saves e medir o impacto antes de ampliar a população.
+
+## H.7.1 · Cascardos
+
+Os postos do bando seguem a ordem Folha, Corredor e Couraçado. O resto do ID por três determina a variante sem mudar a distribuição, a vida, o dano, o saque ou o save v14. O aviso trava a direção. A carga desloca o corpo em subpassos de até 0,09 bloco, respeitando o território, obstáculos e vizinhos. A rua de treino mantém limites próprios.
+
+## H.7.2 · Funções dos vigias
+
+Reutilizar os IDs, a composição dos encontros, a vida e o dano existentes. Elite recebe coroa, ombreiras, 10% de velocidade adicional de perseguição e recuperação 12% menor. A previsão da posição termina ao iniciar o aviso. Preservar o intervalo compartilhado de ataques. Sem alteração no save v14 ou no Guardião das Raízes.
+
+## H.7.3 · Guardião
+
+Manter vida, dano, coroa vulnerável, núcleo frontal na recuperação e regras de recompensa da H.6. Acima de 3,3 blocos, alternar aproximação e ataques de área ou investida. Congelar direção ao anunciar. A recuperação passa de 1,55 para 1,22 s na Vigília e de 1,15 para 0,82 s na Fúria. Save v14 preservado.
+
+## H.7.4 · Planta v3
+
+A seed continua usando a topologia 2 com as mesmas escolhas aleatórias e ordem de salas. Conservar tentativas, marcos, salas descobertas, mortes e baús abertos. Na primeira entrada de uma visita v2, as pendências passam ao resgate na entrada com os mesmos IDs. Versões desconhecidas continuam protegidas. O formato da partida permanece v14. O baú do chefe representa o próprio item pendente e entrega a Seiva com E sem repetir o sorteio.
+
+## H.7.5 e H.7.6 · Ritmo de combate
+
+Esmagamento de raio 5,5 e varredura de 7,5. Investida limitada pelo cenário até 16/20 blocos. Cinco ou sete zonas de raízes e estilhaços conforme a fase. A ruptura se propaga a 13/16 blocos por segundo. Avisos fixam a mira. Os intervalos de 0,75/0,45 s mantêm o núcleo protegido. A recuperação final de 1,4/1,15 s expõe o núcleo. A coroa continua vulnerável.
+
+O botão esquerdo segue reservado durante gestos e deslocamentos enquanto pressionado. Soltar antes da liberação cancela a reserva. Arco e cajado podem emendar o básico após 0,16 s de animação depois da soltura da habilidade. O arco continua disparando ao soltar. Sem alteração do save.
+
+## H.7.7
+
+Somente a malha da instância estável usa paralelismo limitado. Nós e recursos do Godot permanecem na thread principal. O corte visual por distância preserva a simulação. Save v14 inalterado. Corpo.PousoProtegido é transitório e deve ser consultado no quadro do primeiro pouso após teleporte aéreo bem-sucedido. Limpar no passo seguinte em solo ou ao nadar. Não concede invulnerabilidade de combate.

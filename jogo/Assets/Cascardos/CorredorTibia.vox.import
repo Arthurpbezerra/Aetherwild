@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://b66jq53mmuww0"
+path="res://.godot/imported/CorredorTibia.vox-c18268ebc2a028f7bd673833efd0da76.res"
+
+[deps]
+
+source_file="res://Assets/Cascardos/CorredorTibia.vox"
+dest_files=["res://.godot/imported/CorredorTibia.vox-c18268ebc2a028f7bd673833efd0da76.res"]
+
+[params]
+
+voxels_por_bloco=16

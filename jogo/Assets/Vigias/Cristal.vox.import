@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://b3lgvk6uxj7xl"
+path="res://.godot/imported/Cristal.vox-6e98ba7825d78a25179266b759129ff4.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Cristal.vox"
+dest_files=["res://.godot/imported/Cristal.vox-6e98ba7825d78a25179266b759129ff4.res"]
+
+[params]
+
+voxels_por_bloco=16

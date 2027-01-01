@@ -1521,7 +1521,7 @@ O laboratório calcula uma média de acertos diretos com críticos, arco totalme
 3. Salve com **P** no interior e retome. Você volta ao salão inicial, mantendo o mapa interno e o saque. Aproxime-se do portão dourado atrás do ponto inicial e use **E** para sair. Entre novamente e confira o baú e as salas.
 4. Mantenha **W**, depois **W + Shift**, e pressione **Q**. Segure o botão esquerdo durante o giro. A arma deve começar a atacar ao terminar a esquiva. Repita soltando antes do final para cancelar a intenção. Com arco, confira o carregamento e solte para disparar.
 
-Ajustes de duração e deslocamento em [Esquiva.cs](Exploracao/Esquiva.cs). A instância está em [Ruinas.cs](WorldGen/Ruinas.cs). O interior usa a planta v2 e o save v14.
+Ajustes de duração e deslocamento em [Esquiva.cs](Exploracao/Esquiva.cs). A instância está em [Ruinas.cs](WorldGen/Ruinas.cs). O interior usa a planta v3 e o save v14.
 
 ### Portal e ornamentos da H.2
 
@@ -1537,7 +1537,7 @@ F5 · Entre nas ruínas e siga até o saguão. Abra M e confira as três alas. S
 2. Limpe a dupla, confira o aviso e explore as três alas. Compare dano frontal e lateral no Bastião. Saia do círculo do Conjurador e esquive para o lado na investida do Espreitador. Confira nomes, barras, portas e escadas.
 3. Volte ao saguão. Confira a segurança, salve com P e recarregue. Verifique XP, ausência dos mortos e eventual saque no chão. O saque é probabilístico. Os sobreviventes retornam com vida cheia.
 
-Ajustes em `Exploracao/Guarnicao.cs` (vida, potência, defesa, tempos, duplas e deslocamento). Dano base regional em BalanceamentoCombate. A arena segue vazia.
+Ajustes em `Exploracao/Guarnicao.cs` (vida, potência, defesa, tempos, duplas e deslocamento). Dano base regional em BalanceamentoCombate. O Bastião de elite guarda a arena.
 
 ## H.3.1 · Mão livre
 
@@ -1585,3 +1585,60 @@ Na saída do F5, procure **H.6 saída** no console. Informe tempo da visita, pic
 ## Próximos blocos planejados
 
 [H.7](../ROTEIRO-IA.md#blocos-da-fase-h7) cobre seres voxel e dificuldade. [I](../ROTEIRO-IA.md#blocos-da-fase-i) cobre assentamentos e companheiros. As [pranchas](../docs/DIRECAO-ARTISTICA.md#seres-voxel) são referências de produção. Controles, modelos e combate seguem na H.6.
+
+## H.7.1 · Cascardos
+
+F5 no exterior, com o mouse capturado. **U** leva ao Cascardo individual. **Shift + U** reúne os três na rua de treino sem ativar o modo de diagnóstico.
+
+| Variante | Perseguição em blocos/s | Aviso | Recuperação |
+|---|---:|---:|---:|
+| Cascardo verde | 7,5 | 0,46 s | 0,65 s |
+| Corredor laranja | 9 | 0,38 s | 0,49 s |
+| Couraçado com chifre | 6,2 | 0,62 s | 0,88 s |
+
+1. Compare ataque básico parado, recuo em linha reta e deslocamento lateral ao ver o casco acender. Teste também o rolamento com Q.
+2. Com o trio, confira se dá para distinguir a próxima ameaça e se sobra espaço para reagir entre investidas.
+3. No mapa, observe patas, degraus, obstáculos e retorno ao posto. Compare tempo até o primeiro ataque e golpes recebidos.
+
+Ajustes em [Cascardo.cs](Exploracao/Cascardo.cs). Modelos em [Assets/Cascardos](Assets/Cascardos) e animações em [CascardoVisual.cs](Figuras/CascardoVisual.cs).
+
+## H.7.2 · Vigias e elites
+
+**F5** · Entre com E nas Ruínas da Floresta. Se a tentativa já estiver limpa, R e Enter no portal reiniciam os encontros e transferem o saque pendente à entrada.
+
+1. No saguão, recue diante da Sentinela e corra de lado diante do Arqueiro. Inverta o sentido depois do aviso vermelho. Confira se os impactos são espaçados e se há saída.
+2. Nas alas, compare ataques frontais e laterais contra o Bastião. Saia do círculo do Conjurador e esquive transversalmente à linha do Espreitador após o flanco.
+3. Compare a coroa e as ombreiras do Bastião da arena e do Espreitador da sala secreta com as versões comuns. Observe encaixe de armas e mantos em movimento.
+
+Modelos em [Vigias](Assets/Vigias), poses em [VigiaVisual.cs](Figuras/VigiaVisual.cs) e parâmetros em [Guarnicao.cs](Exploracao/Guarnicao.cs).
+
+## H.7.3 · Vigília e Fúria
+
+1. **F5** · Se já venceu nesta tentativa, use R e Enter no portal para reiniciar. Pegue a chave, siga pela ala turquesa, derrote o Bastião da arena e use E no altar.
+2. Compare combate próximo e recuo a oito blocos. Desvie após a marca, pule a onda e confira se a direção anunciada se mantém. Teste a coroa em qualquer momento e o peito pela frente enquanto o coração brilha branco-dourado.
+3. Abaixo de 50% de vida, confira fissuras, galhos, braços e mudança de ritmo. Recolha a Seiva Ancestral com E. A vitória continua única por tentativa.
+
+[Ajustes de combate](Exploracao/Raizes.cs) · [Articulações e sinais](Figuras/GuardiaoVisual.cs) · [Módulos](Assets/Guardiao)
+
+## H.7.4 · Salas e baús
+
+1. **F5** · Retome uma visita anterior antes de reiniciar. Confira no mapa M as salas exploradas, o estado dos portões e os itens de resgate ao lado da entrada. Salve com P para registrar a migração.
+2. Corra pelo saguão e pelas três alas. Confira portas, degraus, pilares, iluminação e teto. Abra o baú de carvalho com E e recolha o item. O baú de relíquias do guarda fica na lateral da arena.
+3. Vá até o altar no fundo da arena. Após a vitória, abra o baú grande de jade com E para receber a Seiva diretamente. Se a mochila estiver cheia, ele deve permanecer disponível. Para repetir uma vitória já registrada, use R e Enter no portal.
+4. **F6** · Abra LaboratorioRuinas.tscn e confira o enquadramento da planta. O laboratório mostra o esquema, sem renderizar os baús em 3D.
+
+## H.7.5 e H.7.6
+
+1. **F5 · Cajado**. Use uma habilidade e segure o botão esquerdo durante o gesto. Confira se o disparo emenda e continua sem outro clique. Repita soltando antes do fim para cancelar a reserva. Com arco, a flecha deve carregar e só disparar ao soltar. Compare também com ataque rápido, salto, investida e rolamento.
+2. **Guardião**. No portal use R e Enter se precisar renovar a tentativa. Observe a contagem de golpes no topo. Na Vigília, espere duplas. Na Fúria, espere trios e marcas âmbar. O núcleo deve ficar branco-dourado ao terminar a série. Aproveite a abertura frontal.
+3. Esquive lateralmente da carga e prepare-se para a varredura. Saia do esmagamento e pule a onda. Desvie das raízes e procure brechas entre os estilhaços. Confira se as áreas e os sons coincidem com o dano.
+
+[Ataques](Exploracao/Raizes.cs) · [Efeitos](Figuras/GuardiaoVisual.cs) · [Reserva de ataque](Terreno.Disparo.cs)
+
+Ajuste H.7.6 · Projéteis do cajado e Bola de Fogo passam de 21 para 35 blocos/s. Dano, alcance e cadência preservados. Ajuste aprovado.
+
+## H.7.7
+
+No F5, equipe o cajado do Mago e use 2 durante um salto e durante uma queda. Confira se atravessa o ar na horizontal, para antes de paredes e volta a cair sem a velocidade anterior. O primeiro pouso fica marcado para isenção de futuro dano de queda. O jogo ainda não aplica esse dano.
+
+Na ruína, aproxime-se dos vigias pelo corredor, recue e volte. Compare um duelo e um grupo, confira a leitura dos avisos e saia pelo portal. Veja na saída do Godot a linha H.6 saída com tempo, golpes e esquivas. Para consultar o DPS básico, abra LaboratorioRuinas.tscn pelo F6.

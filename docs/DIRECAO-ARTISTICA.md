@@ -351,7 +351,7 @@ Pranchas conceituais para avaliação. As bases servem à apresentação. As pro
 
 ![Três estudos de carapaça](conceitos/H.7/mapa.png)
 
-Cascardo com placas foliares e mandíbulas móveis. Corredor e Couraçado são estudos opcionais de silhueta, sem compromisso de adicionar espécies.
+Cascardo com placas foliares e mandíbulas móveis. Corredor e Couraçado aprovados como variantes na H.7.1. O primeiro tem casco alongado e antenas laranja. O segundo usa placas de ardósia, musgo e chifre de marfim.
 
 ### Vigias
 
@@ -364,3 +364,15 @@ Máscaras e bronze unem a família. Espada, escudo, arco, manto e postura baixa 
 ![Vigília e fúria](conceitos/H.7/guardiao.png)
 
 Máscara de pedra, chifres de galhos, placas sobrepostas, dedos segmentados e coração em losango. Na fúria, abrir as raízes e acender fissuras âmbar. Reservar um sinal distinto para a janela de vulnerabilidade.
+
+## H.7.2 · Aplicação nas ruínas
+
+A [prancha dos vigias](conceitos/H.7/vigias.png) orienta os módulos em `jogo/Assets/Vigias`. O visor muda de cor no preparo. A coroa e as ombreiras distinguem as elites mesmo sem cor. Preservar a leitura da área do Conjurador e da linha de investida do Espreitador.
+
+## H.7.3 · Vigília e Fúria
+
+A [prancha](conceitos/H.7/guardiao.png) orienta os módulos de `jogo/Assets/Guardiao`. Na Fúria, trocar tronco, galhos e punhos por versões fissuradas, afastar as raízes e acender olhos e joia em âmbar. Reservar o branco-dourado do coração para a recuperação. Galhos e folhas são ornamentais. A coroa concentra o alvo alto.
+
+## H.7.4 · Cantaria e baús
+
+Manter a escala dos relevos e dos pilares. LintelWide prolonga o arco central. BauCarvalho usa madeira, cintas de ferro e fechadura de latão. BauGuardiao combina placas azul-petróleo, filetes de ouro, galhos e cristais de jade em um corpo maior. Os três arquivos ficam em `jogo/Assets/Ruins`.

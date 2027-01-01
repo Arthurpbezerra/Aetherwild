@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://ceyn4pcv3eh"
+path="res://.godot/imported/Espreitador.vox-d6dee08027ae4d7d0c1e94091522c1c2.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Espreitador.vox"
+dest_files=["res://.godot/imported/Espreitador.vox-d6dee08027ae4d7d0c1e94091522c1c2.res"]
+
+[params]
+
+voxels_por_bloco=16

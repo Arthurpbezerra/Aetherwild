@@ -1179,3 +1179,47 @@ Para moderar o tempo de ataque contínuo das classes com menor DPS no teto, o Gu
 ## Pressão dos inimigos
 
 H.7 · Comparar a mesma seed, nível, equipamento e grupo antes e depois. No F5, repetir parado atacando, recuando em linha reta com ataque básico e usando esquiva ativa. Registrar tempo até primeira ameaça, golpes sofridos e duração. Se as duas primeiras estratégias vencerem sistematicamente sem risco, revisar aproximação, alcance e intervalos. Manter vitórias sem dano possíveis por domínio da esquiva. Travar a direção após o aviso, impedir golpes através de paredes e preservar recuperação punível. No F6, comparar poses e sinais isolados quando disponíveis. Acompanhar as pausas e o RSS da H.6.
+
+## H.7.1 · Cascardos
+
+Build sem avisos ou erros. Godot 4.6.1 sem janela, TesteProgressao aprovado, incluindo carregamento dos modelos. Em piso plano a quatro blocos, três variantes × 30/60/120 Hz × quatro respostas. Cada primeira carga acertou uma vez contra alvo parado ou recuando a 5 blocos/s desde o aviso. Movimento lateral à mesma velocidade e parede após aviso evitaram contato. Sem medições gráficas. Pendentes recuo contínuo antes do aviso, combate de grupo e encostas no F5. Manter acompanhamento da H.6.
+
+## H.7.2 · Vigias
+
+Build sem avisos ou erros. TesteProgressao sem janela carregou os cinco papéis comuns e com ornamentos de elite. Validou aviso antes do contato, previsão fixa do Arqueiro, defesa frontal e flanco do Espreitador. O importador gerou os 18 recursos. O Godot não conseguiu gravar as preferências globais do editor durante a importação. Pendentes avaliação visual e pressão dos grupos no F5. Manter acompanhamento da H.6.
+
+## H.7.3 · Guardião
+
+Build sem erros ou avisos. TesteProgressao verificou seis ataques, salto da onda, direção anunciada, reação a oito blocos nas duas fases, coroa, núcleo, Seiva e recuperação de pendências. A cena principal com --validar-44 em memória carregou as duas formas, venceu e reiniciou a instância. O editor registrou um erro de gravação segura durante a importação, sem identificar o arquivo. Os 17 módulos foram importados e carregados. Avaliação visual e dificuldade real com o autor. Manter pendências da H.6.
+
+## H.7.4 · Salas e baús
+
+Build sem avisos ou erros. TesteProgressao passou nas 12 plantas, travessias nos dois sentidos, trancas laterais e migração de pendências v2. Cena principal sem janela --validar-44 passou com os dois baús e reinício preservando o ID da Seiva. Seed 42, entrada 9, perfil 0/1/1/1/1/1. Entradas de 448,6 / 285,5 / 296,1 ms e RSS de 345,3 a 438,5 MiB em transições encadeadas. Investigar na H.7.7 a pausa, estabilização da memória e aviso ObjectDB ao sair. O importador gerou os três recursos mas não pôde gravar preferências globais do editor. Testes visuais com o autor.
+
+## H.7.5 e H.7.6 · Verificações técnicas
+
+Compilação sem avisos ou erros. TesteProgressao verificou seis ações, direção, resposta à distância, salto e pontos fracos. Cena principal descartável com --validar-44 verificou três séries por forma e proteção entre golpes. O teste de entrada simulou preparo e encerramento de cada um dos 18 gestos, cancelamento ao soltar e retomada de corte ou disparo. Não simula cada habilidade completa com seus alvos e deslocamentos. Pendentes avaliação visual e ritmo em jogo. Aviso ObjectDB ao sair voltou a ocorrer. Manter para H.7.7.
+
+## H.7.7
+
+Godot 4.6.1 sem janela, seed 42, entrada 9, perfil 0/1/1/1/1/1. 114.888 faces na estrutura. Amostra de três travessias, sem custo gráfico ou fade.
+
+| Versão | Entradas (ms) | Pico de quadro (ms) | RSS observado (MiB) |
+|---|---|---|---|
+| H.6 | 229,6 / 205,6 / 199,0 | 149,2 | 327,5–372,5 |
+| H.7.7 | 264,0 / 234,3 / 218,0 | 148,4 | 346,3–391,9 |
+
+Saídas em 1,1 / 0,6 / 0,5 ms. A mediana de entrada ainda supera a H.6 em 28,7 ms. Manter pendentes a pausa, os picos e a estabilização da memória com GPU. A travessia automática registrou uma esquiva e zero golpes recebidos, sem sessão jogável cronometrada. Na saída, o log H.6 inclui classe ativa, nível, tempo ativo, golpes inimigos que reduziram a vida e esquivas iniciadas desde a entrada. Não conta armadilhas. Medir combate real no F5 com o autor.
+
+DPS básico do laboratório em alvo neutro com arma comum, traje médio e sem habilidades.
+
+| Classe | Nv. 1 | Nv. 10 | Nv. 20 |
+|---|---:|---:|---:|
+| Aventureiro | 14,0 | 23,3 | 33,5 |
+| Patrulheiro | 7,0 | 12,7 | 19,9 |
+| Ladino | 22,2 | 33,9 | 44,7 |
+| Mago | 12,6 | 22,7 | 35,7 |
+| Guerreiro | 16,1 | 26,8 | 38,5 |
+| Paladino | 12,7 | 17,8 | 21,6 |
+
+O Ladino lidera em alvo fixo. Conferir em jogo o custo de permanecer em alcance curto e a vantagem de distância do Patrulheiro antes de ajustar dano.

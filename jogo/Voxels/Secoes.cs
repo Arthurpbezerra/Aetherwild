@@ -76,10 +76,21 @@ public sealed class Secoes
         }
     }
 
-    public Dictionary<Secao,Malha> Atualizar(Vector3[] paleta)
+    public Dictionary<Secao,Malha> Atualizar(Vector3[] paleta,bool paralelo=false)
     {
         var resultado = new Dictionary<Secao,Malha>();
-        foreach (var s in pendentes) resultado.Add(s,Mesher.Build(dados[s],paleta));
+        // Instância já gerada e estável. Somente dados numéricos nas tarefas.
+        if(paralelo && pendentes.Count>1)
+        {
+            var chaves=new Secao[pendentes.Count];
+            pendentes.CopyTo(chaves);
+            var malhas=new Malha[chaves.Length];
+            System.Threading.Tasks.Parallel.For(0,chaves.Length,
+                new System.Threading.Tasks.ParallelOptions{MaxDegreeOfParallelism=4},
+                i=>malhas[i]=Mesher.Build(dados[chaves[i]],paleta));
+            for(int i=0;i<chaves.Length;i++)resultado.Add(chaves[i],malhas[i]);
+        }
+        else foreach (var s in pendentes) resultado.Add(s,Mesher.Build(dados[s],paleta));
         pendentes.Clear();
         return resultado;
     }

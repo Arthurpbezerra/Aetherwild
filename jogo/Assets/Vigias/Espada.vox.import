@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://c1vl6742rfu00"
+path="res://.godot/imported/Espada.vox-61683240d77ae44a323eefb0ff4a0247.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Espada.vox"
+dest_files=["res://.godot/imported/Espada.vox-61683240d77ae44a323eefb0ff4a0247.res"]
+
+[params]
+
+voxels_por_bloco=16

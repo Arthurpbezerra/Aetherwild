@@ -22,7 +22,7 @@ public partial class Terreno
     {
         var d=expedicoes.Desafios;
         if(altar!=null || !d.Vencido(d.Arena,expedicoes.Mortos))return;
-        var p=d.Arena.Destino.Centro+d.Arena.Rumo*6;
+        var p=d.Arena.Destino.Centro+d.Arena.Rumo*(d.Arena.Destino.Raio-3);
         bool ganhou=VitoriaRaiz;
         altar=new Node3D{Position=MalhaGodot.World(p)};
         saloes!.AddChild(altar);
@@ -81,8 +81,8 @@ public partial class Terreno
         float w=Mathf.Min(510,b.Size.X*.55f),x=(b.Size.X-w)*.5f;
         var cor=new Color(h.Furioso?"FF7346":"51E7B5");
         string dica=h.Acao switch {
-            AcaoInseto.Preparo or AcaoInseto.Golpe=>h.Instrucao,
-            AcaoInseto.Recuperacao=>"Núcleo exposto",
+            AcaoInseto.Preparo or AcaoInseto.Golpe=>$"{h.Elo+1}/{h.TotalCombo} · {h.Instrucao}",
+            AcaoInseto.Recuperacao=>h.NucleoExposto?"Núcleo exposto":"Prepare-se · próximo golpe",
             _=>"Mire na coroa"};
         b.DrawRect(new Rect2(x-4,32,w+8,18),new Color("191322"));
         b.DrawRect(new Rect2(x,36,w*h.Vida.Fracao,10),cor);
@@ -91,7 +91,7 @@ public partial class Terreno
             b.DrawStringOutline(cedro,new(x,y),t,HorizontalAlignment.Center,w,18,4,Colors.Black);
             b.DrawString(cedro,new(x,y),t,HorizontalAlignment.Center,w,18,Colors.White);
         }
-        Texto(h.Nome+(h.Furioso?"  II":"  I")+"   "+h.Vida.Exibida+"/"+h.Vida.Maxima,26);
+        Texto(h.Nome+(h.Furioso?" · Fúria":" · Vigília")+"   "+h.Vida.Exibida+"/"+h.Vida.Maxima,26);
         Texto(dica,72);
     }
 

@@ -1,6 +1,6 @@
 # Estado atual
 
-**[H.6 · Persistência e balanceamento](etapas/H.6.md)** implementada em `fase-h.6`. H.5 aprovada, publicada em `5a6684c` e integrada à main em `b4daf18`. Save v14, tentativas por entrada e laboratório isolado. H.6 aprovada pelo autor. [Pendências de desempenho](DESEMPENHO.md#h6--tentativas) mantidas. H.6 publicada em `4eb04bb` e integrada em `28b3b42`. [H.7](../ROTEIRO-IA.md#blocos-da-fase-h7) e [I](../ROTEIRO-IA.md#blocos-da-fase-i) planejadas e aprovadas. Próximo bloco H.7.1. Nenhuma implementação iniciada.
+**[H.6 · Persistência e balanceamento](etapas/H.6.md)** implementada em `fase-h.6`. H.5 aprovada, publicada em `5a6684c` e integrada à main em `b4daf18`. Save v14, tentativas por entrada e laboratório isolado. H.6 aprovada pelo autor. [Pendências de desempenho](DESEMPENHO.md#h6--tentativas) mantidas. H.6 publicada em `4eb04bb` e integrada em `28b3b42`. [H.7](../ROTEIRO-IA.md#blocos-da-fase-h7) e [I](../ROTEIRO-IA.md#blocos-da-fase-i) planejadas e aprovadas. [H.7.1](etapas/H.7.1.md) implementada em `fase-h.7`. Build e 36 cenários técnicos aprovados. H.7.1 aprovada pelo autor. H.7.1 registrada em `1056a3c`. [H.7.2](etapas/H.7.2.md) implementada em `fase-h.7`, build e testes técnicos aprovados. Avaliação F5 aprovada pelo autor. H.7.2 registrada em `14940e0`. [H.7.3](etapas/H.7.3.md) implementada na mesma branch. Compilação e verificações técnicas concluídas. H.7.3 aprovada pelo autor. H.7.3 registrada em `b66c073`. [H.7.4](etapas/H.7.4.md) implementada. H.7.4 aprovada pelo autor. H.7.4 registrada em `2f1e15d`. [H.7.5](etapas/H.7.5.md) e [H.7.6](etapas/H.7.6.md) implementadas. H.7.5 e H.7.6 aprovadas com ajustes. Commit 5077278. H.7.7 implementada na fase-h.7 com ajuste de pressão, geração paralela de malhas, visibilidade por distância, métricas e teleporte aéreo. Build e verificações técnicas aprovados. H.7.7 aprovada com ajustes. Fase I não iniciada.
 
 **[H.4 · Mecanismos e desafios](etapas/H.4.md)** implementada em `fase-h.4`. H.3 publicada em `a203178` e integrada à main em `d573891`. Chave de jade, passagem secreta, runas, elite e guarda da arena. Compilação e testes técnicos aprovados. [F5 do autor](../jogo/PROJETO.md#h4--mecanismos-e-desafios) aprovado. H.4 aprovada.
 
@@ -181,3 +181,5 @@ F.5 — corrigida a orientação dos machados em Sismo e Salto esmagador. Build 
 ## F.6 · Bloco 6
 
 F.5 aprovada e publicada em e718f63, merge na main em bfb327f. F.6 implementada na fase-f.6. Build limpo e TesteProgressao aprovado. Bloco 6 aprovado pelo autor. [Guia de testes](../jogo/PROJETO.md#f6--evolução-e-laboratório). Ajustes de dificuldade provisórios. Fase G não iniciada.
+
+Ajuste H.7.6 · Projéteis do cajado e Bola de Fogo passam de 21 para 35 blocos/s. Dano, alcance e cadência preservados. Ajuste aprovado.

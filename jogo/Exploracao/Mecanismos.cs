@@ -18,10 +18,10 @@ internal sealed record Passagem(Sala Destino,Vector3 Rumo,Vector3 Centro,Marco A
         return new(fim,rumo,fim.Centro-rumo*(fim.Raio+1),abertura);
     }
 
-    // O vão entre ombreiras mede três blocos por seis. A grade visual é independente.
+    // O vão entre ombreiras mede sete blocos por seis. A grade visual é independente.
     internal void Fechar(Ruinas mapa,bool fechado)
     {
-        for(int i=-1;i<=1;i++)
+        for(int i=-Ruinas.Vao;i<=Ruinas.Vao;i++)
         for(int z=0;z<6;z++)
             mapa.Mundo.Editar((int)(Centro.X+i*Rumo.Y),(int)(Centro.Y-i*Rumo.X),
                 (int)Centro.Z+z,fechado?(byte)98:(byte)0);

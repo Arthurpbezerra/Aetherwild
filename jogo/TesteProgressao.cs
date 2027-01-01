@@ -130,9 +130,26 @@ public partial class TesteProgressao : Node
             if(h.Avancar(mapa.Mundo,p,1f/60))
                 Exigir(visto.Contains(h.AcaoRaiz) && golpes.Add(h.AcaoRaiz),"Golpe único após aviso");
             if(h.Acao==AcaoInseto.Preparo)visto.Add(h.AcaoRaiz);
-            if(visto.Count==6 && h.Acao==AcaoInseto.Recuperacao)break;
+            if(visto.Count==6 && h.NucleoExposto)break;
         }
         Exigir(visto.Count==6 && golpes.Count==5 && pulou && !golpes.Contains(InvestidaRaiz.Ruptura),"Seis ações e salto");
+        foreach(bool furia in new[]{false,true})
+        {
+            var longe=Cascardo.Invocar(mapa,2,grupo);
+            if(furia)longe.Receber(longe.Vida.Maxima*.51f);
+            var alvo=longe.Posicao+V.UnitX*8;
+            float x=longe.Posicao.X;
+            for(int i=0;i<140 && longe.Acao!=AcaoInseto.Preparo;i++)
+                longe.Avancar(mapa.Mundo,alvo,1f/60);
+            Exigir(longe.Acao==AcaoInseto.Preparo && (furia?
+                longe.AcaoRaiz==InvestidaRaiz.Raizes && longe.TotalRaizes==7:
+                longe.AcaoRaiz==InvestidaRaiz.Investida && longe.AlcanceCarga==16 && longe.Posicao.X==x),
+                "Resposta do Guardião ao recuo");
+            var frente=longe.Frente;
+            longe.Avancar(mapa.Mundo,alvo+V.UnitY*2,1f/60);
+            Exigir(longe.Frente==frente,"Direção fixa após aviso");
+        }
+        GD.Print("PASS H.7.3 seis golpes, resposta a distância e direção anunciada");
         var peito=h.Posicao+V.UnitZ*1.6f;
         var origem=peito+h.Frente*2;
         var fio=new Lamina(origem,peito);
@@ -178,6 +195,46 @@ public partial class TesteProgressao : Node
         Exigir(Armas.Efeito(premio.Item)==Lenda.Seiva && !visita.Tesouro.Recolher(premio,cheia),"Arma exclusiva pendente");
     }
 
+    private static void ValidarCascardos()
+    {
+        var mundo=new Cubetuzas.Voxels.Secoes();
+        var piso=new Cubetuzas.Voxels.Grade(32);
+        mundo.Instalar(new(0,0,0),piso);
+        for(int x=0;x<32;x++)
+        for(int y=0;y<32;y++)piso[x,y,0]=1;
+        var visual=new CascardoVisual();
+        try
+        {
+            foreach(var tipo in Enum.GetValues<Casco>())
+            foreach(int hz in new[]{30,60,120})
+            foreach(string resposta in new[]{"parado","recuo","lado","parede"})
+            {
+                var h=new Cascardo(new V(8,8,1),V.UnitX){Id=0,Variante=tipo};
+                var alvo=new V(12,8,1);
+                bool aviso=false;
+                int acertos=0;
+                for(int i=0;i<2*hz;i++)
+                {
+                    if(h.Acao==AcaoInseto.Preparo)aviso=true;
+                    if(aviso)
+                    {
+                        if(resposta=="recuo")alvo.X+=Corpo.Caminhada/hz;
+                        if(resposta=="lado")alvo.Y+=Corpo.Caminhada/hz;
+                        if(resposta=="parede")piso[11,8,1]=piso[11,8,2]=1;
+                    }
+                    if(h.Avancar(mundo,alvo,1f/hz))acertos++;
+                    if(h.Acao==AcaoInseto.Recuperacao)break;
+                }
+                visual.Posar(h);
+                Exigir(aviso && acertos==(resposta is "lado" or "parede"?0:1) &&
+                    (resposta!="parede" || h.Posicao.X<11),$"{tipo} {hz} Hz {resposta} {acertos}");
+                piso[11,8,1]=piso[11,8,2]=0;
+            }
+        }
+        finally {visual.Raiz.Free();}
+        GD.Print("PASS H.7.1 três modelos e 36 cenários de investida");
+    }
+
     private static void ValidarRuinas(Partida partida,string caminho)
     {
         partida.Gravar(caminho,partida.Id);
@@ -197,6 +254,13 @@ public partial class TesteProgressao : Node
             var portas=new Mecanismos(planta,Marco.Nenhum);
             portas.Instalar();
             bool Livre(Passagem p)=>Interacao.CaminhoLivre(planta.Mundo,p.Frente+V.UnitZ,p.Centro+p.Rumo+V.UnitZ);
+            foreach(var porta in new[]{portas.Arena,portas.Secreta})
+            for(int u=-Ruinas.Vao;u<=Ruinas.Vao;u++)
+            {
+                var lateral=V.Cross(porta.Rumo,V.UnitZ)*u;
+                Exigir(!Interacao.CaminhoLivre(planta.Mundo,porta.Frente+lateral+V.UnitZ,
+                    porta.Centro+lateral+porta.Rumo+V.UnitZ),"Portão sem brecha lateral");
+            }
             Exigir(!Livre(portas.Arena) && !Livre(portas.Secreta) && !portas.Ativar(Marco.Portao),"Trancas");
             Exigir(portas.Ativar(Marco.Chave) && portas.Ativar(Marco.Portao) && Livre(portas.Arena) &&
                 !Livre(portas.Secreta),"Arena sem abrir o segredo");
@@ -209,7 +273,7 @@ public partial class TesteProgressao : Node
                 var destino=volta?a:b;
                 var corpo=new Corpo(planta.Mundo,origem.Centro);
                 var rumo=System.Numerics.Vector2.Normalize(new(destino.X-origem.X,destino.Y-origem.Y));
-                for(int t=0;t<144;t++)corpo.Avancar(rumo,false,1f/30);
+                for(int t=0;t<Ruinas.Passo*6;t++)corpo.Avancar(rumo,false,1f/30);
                 Exigir(V.Distance(corpo.Posicao,destino.Centro)<.2f,"Travessia nos dois sentidos");
             }
         }
@@ -230,6 +294,23 @@ public partial class TesteProgressao : Node
         var grupo=new List<Cascardo>();
         grupo.AddRange(Cascardo.Guarnicao(mapa,2,0,grupo));
         Exigir(grupo.Select(h=>h.Tipo).Distinct().Count()==5,"Cinco papéis");
+        var amostra=Cascardo.Guarnicao(mapa,2,0,new()).ToList();
+        var arqueiro=amostra.First(h=>h.Tipo==Papel.Arqueiro);
+        var movel=arqueiro.Posto-V.UnitX*6;
+        for(int i=0;i<20 && arqueiro.Acao!=AcaoInseto.Preparo;i++)
+        {
+            movel+=V.UnitY*.04f;
+            arqueiro.Avancar(mapa.Mundo,movel,1f/60);
+        }
+        var previsto=arqueiro.Marca;
+        arqueiro.Avancar(mapa.Mundo,movel-V.UnitY,1f/60);
+        Exigir(previsto.Y>movel.Y && previsto==arqueiro.Marca,"Antecipação sem perseguir a esquiva");
+        foreach(var bastiao in amostra.Where(h=>h.Tipo==Papel.Bastiao))
+            Exigir(bastiao.Defesa(bastiao.Posto+V.UnitY)<.3f && bastiao.Defesa(bastiao.Posto+V.UnitX)==1,
+                "Guarda frontal");
+        var agil=amostra.First(h=>h.Tipo==Papel.Espreitador);
+        agil.Avancar(mapa.Mundo,agil.Posto+V.UnitX*4,1f/60);
+        Exigir(Math.Abs(agil.Posicao.Y-agil.Posto.Y)>.01f,"Flanco do espreitador");
         foreach(var h in grupo.DistinctBy(h=>h.Tipo))
         {
             var alvo=h.Posto+V.UnitY*(h.Tipo is Papel.Conjurador or Papel.Arqueiro?6:1.4f);
@@ -242,7 +323,14 @@ public partial class TesteProgressao : Node
                 acertou|=dano;
             }
             Exigir(acertou,"Contato "+h.Nome);
+            foreach(bool elite in new[]{false,true})
+            {
+                var figura=new VigiaVisual(h.Tipo,elite);
+                figura.Posar(h);
+                figura.Raiz.Free();
+            }
         }
+        GD.Print("PASS H.7.2 modelos, avisos, contato, antecipação, guarda e flanco");
         var vencido=grupo[0];
         vencido.Receber(1000);
         Exigir(visitas.Vencer(vencido,42,2) && !visitas.Vencer(vencido,42,2),"Recompensa única");
@@ -263,7 +351,8 @@ public partial class TesteProgressao : Node
         v13["Formato"]=13;
         foreach(var visita in v13["Ruinas"]!["Visitas"]!.AsArray())
         {
-            visita!.AsObject().Remove("Tentativa");
+            visita!["Versao"]=2;
+            visita.AsObject().Remove("Tentativa");
             foreach(var item in visita["Bau"]!["Pendentes"]!.AsArray())item!.AsObject().Remove("Resgate");
         }
         File.WriteAllText(caminho,v13.ToJsonString());
@@ -273,6 +362,9 @@ public partial class TesteProgressao : Node
         retomar.Restaurar(salva.Ruinas);
         retomar.Iniciar(new Ruinas(42,salva.Ruinas!.Ativa));
         Exigir(retomar.Reveladas==3 && retomar.Tesouro.Pendentes.Count==visitas.Tesouro.Pendentes.Count && !Cascardo.Guarnicao(mapa,2,retomar.Mortos,grupo).Any(h=>h.Id==vencido.Id) && salva.Pet==partida.Pet,"Retomada interna");
+        Exigir(retomar.Tesouro.Pendentes.All(a=>a.Resgate && a.Ponto==mapa.Inicio+V.UnitX*3) &&
+            retomar.Tesouro.Pendentes.Select(a=>a.Item.Id).SequenceEqual(visitas.Tesouro.Pendentes.Select(a=>a.Item.Id)),
+            "Migração de saque da planta 2");
         retomar.Sair();
         retomar.Iniciar(mapa);
         Exigir(retomar.Reveladas==3 && retomar.Tesouro.Aberto(9),"Reentrada");
@@ -976,6 +1068,16 @@ public partial class TesteProgressao : Node
             "Faixa lateral e parede da investida");
         var magico=new Corpo(terreno,new V(1,4,1));
         Exigir(magico.Teleportar(V.UnitX,12) && magico.Posicao.X==13,"Teleporte longo");
+        var queda=new Corpo(terreno,new V(1,4,5));
+        queda.Avancar(default,false,.1f);
+        float zQueda=queda.Posicao.Z;
+        Exigir(!queda.Teleportar(V.UnitX,0) && !queda.PousoProtegido,"Falha não protege queda");
+        Exigir(queda.Teleportar(V.UnitX,12) && queda.Posicao==new V(13,4,zQueda) &&
+            queda.Vertical==0 && !queda.NoChao,"Teleporte aéreo interrompe queda");
+        for(int i=0;i<120 && !queda.NoChao;i++)queda.Avancar(default,false,1f/60);
+        Exigir(queda.NoChao && queda.PousoProtegido,"Primeiro pouso protegido");
+        queda.Avancar(default,true,1f/60);
+        Exigir(!queda.PousoProtegido,"Nova queda sem proteção");
         var aereo=new Corpo(terreno,new V(1,4,1));
         aereo.Avancar(default,true,.25f);
         float altura=aereo.Posicao.Z;
@@ -1177,6 +1279,7 @@ public partial class TesteProgressao : Node
                     ValidarArmas(lida,caminho);
                     ValidarTrajes(lida,caminho);
                     ValidarArco();
+                    ValidarCascardos();
                     ValidarRuinas(lida,caminho);
                     ValidarSaque(lida,caminho);
                     ValidarAcervo(lida,caminho);

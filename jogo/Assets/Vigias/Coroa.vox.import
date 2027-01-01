@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://dqqbfqq7bt2dh"
+path="res://.godot/imported/Coroa.vox-692938ce5c8528ffd5ebe6216aa1a309.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Coroa.vox"
+dest_files=["res://.godot/imported/Coroa.vox-692938ce5c8528ffd5ebe6216aa1a309.res"]
+
+[params]
+
+voxels_por_bloco=16

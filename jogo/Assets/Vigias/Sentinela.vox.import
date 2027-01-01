@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://m3l80xm6pecv"
+path="res://.godot/imported/Sentinela.vox-831641608bcea57f9f480c4cf876b254.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Sentinela.vox"
+dest_files=["res://.godot/imported/Sentinela.vox-831641608bcea57f9f480c4cf876b254.res"]
+
+[params]
+
+voxels_por_bloco=16

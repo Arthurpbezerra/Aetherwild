@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://cihqo0635jql5"
+path="res://.godot/imported/Joia.vox-41de2c108d8aa959bec0389de8b341ce.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/Joia.vox"
+dest_files=["res://.godot/imported/Joia.vox-41de2c108d8aa959bec0389de8b341ce.res"]
+
+[params]
+
+voxels_por_bloco=16

@@ -9,6 +9,7 @@ public partial class Terreno
 {
     private Entrada? confirmarRuina;
     private ulong limiteRuina;
+    private int acertosRuina,esquivasRuina,facesRuina;
     private double picoRuina,segundosRuina;
 
     private bool ComandoTentativa(Key tecla)
@@ -62,6 +63,7 @@ public partial class Terreno
         if(!OS.IsDebugBuild())return;
         double custo=Stopwatch.GetElapsedTime(inicio).TotalMilliseconds;
         GD.Print($"H.6 {evento} seed={Semente} entrada={entrada} tentativa={tentativa} transição={custo:F1}ms "+
+            $"classe={ClasseAtiva} nível={progressao.Nivel} golpesRecebidos={acertosRuina} esquivas={esquivasRuina} faces={facesRuina} "+
             $"sessão={segundosRuina:F1}s picoQuadro={picoRuina:F1}ms RSS={System.Environment.WorkingSet/1048576d:F1}MiB "+
             $"GPU={RenderingServer.GetVideoAdapterName()} perfil={string.Join('/',ValoresGraficos())}");
     }

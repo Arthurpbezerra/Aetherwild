@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://bupya2l27o7wt"
+path="res://.godot/imported/Braco.vox-bf71b739ad3f7f55308aca1e51f129b4.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Braco.vox"
+dest_files=["res://.godot/imported/Braco.vox-bf71b739ad3f7f55308aca1e51f129b4.res"]
+
+[params]
+
+voxels_por_bloco=16

@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://c70slwebbfvik"
+path="res://.godot/imported/Tronco.vox-a0bef4ceb98a69f1d4ff4d7d25f81275.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/Tronco.vox"
+dest_files=["res://.godot/imported/Tronco.vox-a0bef4ceb98a69f1d4ff4d7d25f81275.res"]
+
+[params]
+
+voxels_por_bloco=16

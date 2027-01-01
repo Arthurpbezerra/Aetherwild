@@ -45,7 +45,10 @@ Nas fases A a D.4, cada identificador representa uma entrega independente. Nas f
 | [H.7.1 · Inimigos do mapa](docs/etapas/H.7.1.md) | 48g–48i |
 | [H.7.2 · Vigias e elites](docs/etapas/H.7.2.md) | 48j–48l |
 | [H.7.3 · Guardião das Raízes](docs/etapas/H.7.3.md) | 48m–48o |
-| [H.7.4 · Animação e dificuldade](docs/etapas/H.7.4.md) | 48p–48r |
+| [H.7.4 · Salas, corredores e baús](docs/etapas/H.7.4.md) | 48p–48r |
+| [H.7.5 · Efeitos e áreas de ataque](docs/etapas/H.7.5.md) | 48s–48u |
+| [H.7.6 · Agressividade e combos](docs/etapas/H.7.6.md) | 48v–48x |
+| [H.7.7 · Balanceamento, regressões e desempenho](docs/etapas/H.7.7.md) | 48y–48aa |
 | [I.1 · Civilizações](docs/etapas/I.1.md) | 49a–49f |
 | [I.2 · Arquitetura](docs/etapas/I.2.md) | 50a–50f |
 | [I.3 · Habitantes](docs/etapas/I.3.md) | 51a–51f |
@@ -320,14 +323,17 @@ Em H.1, **M** abre Exploração por padrão. Completo permite consultar o terren
 
 ## Blocos da fase H.7
 
-Planejamento aprovado. Implementação pendente.
+H.7.1 implementada em `fase-h.7` com os três Cascardos. Aprovada pelo autor. H.7.2 implementada na mesma branch, aprovada pelo autor. H.7.3 implementada em `fase-h.7`, aprovada pelo autor. H.7.4 aprovada. H.7.5 e H.7.6 implementadas em conjunto, com retomada do ataque básico nas seis classes. H.7.5 e H.7.6 aprovadas com ajustes. Commit 5077278. H.7.7 implementada na fase-h.7 com ajuste de pressão, geração paralela de malhas, visibilidade por distância, métricas e teleporte aéreo. Build e verificações técnicas aprovados. H.7.7 aprovada com ajustes. Fase I não iniciada.
 
 | Bloco | Etapas | Entrega |
 |---|---|---|
 | [H.7.1 · Inimigos do mapa](docs/etapas/H.7.1.md) | 48g–48i | Remodelar o Cascardo com carapaça segmentada e patas articuladas. Ajustar perseguição, aceleração e investida curta com aviso. |
 | [H.7.2 · Vigias e elites](docs/etapas/H.7.2.md) | 48j–48l | Diferenciar os cinco vigias. Sentinela encurta distância, Bastião protege a frente, Arqueiro antecipa trajetórias, Conjurador controla espaço e Espreitador flanqueia. |
 | [H.7.3 · Guardião das Raízes](docs/etapas/H.7.3.md) | 48m–48o | Reconstruir o chefe por articulação. Alternar aproximação, golpes e controle de zona conforme distância. Reduzir pausas na fúria. |
-| [H.7.4 · Animação e dificuldade](docs/etapas/H.7.4.md) | 48p–48r | Sincronizar antecipação, impacto, som e recuperação. Ajustar pressão por nível e grupo. Revisar LOD e custo das malhas. |
+| [H.7.4 · Salas, corredores e baús](docs/etapas/H.7.4.md) | 48p–48r | Ampliar a planta, reposicionar cantaria e iluminação, atualizar o mapa e distinguir baús comuns e do Guardião. |
+| [H.7.5 · Efeitos e áreas de ataque](docs/etapas/H.7.5.md) | 48s–48u | Sincronizar efeitos, som, antecipação e área real dos seis golpes. Testar esmagamento de raio 5,5 com fragmentos, varredura de 7,5 com arco de energia e carga de 16–20 com rastro. |
+| [H.7.6 · Agressividade e combos](docs/etapas/H.7.6.md) | 48v–48x | Experimentar aproximação de 8 e 10,5 blocos/s e pausas de 0,75 e 0,45 s em Vigília e Fúria. Combinar investida e varredura, esmagamento e ruptura, raízes e estilhaços. |
+| [H.7.7 · Balanceamento, regressões e desempenho](docs/etapas/H.7.7.md) | 48y–48aa | Ajustar pressão por nível e grupo. Revisar LOD, custo das malhas e transições da instância ampliada. |
 
 Aplicar a [direção artística](docs/DIRECAO-ARTISTICA.md#seres-voxel) e o [protocolo de combate](docs/DESEMPENHO.md#pressão-dos-inimigos).
 

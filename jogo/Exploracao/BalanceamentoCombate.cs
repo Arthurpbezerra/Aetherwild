@@ -32,7 +32,7 @@ internal static class BalanceamentoCombate
 {
     // Dano base, preparo, sustentação, retorno, blocos por segundo, alcance.
     internal static readonly PerfilDisparo Arco=new(35,.30f,.65f,.27f,32,36);
-    internal static readonly PerfilDisparo Cajado=new(45,.36f,.08f,.40f,21,28);
+    internal static readonly PerfilDisparo Cajado=new(45,.36f,.08f,.40f,35,28);
     internal const float DanoCascardo=5f;
     internal static float DanoRegional(int nivel)=>DanoCascardo*(1+.04f*(Math.Min(nivel,10)-1)+.03f*Math.Max(0,nivel-10));
     internal const float FatorDanoArmas=.2f;

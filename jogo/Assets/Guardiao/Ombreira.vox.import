@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://nrsfe4b3ctih"
+path="res://.godot/imported/Ombreira.vox-54e795a1c9b5eb2ff29702725afb2b63.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/Ombreira.vox"
+dest_files=["res://.godot/imported/Ombreira.vox-54e795a1c9b5eb2ff29702725afb2b63.res"]
+
+[params]
+
+voxels_por_bloco=16

@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://dnk868qm8vrw6"
+path="res://.godot/imported/Mascara.vox-ba40fc7eb9455cc6eda62160433c0b26.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/Mascara.vox"
+dest_files=["res://.godot/imported/Mascara.vox-ba40fc7eb9455cc6eda62160433c0b26.res"]
+
+[params]
+
+voxels_por_bloco=16

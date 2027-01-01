@@ -58,7 +58,7 @@ public partial class Terreno
         {
             if(!lotes.TryGetValue(nome,out var grupo))lotes[nome]=grupo=new();
             // Envolver a colisão sem compartilhar faces com a cantaria.
-            float largura=nome=="Column"?1.08f:nome=="Lintel"?1.035f:1;
+            float largura=nome=="Column"?1.08f:nome=="LintelWide"?1.035f:1;
             var escala=new Vector3(largura,altura,largura);
             grupo.Add(new(new Basis(Vector3.Up,giro).Scaled(escala),p));
         }
@@ -73,7 +73,7 @@ public partial class Terreno
             {
                 if(Ruinas.Pilar(s,Math.Abs(x),Math.Abs(z)))
                     Por("Column",centro+new Vector3(x,0,z),0,grande?2:s.Tipo==TipoSala.Arena?1.375f:1);
-                if(grande && Math.Abs(x)+Math.Abs(z)==4)
+                if(grande && Math.Abs(x)+Math.Abs(z)==7)
                     Por("Crown",centro+new Vector3(x,-.043f,z));
             }
             if(grande)
@@ -84,7 +84,7 @@ public partial class Terreno
                 for(int k=0;k<8;k++)
                 {
                     float h=k%2==0?7:8.5f;
-                    var p=centro+Vector3.Right.Rotated(Vector3.Up,k*Mathf.Pi/4)*3;
+                    var p=centro+Vector3.Right.Rotated(Vector3.Up,k*Mathf.Pi/4)*5;
                     Por("Lanterna",p+Vector3.Up*h);
                     saloes!.AddChild(new MeshInstance3D{Mesh=haste,Position=p+Vector3.Up*((16+h)/2),Scale=new(1,16-h,1)});
                 }
@@ -99,19 +99,19 @@ public partial class Terreno
                 if(mapa.Mundo.Ler(Mathf.FloorToInt(parede.X-normal.X*.5f),
                     Mathf.FloorToInt(-parede.Z+normal.Z*.5f),s.Z+1)!=0)
                     Por("Relief",parede+normal*.31f,giro);
-                if(grande)
-                    foreach(int sinal in new[]{-1,1})
-                    foreach(float d in new[]{5f,9.25f})
+                foreach(int sinal in new[]{-1,1})
+                {
+                    for(float d=7;d<=raio-3;d+=5)
                         Por("Relief",parede+normal*.34f+lado*(sinal*d),giro);
-                if(grande || s.Tipo==TipoSala.Arena || s.Raio<=5 && i%2==0)
-                    foreach(int sinal in new[]{-1,1})
-                        Por("Lanterna",parede+normal*1.15f+lado*(sinal*2.85f),giro);
+                    Por("Lanterna",parede+normal*1.15f+lado*(sinal*5.35f),giro);
+                    if(raio>16)Por("Lanterna",parede+normal*1.15f+lado*(sinal*14.5f),giro);
+                }
             }
             if(s.Tipo==TipoSala.Arena)
             {
-                for(int u=-6;u<=6;u++)
-                for(int v=-6;v<=6;v++)
-                    if(Math.Abs(u)+Math.Abs(v)==6)Por("Crown",centro+new Vector3(u,-.043f,v));
+                for(int u=-13;u<=13;u++)
+                for(int v=-13;v<=13;v++)
+                    if(Math.Abs(u)+Math.Abs(v)==13)Por("Crown",centro+new Vector3(u,-.043f,v));
             }
             if(s.Pai<0)continue;
             var anterior=mapa.Salas[s.Pai];
@@ -120,15 +120,21 @@ public partial class Terreno
             eixo.Y=0;
             eixo=eixo.Normalized();
             float angulo=Mathf.Atan2(eixo.X,eixo.Z);
-            Por("Lintel",origem+eixo*(anterior.Raio+1.015f),angulo);
-            Por("Lintel",centro-eixo*(s.Raio+1.015f),angulo+Mathf.Pi);
+            Por("LintelWide",origem+eixo*(anterior.Raio+1.015f),angulo);
+            Por("LintelWide",centro-eixo*(s.Raio+1.015f),angulo+Mathf.Pi);
             var fim=s;
             while(fim.Tipo==TipoSala.Salao)fim=Array.Find(mapa.Salas,t=>mapa.Salas[t.Pai<0?0:t.Pai]==fim)!;
             string tipo=fim.Tipo switch {TipoSala.Segredo=>"Fern",TipoSala.Tesouro=>"Amber",TipoSala.Saguao=>"Crown",_=>"Jade"};
-            if(anterior.Tipo!=TipoSala.Saguao)
+            // Pares de lanternas nos patamares, afastados dos pilares e dos degraus.
+            foreach(int j in new[]{anterior.Raio+4,Ruinas.Passo-s.Raio-4})
+            {
+                if(j>=Ruinas.Passo/2-1 && j<=Ruinas.Passo/2+3)continue;
+                var patamar=origem+eixo*j;
+                patamar.Y=Ruinas.Altura(anterior,s,j);
                 foreach(int sinal in new[]{-1,1})
-                    Por("Lanterna",origem+eixo*(anterior.Raio-.65f)+eixo.Cross(Vector3.Up)*(sinal*2.85f),angulo);
-            for(int j=anterior.Tipo==TipoSala.Saguao?5:anterior.Raio-2;j<=Ruinas.Passo-(grande?5:s.Raio-2);j++)
+                    Por("Lanterna",patamar+eixo.Cross(Vector3.Up)*(sinal*3.94f),angulo);
+            }
+            for(int j=anterior.Tipo==TipoSala.Saguao?8:anterior.Raio-2;j<=Ruinas.Passo-(grande?8:s.Raio-2);j++)
             {
                 var p=origem+eixo*j;
                 p.Y=Ruinas.Altura(anterior,s,j)-.043f;

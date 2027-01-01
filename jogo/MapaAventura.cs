@@ -73,8 +73,8 @@ internal partial class MapaAventura : Control
 
     private void DesenharInterior(Ruinas mapa)
     {
-        float escala=Mathf.Min(Size.X,Size.Y-110)/128f;
-        Vector2 Projetar(float x,float y)=>Meio+new Vector2(x-64,64-y)*escala;
+        float escala=Mathf.Min(Size.X,Size.Y-110)/Ruinas.Lado;
+        Vector2 Projetar(float x,float y)=>Meio+new Vector2(x-Ruinas.Lado/2,Ruinas.Lado/2-y)*escala;
         bool Conhecida(int i)=>(salas&(1<<i))!=0;
         for(int i=0;i<mapa.Salas.Length;i++)
         {
@@ -84,7 +84,7 @@ internal partial class MapaAventura : Control
             foreach(var t in mapa.Salas.Where(t=>t.Pai==i || s.Pai>=0 && t==mapa.Salas[s.Pai]))
             {
                 var q=Projetar(t.X,t.Y);
-                DrawLine(p,p.Lerp(q,.51f),new Color("617779"),4*escala);
+                DrawLine(p,p.Lerp(q,.51f),new Color("617779"),(2*Ruinas.MeioCorredor+1)*escala);
             }
         }
         for(int i=0;i<mapa.Salas.Length;i++)

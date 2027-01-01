@@ -121,7 +121,7 @@ public partial class Terreno
                 float vida=feridos.GetValueOrDefault(id,Cascardo.Maxima);
                 int dificuldade=Bandos.Dificuldade(Continente.Amostrar((int)pos.X,(int)pos.Y).Superficie);
                 int nivel=Progressao.NivelRegional(setor,new(Continente.Inicio.X,Continente.Inicio.Y),dificuldade);
-                var h=new Cascardo(pos,id%2==0?V.UnitX:V.UnitY){Id=id,Vizinhos=inimigos,Nivel=nivel};
+                var h=new Cascardo(pos,id%2==0?V.UnitX:V.UnitY){Id=id,Vizinhos=inimigos,Nivel=nivel,Variante=(Casco)(id%3)};
                 h.Repor(vida,p);
                 if(vida>0 && (!Brumelo.Livre(Mundo,h.Posicao) || V.DistanceSquared(h.Posicao,p)<1))continue;
                 inimigos.Add(h);
@@ -157,11 +157,17 @@ public partial class Terreno
             if(vista>=0 || !Mundo.Residente((int)p.X,(int)p.Y) || !h.Vida.Vivo && h.Tempo>=.5f)continue;
             if(h.Guardiao)
             {
+                if(V.DistanceSquared(p,Jogador.Posicao)>72*72)
+                {
+                    if(vigias.TryGetValue(h,out var distante))distante.Raiz.Hide();
+                    continue;
+                }
                 if(!vigias.TryGetValue(h,out var vigia))
                 {
                     vigias[h]=vigia=new VigiaVisual(h.Tipo,h.Elite);
                     saloes!.AddChild(vigia.Raiz);
                 }
+                vigia.Raiz.Show();
                 vigia.Posar(h);
                 continue;
             }

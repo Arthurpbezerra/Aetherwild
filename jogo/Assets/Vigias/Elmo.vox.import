@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://dfxuxnx087e8q"
+path="res://.godot/imported/Elmo.vox-3a1f375634ba5877a83eaedb6e2fd856.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Elmo.vox"
+dest_files=["res://.godot/imported/Elmo.vox-3a1f375634ba5877a83eaedb6e2fd856.res"]
+
+[params]
+
+voxels_por_bloco=16

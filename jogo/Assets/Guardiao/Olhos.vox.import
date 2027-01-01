@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://c7o4jqrcu3g2o"
+path="res://.godot/imported/Olhos.vox-484479ae44d004c02cbb51a98643fb2a.res"
+
+[deps]
+
+source_file="res://Assets/Guardiao/Olhos.vox"
+dest_files=["res://.godot/imported/Olhos.vox-484479ae44d004c02cbb51a98643fb2a.res"]
+
+[params]
+
+voxels_por_bloco=16
