@@ -157,11 +157,17 @@ public partial class Terreno
             if(vista>=0 || !Mundo.Residente((int)p.X,(int)p.Y) || !h.Vida.Vivo && h.Tempo>=.5f)continue;
             if(h.Guardiao)
             {
+                if(V.DistanceSquared(p,Jogador.Posicao)>72*72)
+                {
+                    if(vigias.TryGetValue(h,out var distante))distante.Raiz.Hide();
+                    continue;
+                }
                 if(!vigias.TryGetValue(h,out var vigia))
                 {
                     vigias[h]=vigia=new VigiaVisual(h.Tipo,h.Elite);
                     saloes!.AddChild(vigia.Raiz);
                 }
+                vigia.Raiz.Show();
                 vigia.Posar(h);
                 continue;
             }

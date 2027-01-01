@@ -323,7 +323,7 @@ Em H.1, **M** abre Exploração por padrão. Completo permite consultar o terren
 
 ## Blocos da fase H.7
 
-H.7.1 implementada em `fase-h.7` com os três Cascardos. Aprovada pelo autor. H.7.2 implementada na mesma branch, aprovada pelo autor. H.7.3 implementada em `fase-h.7`, aprovada pelo autor. H.7.4 aprovada. H.7.5 e H.7.6 implementadas em conjunto, com retomada do ataque básico nas seis classes. H.7.5 e H.7.6 aprovadas com ajustes. H.7.7 não iniciada.
+H.7.1 implementada em `fase-h.7` com os três Cascardos. Aprovada pelo autor. H.7.2 implementada na mesma branch, aprovada pelo autor. H.7.3 implementada em `fase-h.7`, aprovada pelo autor. H.7.4 aprovada. H.7.5 e H.7.6 implementadas em conjunto, com retomada do ataque básico nas seis classes. H.7.5 e H.7.6 aprovadas com ajustes. Commit 5077278. H.7.7 implementada na fase-h.7 com ajuste de pressão, geração paralela de malhas, visibilidade por distância, métricas e teleporte aéreo. Build e verificações técnicas aprovados. H.7.7 aprovada com ajustes. Fase I não iniciada.
 
 | Bloco | Etapas | Entrega |
 |---|---|---|

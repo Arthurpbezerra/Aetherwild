@@ -1636,3 +1636,9 @@ Modelos em [Vigias](Assets/Vigias), poses em [VigiaVisual.cs](Figuras/VigiaVisua
 [Ataques](Exploracao/Raizes.cs) · [Efeitos](Figuras/GuardiaoVisual.cs) · [Reserva de ataque](Terreno.Disparo.cs)
 
 Ajuste H.7.6 · Projéteis do cajado e Bola de Fogo passam de 21 para 35 blocos/s. Dano, alcance e cadência preservados. Ajuste aprovado.
+
+## H.7.7
+
+No F5, equipe o cajado do Mago e use 2 durante um salto e durante uma queda. Confira se atravessa o ar na horizontal, para antes de paredes e volta a cair sem a velocidade anterior. O primeiro pouso fica marcado para isenção de futuro dano de queda. O jogo ainda não aplica esse dano.
+
+Na ruína, aproxime-se dos vigias pelo corredor, recue e volte. Compare um duelo e um grupo, confira a leitura dos avisos e saia pelo portal. Veja na saída do Godot a linha H.6 saída com tempo, golpes e esquivas. Para consultar o DPS básico, abra LaboratorioRuinas.tscn pelo F6.

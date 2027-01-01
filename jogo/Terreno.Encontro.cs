@@ -104,7 +104,19 @@ public partial class Terreno
         bool contato=hostil.Avancar(Mundo,Jogador.Posicao,dt,intervaloAtaque<=0,habilidades.Veu>0);
         if(contato || hostil.Acao is AcaoInseto.Perseguicao or AcaoInseto.Preparo or AcaoInseto.Golpe)
             recursos.Hostilidade();
-        if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Preparo){intervaloAtaque=hostil.Guardiao?hostil.Preparo+hostil.DuracaoGolpe+.2f:.36f;SomDe(Som.Alerta);}
+        if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Preparo)
+        {
+            intervaloAtaque=.36f;
+            if(hostil.Guardiao)
+            {
+                int outros=0;
+                foreach(var h in inimigos)
+                    if(h!=hostil && h.Guardiao && h.Vida.Vivo &&
+                        V.DistanceSquared(h.Posicao,Jogador.Posicao)<=12*12)outros++;
+                intervaloAtaque=hostil.Preparo+hostil.DuracaoGolpe+.2f+.08f*Math.Min(2,outros);
+            }
+            SomDe(Som.Alerta);
+        }
         if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Golpe)SomDe(!hostil.Chefe?Som.Corte:hostil.AcaoRaiz switch {
             InvestidaRaiz.Varredura=>Som.Corte,InvestidaRaiz.Investida=>Som.Vento,
             InvestidaRaiz.Raizes=>Som.Pedra,InvestidaRaiz.Estilhacos=>Som.Magia,_=>Som.Abalo},.9f);
@@ -120,6 +132,7 @@ public partial class Terreno
             semDano=curando=0;
             float antes=vidaJogador.Atual;
             bool morreu=vidaJogador.Ferir(BalanceamentoCombate.DanoRegional(hostil.Nivel)*hostil.Potencia*atributos.DanoRecebido);
+            if(DentroRuina && antes>vidaJogador.Atual)acertosRuina++;
             Resposta(Som.Acerto,Jogador.Posicao+V.UnitZ,.85f,"Você",antes-vidaJogador.Atual);
             if(morreu)return Renascer();
         }

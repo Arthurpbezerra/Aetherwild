@@ -71,6 +71,7 @@ public partial class Terreno
     {
         long inicio=System.Diagnostics.Stopwatch.GetTimestamp();
         segundosRuina=picoRuina=0;
+        acertosRuina=esquivasRuina=facesRuina=0;
         var planta=new Ruinas(Semente,r.Id);
         var corpo=new Corpo(planta.Mundo,planta.Inicio);
         PrepararTravessia();
@@ -105,9 +106,10 @@ public partial class Terreno
         saloes=new Node3D{Name="RuinasDaFloresta"};
         AddChild(saloes);
         var pedra=new ShaderMaterial{Shader=GD.Load<Shader>("res://Cantaria.gdshader")};
-        foreach(var (chave,malha) in Mundo.Atualizar(Cores))
+        foreach(var (chave,malha) in Mundo.Atualizar(Cores,paralelo:true))
         {
             if(malha.Faces==0)continue;
+            facesRuina+=malha.Faces;
             var no=MalhaSecao(chave,malha,new Malha(),null);
             no.MaterialOverride=pedra;
             saloes.AddChild(no);

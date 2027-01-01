@@ -426,3 +426,7 @@ A seed continua usando a topologia 2 com as mesmas escolhas aleatórias e ordem 
 Esmagamento de raio 5,5 e varredura de 7,5. Investida limitada pelo cenário até 16/20 blocos. Cinco ou sete zonas de raízes e estilhaços conforme a fase. A ruptura se propaga a 13/16 blocos por segundo. Avisos fixam a mira. Os intervalos de 0,75/0,45 s mantêm o núcleo protegido. A recuperação final de 1,4/1,15 s expõe o núcleo. A coroa continua vulnerável.
 
 O botão esquerdo segue reservado durante gestos e deslocamentos enquanto pressionado. Soltar antes da liberação cancela a reserva. Arco e cajado podem emendar o básico após 0,16 s de animação depois da soltura da habilidade. O arco continua disparando ao soltar. Sem alteração do save.
+
+## H.7.7
+
+Somente a malha da instância estável usa paralelismo limitado. Nós e recursos do Godot permanecem na thread principal. O corte visual por distância preserva a simulação. Save v14 inalterado. Corpo.PousoProtegido é transitório e deve ser consultado no quadro do primeiro pouso após teleporte aéreo bem-sucedido. Limpar no passo seguinte em solo ou ao nadar. Não concede invulnerabilidade de combate.

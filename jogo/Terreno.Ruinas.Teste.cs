@@ -38,7 +38,8 @@ public partial class Terreno
                 antes==recursos.Estado && expedicoes.Reveladas==1,"Transição interna");
             Verificar(ornamentos.Count>=6 && saloes!.GetChildCount()>expedicoes.Atual!.Salas.Length,"Relevos e modelos");
             PosarBandos();
-            Verificar(vigias.Count==inimigos.Count && vigias.Count>=10,"Modelos da guarnição");
+            Verificar(inimigos.Count>=10 && vigias.Count<inimigos.Count &&
+                inimigos.All(h=>vigias.ContainsKey(h)==(V.DistanceSquared(h.Posicao,Jogador.Posicao)<=72*72)),"Modelos da guarnição");
             var salva=CapturarPartida();
             Verificar(salva.Ruinas!.Ativa==r.Id && salva.Posicao==r.Frente && salva.Pet!=null,"Âncora exterior");
             await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);

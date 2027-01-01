@@ -150,6 +150,7 @@ internal sealed partial class Cascardo
         if(Acao==AcaoInseto.Recuperacao)
         {
             float pausa=Tipo switch {Papel.Sentinela=>.58f,Papel.Bastiao=>1.14f,Papel.Espreitador=>.78f,_=>.96f};
+            pausa*=1-.12f*Math.Clamp((Nivel-1)/19f,0,1);
             if(Tempo>pausa*(Elite?.88f:1))Entrar(AcaoInseto.Perseguicao);
             return false;
         }

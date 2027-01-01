@@ -111,6 +111,12 @@ public sealed class Corpo
         for(float d=alcance;d>=.25f;d-=.25f)
         {
             var p=Posicao+rumo*d;
+            if(tipo==Arte.Teleporte && !NoChao)
+            {
+                if(EntidadeBloqueia(p) || !LivreEntre(Posicao,p,true))continue;
+                destino=p;
+                return true;
+            }
             for(int z=salto?2:1;z>=-3;z--)
             {
                 var fim=p+Vector3.UnitZ*z;
@@ -143,9 +149,13 @@ public sealed class Corpo
     internal static Vector3 Arco(Vector3 a,Vector3 b,float t)=>
         Vector3.Lerp(a,b,t)+Vector3.UnitZ*(10*t*(1-t));
 
+    // Disponível inclusive no quadro de contato para o futuro cálculo de dano de queda.
+    internal bool PousoProtegido { get; private set; }
+
     internal bool Teleportar(Vector3 rumo,float alcance)
     {
         if(!PlanejarArte(Arte.Teleporte,rumo,alcance,out var fim))return false;
+        PousoProtegido=!NoChao;
         Reposicionar(fim);
         return true;
     }
@@ -205,6 +215,7 @@ public sealed class Corpo
         bool subir=false,bool mergulhar=false,bool esquivando=false)
     {
         if (direcao.LengthSquared()>1) direcao=Vector2.Normalize(direcao);
+        if(NoChao || Nadando)PousoProtegido=false;
         if(NoChao) impulso=null;
         float agua=Math.Min(velocidade,LimiteAgua);
         if (pular && NoChao && !Nadando)

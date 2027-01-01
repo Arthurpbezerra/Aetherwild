@@ -1199,3 +1199,27 @@ Build sem avisos ou erros. TesteProgressao passou nas 12 plantas, travessias nos
 ## H.7.5 e H.7.6 · Verificações técnicas
 
 Compilação sem avisos ou erros. TesteProgressao verificou seis ações, direção, resposta à distância, salto e pontos fracos. Cena principal descartável com --validar-44 verificou três séries por forma e proteção entre golpes. O teste de entrada simulou preparo e encerramento de cada um dos 18 gestos, cancelamento ao soltar e retomada de corte ou disparo. Não simula cada habilidade completa com seus alvos e deslocamentos. Pendentes avaliação visual e ritmo em jogo. Aviso ObjectDB ao sair voltou a ocorrer. Manter para H.7.7.
+
+## H.7.7
+
+Godot 4.6.1 sem janela, seed 42, entrada 9, perfil 0/1/1/1/1/1. 114.888 faces na estrutura. Amostra de três travessias, sem custo gráfico ou fade.
+
+| Versão | Entradas (ms) | Pico de quadro (ms) | RSS observado (MiB) |
+|---|---|---|---|
+| H.6 | 229,6 / 205,6 / 199,0 | 149,2 | 327,5–372,5 |
+| H.7.7 | 264,0 / 234,3 / 218,0 | 148,4 | 346,3–391,9 |
+
+Saídas em 1,1 / 0,6 / 0,5 ms. A mediana de entrada ainda supera a H.6 em 28,7 ms. Manter pendentes a pausa, os picos e a estabilização da memória com GPU. A travessia automática registrou uma esquiva e zero golpes recebidos, sem sessão jogável cronometrada. Na saída, o log H.6 inclui classe ativa, nível, tempo ativo, golpes inimigos que reduziram a vida e esquivas iniciadas desde a entrada. Não conta armadilhas. Medir combate real no F5 com o autor.
+
+DPS básico do laboratório em alvo neutro com arma comum, traje médio e sem habilidades.
+
+| Classe | Nv. 1 | Nv. 10 | Nv. 20 |
+|---|---:|---:|---:|
+| Aventureiro | 14,0 | 23,3 | 33,5 |
+| Patrulheiro | 7,0 | 12,7 | 19,9 |
+| Ladino | 22,2 | 33,9 | 44,7 |
+| Mago | 12,6 | 22,7 | 35,7 |
+| Guerreiro | 16,1 | 26,8 | 38,5 |
+| Paladino | 12,7 | 17,8 | 21,6 |
+
+O Ladino lidera em alvo fixo. Conferir em jogo o custo de permanecer em alcance curto e a vantagem de distância do Patrulheiro antes de ajustar dano.

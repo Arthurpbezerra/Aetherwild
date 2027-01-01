@@ -58,7 +58,7 @@ public partial class Terreno
                     gesto=0;
                     aguardaSolo=h.Tipo==Arte.Sismo && !Jogador.NoChao;
                     soltura=h.Tipo switch {
-                        Arte.Salto when !Jogador.NoChao=>.025f,Arte.Rapido=>.085f,Arte.Teleporte or Arte.Avanco=>.12f,
+                        Arte.Salto or Arte.Teleporte when !Jogador.NoChao=>.025f,Arte.Rapido=>.085f,Arte.Teleporte or Arte.Avanco=>.12f,
                         Arte.Fogo=>.36f,Arte.Meteoro=>.50f,Arte.Chuva=>.38f,
                         Arte.Sismo=>.3f,_=>.21f};
                     fimGesto=soltura+(h.Tipo switch {
@@ -94,7 +94,7 @@ public partial class Terreno
         if(h.Tipo is Arte.Avanco or Arte.Salto or Arte.Teleporte)
         {
             if(h.Tipo==Arte.Salto && danoPouso>0)return "Aguarde a aterrissagem";
-            if(!Jogador.NoChao)return h.Tipo==Arte.Salto?"":"Use a partir do chão";
+            if(!Jogador.NoChao)return h.Tipo is Arte.Salto or Arte.Teleporte?"":"Use a partir do chão";
             if(h.Tipo==Arte.Avanco){alvo=Jogador.Posicao+FrenteArte*h.Alcance;return "";}
             if(h.Tipo==Arte.Teleporte)return "";
             if(Jogador.PlanejarArte(h.Tipo,FrenteArte,h.Alcance,out alvo))return "";

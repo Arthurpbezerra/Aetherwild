@@ -1068,6 +1068,16 @@ public partial class TesteProgressao : Node
             "Faixa lateral e parede da investida");
         var magico=new Corpo(terreno,new V(1,4,1));
         Exigir(magico.Teleportar(V.UnitX,12) && magico.Posicao.X==13,"Teleporte longo");
+        var queda=new Corpo(terreno,new V(1,4,5));
+        queda.Avancar(default,false,.1f);
+        float zQueda=queda.Posicao.Z;
+        Exigir(!queda.Teleportar(V.UnitX,0) && !queda.PousoProtegido,"Falha não protege queda");
+        Exigir(queda.Teleportar(V.UnitX,12) && queda.Posicao==new V(13,4,zQueda) &&
+            queda.Vertical==0 && !queda.NoChao,"Teleporte aéreo interrompe queda");
+        for(int i=0;i<120 && !queda.NoChao;i++)queda.Avancar(default,false,1f/60);
+        Exigir(queda.NoChao && queda.PousoProtegido,"Primeiro pouso protegido");
+        queda.Avancar(default,true,1f/60);
+        Exigir(!queda.PousoProtegido,"Nova queda sem proteção");
         var aereo=new Corpo(terreno,new V(1,4,1));
         aereo.Avancar(default,true,.25f);
         float altura=aereo.Posicao.Z;

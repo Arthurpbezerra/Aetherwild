@@ -24,6 +24,7 @@ public partial class Terreno
         var resultado=recursos.Tentar(Recursos.CustoEsquiva,0,()=>esquiva.Iniciar(d,testarDash,testarProtecao,corte,velocidade));
         if(resultado==Falta.Stamina)AvisoPartida($"Esquiva requer {Recursos.CustoEsquiva} de stamina");
         if(resultado!=Falta.Nenhuma)return;
+        if(DentroRuina)esquivasRuina++;
         // A física verifica o botão a cada quadro, inclusive durante a recuperação.
         PararCorte(preservarRepeticao:true);
         ataqueNaSaida=segurandoAtaque;
