@@ -164,7 +164,7 @@ public partial class Terreno
             sinais[o]=CriarSinal(o);
             AddChild(sinais[o].Raiz);
         }
-        var foco=PodeSaquear && !PodeConversar()?FocoSaque():null;
+        var foco=PodeSaquear && !PodeConversar() && FocoMorador()==null?FocoSaque():null;
         foreach(var (o,sinal) in sinais)
         {
             sinal.Texto.Visible=PodeSaquear && V.DistanceSquared(Jogador.Posicao,LocalSaque(o))<9*9;

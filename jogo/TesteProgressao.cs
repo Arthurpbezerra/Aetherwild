@@ -401,6 +401,151 @@ public partial class TesteProgressao : Node
         partida.Gravar(caminho,partida.Id);
     }
 
+    private static void ValidarEstilos(Partida baseSalva,string caminho)
+    {
+        var exemplo=Aparencia.Inicial(4,EstiloVisual.Feminino);
+        foreach(var especie in Enum.GetValues<Especie>())
+        {
+            var ficha=exemplo with {Especie=especie};
+            Exigir(ficha.PaletaComum && ficha.Cores==exemplo.Cores,"Cores ao trocar de espécie");
+        }
+        Exigir(Aparencia.Modelos[4].Visual.Cores==Aparencia.Paletas[Especie.Brumor],"Paleta anterior");
+        foreach(var corte in Enum.GetValues<Corte>().Where(c=>c!=Corte.Raspado))
+        {
+            (exemplo with {Corte=corte}).Montar().Criar(conferir:(g,cores)=>{
+                var pele=g[32,22,30];
+                foreach(int x in new[]{19,44})
+                {
+                    for(int y=27;y<=39;y++)
+                        Exigir(g[x,y,36]!=0 && g[x,y,36]!=pele,$"Lateral Brumor {corte} {x} {y}");
+                    Exigir(g[x,22,38]!=0 && g[x,22,38]!=pele && g[x,38,32]!=0 && g[x,38,32]!=pele,$"Têmpora e nuca {corte}");
+                }
+            },verificarRegiao:true).Free();
+        }
+        var legado=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        legado["Formato"]=14;
+        legado["Visual"]!.AsObject().Remove("Estilo");
+        File.WriteAllText(caminho,legado.ToJsonString());
+        var antiga=Partida.Ler(caminho)!;
+        Exigir(antiga.Visual==baseSalva.Visual,"Estilo anterior à v15");
+        foreach(var estilo in Enum.GetValues<EstiloVisual>())
+        foreach(int indice in new[]{0,1,4})
+        {
+            var visual=Aparencia.Inicial(indice,estilo);
+            var partida=baseSalva with {Visual=visual};
+            partida.Gravar(caminho,baseSalva.Id);
+            var lida=Partida.Ler(caminho)!;
+            Exigir(lida.Formato==15 && lida.Visual==visual && lida.Classe==baseSalva.Classe &&
+                lida.Equipado==baseSalva.Equipado,"Retomada de estilo");
+            var avatar=new Avatar(visual:lida.Visual!.Montar());
+            try
+            {
+                ModeloArma.Catalogo.First(a=>a.Dupla).Vestir(avatar);
+                avatar.TrocarTraje(default(Traje) with {Cabeca=EstiloArmadura.Pesado});
+                avatar.TrocarTraje(default);
+            }
+            finally {avatar.Raiz.Free();}
+        }
+        var editada=baseSalva.Visual! with {Estilo=EstiloVisual.Feminino,Corte=Corte.RaboAlto,
+            Barba=BarbaVisual.Cheia,Corpo=CorpoVisual.Esbelto};
+        (baseSalva with {Visual=editada}).Gravar(caminho,baseSalva.Id);
+        Exigir(Partida.Ler(caminho)!.Visual==editada,"Peças manuais persistidas");
+        bool rejeitou=false;
+        try{(baseSalva with {Visual=editada with {Estilo=(EstiloVisual)99}}).Gravar(caminho,baseSalva.Id);}
+        catch(InvalidDataException){rejeitou=true;}
+        Exigir(rejeitou,"Estilo inválido");
+        baseSalva.Gravar(caminho,baseSalva.Id);
+        GD.Print("PASS I.3.2 v14 para v15, três espécies, dois estilos, elmos e duas mãos");
+    }
+
+    private static void ValidarGaleria()
+    {
+        var cena=GD.Load<PackedScene>("res://Galeria.tscn");
+        int[] tamanhos=[2,3,2,3,1,1];
+        for(int abertura=0;abertura<2;abertura++)
+        {
+            var galeria=cena.Instantiate<Galeria>();
+            try
+            {
+                Exigir(galeria.GetChildCount(true)==0,"Galeria sem cópias gravadas");
+                for(int i=0;i<7;i++)
+                {
+                    galeria.Comparar=abertura==0?Math.Min(i,5):2;
+                    galeria.Morador=i;
+                    galeria.Elmo=i%5;
+                    galeria.Armadura=i%5;
+                    var grupo=new Node3D();
+                    try
+                    {
+                        galeria.Montar(grupo);
+                        Exigir(grupo.GetChildCount()==tamanhos[galeria.Comparar],"Quantidade na galeria");
+                        foreach(Node3D modelo in grupo.GetChildren())
+                            Exigir(modelo.Owner==null && Mathf.IsEqualApprox(modelo.Scale.X,Escalas.PorteD),"Escala e propriedade");
+                    }
+                    finally { grupo.Free(); }
+                }
+            }
+            finally { galeria.Free(); }
+        }
+        GD.Print("PASS I.3.3 cena, seis modos, sete moradores e escala");
+    }
+
+    private static void ValidarHabitantes(Povoado vila,Povoado recarregado)
+    {
+        var tela=new Rect2(0,0,800,600);
+        var ancora=new Vector2(400,300);
+        var tamanho=new Vector2(181,36);
+        var a=Terreno.EncaixarNome(ancora,tamanho,tela,[])!.Value;
+        var b=Terreno.EncaixarNome(ancora,tamanho,tela,[a])!.Value;
+        Exigir(a.Position==a.Position.Round() && b.End.Y<=a.Position.Y-5 &&
+            Terreno.EncaixarNome(ancora,tamanho,tela,[a,b])==null &&
+            Terreno.EncaixarNome(new Vector2(5,300),tamanho,tela,[])==null,"Encaixe das placas");
+        Exigir(Terreno.FonteNpc(0)==24 && Terreno.FonteNpc(5)==20 &&
+            Terreno.FonteNpc(10)==18 && Terreno.FonteNpc(16)==16,"Escalas dos nomes");
+        GD.Print("PASS I.3.1.1 placas, limites e escalas");
+        var pessoas=Habitante.Gerar(vila,42).ToArray();
+        var fichas=pessoas.Select(h=>h.Ficha).ToArray();
+        Exigir(pessoas.Length==vila.Edificios.Count+4 && fichas.Select(f=>f.Id).Distinct().Count()==pessoas.Length &&
+            fichas.All(f=>f.Nome!="Nara") && fichas.SequenceEqual(Habitante.Gerar(recarregado,42).Select(h=>h.Ficha)),
+            "Identidades dos habitantes");
+        var lia=fichas.Single(f=>f.Nome=="Lia do Vale");
+        ValidarGaleria();
+        var nara=Terreno.VisualNara();
+        Exigir(nara.Penteado==PenteadoLocal.Original && nara.Visual==
+            new Aparencia(Especie.Vareli,CorpoVisual.Regular,Corte.Coque,BarbaVisual.Nenhuma,2,4,1,RoupaVisual.Faixa)
+            && !nara.Mochila,"Nara preservada");
+        var moradoras=fichas.Where(f=>f.Perfil==PerfilLocal.Feminino).ToArray();
+        Exigir(moradoras.All(f=>f.Visual.Barba==BarbaVisual.Nenhuma && f.Visual.Corte!=Corte.Raspado)
+            && moradoras.Select(f=>f.Visual.Especie).Distinct().Count()==3,"Perfis femininos");
+        foreach(var f in moradoras.DistinctBy(f=>f.Penteado))
+            f.Montar().Criar(verificarRegiao:true).Free();
+        GD.Print($"PASS I.3.1 {moradoras.Length} moradoras, {moradoras.Select(f=>f.Penteado).Distinct().Count()} penteados, {lia.Nome} {lia.Id} {lia.Visual.Especie} {lia.Penteado}");
+        Exigir(lia.Perfil==PerfilLocal.Feminino && lia.Visual is {Pele:2,Cabelo:0} &&
+            lia.Penteado==PenteadoLocal.TrancaLateral,"Lia mantém espécie e cores");
+        foreach(var h in pessoas)
+        {
+            _=h.Ficha.Montar();
+            bool dentro=false,fora=false;
+            for(int i=0;i<720;i++)
+            {
+                var p=h.Posicao;
+                int x=(int)p.X,y=(int)p.Y;
+                var coluna=vila.Blocos(x,y);
+                Exigir(vila.Amostrar(x,y).Topo+1==p.Z && (coluna==null ||
+                    !coluna.Keys.Any(z=>z>=p.Z && z<p.Z+2)), $"Trajeto de {h.Ficha.Nome} em {p}");
+                dentro|=p==h.Caminho[0];
+                fora|=p==h.Caminho[3];
+                h.Avancar(.1f);
+            }
+            Exigir(dentro && fora,"Rotina completa");
+            var antes=h.Posicao;
+            string primeira=h.Conversar(false,false);
+            h.Avancar(1);
+            Exigir(h.Posicao==antes && h.Conversar(true,false)!=primeira,"Conversa contextual");
+        }
+        GD.Print($"PASS I.3 {pessoas.Length} habitantes, trajetos e diálogos");
+    }
+
     private static void ValidarArquitetura(Povoado vila)
     {
         foreach(var lugar in vila.Nucleos.Skip(1))
@@ -464,6 +609,7 @@ public partial class TesteProgressao : Node
         carta.Marcar(pin);
         ValidarArquitetura(vila);
         var repetida=new Povoado(mundo,42);
+        ValidarHabitantes(vila,repetida);
         Exigir(vila.Edificios.SequenceEqual(repetida.Edificios),"Mesmas funções por seed");
         Exigir(vila.Nucleos[0].Nome=="Vila Cedro" && vila.Nucleos[0].Centro==(397,702) &&
             vila.Estradas.Any(e=>e.Eixo.Any(p=>vila.Amostrar(p.X,p.Y).Agua>=0)),"Cedro e travessias");
@@ -1354,6 +1500,7 @@ public partial class TesteProgressao : Node
                         Reservas=EstadoRecursos.Cheio(Atributos.Calcular(Classe.Mago,Progressao.Limite,pontos))};
                     ValidarCiclo(veterano,caminho);
                     veterano.Gravar(caminho,lida.Id);
+                    ValidarEstilos(veterano,caminho);
                     var retomada=Partida.Ler(caminho)!;
                     var progresso=new Progressao();
                     progresso.Receber(retomada.Experiencia);
@@ -1361,7 +1508,7 @@ public partial class TesteProgressao : Node
                 }
             }
             ValidarLaboratorio();
-            GD.Print("PASS H.6, H.5, H.4, H.3, H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v13 para v14, retomada e rejeição de gasto inválido");
+            GD.Print("PASS H.6, H.5, H.4, H.3, H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v14 para v15, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

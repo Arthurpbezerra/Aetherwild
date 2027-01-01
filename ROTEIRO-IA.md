@@ -52,6 +52,11 @@ Nas fases A a D.4, cada identificador representa uma entrega independente. Nas f
 | [I.1 · Civilizações](docs/etapas/I.1.md) | 49a–49f |
 | [I.2 · Arquitetura](docs/etapas/I.2.md) | 50a–50f |
 | [I.3 · Habitantes](docs/etapas/I.3.md) | 51a–51f |
+| [I.3.1 · Identidade e aparência dos moradores](docs/etapas/I.3.1.md) | 51g–51i |
+| [I.3.1.1 · Legibilidade dos nomes](docs/etapas/I.3.1.1.md) | 51i.1 |
+| [I.3.2 · Personalização do jogador](docs/etapas/I.3.2.md) | 51j–51l |
+| [I.3.2.1 · Silhueta e rosto](docs/etapas/I.3.2.1.md) | 51l.1 |
+| [I.3.3 · Galeria no editor e validação](docs/etapas/I.3.3.md) | 51m–51o |
 | [I.4 · Economia](docs/etapas/I.4.md) | 52a–52f |
 | [I.5 · Companheiros](docs/etapas/I.5.md) | 53a–53f |
 | [I.6 · Integração](docs/etapas/I.6.md) | 54a–54f |
@@ -323,7 +328,7 @@ Em H.1, **M** abre Exploração por padrão. Completo permite consultar o terren
 
 ## Blocos da fase H.7
 
-H.7.1 implementada em `fase-h.7` com os três Cascardos. Aprovada pelo autor. H.7.2 implementada na mesma branch, aprovada pelo autor. H.7.3 implementada em `fase-h.7`, aprovada pelo autor. H.7.4 aprovada. H.7.5 e H.7.6 implementadas em conjunto, com retomada do ataque básico nas seis classes. H.7.5 e H.7.6 aprovadas com ajustes. Commit 5077278. H.7.7 implementada na fase-h.7 com ajuste de pressão, geração paralela de malhas, visibilidade por distância, métricas e teleporte aéreo. Build e verificações técnicas aprovados. H.7.7 aprovada em fc3f8cb e H.7 integrada à main em 5f1feb1. I.1 e minimapa aprovados na fase-i.1. I.1 publicada em 73ac779 e integrada em d8c956e. I.2 aprovada com ajustes. I.3 não iniciada.
+H.7.1 implementada em `fase-h.7` com os três Cascardos. Aprovada pelo autor. H.7.2 implementada na mesma branch, aprovada pelo autor. H.7.3 implementada em `fase-h.7`, aprovada pelo autor. H.7.4 aprovada. H.7.5 e H.7.6 implementadas em conjunto, com retomada do ataque básico nas seis classes. H.7.5 e H.7.6 aprovadas com ajustes. Commit 5077278. H.7.7 implementada na fase-h.7 com ajuste de pressão, geração paralela de malhas, visibilidade por distância, métricas e teleporte aéreo. Build e verificações técnicas aprovados. H.7.7 aprovada em fc3f8cb e H.7 integrada à main em 5f1feb1. I.1 e minimapa aprovados na fase-i.1. I.1 publicada em 73ac779 e integrada em d8c956e. I.2 aprovada com ajustes. I.2 publicada em 247bfb9 e integrada em 527898e. I.3 em revisão na fase-i.3. [Três conceitos aprovados](docs/DIRECAO-ARTISTICA.md#propostas-femininas). I.3.1 e I.3.1.1 aprovadas. I.3.2 e I.3.2.1 aprovadas. I.3.3 aprovada na fase-i.3. I.4 não iniciada.
 
 | Bloco | Etapas | Entrega |
 |---|---|---|
@@ -346,6 +351,11 @@ Planejamento aprovado. Implementação pendente.
 | [I.1 · Civilizações](docs/etapas/I.1.md) | 49a–49f | Distribuir assentamentos por seed, bioma, água, relevo e distância. Ligar por estradas e pontes e revelar no mapa. |
 | [I.2 · Arquitetura](docs/etapas/I.2.md) | 50a–50f | Montar bairros, praça, moradias, taverna, ferraria e mercado com módulos voxel, interiores e móveis na escala do jogador. |
 | [I.3 · Habitantes](docs/etapas/I.3.md) | 51a–51f | Definir identidade estável, aparência, profissão, trajetos, rotina e diálogo contextual por morador. |
+| [I.3.1 · Identidade e aparência dos moradores](docs/etapas/I.3.1.md) | 51g–51i | Vincular nomes e perfis visuais na geração dos NPCs. Preservar Nara e os endereços. |
+| [I.3.1.1 · Legibilidade dos nomes](docs/etapas/I.3.1.1.md) | 51i.1 | Placas de NPCs com contraste, hierarquia, distância e prioridade em tela. |
+| [I.3.2 · Personalização do jogador](docs/etapas/I.3.2.md) | 51j–51l | Oferecer estilos iniciais feminino e masculino independentes da classe, espécie e equipamento. |
+| [I.3.2.1 · Silhueta e rosto](docs/etapas/I.3.2.1.md) | 51l.1 | Refinar a apresentação feminina do jogador e os comprimentos de cabelo. |
+| [I.3.3 · Galeria no editor e validação](docs/etapas/I.3.3.md) | 51m–51o | Comparar personagens no editor 3D sem iniciar o jogo e validar animações e equipamentos. |
 | [I.4 · Economia](docs/etapas/I.4.md) | 52a–52f | Definir moeda, preços, estoque, compra, venda e serviços. Integrar mochila e salvamento. |
 | [I.5 · Companheiros](docs/etapas/I.5.md) | 53a–53f | Planejar espécies, domesticação, escolha do pet ativo, vínculo, progressão e comportamento. |
 | [I.6 · Integração](docs/etapas/I.6.md) | 54a–54f | Conectar moradores, missões locais, comércio e companheiros. Revisar migrações, balanceamento e desempenho em cidades. |

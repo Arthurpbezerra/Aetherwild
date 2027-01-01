@@ -442,3 +442,25 @@ A mudança de posição de fachadas e móveis exige revalidar as coordenadas dos
 ### I.2 · Gerador 7
 
 A rede mantém o perímetro de reserva inicial para que as posições sejam sorteadas antes da expansão. As fachadas recuam conforme relevo, água e reservas vizinhas. O eixo das estradas tem prioridade sobre a terraplanagem. Aceitar o gerador 6 e conferir a posição anterior como nas demais migrações.
+
+## I.3 · Identidade dos moradores
+
+Formato v14 e gerador 7 preservados. A seed e a planta reproduzem as fichas, inclusive em partidas anteriores. A posição exata na rotina e a sequência das falas reiniciam ao carregar. A simulação não avança durante menus, treino ou ruínas. Moradores itinerantes não impedem a passagem.
+
+## Proposta I.3.1 a I.3.3
+
+Separar as combinações iniciais de NPCs das opções manuais do jogador. Perfis orientam valores iniciais e não afetam atributos. Manter os personagens salvos com suas peças explícitas. A mudança de catálogo e o formato de armazenamento ainda dependem de aprovação e testes. Nenhuma migração nesta revisão.
+
+## I.3.1 · Catálogo de NPCs
+
+Preservar a ordem dos nomes e as chaves de geração de endereço, profissão, espécie, pele, cabelo e olhos. O catálogo associa o perfil explicitamente a cada entrada. A aparência revista é reconstruída ao abrir um mundo existente. Gerador 7 e save v14 mantidos. Criação manual e galeria permanecem pendentes.
+
+## I.3.2 · Formato 15
+
+Aparencia.Estilo passa a ser obrigatório nas fichas de jogador v15. Para fichas anteriores, Masculino representa a renderização original e preserva as peças explícitas. Não inferir estilo pelo nome nem reaplicar os padrões ao carregar. Partidas sem ficha continuam válidas. A gravação de atualização preserva o backup da versão anterior. Gerador 7, colisão e atributos mantidos.
+
+I.3.2 — PaletaComum opcional na v15. Novas criações usam a paleta Vareli em todas as espécies. A ausência do campo mantém as cores por espécie dos saves anteriores e dos NPCs.
+
+I.3.2.1 — Médio foi anexado à lista de cortes para preservar os índices da v15. Malha e pivô dos ombros compartilham a distância definida no Modelo D. Moradores mantêm a geometria aprovada.
+
+I.3.3 — Galeria isolada no editor. Seis pontos da seed 42 reproduzem moradores por identidade e Nara usa o modelo da vila. Sem alterações de formato ou gerador.

@@ -48,6 +48,39 @@ public partial class Criacao
         }
     }
 
+    private void ValidarEstilos()
+    {
+        try
+        {
+            nome.Text="Teste";
+            foreach(var estilo in Enum.GetValues<EstiloVisual>())
+            {
+                MudarEstilo(estilo);
+                for(int i=-1;i<Aparencia.Modelos.Count;i++)
+                {
+                    Selecionar(i);
+                    Exigir(visual==Aparencia.Inicial(i,estilo),"Modelo e estilo");
+                    var original=visual;
+                    Avancar();
+                    foreach(var c in Enum.GetValues<Classe>())Escolher(c);
+                    Alternar(false);
+                    Exigir(visual==original,"Troca de classe");
+                }
+                Selecionar(-1);
+                Editar(visual with {Corte=Corte.TrancasCurtas,Barba=BarbaVisual.Curta,
+                    Corpo=CorpoVisual.Esbelto,Olhar=Olhar.Estreito});
+                var manual=visual;
+                Avancar();
+                Escolher(Classe.Guerreiro);
+                Alternar(false);
+                Exigir(visual==manual,"Edição manual");
+            }
+            GD.Print("PASS I.3.2 criação manual, 12 variantes e seis classes");
+            GetTree().Quit();
+        }
+        catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}
+    }
+
     private async void ValidarCriacao()
     {
         try
@@ -109,7 +142,7 @@ public partial class Criacao
             for(int i=0;i<6;i++)
             {
                 Clicar(abas[i+1]);
-                Exigir(visual==Aparencia.Modelos[i].Visual && nome.Text=="Lia da Serra","Troca de modelo");
+                Exigir(visual==Aparencia.Inicial(i,EstiloVisual.Masculino) && nome.Text=="Lia da Serra","Troca de modelo");
                 Anatomia(previa);
                 var original=visual;
                 Clicar(entrar);
@@ -183,7 +216,7 @@ public partial class Criacao
                 Exigir(anterior!=visual && previa!=figura,"Edição");
             }
             Exigir(visual==new Aparencia(Especie.Silvane,CorpoVisual.Robusto,Corte.Franja,BarbaVisual.Curta,
-                1,1,1,RoupaVisual.Faixa,Olhar.Estreito),"Opções manuais");
+                1,1,1,RoupaVisual.Faixa,Olhar.Estreito){PaletaComum=true},"Opções manuais");
             Anatomia(previa);
             await Foto("manual");
             using var clique=new InputEventMouseButton{ButtonIndex=MouseButton.Left,Pressed=true};

@@ -545,3 +545,25 @@ WorldGen/Povoado.Rede.cs amplia a planta global depois das ruínas, antes de ger
 ## I.2 · Arquitetura modular
 
 Povoado.Rede distribui usos, portas, ruas e materiais. Povoado.Casa e MontarCasa combinam o casco e o mobiliário no referencial da porta. O código 112 reserva colisão sem duplicar a geometria do modelo. Os lotes usam o agrupamento por chunk existente. A silhueta distante deriva das colunas e das mesmas fileiras de cobertura. Para regenerar os oito módulos de Architecture a 16 voxels por bloco, execute python ferramentas/assentamentos.py na raiz e reimporte no Godot .NET.
+
+## I.3 · Habitantes
+
+Exploracao/Habitante.cs gera fichas e percursos locais a partir da planta. Terreno.Habitantes.cs mantém a rotina separada dos avatares. Materializa no máximo um por quadro em área carregada a menos de 34 blocos e libera ao ultrapassar 42 blocos ou descarregar a seção. O HUD usa o sistema de rótulos e a interação E existente. Nara mantém o fluxo dedicado da missão.
+
+## Galeria I.3.3
+
+Galeria.tscn usa C# [Tool] e Engine.IsEditorHint(). As alterações do Inspetor são agrupadas numa chamada adiada. A prévia usa Avatar, Aparencia, Terreno.VisualNara e Habitante.Identidade. O ramo interno sem Owner é substituído a cada atualização e não é serializado. Sem simulação, entradas, geração do continente ou acesso a partidas. [Referência Godot 4.6](https://docs.godotengine.org/en/4.6/tutorials/plugins/running_code_in_the_editor.html).
+
+Casas e objetos podem ser avaliados depois com um lote isolado. O continente completo teria custo maior por geração e carregamento de seções e está fora destes blocos.
+
+## I.3.1 · Moradoras
+
+Habitante.Gerar combina o catálogo explícito de nomes e perfis com a espécie e as cores do endereço. FichaLocal.Montar aplica o penteado e a paleta ao Modelo D dos moradores. O valor padrão Original mantém a montagem anterior para Nara, jogador e demais avatares. Os penteados locais não integram o catálogo de criação do jogador.
+
+## I.3.1.1 · Placas
+
+Terreno.Rotulos.cs reserva o espaço do HUD, inimigos e pet antes de distribuir moradores visíveis. A prioridade considera interlocutor, proximidade da mira, missão e distância. O encaixe inclui a seta e aceita deslocamento de até 44 px para cima. Sem espaço, oculta a placa de prioridade inferior e suaviza sua reaparição. Medidas do texto são reutilizadas por nome e tamanho.
+
+## I.3.2 · Aparência do jogador
+
+Aparencia.Inicial define os valores de partida dos modelos. Aparencia.Montar traduz a ficha explícita para o Modelo D da prévia, do jogo e do inventário. Os detalhes do rosto e da roupa usam EstiloVisual e o cabelo usa Corte de forma independente. FichaLocal mantém o catálogo dos moradores. TrocarTraje substitui as malhas temporárias mantendo os pivôs e a ficha.
