@@ -351,7 +351,7 @@ Pranchas conceituais para avaliação. As bases servem à apresentação. As pro
 
 ![Três estudos de carapaça](conceitos/H.7/mapa.png)
 
-Cascardo com placas foliares e mandíbulas móveis. Corredor e Couraçado são estudos opcionais de silhueta, sem compromisso de adicionar espécies.
+Cascardo com placas foliares e mandíbulas móveis. Corredor e Couraçado aprovados como variantes na H.7.1. O primeiro tem casco alongado e antenas laranja. O segundo usa placas de ardósia, musgo e chifre de marfim.
 
 ### Vigias
 

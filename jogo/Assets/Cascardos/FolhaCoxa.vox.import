@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://ch3m67ifiydi6"
+path="res://.godot/imported/FolhaCoxa.vox-97341042d15dd92e245c77a118994890.res"
+
+[deps]
+
+source_file="res://Assets/Cascardos/FolhaCoxa.vox"
+dest_files=["res://.godot/imported/FolhaCoxa.vox-97341042d15dd92e245c77a118994890.res"]
+
+[params]
+
+voxels_por_bloco=16

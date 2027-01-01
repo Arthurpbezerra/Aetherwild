@@ -66,7 +66,7 @@ public partial class Terreno
             var p=vila.Ponto((i==0?12:11)*LadoEncontro,i==0?0:i==1?-2:2);
             if(!Brumelo.Livre(Mundo,p))p=vila.Ponto((i==1?10:14)*LadoEncontro,0);
             if(Brumelo.Livre(Mundo,p))inimigos.Add(new Cascardo(p,vila.Ponto(14*LadoEncontro,0)-vila.Ponto(13*LadoEncontro,0))
-                {Id=-2-i,Vizinhos=inimigos});
+                {Id=-2-i,Vizinhos=inimigos,Variante=(Casco)i});
         }
         if(!CorpoACorpo && !Distancia)
         {

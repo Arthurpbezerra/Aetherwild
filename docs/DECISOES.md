@@ -404,3 +404,7 @@ Save v14. Partidas v13 assumem tentativa 1 e itens sem marca de resgate. A plant
 ## H.7 e I · Planejamento
 
 Adotar a [regra de seres voxel](DIRECAO-ARTISTICA.md#seres-voxel). Aumentar dificuldade primeiro por aproximação, cadência e coordenação com avisos legíveis. Evitar inflar vida e dano como resposta à lentidão. Valores finais dependem de testes. Manter compatibilidade dos saves e medir o impacto antes de ampliar a população.
+
+## H.7.1 · Cascardos
+
+Os postos do bando seguem a ordem Folha, Corredor e Couraçado. O resto do ID por três determina a variante sem mudar a distribuição, a vida, o dano, o saque ou o save v14. O aviso trava a direção. A carga desloca o corpo em subpassos de até 0,09 bloco, respeitando o território, obstáculos e vizinhos. A rua de treino mantém limites próprios.

@@ -1179,3 +1179,7 @@ Para moderar o tempo de ataque contínuo das classes com menor DPS no teto, o Gu
 ## Pressão dos inimigos
 
 H.7 · Comparar a mesma seed, nível, equipamento e grupo antes e depois. No F5, repetir parado atacando, recuando em linha reta com ataque básico e usando esquiva ativa. Registrar tempo até primeira ameaça, golpes sofridos e duração. Se as duas primeiras estratégias vencerem sistematicamente sem risco, revisar aproximação, alcance e intervalos. Manter vitórias sem dano possíveis por domínio da esquiva. Travar a direção após o aviso, impedir golpes através de paredes e preservar recuperação punível. No F6, comparar poses e sinais isolados quando disponíveis. Acompanhar as pausas e o RSS da H.6.
+
+## H.7.1 · Cascardos
+
+Build sem avisos ou erros. Godot 4.6.1 sem janela, TesteProgressao aprovado, incluindo carregamento dos modelos. Em piso plano a quatro blocos, três variantes × 30/60/120 Hz × quatro respostas. Cada primeira carga acertou uma vez contra alvo parado ou recuando a 5 blocos/s desde o aviso. Movimento lateral à mesma velocidade e parede após aviso evitaram contato. Sem medições gráficas. Pendentes recuo contínuo antes do aviso, combate de grupo e encostas no F5. Manter acompanhamento da H.6.

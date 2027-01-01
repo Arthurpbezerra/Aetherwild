@@ -562,7 +562,7 @@ public partial class Terreno : Node3D
             if (k.Keycode==Key.F) Coletar();
             if (k.Keycode==Key.G) Oferecer();
             if (k.Keycode==Key.F7 && hostil!=null)CompararBandos();
-            if (k.Keycode==Key.U && !compararPassadas) IrAoEncontro();
+            if (k.Keycode==Key.U && !compararPassadas) IrAoEncontro(k.ShiftPressed?3:-1);
             if (k.Keycode==Key.T && !compararPassadas) IrAoTreino();
             if (k.Keycode==Key.L && !k.Echo)AlternarEfeitos();
             if(k.Keycode==Key.F4 && !FiguraAnterior)

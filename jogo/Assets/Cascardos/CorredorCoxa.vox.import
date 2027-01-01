@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://f4d4mgno05fp"
+path="res://.godot/imported/CorredorCoxa.vox-7519b89474610c20960c9cf02d6595d2.res"
+
+[deps]
+
+source_file="res://Assets/Cascardos/CorredorCoxa.vox"
+dest_files=["res://.godot/imported/CorredorCoxa.vox-7519b89474610c20960c9cf02d6595d2.res"]
+
+[params]
+
+voxels_por_bloco=16

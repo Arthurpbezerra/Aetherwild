@@ -1585,3 +1585,19 @@ Na saída do F5, procure **H.6 saída** no console. Informe tempo da visita, pic
 ## Próximos blocos planejados
 
 [H.7](../ROTEIRO-IA.md#blocos-da-fase-h7) cobre seres voxel e dificuldade. [I](../ROTEIRO-IA.md#blocos-da-fase-i) cobre assentamentos e companheiros. As [pranchas](../docs/DIRECAO-ARTISTICA.md#seres-voxel) são referências de produção. Controles, modelos e combate seguem na H.6.
+
+## H.7.1 · Cascardos
+
+F5 no exterior, com o mouse capturado. **U** leva ao Cascardo individual. **Shift + U** reúne os três na rua de treino sem ativar o modo de diagnóstico.
+
+| Variante | Perseguição em blocos/s | Aviso | Recuperação |
+|---|---:|---:|---:|
+| Cascardo verde | 7,5 | 0,46 s | 0,65 s |
+| Corredor laranja | 9 | 0,38 s | 0,49 s |
+| Couraçado com chifre | 6,2 | 0,62 s | 0,88 s |
+
+1. Compare ataque básico parado, recuo em linha reta e deslocamento lateral ao ver o casco acender. Teste também o rolamento com Q.
+2. Com o trio, confira se dá para distinguir a próxima ameaça e se sobra espaço para reagir entre investidas.
+3. No mapa, observe patas, degraus, obstáculos e retorno ao posto. Compare tempo até o primeiro ataque e golpes recebidos.
+
+Ajustes em [Cascardo.cs](Exploracao/Cascardo.cs). Modelos em [Assets/Cascardos](Assets/Cascardos) e animações em [CascardoVisual.cs](Figuras/CascardoVisual.cs).

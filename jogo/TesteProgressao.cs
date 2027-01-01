@@ -178,6 +178,46 @@ public partial class TesteProgressao : Node
         Exigir(Armas.Efeito(premio.Item)==Lenda.Seiva && !visita.Tesouro.Recolher(premio,cheia),"Arma exclusiva pendente");
     }
 
+    private static void ValidarCascardos()
+    {
+        var mundo=new Cubetuzas.Voxels.Secoes();
+        var piso=new Cubetuzas.Voxels.Grade(32);
+        mundo.Instalar(new(0,0,0),piso);
+        for(int x=0;x<32;x++)
+        for(int y=0;y<32;y++)piso[x,y,0]=1;
+        var visual=new CascardoVisual();
+        try
+        {
+            foreach(var tipo in Enum.GetValues<Casco>())
+            foreach(int hz in new[]{30,60,120})
+            foreach(string resposta in new[]{"parado","recuo","lado","parede"})
+            {
+                var h=new Cascardo(new V(8,8,1),V.UnitX){Id=0,Variante=tipo};
+                var alvo=new V(12,8,1);
+                bool aviso=false;
+                int acertos=0;
+                for(int i=0;i<2*hz;i++)
+                {
+                    if(h.Acao==AcaoInseto.Preparo)aviso=true;
+                    if(aviso)
+                    {
+                        if(resposta=="recuo")alvo.X+=Corpo.Caminhada/hz;
+                        if(resposta=="lado")alvo.Y+=Corpo.Caminhada/hz;
+                        if(resposta=="parede")piso[11,8,1]=piso[11,8,2]=1;
+                    }
+                    if(h.Avancar(mundo,alvo,1f/hz))acertos++;
+                    if(h.Acao==AcaoInseto.Recuperacao)break;
+                }
+                visual.Posar(h);
+                Exigir(aviso && acertos==(resposta is "lado" or "parede"?0:1) &&
+                    (resposta!="parede" || h.Posicao.X<11),$"{tipo} {hz} Hz {resposta} {acertos}");
+                piso[11,8,1]=piso[11,8,2]=0;
+            }
+        }
+        finally {visual.Raiz.Free();}
+        GD.Print("PASS H.7.1 três modelos e 36 cenários de investida");
+    }
+
     private static void ValidarRuinas(Partida partida,string caminho)
     {
         partida.Gravar(caminho,partida.Id);
@@ -1177,6 +1217,7 @@ public partial class TesteProgressao : Node
                     ValidarArmas(lida,caminho);
                     ValidarTrajes(lida,caminho);
                     ValidarArco();
+                    ValidarCascardos();
                     ValidarRuinas(lida,caminho);
                     ValidarSaque(lida,caminho);
                     ValidarAcervo(lida,caminho);

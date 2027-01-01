@@ -121,7 +121,7 @@ public partial class Terreno
                 float vida=feridos.GetValueOrDefault(id,Cascardo.Maxima);
                 int dificuldade=Bandos.Dificuldade(Continente.Amostrar((int)pos.X,(int)pos.Y).Superficie);
                 int nivel=Progressao.NivelRegional(setor,new(Continente.Inicio.X,Continente.Inicio.Y),dificuldade);
-                var h=new Cascardo(pos,id%2==0?V.UnitX:V.UnitY){Id=id,Vizinhos=inimigos,Nivel=nivel};
+                var h=new Cascardo(pos,id%2==0?V.UnitX:V.UnitY){Id=id,Vizinhos=inimigos,Nivel=nivel,Variante=(Casco)(id%3)};
                 h.Repor(vida,p);
                 if(vida>0 && (!Brumelo.Livre(Mundo,h.Posicao) || V.DistanceSquared(h.Posicao,p)<1))continue;
                 inimigos.Add(h);

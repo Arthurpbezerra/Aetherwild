@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://b2dhojpwevhs1"
+path="res://.godot/imported/CouracadoCoxa.vox-8ef200f7d935810b421819bbe9b28e14.res"
+
+[deps]
+
+source_file="res://Assets/Cascardos/CouracadoCoxa.vox"
+dest_files=["res://.godot/imported/CouracadoCoxa.vox-8ef200f7d935810b421819bbe9b28e14.res"]
+
+[params]
+
+voxels_por_bloco=16
