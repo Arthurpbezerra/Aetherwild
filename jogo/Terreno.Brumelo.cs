@@ -6,8 +6,52 @@ using V=System.Numerics.Vector3;
 
 public partial class Terreno
 {
+    private Companheiros vinculos;
+    private Brumelo? visitanteLua;
+    private BrumeloVisual? figuraLua;
     private Brumelo? animal;
     private BrumeloVisual? figuraAnimal;
+
+    private void DispensarVisitante()
+    {
+        if(visitanteLua==null)return;
+        if(Jogador.Animal==visitanteLua)Jogador.Animal=null;
+        figuraLua?.Raiz.Hide();
+        figuraLua?.Raiz.QueueFree();
+        figuraLua=null;
+        visitanteLua=null;
+    }
+
+    private string ChamarCompanheiro()
+    {
+        if(vinculos.LunecoDomado)
+        {
+            vinculos=vinculos.Alternar();
+            return $"{vinculos.Ativo} acompanha você. Vínculo {vinculos.Nivel}.";
+        }
+        if(Bolsa.Quantidade(Recurso.Erva)==0)return "Colha uma erva com F para atrair um Luneco.";
+        if(visitanteLua==null)
+        {
+            var frente=new V(-Mathf.Sin(yaw),Mathf.Cos(yaw),0);
+            visitanteLua=Brumelo.Atrair(Mundo,Jogador.Posicao,frente);
+            if(visitanteLua==null)return "Procure uma clareira seca à sua frente.";
+            figuraLua=new(EspeciePet.Luneco);
+            IluminarFigura(figuraLua.Raiz);
+            AddChild(figuraLua.Raiz);
+            figuraLua.Atualizar(visitanteLua,0);
+            return "Um Luneco apareceu! Aproxime-se e ofereça a erva com G.";
+        }
+        if(!visitanteLua.Alimentar(Jogador.Posicao,Bolsa))return "Aproxime-se do Luneco e ofereça a erva com G.";
+        animal=visitanteLua;
+        Jogador.Animal=null;
+        figuraAnimal?.Raiz.Hide();
+        figuraAnimal?.Raiz.QueueFree();
+        figuraAnimal=figuraLua;
+        visitanteLua=null;
+        figuraLua=null;
+        vinculos=vinculos with {LunecoDomado=true,Ativo=EspeciePet.Luneco};
+        return "−1 erva · Luneco domado! G alterna com o Brumelo.";
+    }
 
     private void SituarBrumelo(int x,int y)
     {
@@ -28,13 +72,42 @@ public partial class Terreno
     private void AvancarBrumelo(float dt)
     {
         if(animal==null || figuraAnimal==null) return;
+        if(visitanteLua!=null)
+        {
+            if(DentroRuina || V.DistanceSquared(visitanteLua.Posicao,Jogador.Posicao)>24*24 ||
+                !Brumelo.Livre(Mundo,visitanteLua.Posicao))DispensarVisitante();
+            else
+            {
+                if(dt>0)visitanteLua.Avancar(Jogador.Posicao,dt,Bolsa.Quantidade(Recurso.Erva)>0);
+                figuraLua!.Atualizar(visitanteLua,dt);
+            }
+        }
+        animal.Especie=vinculos.Ativo;
+        animal.NivelVinculo=vinculos.Nivel;
+        if(figuraAnimal.Especie!=vinculos.Ativo)
+        {
+            figuraAnimal.Raiz.Hide();
+            figuraAnimal.Raiz.QueueFree();
+            figuraAnimal=new(vinculos.Ativo);
+            IluminarFigura(figuraAnimal.Raiz);
+            AddChild(figuraAnimal.Raiz);
+        }
         if(animal.Amigo && Jogador.NoChao && !esquiva.Ativa) animal.Reagrupar(Jogador.Posicao);
         bool ativo=V.DistanceSquared(Jogador.Posicao,animal.Posicao)<32*32 &&
             (animal.Amigo || Brumelo.Livre(Mundo,animal.Posicao));
         figuraAnimal.Raiz.Visible=ativo;
-        Jogador.Animal=ativo && !animal.Amigo?animal:null;
+        Jogador.Animal=ativo && !animal.Amigo?animal:visitanteLua;
         if(!ativo) return;
-        if(dt>0) animal.Avancar(Jogador.Posicao,dt,Bolsa.Quantidade(Recurso.Fruta)>0);
+        if(dt>0)
+        {
+            var antes=animal.Posicao;
+            animal.Avancar(Jogador.Posicao,dt,Bolsa.Quantidade(Recurso.Fruta)>0);
+            // Contar apenas deslocamento horizontal real, fora dos reposicionamentos.
+            var passo=animal.Posicao-antes;
+            passo.Z=0;
+            if(animal.Amigo && passo.LengthSquared()>.000001f && passo.Length()<=dt*(Corpo.Corrida+2))
+                vinculos=vinculos.Avancar(passo.Length());
+        }
         if(ativo && !encontrou && animal.Perto(Jogador.Posicao)) encontrou=true;
         figuraAnimal.Atualizar(animal,dt);
     }

@@ -394,3 +394,5 @@ A imagem orienta cabelo, rosto, cor e roupa. Conservar a escala, as mãos flutua
 ## I.3.2 · Estilos do jogador
 
 Os dois estilos compartilham os penteados e os três corpos. O esbelto estreita visualmente o tronco sem deslocar as mãos. A leitura feminina usa sobrancelhas, acabamento e barra da túnica. O avental da Brumor acompanha o traje de couro. O jogador conserva a escolha de roupa e paleta do modelo. A galeria do editor continua planejada para I.3.3.
+
+I.5 — Luneco usa malha voxel de orelhas compridas, pontas claras, interiores dourados, marca de lua, ancas arredondadas em degraus e cauda curta. As patas dianteiras e traseiras saltam em pares. O lenço identifica a amizade.

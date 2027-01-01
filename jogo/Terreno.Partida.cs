@@ -113,6 +113,7 @@ public partial class Terreno
             Reiniciar();
             return;
         }
+        vinculos=dados.Vinculos;
         encontrou=dados.Encontrou;
         yaw=dados.Yaw;
         pitch=dados.Pitch;
@@ -128,7 +129,7 @@ public partial class Terreno
     private Partida CapturarPartida()=>new(Partida.Versao,Partida.VersaoGerador,partidaId,
         Semente,entradaAtual?.Frente??Jogador.Posicao,yaw,pitch,terceira,NomeJogador,VisualInicial,ClasseInicial,Equipado,
         Bolsa.Quantidade(Recurso.Fruta),Bolsa.Quantidade(Recurso.Erva),Bolsa.Fontes,encontrou,
-        animal is {Amigo:true}?entradaAtual?.Frente??animal.Posicao:null,falouComNara,vidaJogador.Atual,hostil?.Vida.Atual??Cascardo.Maxima,EstadosGrupos(),progressao.Total,investidos,recursos.Estado,Bolsa.CapturarItens(),Bolsa.KitRecebido,Bolsa.MostruarioArmas,Bolsa.KitArmaduras,Bolsa.OcultarElmo,saque.Capturar(),carta.Capturar(),expedicoes.Capturar(),Bolsa.CapturarEconomia());
+        animal is {Amigo:true}?entradaAtual?.Frente??animal.Posicao:null,falouComNara,vidaJogador.Atual,hostil?.Vida.Atual??Cascardo.Maxima,EstadosGrupos(),progressao.Total,investidos,recursos.Estado,Bolsa.CapturarItens(),Bolsa.KitRecebido,Bolsa.MostruarioArmas,Bolsa.KitArmaduras,Bolsa.OcultarElmo,saque.Capturar(),carta.Capturar(),expedicoes.Capturar(),Bolsa.CapturarEconomia(),vinculos);
 
     private void AvisoPartida(string texto)
     {

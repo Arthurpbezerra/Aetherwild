@@ -11,7 +11,9 @@ internal sealed class Brumelo
     internal const float Altura=1.48f*Escalas.PorteBrumelo;
     internal const float Contato=Corpo.Raio+.61f*Escalas.PorteBrumelo;
     private Corpo CorpoPet(Vector3 p)=>new(mundo,p,Altura,.34f*Escalas.PorteBrumelo,Corpo.LinhaAgua*Escalas.PorteBrumelo);
-    internal string Nome {get;init;}="Brumelo";
+    internal EspeciePet Especie {get;set;}
+    internal int NivelVinculo {get;set;}=1;
+    internal string Nome=>Especie.ToString();
     private readonly Secoes mundo;
     private readonly Vector3 inicio,fim;
     private Vector3 destino;
@@ -66,6 +68,27 @@ internal sealed class Brumelo
         return null;
     }
 
+    internal static Brumelo? Atrair(Secoes mundo,Vector3 jogador,Vector3 frente)
+    {
+        // O visitante precisa ficar visível, com espaço para um pequeno passeio.
+        var lateral=new Vector3(-frente.Y,frente.X,0);
+        for(int d=4;d<=7;d++)
+        foreach(int lado in new[]{0,-1,1,-2,2})
+        foreach(int h in new[]{0,1,-1,2,-2})
+        {
+            var alvo=jogador+frente*d+lateral*lado;
+            var p=new Vector3(MathF.Floor(alvo.X)+.5f,MathF.Floor(alvo.Y)+.5f,MathF.Round(alvo.Z)+h);
+            if(!Livre(mundo,p) || !Interacao.CaminhoLivre(mundo,jogador+Vector3.UnitZ*Corpo.Olhos,p+Vector3.UnitZ*.7f))continue;
+            var eixo=MathF.Abs(lateral.X)>.7f?Vector3.UnitX:Vector3.UnitY;
+            foreach(int sentido in new[]{1,-1})
+            {
+                var q=p+eixo*sentido;
+                if(Livre(mundo,q))return new(mundo,p,q){Especie=EspeciePet.Luneco};
+            }
+        }
+        return null;
+    }
+
     internal bool Encosta(Vector3 p)=>p.Z<Posicao.Z+Altura && p.Z+Corpo.Altura>Posicao.Z &&
         MathF.Abs(p.X-Posicao.X)<Contato && MathF.Abs(p.Y-Posicao.Y)<Contato;
 
@@ -77,6 +100,7 @@ internal sealed class Brumelo
 
     internal void RestaurarVinculo(Vector3 p)
     {
+        travado=proximaBusca=0;
         seguidor=CorpoPet(p);
         Posicao=p;
         Estado=Comportamento.Repouso;
@@ -84,9 +108,10 @@ internal sealed class Brumelo
 
     internal bool Alimentar(Vector3 jogador,Inventario bolsa)
     {
-        if(Amigo || !Perto(jogador) || bolsa.Quantidade(Recurso.Fruta)<1) return false;
+        var alimento=Especie==EspeciePet.Luneco?Recurso.Erva:Recurso.Fruta;
+        if(Amigo || !Perto(jogador) || bolsa.Quantidade(alimento)<1) return false;
         var corpo=CorpoPet(Posicao);
-        if(!bolsa.Consumir(Recurso.Fruta)) return false;
+        if(!bolsa.Consumir(alimento)) return false;
         seguidor=corpo;
         Estado=Comportamento.Repouso;
         return true;
@@ -98,10 +123,11 @@ internal sealed class Brumelo
         delta.Z=0;
         float d=delta.Length();
         if(d>.01f) Frente=delta/d;
-        bool andar=d>1.85f;
+        float parada=Especie==EspeciePet.Luneco?1.45f:1.85f;
+        bool andar=d>parada;
         var anterior=Posicao;
         var rumo=andar?new Vector2(Frente.X,Frente.Y):Vector2.Zero;
-        seguidor!.Avancar(rumo,false,dt,Math.Clamp((d-1.7f)*3,1.6f,Corpo.Corrida+1));
+        seguidor!.Avancar(rumo,false,dt,Math.Clamp((d-parada+.15f)*(Especie==EspeciePet.Luneco?4:3),1.6f,Corpo.Corrida+1));
         Posicao=seguidor.Posicao;
         float passo=Vector3.Distance(anterior,Posicao);
         Percurso+=passo;
@@ -111,7 +137,7 @@ internal sealed class Brumelo
 
     internal void Reagrupar(Vector3 jogador)
     {
-        if(!Amigo || Tempo<proximaBusca || (travado<2 && Vector3.DistanceSquared(Posicao,jogador)<144)) return;
+        if(!Amigo || Tempo<proximaBusca || (travado<2-.25f*(NivelVinculo-1) && Vector3.DistanceSquared(Posicao,jogador)<144)) return;
         for(int r=2;r<=4;r++)
         for(int x=-r;x<=r;x++)
         for(int y=-r;y<=r;y++)

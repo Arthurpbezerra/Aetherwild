@@ -571,3 +571,5 @@ Aparencia.Inicial define os valores de partida dos modelos. Aparencia.Montar tra
 I.4 — Inventario em Exploracao/Comercio.cs administra moedas e bancas. Partida grava Economia junto com os itens. Terreno.Comercio usa a janela da mochila e o foco de interação dos moradores. A negociação transfere o exemplar por ID e só altera saldo após a transferência.
 
 I.4.1 — Terreno.Comercio abre uma janela independente. O bloqueio de entrada é compartilhado com a mochila. SubViewports isolados desenham o morador e a peça sob demanda. Inventario.SimularEquipamento usa cópia descartável e a mesma regra de equipar do inventário.
+
+I.5 — Companheiros é um valor da partida independente das instâncias do cenário. Brumelo compartilha o controlador terrestre entre espécies. Terreno.Brumelo gerencia um seguidor e um visitante temporário. Trocas de mundo recriam o corpo local sem reiniciar a trilha. A distância contabilizada exclui o reposicionamento.
