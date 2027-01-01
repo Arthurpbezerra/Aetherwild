@@ -569,3 +569,5 @@ Terreno.Rotulos.cs reserva o espaço do HUD, inimigos e pet antes de distribuir 
 Aparencia.Inicial define os valores de partida dos modelos. Aparencia.Montar traduz a ficha explícita para o Modelo D da prévia, do jogo e do inventário. Os detalhes do rosto e da roupa usam EstiloVisual e o cabelo usa Corte de forma independente. FichaLocal mantém o catálogo dos moradores. TrocarTraje substitui as malhas temporárias mantendo os pivôs e a ficha.
 
 I.4 — Inventario em Exploracao/Comercio.cs administra moedas e bancas. Partida grava Economia junto com os itens. Terreno.Comercio usa a janela da mochila e o foco de interação dos moradores. A negociação transfere o exemplar por ID e só altera saldo após a transferência.
+
+I.4.1 — Terreno.Comercio abre uma janela independente. O bloqueio de entrada é compartilhado com a mochila. SubViewports isolados desenham o morador e a peça sob demanda. Inventario.SimularEquipamento usa cópia descartável e a mesma regra de equipar do inventário.

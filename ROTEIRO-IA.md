@@ -58,6 +58,7 @@ Nas fases A a D.4, cada identificador representa uma entrega independente. Nas f
 | [I.3.2.1 · Silhueta e rosto](docs/etapas/I.3.2.1.md) | 51l.1 |
 | [I.3.3 · Galeria no editor e validação](docs/etapas/I.3.3.md) | 51m–51o |
 | [I.4 · Economia](docs/etapas/I.4.md) | 52a–52f |
+| [I.4.1 · Interface comercial](docs/etapas/I.4.1.md) | 52g |
 | [I.5 · Companheiros](docs/etapas/I.5.md) | 53a–53f |
 | [I.6 · Integração](docs/etapas/I.6.md) | 54a–54f |
 
@@ -328,7 +329,7 @@ Em H.1, **M** abre Exploração por padrão. Completo permite consultar o terren
 
 ## Blocos da fase H.7
 
-H.7.1 implementada em `fase-h.7` com os três Cascardos. Aprovada pelo autor. H.7.2 implementada na mesma branch, aprovada pelo autor. H.7.3 implementada em `fase-h.7`, aprovada pelo autor. H.7.4 aprovada. H.7.5 e H.7.6 implementadas em conjunto, com retomada do ataque básico nas seis classes. H.7.5 e H.7.6 aprovadas com ajustes. Commit 5077278. H.7.7 implementada na fase-h.7 com ajuste de pressão, geração paralela de malhas, visibilidade por distância, métricas e teleporte aéreo. Build e verificações técnicas aprovados. H.7.7 aprovada em fc3f8cb e H.7 integrada à main em 5f1feb1. I.1 e minimapa aprovados na fase-i.1. I.1 publicada em 73ac779 e integrada em d8c956e. I.2 aprovada com ajustes. I.2 publicada em 247bfb9 e integrada em 527898e. I.3 aprovada. [Três conceitos aprovados](docs/DIRECAO-ARTISTICA.md#propostas-femininas). I.3.1 e I.3.1.1 aprovadas. I.3.2 e I.3.2.1 aprovadas. I.3.3 aprovada na fase-i.3. I.3 publicada em 5cee807 e integrada em e73d4d9. I.4 implementada na fase-i.4. I.5 não iniciada.
+H.7.1 implementada em `fase-h.7` com os três Cascardos. Aprovada pelo autor. H.7.2 implementada na mesma branch, aprovada pelo autor. H.7.3 implementada em `fase-h.7`, aprovada pelo autor. H.7.4 aprovada. H.7.5 e H.7.6 implementadas em conjunto, com retomada do ataque básico nas seis classes. H.7.5 e H.7.6 aprovadas com ajustes. Commit 5077278. H.7.7 implementada na fase-h.7 com ajuste de pressão, geração paralela de malhas, visibilidade por distância, métricas e teleporte aéreo. Build e verificações técnicas aprovados. H.7.7 aprovada em fc3f8cb e H.7 integrada à main em 5f1feb1. I.1 e minimapa aprovados na fase-i.1. I.1 publicada em 73ac779 e integrada em d8c956e. I.2 aprovada com ajustes. I.2 publicada em 247bfb9 e integrada em 527898e. I.3 aprovada. [Três conceitos aprovados](docs/DIRECAO-ARTISTICA.md#propostas-femininas). I.3.1 e I.3.1.1 aprovadas. I.3.2 e I.3.2.1 aprovadas. I.3.3 aprovada na fase-i.3. I.3 publicada em 5cee807 e integrada em e73d4d9. I.4 aprovada em 1007508 e integrada em 6525cf2. I.4.1 implementada na fase-i.4.1. I.5 não iniciada.
 
 | Bloco | Etapas | Entrega |
 |---|---|---|
@@ -357,6 +358,7 @@ Planejamento aprovado. Implementação pendente.
 | [I.3.2.1 · Silhueta e rosto](docs/etapas/I.3.2.1.md) | 51l.1 | Refinar a apresentação feminina do jogador e os comprimentos de cabelo. |
 | [I.3.3 · Galeria no editor e validação](docs/etapas/I.3.3.md) | 51m–51o | Comparar personagens no editor 3D sem iniciar o jogo e validar animações e equipamentos. |
 | [I.4 · Economia](docs/etapas/I.4.md) | 52a–52f | Definir moeda, preços, estoque, compra, venda e serviços. Integrar mochila e salvamento. |
+| [I.4.1 · Interface comercial](docs/etapas/I.4.1.md) | 52g | Loja independente com retrato voxel, catálogo e comparação 3D. |
 | [I.5 · Companheiros](docs/etapas/I.5.md) | 53a–53f | Planejar espécies, domesticação, escolha do pet ativo, vínculo, progressão e comportamento. |
 | [I.6 · Integração](docs/etapas/I.6.md) | 54a–54f | Conectar moradores, missões locais, comércio e companheiros. Revisar migrações, balanceamento e desempenho em cidades. |
 

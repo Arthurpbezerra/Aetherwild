@@ -466,3 +466,5 @@ I.3.2.1 — Médio foi anexado à lista de cortes para preservar os índices da 
 I.3.3 — Galeria isolada no editor. Seis pontos da seed 42 reproduzem moradores por identidade e Nara usa o modelo da vila. Sem alterações de formato ou gerador.
 
 I.4 — A v16 mantém o gerador 7. Saves v1–v15 recebem 60 moedas e lojas ainda fechadas na migração. A primeira visita cria o estoque por ID de morador. Bancas vazias também são salvas. Validar IDs entre posse, comércio, saques e ruínas. Preços provisórios e serviços sem avanço do relógio.
+
+I.4.1 — Retrato construído com FichaLocal.Montar. Armas usam a malha do combate, vestíveis usam o avatar e o anel usa o ícone voxelizado. Comparação sem mutar estoque ou posse. A janela comercial fecha antes de abrir a mochila ou salvar.

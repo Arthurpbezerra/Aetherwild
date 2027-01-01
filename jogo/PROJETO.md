@@ -1705,4 +1705,10 @@ Alterne Longo, tranças, elmo e armadura. Confira orelhas, pescoço e mochila. C
 
 1. Na seed 42, procure Nilo do Vale em Vila Cedro, perto da porta (405, 694) ou no caminho à rua. Mire e pressione E. Uma partida nova ou anterior à v16 começa com 60 moedas.
 2. Compre o arco por 24 e confira 36 na mochila. Venda o arco desequipado por 12. Salve com P e reabra. Confira 48 moedas e recompre o arco no mesmo comerciante.
-3. Em Alta Pedra, procure Lia Pedraverde na taverna (352, 907). Com algum recurso faltando, teste infusão ou descanso. Confira o saldo e a troca entre Comércio, Inventário e Personagem. Esc fecha a janela.
+3. Em Alta Pedra, procure Lia Pedraverde na taverna (352, 907). Com algum recurso faltando, teste infusão ou descanso. Confira o saldo e os recursos. Esc fecha a loja. Abra I ou C depois de sair.
+
+## I.4.1 — Loja pelo F5
+
+Na seed 42, use E com Nilo do Vale em Vila Cedro. Confira o rosto do próprio morador, o saldo e o catálogo de carpintaria. Troque entre arco e cajado, arraste a prévia e confira as diferenças com sua arma equipada. Selecionar não deve cobrar. Clique em Comprar, confira Vender, saia com Esc e use I para conferir a mochila. Salve com P fora da loja.
+
+Em Alta Pedra compare as cores de feira e ferraria. Confira também o painel de recuperação de Lia Pedraverde. Revise enquadramento, textos e rotação na resolução habitual.
