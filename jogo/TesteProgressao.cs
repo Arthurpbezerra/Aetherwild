@@ -111,6 +111,73 @@ public partial class TesteProgressao : Node
         Exigir(tiro.Avancar(arco,false,.01f) && !tiro.Avancar(arco,false,1) && !tiro.Ativo,"Uma flecha por soltura");
     }
 
+    private static void ValidarGuardiao(Ruinas mapa,Expedicoes visita,Inventario cheia)
+    {
+        var grupo=new List<Cascardo>();
+        var h=Cascardo.Invocar(mapa,2,grupo);
+        grupo.Add(h);
+        var visto=new HashSet<InvestidaRaiz>();
+        var golpes=new HashSet<InvestidaRaiz>();
+        bool pulou=false;
+        for(int i=0;i<1600;i++)
+        {
+            var p=h.Posicao+V.UnitY*1.8f;
+            if(h.Acao==AcaoInseto.Golpe && h.AcaoRaiz==InvestidaRaiz.Ruptura)
+            {
+                p.Z+=1;
+                pulou=true;
+            }
+            if(h.Avancar(mapa.Mundo,p,1f/60))
+                Exigir(visto.Contains(h.AcaoRaiz) && golpes.Add(h.AcaoRaiz),"Golpe único após aviso");
+            if(h.Acao==AcaoInseto.Preparo)visto.Add(h.AcaoRaiz);
+            if(visto.Count==6 && h.Acao==AcaoInseto.Recuperacao)break;
+        }
+        Exigir(visto.Count==6 && golpes.Count==5 && pulou && !golpes.Contains(InvestidaRaiz.Ruptura),"Seis ações e salto");
+        var peito=h.Posicao+V.UnitZ*1.6f;
+        var origem=peito+h.Frente*2;
+        var fio=new Lamina(origem,peito);
+        var corte=new CorteEspada();
+        corte.Iniciar(RitmoCorte.Leve);
+        corte.Avancar(corte.Ritmo.Fim);
+        bool Toque()=>corte.Atingir(0,fio,fio,origem,origem,h.Posicao,(_,_,_)=>false,true,h.Id,ItemInicial.Espada,false,h);
+        Exigir(Toque() && !Toque() && h.PontoFraco(corte.Contato),"Núcleo sem duplicação");
+        var alto=h.Posicao+V.UnitZ*3.15f;
+        var contato=Projetil.Rastrear(mapa.Mundo,alto+V.UnitX*4,alto,V.Zero,grupo,out var ponto,out var vitima);
+        Exigir(contato==ContatoTiro.Cascardo && vitima==h && h.PontoFraco(ponto),"Coroa à distância");
+        h.Receber(h.Vida.Maxima*.5f);
+        Exigir(!h.Furioso,"Limiar de fase");
+        h.Receber(1);
+        Exigir(h.Furioso && h.Acao==AcaoInseto.Recuperacao,"Transição de fase");
+        // Exercitar até a derrota por contatos sucessivos, sem depender da câmera.
+        while(h.Vida.Vivo)
+        {
+            var tiro=Projetil.Rastrear(mapa.Mundo,alto+V.UnitX*4,alto,V.Zero,grupo,out var pontoTiro,out _);
+            Exigir(tiro==ContatoTiro.Cascardo && h.PontoFraco(pontoTiro),"Repetição da flecha");
+            h.Receber(BalanceamentoCombate.Arco.Dano*1.8f);
+        }
+        var corpo=Cascardo.Invocar(mapa,2,grupo);
+        var inicio=corpo.Posicao+V.UnitZ*1.2f;
+        var lamina=new Lamina(inicio+V.UnitY*2,inicio);
+        var espada=new CorteEspada();
+        while(corpo.Vida.Vivo)
+        {
+            Exigir(espada.Iniciar(RitmoCorte.Leve),"Iniciar espada");
+            int acertos=0;
+            while(espada.EmCurso)
+            {
+                float anterior=espada.Tempo;
+                espada.Avancar(1f/60);
+                if(espada.Atingir(anterior,lamina,lamina,lamina.Base,lamina.Base,corpo.Posicao,(_,_,_)=>false,
+                    true,corpo.Id,ItemInicial.Espada,false,corpo))acertos++;
+            }
+            Exigir(acertos==1,"Contato de espada");
+            corpo.Receber(BalanceamentoCombate.Espada.Dano);
+        }
+        Exigir(visita.Vencer(h,42,2) && !visita.Vencer(h,42,2),"Vitória única");
+        var premio=visita.Tesouro.Pendentes.Last();
+        Exigir(Armas.Efeito(premio.Item)==Lenda.Seiva && !visita.Tesouro.Recolher(premio,cheia),"Arma exclusiva pendente");
+    }
+
     private static void ValidarRuinas(Partida partida,string caminho)
     {
         partida.Gravar(caminho,partida.Id);
@@ -189,6 +256,7 @@ public partial class TesteProgressao : Node
         var premio=visitas.Tesouro.Pendentes.Last();
         for(int i=0;i<Inventario.Capacidade;i++)cheia.GuardarSaque(premio.Item with {Id=Guid.NewGuid()});
         Exigir(!visitas.Tesouro.Recolher(premio,cheia),"Preservar relíquia");
+        ValidarGuardiao(mapa,visitas,cheia);
         (partida with {Ruinas=visitas.Capturar()}).Gravar(caminho,partida.Id);
         var salva=Partida.Ler(caminho)!;
         var retomar=new Expedicoes();
@@ -198,6 +266,11 @@ public partial class TesteProgressao : Node
         retomar.Sair();
         retomar.Iniciar(mapa);
         Exigir(retomar.Reveladas==3 && retomar.Tesouro.Aberto(9),"Reentrada");
+        var guardiao=Cascardo.Invocar(mapa,2,grupo);
+        var seiva=retomar.Tesouro.Pendentes.Single(a=>a.Item.Modelo==ModeloArma.Seiva.Chave);
+        var livre=new Inventario();
+        Exigir((retomar.Mortos&(1<<guardiao.Id))!=0 && retomar.Tesouro.Recolher(seiva,livre) &&
+            !retomar.Tesouro.Recolher(seiva,livre),"Vitória persistente e coleta única");
         Exigir(retomar.Desafios.Estado==(Marco.Chave|Marco.Portao) && !retomar.Tesouro.Abrir(42,especial) &&
             retomar.Tesouro.Pendentes.Any(a=>a.Item.Id==premio.Item.Id),"Retomar sem duplicar relíquia");
         foreach(float velocidade in new[]{Corpo.Caminhada,Corpo.Corrida})
@@ -1094,7 +1167,7 @@ public partial class TesteProgressao : Node
                 }
             }
             ValidarLaboratorio();
-            GD.Print("PASS H.4, H.3, H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v12 para v13, retomada e rejeição de gasto inválido");
+            GD.Print("PASS H.5, H.4, H.3, H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v12 para v13, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

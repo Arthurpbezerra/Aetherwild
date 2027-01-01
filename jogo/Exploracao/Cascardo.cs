@@ -45,6 +45,12 @@ internal sealed partial class Cascardo
         if(!Vida.Vivo)return;
         Impacto=.16f;
         if(Vida.Ferir(dano))Entrar(AcaoInseto.Derrotado);
+        else if(Chefe && !Furioso && Vida.Fracao<.5f)
+        {
+            Furioso=true;
+            proxima=4;
+            Entrar(AcaoInseto.Recuperacao);
+        }
     }
 
     private void Entrar(AcaoInseto acao)
@@ -61,6 +67,7 @@ internal sealed partial class Cascardo
         Tempo+=dt;
         Impacto=Math.Max(0,Impacto-dt);
         if(!Vida.Vivo)return false;
+        if(Chefe)return CombaterRaiz(mundo,jogador,dt,atacar,oculto);
         if(Guardiao)return Vigiar(mundo,jogador,dt,atacar,oculto);
         if(Vector3.DistanceSquared(origem,jogador)>144)
         {

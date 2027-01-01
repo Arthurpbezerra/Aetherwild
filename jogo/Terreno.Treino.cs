@@ -22,6 +22,11 @@ public partial class Terreno
         var golpe=RolarArma(Personagem.Perfil.Dano*MultiplicadorFisico,true);
         Acertar(alvo==null?ContatoTiro.Boneco:ContatoTiro.Cascardo,golpe.Dano,ponto,PesoArma,
             hostil:alvo,critico:golpe.Critico);
+        if(golpe.Efeito==Lenda.Seiva && alvo!=null && arena==MundoAberto)
+        {
+            vidaJogador.Curar(2);
+            Rastro(Arte.Cura,Jogador.Posicao,.7f,.32f);
+        }
         if(golpe.Efeito==Lenda.Folego && alvo is {Vida.Vivo:false})
             recursos.RecuperarLenda(15,0);
         if(golpe.Efeito==Lenda.Abalo && golpe.Critico)
@@ -244,7 +249,7 @@ public partial class Terreno
                     {
                         if(V.DistanceSquared(pes,ate)>=16 ||
                            !corte.Atingir(antes,fio,atual,de+V.UnitZ,ate+V.UnitZ,pes,Parede,
-                               alvo!=null,alvo?.Id??-100,arma,unica))return;
+                               alvo!=null,alvo?.Id??-100,arma,unica,alvo))return;
                         if(!unica)
                         {
                             AcertarBasico(alvo,corte.Contato);

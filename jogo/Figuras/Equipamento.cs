@@ -91,6 +91,13 @@ internal readonly record struct Equipamento(ItemInicial Direita,ItemInicial? Esq
             paleta[9]=new(.11f,.48f,.56f);
             paleta[3]=new(.93f,.77f,.41f);
         }
+        if(variante==ModeloArma.Seiva)
+        {
+            paleta[5]=new(.25f,.77f,.43f);
+            paleta[6]=new(.68f,1,.65f);
+            paleta[7]=new(.12f,1,.68f);
+            paleta[4]=new(.22f,.34f,.25f);
+        }
         void Bloco(int x,int y,int z,int l,int p,int h,byte cor)
         {
             for(int i=x;i<x+l;i++)
@@ -176,6 +183,11 @@ internal readonly record struct Equipamento(ItemInicial Direita,ItemInicial? Esq
                     int p=i>=raio-2?1:2;
                     Bloco(x,-p,centro-baixo,1,2*p,h+baixo,i==raio-1?(byte)6:i>=raio-3?(byte)5:(byte)4);
                     if(estilo==2 && i<raio-2)Bloco(x,-2,centro-1,1,4,2,7);
+                }
+                if(variante==ModeloArma.Seiva)
+                {
+                    for(int i=0;i<4;i++)Bloco(3+i,-1,centro+i,2,2,2,i==3?(byte)7:(byte)2);
+                    Bloco(-2,-2,centro+5,4,4,2,3);
                 }
                 if(estilo==2)Bloco(-1,-1,centro+4,2,2,4,5);
                 break;

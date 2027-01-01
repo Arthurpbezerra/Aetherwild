@@ -92,7 +92,7 @@ internal sealed class CorteEspada
 
     // Um contato por alvo e golpe. Recortar o intervalo antes de varrer o fio em espaço de mundo.
     internal bool Atingir(float anterior,Lamina de,Lamina para,Vector3 peitoAntes,Vector3 peito,
-        Vector3 alvo,Func<int,int,int,bool> solido,bool inseto=false,int id=-100,ItemInicial? arma=null,bool consultar=false)
+        Vector3 alvo,Func<int,int,int,bool> solido,bool inseto=false,int id=-100,ItemInicial? arma=null,bool consultar=false,Cascardo? vitima=null)
     {
         float Inicio=Ritmo.Inicio,Fim=Ritmo.Fim;
         bool adaga=arma==ItemInicial.Adaga;
@@ -125,8 +125,9 @@ internal sealed class CorteEspada
             float entrada;
             if(inseto)
             {
-                if(!Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.61f,-.61f,.18f)-margem,
-                    alvo+new Vector3(.61f,.61f,1.51f)+margem,out entrada))continue;
+                float r=vitima?.RaioCorpo??.61f;
+                if(!Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-r,-r,.18f)-margem,
+                    alvo+new Vector3(r,r,vitima?.Topo??1.51f)+margem,out entrada))continue;
             }
             else if(!Segmento(fio.Base,fio.Ponta,alvo+new Vector3(-.45f,-.45f,.57f)-margem,
                 alvo+new Vector3(.45f,.45f,1.63f)+margem,out entrada) &&

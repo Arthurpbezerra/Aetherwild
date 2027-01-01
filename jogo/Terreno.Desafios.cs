@@ -16,7 +16,8 @@ public partial class Terreno
     {
         if(!DentroRuina || !PodeSaquear)return null;
         foreach(var a in mecanismos)
-            if(a.Texto.Length>0 && a.Modelo.Visible && V.DistanceSquared(a.Ponto,Jogador.Posicao)<6.25f &&
+            if(!(a.Modelo==altar && VitoriaRaiz && FocoSaque() is Achado) &&
+                a.Texto.Length>0 && a.Modelo.Visible && V.DistanceSquared(a.Ponto,Jogador.Posicao)<6.25f &&
                 Interacao.CaminhoLivre(Mundo,Jogador.Posicao+V.UnitZ,a.Ponto+V.UnitZ))
                 return a.Marco==Marco.Portao && !expedicoes.Desafios.Feito(Marco.Chave)
                     ?a with {Texto="Portão de jade · busque a chave no saguão"}:a;
@@ -26,6 +27,7 @@ public partial class Terreno
     private bool UsarMecanismo()
     {
         if(FocoMecanismo() is not {} a)return false;
+        if(a.Modelo==altar)return UsarAltar();
         if(!expedicoes.Desafios.Ativar(a.Marco))
         {
             AvisoPartida(a.Texto);

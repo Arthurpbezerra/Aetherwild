@@ -1152,3 +1152,7 @@ Build sem avisos e TesteProgressao sem janela aprovados. Conferidos DPS básico 
 ## H.4 · Mecanismos
 
 Build sem avisos ou erros. TesteProgressao passou em 12 plantas com trancas, exigência de chave, rota principal independente, alavanca e travessia após abertura. Verificados aviso, evasão e rearme da runa, gravação com chave, retomada após abrir a grade, derrota do guarda, mochila cheia e bloqueio de segunda recompensa. --validar-44 passou sem janela. Composição, alcance percebido e ritmo do combate ficam para o autor no F5.
+
+## H.5 · Guardião
+
+Build sem erros ou avisos. TesteProgressao passou em simulação sem janela pelas seis ações, aviso antes do impacto, salto sobre a onda, transição abaixo de 50%, contatos repetidos de lâmina e flecha até a derrota, pontos fracos, vitória única e coleta após mochila cheia e recarga. O teste de cena --validar-44 passou por invocação, vitória forçada, saída e montagem do machado. As simulações isolam mecânicas. Avaliação de dificuldade, câmera, animação, som e partidas completas pelo F5 ficam com o autor.

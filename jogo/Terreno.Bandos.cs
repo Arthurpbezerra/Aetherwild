@@ -21,7 +21,12 @@ public partial class Terreno
             if(entradaAtual is {} r && expedicoes.Vencer(h,Semente,Bandos.Dificuldade(r.Bioma)))
             {
                 revisarSaque=0;
-                Premiar(Progressao.Premio(h.Nivel));
+                Premiar(Progressao.Premio(h.Nivel)*(h.Chefe?5:1));
+                if(h.Chefe)
+                {
+                    SomDe(Som.Nivel);
+                    AvisoPartida("Guardião vencido · recolha Seiva Ancestral com E");
+                }
                 if(h.Elite)AvisoPartida(h.Nome+" derrotado · baú liberado no centro");
                 if(h.Id/2==1 && !inimigos.Exists(o=>o.Id/2==1 && o.Vida.Vivo))
                     AvisoPartida("Saguão seguro · três alas para explorar");
@@ -146,6 +151,7 @@ public partial class Terreno
         foreach(var h in inimigos)
         {
             var p=h.Posicao;
+            if(h.Chefe)continue;
             if(h.Guardiao && !h.Vida.Vivo && h.Tempo>=.5f && vigias.Remove(h,out var caido))
                 caido.Raiz.QueueFree();
             if(vista>=0 || !Mundo.Residente((int)p.X,(int)p.Y) || !h.Vida.Vivo && h.Tempo>=.5f)continue;

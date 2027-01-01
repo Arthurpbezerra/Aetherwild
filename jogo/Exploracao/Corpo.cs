@@ -75,8 +75,8 @@ public sealed class Corpo
     private bool EntidadeBloqueia(Vector3 alvo)
     {
         if(Hostis!=null)foreach(var h in Hostis)
-        if(h.Vida.Vivo && alvo.Z<h.Posicao.Z+1.5f && alvo.Z+alturaFisica>h.Posicao.Z &&
-            Vector2.DistanceSquared(new(alvo.X,alvo.Y),new(h.Posicao.X,h.Posicao.Y))<(.63f+Raio)*(.63f+Raio) &&
+        if(h.Vida.Vivo && alvo.Z<h.Posicao.Z+h.Topo && alvo.Z+alturaFisica>h.Posicao.Z &&
+            Vector2.DistanceSquared(new(alvo.X,alvo.Y),new(h.Posicao.X,h.Posicao.Y))<(h.RaioCorpo+.02f+Raio)*(h.RaioCorpo+.02f+Raio) &&
             Vector3.DistanceSquared(alvo,h.Posicao)<Vector3.DistanceSquared(Posicao,h.Posicao)) return true;
         if(Boneco is {} b && alvo.Z<b.Z+2 && alvo.Z+alturaFisica>b.Z &&
             Math.Abs(alvo.X-b.X)<.39f+Raio && Math.Abs(alvo.Y-b.Y)<.39f+Raio &&

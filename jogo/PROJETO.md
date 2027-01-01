@@ -1563,3 +1563,11 @@ Arco · Uma nova pressão interrompe o retorno de 0,27 s. Durante o preparo mín
 3. Use **E** no portão de jade. Derrote o guardião coroado da arena, abra o baú central com **E** e use **E** novamente para recolher a peça. A rota verde pode permanecer fechada.
 4. Na ala verde, procure a alavanca lateral na última sala antes da grade. Use **E** e vença o Espreitador de elite para liberar outro baú. A ala âmbar mantém o baú comum.
 5. Com mochila cheia, o item continua no piso. Saia e retorne ou salve e carregue. Confira portas abertas, inimigos derrotados e coleta única. A retomada começa no salão de entrada.
+
+## H.5 · Guardião das Raízes
+
+1. **F5** · Chave no saguão, ala turquesa, portão com E. Derrote o guarda coroado da H.4. O baú central continua disponível. Vá à parede oposta à entrada e pressione **E** no Altar das Raízes. Se o guarda já morreu nessa partida, o altar aparece ao reentrar.
+2. Observe a barra superior e o recuo da câmera. Saia da marca de esmagamento, recue na varredura, desvie lateralmente da investida e evite os três círculos de raízes. Pule a onda de ruptura e procure brechas entre os estilhaços. Confira a mudança de cor e de ritmo abaixo de meia vida.
+3. Mire na coroa com arco, cajado ou golpe aéreo. Ao aparecer “Núcleo exposto”, ataque o peito pela frente. O bônus de 80% substitui o contato normal no mesmo golpe. Para comparar abordagens antes de vencer, saia da sala e invoque de novo. O chefe retorna com vida cheia.
+4. Recolha com **E** o machado lendário **Seiva Ancestral** onde o chefe caiu. Equipe pela mochila. Cada acerto básico em inimigo fora do treino recupera 2 de vida. Se não houver vaga, salve com P e volte após liberar espaço. O portal no lugar do altar leva ao exterior. A vitória é única por entrada na partida.
+5. Ajustes de tempos, dano e vida ficam em Exploracao/Raizes.cs e Exploracao/Guarnicao.cs. Modelo e marcas em Figuras/GuardiaoVisual.cs. Altar, câmera e HUD em Terreno.Chefe.cs e Terreno.cs.

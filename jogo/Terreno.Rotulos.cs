@@ -23,7 +23,7 @@ public partial class Terreno
         foreach(var v in valores)if(v.No is {Visible:true})ocupados.Add(v.No.GetRect());
         proximos.Clear();
         foreach(var h in inimigos)
-            if(h.Vida.Vivo && V.DistanceSquared(h.Posicao,Jogador.Posicao)<=40*40)
+            if(!h.Chefe && h.Vida.Vivo && V.DistanceSquared(h.Posicao,Jogador.Posicao)<=40*40)
                 proximos.Add(h);
         proximos.Sort((a,b)=>V.DistanceSquared(a.Posicao,Jogador.Posicao)
             .CompareTo(V.DistanceSquared(b.Posicao,Jogador.Posicao)));

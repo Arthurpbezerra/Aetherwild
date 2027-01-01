@@ -12,13 +12,13 @@ internal sealed partial class Cascardo
 {
     internal bool Elite {get;init;}
     internal Papel Tipo {get;init;}
-    internal bool Guardiao=>Tipo!=Papel.Exterior;
-    internal float Preparo=>Tipo switch {
+    internal bool Guardiao=>Chefe || Tipo!=Papel.Exterior;
+    internal float Preparo=>Chefe?AvisoRaiz:Tipo switch {
         Papel.Sentinela=>.55f,Papel.Bastiao=>1.15f,Papel.Conjurador=>1.35f,
         Papel.Espreitador=>.9f,_=>Aviso};
-    internal float DuracaoGolpe=>Tipo switch {Papel.Arqueiro=>.85f,Papel.Espreitador=>.46f,_=>Janela};
-    internal float Potencia=>Tipo switch {Papel.Bastiao=>1.5f,Papel.Conjurador=>1.35f,Papel.Arqueiro=>.8f,_=>1};
-    internal string AvisoGolpe=>Tipo switch {
+    internal float DuracaoGolpe=>Chefe?JanelaRaiz:Tipo switch {Papel.Arqueiro=>.85f,Papel.Espreitador=>.46f,_=>Janela};
+    internal float Potencia=>Chefe?(Furioso?3.2f:2.6f):Tipo switch {Papel.Bastiao=>1.5f,Papel.Conjurador=>1.35f,Papel.Arqueiro=>.8f,_=>1};
+    internal string AvisoGolpe=>Chefe?Instrucao:Tipo switch {
         Papel.Sentinela=>"Sentinela · corte",Papel.Bastiao=>"Bastião · pancada",
         Papel.Arqueiro=>"Arqueiro · flecha",Papel.Conjurador=>"Conjurador · saia do círculo",
         Papel.Espreitador=>"Espreitador · esquive para o lado",_=>"Investida! Afaste-se"};
