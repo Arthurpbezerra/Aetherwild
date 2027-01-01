@@ -4,7 +4,7 @@ using Cubetuzas.Figuras;
 
 namespace Cubetuzas.Exploracao;
 
-internal enum Lenda { Nenhuma, Gume, Abalo, Folego, Flecha, Prisma, Guarda }
+internal enum Lenda { Nenhuma, Gume, Abalo, Folego, Flecha, Prisma, Guarda, Seiva }
 internal readonly record struct AcertoArma(float Dano,bool Critico,Lenda Efeito);
 
 // Percentuais de ritmo e crítico são armazenados em pontos percentuais no exemplar.
@@ -14,11 +14,12 @@ internal readonly record struct Armas(float Potencia,float Velocidade,float Chan
     internal static readonly Armas Neutras=new(1,1,0,1.5f,Lenda.Nenhuma,false);
     internal const float Dispersao=.08f;
     internal static Lenda Efeito(Exemplar? p)=>p?.Raridade!=Raridade.Lendario?Lenda.Nenhuma:
-        ModeloItem.Buscar(p.Modelo).Categoria switch {
+        p.Modelo==ModeloArma.Seiva.Chave?Lenda.Seiva:ModeloItem.Buscar(p.Modelo).Categoria switch {
             ItemInicial.Espada=>Lenda.Gume,ItemInicial.Machado=>Lenda.Abalo,
             ItemInicial.Adaga=>Lenda.Folego,ItemInicial.Arco=>Lenda.Flecha,
             ItemInicial.Cajado=>Lenda.Prisma,ItemInicial.Escudo=>Lenda.Guarda,_=>Lenda.Nenhuma};
     internal static string Descricao(Lenda efeito)=>efeito switch {
+        Lenda.Seiva=>"Seiva ancestral · acertos básicos em inimigos curam 2 de vida",
         Lenda.Gume=>"Gume solar · crítico básico causa +25% de dano",
         Lenda.Abalo=>"Abalo · crítico básico gera onda de 35% em 2,5 blocos",
         Lenda.Folego=>"Fôlego · derrota com estocada básica restaura 15 de stamina",

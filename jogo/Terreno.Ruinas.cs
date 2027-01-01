@@ -109,6 +109,7 @@ public partial class Terreno
         }
         DecorarRuina(planta);
         MontarDesafios(planta);
+        MontarAltar();
         foreach(var sala in planta.Salas)
         {
             var cor=sala.Tipo switch {
@@ -129,6 +130,7 @@ public partial class Terreno
         SairArena();
         expedicoes.Sair();
         entradaAtual=null;
+        LimparChefe();
         vigias.Clear();
         mecanismos.Clear();
         runas.Clear();

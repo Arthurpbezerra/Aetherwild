@@ -66,9 +66,16 @@ public partial class Terreno
         {
             float antes=hostil.Vida.Atual;
             recursos.Hostilidade();
-            hostil.Receber(dano*hostil.Defesa(Jogador.Posicao));
+            bool fraco=hostil.PontoFraco(ponto);
+            bool fase=hostil.Furioso;
+            hostil.Receber(dano*hostil.Defesa(Jogador.Posicao)*(fraco?1.8f:1));
+            if(!fase && hostil.Furioso)
+            {
+                SomDe(Som.Furia);
+                Rastro(Arte.Furia,hostil.Posicao,2.5f,.95f);
+            }
             if(!hostil.Vida.Vivo)RegistrarDerrota(hostil);
-            Resposta(Som.Acerto,ponto,peso,(critico?"Crítico · ":"")+RotuloInimigo(hostil),antes-hostil.Vida.Atual,soar:!projetil);
+            Resposta(Som.Acerto,ponto,peso,(fraco?"Ponto fraco · ":critico?"Crítico · ":"")+RotuloInimigo(hostil),antes-hostil.Vida.Atual,soar:!projetil);
             if(hostil.Vida.Vivo)hostil.Recuar(Mundo,Jogador.Posicao,peso);
         }
         if(contato==ContatoTiro.Boneco && vidaTreino.Vivo)

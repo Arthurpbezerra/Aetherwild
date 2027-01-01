@@ -1,6 +1,8 @@
 # Estado atual
 
-**[H.4 · Mecanismos e desafios](etapas/H.4.md)** implementada em `fase-h.4`. H.3 publicada em `a203178` e integrada à main em `d573891`. Chave de jade, passagem secreta, runas, elite e guarda da arena. Compilação e testes técnicos aprovados. [F5 do autor](../jogo/PROJETO.md#h4--mecanismos-e-desafios) aprovado. H.5 não iniciada.
+**[H.5 · Guardião das Raízes](etapas/H.5.md)** implementada em `fase-h.5`. H.4 publicada em `4caf000` e integrada à main em `aaa5bd2`. Compilação e verificações sem janela aprovadas. [Avaliação pelo F5](../jogo/PROJETO.md#h5--guardião-das-raízes) aprovada. H.6 não iniciada.
+
+**[H.4 · Mecanismos e desafios](etapas/H.4.md)** implementada em `fase-h.4`. H.3 publicada em `a203178` e integrada à main em `d573891`. Chave de jade, passagem secreta, runas, elite e guarda da arena. Compilação e testes técnicos aprovados. [F5 do autor](../jogo/PROJETO.md#h4--mecanismos-e-desafios) aprovado. H.4 aprovada.
 
 **H.3 · Bloco 3.2 implementado** em `fase-h.3`. Adagas e Golpe Sísmico rebalanceados. Build e TesteProgressao passaram. [F5 e F6 do autor](../jogo/PROJETO.md#h32--balanceamento-ofensivo) aprovados. H.3 aprovada.
 

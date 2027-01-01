@@ -285,6 +285,7 @@ public partial class Terreno : Node3D
         AtualizarTreino((float)delta);
         ulong marca=quadrosBando>=0?Time.GetTicksUsec():0;
         ExibirEncontro();
+        figuraChefe?.Posar(chefe!);
         if(quadrosBando>=0)
         {
             ulong agora=Time.GetTicksUsec();
@@ -399,7 +400,7 @@ public partial class Terreno : Node3D
         if(alturaMira>0 && Interacao.CaminhoLivre(Mundo,alvo,alvo+V.UnitZ*(alturaMira+.17f)))
             alvo.Z+=alturaMira;
         var eixo=camera.Basis.Z;
-        float distancia=orbita.Resolver(Mundo,alvo,new V(eixo.X,-eixo.Z,eixo.Y),dt);
+        float distancia=orbita.Resolver(Mundo,alvo,new V(eixo.X,-eixo.Z,eixo.Y),dt,chefe?.Vida.Vivo==true && alturaMira==0?1.6f:0);
         // Aproximar no mergulho sem reescrever o zoom nem ultrapassar a colisão.
         distancia=Mathf.Lerp(distancia,Mathf.Min(distancia,2.65f),mergulhoCamera);
         Personagem.Raiz.Visible=distancia>=1.15f && habilidades.Veu<=0;
@@ -493,6 +494,7 @@ public partial class Terreno : Node3D
         AvancarTiros((float)delta);
         AvancarEncontro((float)delta);
         if(DentroRuina)AvancarRunas((float)delta);
+        if(DentroRuina)AtualizarChefe();
         Cartografar();
         if(quadrosBando>=0)simulacaoUs+=Time.GetTicksUsec()-marca;
         salto=false;

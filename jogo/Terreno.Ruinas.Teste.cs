@@ -62,8 +62,25 @@ public partial class Terreno
             Verificar(original==Mundo && Jogador.Posicao==r.Frente && animal?.Amigo==true,"Retorno");
             RetomarRuina(salva.Ruinas);
             Verificar(DentroRuina && expedicoes.Reveladas==1,"Retomada");
+            var d=expedicoes.Desafios;
+            d.Ativar(Marco.Chave);
+            d.Ativar(Marco.Portao);
+            var guarda=inimigos.Single(h=>h.Id==d.IdVigia(d.Arena));
+            guarda.Receber(10000);
+            RegistrarDerrota(guarda);
+            AtualizarChefe();
+            Jogador=new Corpo(Mundo,d.Arena.Destino.Centro+d.Arena.Rumo*6);
+            Verificar(altar!=null && UsarAltar() && chefe!=null,"Invocação");
+            figuraChefe!.Posar(chefe!);
+            Acertar(ContatoTiro.Cascardo,10000,chefe!.Posicao+V.UnitZ*3,hostil:chefe);
+            chefe.Avancar(Mundo,Jogador.Posicao,1);
+            AtualizarChefe();
+            Verificar(VitoriaRaiz && chefe==null && altar!=null,"Saída da arena");
+            ModeloArma.Seiva.Vestir(Personagem);
             SairRuina();
-            GD.Print("PASS H.2 transição, pet, recursos, ataque durante esquiva e retomada");
+            sons?.Silenciar();
+            await ToSignal(GetTree().CreateTimer(.15),SceneTreeTimer.SignalName.Timeout);
+            GD.Print("PASS H.2–H.5 transição, pet, esquiva, invocação, vitória e saída");
             GetTree().Quit();
         }
         catch(Exception ex){GD.PushError(ex.ToString());GetTree().Quit(1);}

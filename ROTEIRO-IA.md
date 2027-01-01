@@ -287,7 +287,7 @@ As afinidades de armadura orientam escolhas sem bloquear classes. Durabilidade f
 
 ## Fase H · Masmorras e chefes
 
-**H.1 implementada e aprovada em `fase-h.1`. H.2 integrada em `4df884d`. H.3 e blocos 3.1 e 3.2 implementados em `fase-h.3`, aprovados pelo autor. H.3 integrada em `d573891`. H.4 aprovada em `fase-h.4`. H.5 não iniciada.** A fase G foi integrada em `772d6ab`. A primeira masmorra será Ruínas da Floresta. O jogador descobre a entrada no mundo, explora uma instância de 8 a 12 salas, enfrenta o Guardião das Raízes e retorna com recompensas. A duração de referência é de 10 a 20 minutos.
+**H.1 implementada e aprovada em `fase-h.1`. H.2 integrada em `4df884d`. H.3 e blocos 3.1 e 3.2 implementados em `fase-h.3`, aprovados pelo autor. H.3 integrada em `d573891`. H.4 aprovada em `fase-h.4`. H.4 integrada em `aaa5bd2`. H.5 aprovada em `fase-h.5`. H.6 não iniciada.** A fase G foi integrada em `772d6ab`. A primeira masmorra será Ruínas da Floresta. O jogador descobre a entrada no mundo, explora uma instância de 8 a 12 salas, enfrenta o Guardião das Raízes e retorna com recompensas. A duração de referência é de 10 a 20 minutos.
 
 ### Blocos da fase H
 

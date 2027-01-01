@@ -30,7 +30,7 @@ internal sealed class Orbita
 
     // Coordenadas da simulação. Expandir cada voxel protege o plano próximo
     // mesmo quando o centro da câmera passa ao lado de uma quina.
-    internal float Resolver(Secoes mundo,Vector3 alvo,Vector3 eixo,float dt)
+    internal float Resolver(Secoes mundo,Vector3 alvo,Vector3 eixo,float dt,float extra=0)
     {
         const float raio=.16f;
         float limite=Maximo;
@@ -49,7 +49,7 @@ internal sealed class Orbita
         }
         // Restringir imediatamente só ao encontrar um sólido. A roda e o
         // afastamento após uma colisão convergem sem alterar a direção.
-        Distancia=Math.Min(limite,Distancia+(Zoom-Distancia)*(1-MathF.Exp(-10*dt)));
+        Distancia=Math.Min(limite,Distancia+(Math.Min(Maximo,Zoom+extra)-Distancia)*(1-MathF.Exp(-10*dt)));
         return Distancia;
 
         static bool Cortar(float p,float d,int bloco,ref float entrada,ref float saida)

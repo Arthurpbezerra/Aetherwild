@@ -105,7 +105,7 @@ public partial class Terreno
         if(contato || hostil.Acao is AcaoInseto.Perseguicao or AcaoInseto.Preparo or AcaoInseto.Golpe)
             recursos.Hostilidade();
         if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Preparo){intervaloAtaque=hostil.Guardiao?hostil.Preparo+hostil.DuracaoGolpe+.2f:.36f;SomDe(Som.Alerta);}
-        if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Golpe)SomDe(Som.Corte,.9f);
+        if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Golpe)SomDe(hostil.Chefe?Som.Abalo:Som.Corte,.9f);
         if(contato && !esquiva.Protegido && habilidades.Barreira<=0)
         {
             if(Personagem.Guarda && Combo.Frontal(hostil.Posicao-Jogador.Posicao,Personagem.Raiz.Rotation.Y-Mathf.Pi))
@@ -156,7 +156,7 @@ public partial class Terreno
             _=>"Patrulha"
         };
         string info=perto?$"{RotuloInimigo(alvo!)} {alvo!.Vida.Exibida}/{alvo.Vida.Maxima}  ·  {estado}":AtalhosDeTeste?"U  Enfrentar Cascardo   ·   F7  Comparar":"U  Enfrentar Cascardo";
-        var anunciando=inimigos.Find(h=>h.Acao==AcaoInseto.Preparo);
+        var anunciando=inimigos.Find(h=>!h.Chefe && h.Acao==AcaoInseto.Preparo);
         bool alerta=anunciando!=null;
         painelVida.Modulate=ferido?new Color("FF7062"):
             alerta?new Color("FFD05C"):Colors.White;

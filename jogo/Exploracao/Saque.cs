@@ -92,7 +92,8 @@ internal sealed class Saque
     internal void Derrota(int seed,Cascardo h,int regiao)
     {
         var r=new Random(unchecked(seed*7919+h.Id*19349663+(++derrotas)*73856093));
-        var p=Tabela(false,regiao).Sortear(r,h.Nivel,regiao);
+        var p=h.Chefe?Armas.Criar(Figuras.ModeloArma.Seiva.Chave,h.Nivel,Raridade.Lendario,0,r):
+            Tabela(false,regiao).Sortear(r,h.Nivel,regiao);
         if(p!=null)pendentes.Add(new(h.Posicao,p with {Celula=null}));
     }
     internal bool Abrir(int seed,Bau b)

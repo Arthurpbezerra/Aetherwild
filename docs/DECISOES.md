@@ -392,3 +392,7 @@ H.3 · Aventureiro de testes. Com Armas.AventureiroVersatil ativo, as teclas 1�
 ## H.4 · Tentativa e recompensas
 
 Save v13 mantém a planta v2. Visita.Marcos é opcional e inicia em zero em arquivos anteriores. Guarda chave, grade de jade e alavanca. As runas reiniciam ao entrar. O primeiro posto do segredo mantém a derrota antiga ao ser promovido a elite. Os baús internos usam a entrada mais 0, 16 ou 32 para distinguir comum, segredo e arena. Cada relíquia sorteia uma peça rara ou superior. O saque pendente mantém o identificador. O guarda da arena é um Bastião de elite, separado do chefe da H.5.
+
+## H.5 · Vitória e Seiva Ancestral
+
+Mantido o save v13. O posto par da arena permanece reservado ao guarda da H.4. O posto ímpar registra a vitória do chefe. Uma luta incompleta reinicia ao abandonar a arena ou carregar. O prêmio é cinco vezes a XP regional e um machado lendário por vitória. A chave machado.seiva entra no catálogo persistente, fora do sorteio comum e do arsenal. O item permanece como saque pendente até a coleta. Versões anteriores sem o modelo não devem abrir partidas que já contêm a nova arma.

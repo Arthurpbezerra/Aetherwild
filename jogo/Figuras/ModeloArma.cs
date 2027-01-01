@@ -5,6 +5,7 @@ namespace Cubetuzas.Figuras;
 // A chave persistente independe do nome de exibição e da ordem do arsenal.
 internal sealed record ModeloArma(string Chave,string Nome,Classe Classe,int Estilo=0,bool Grande=false,Espada? Lamina=null)
 {
+    internal static readonly ModeloArma Seiva=new("machado.seiva","Seiva Ancestral",Classe.Guerreiro,2);
     internal static readonly ModeloArma[] Catalogo=[
         ..System.Array.ConvertAll(Espada.Catalogo,e=>new ModeloArma("espada."+e.Id,e.Titulo,Classe.Aventureiro,Lamina:e)),
         new("adaga.agulhas","Adagas · Agulhas",Classe.Ladino),

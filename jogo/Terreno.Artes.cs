@@ -111,9 +111,9 @@ public partial class Terreno
         Rastro(Arte.Perfurante,de,V.Distance(de,ate),.22f,rumo);
         void Testar(V pes,Cascardo? h)
         {
-            float r=h==null?.45f:.61f;
+            float r=h?.RaioCorpo??.45f;
             if(CorteEspada.Segmento(de,ate,pes+new V(-r,-r,h==null?.57f:.18f),
-                pes+new V(r,r,h==null?2.09f:1.51f),out float t))
+                pes+new V(r,r,h?.Topo??2.09f),out float t))
                 Acertar(h==null?ContatoTiro.Boneco:ContatoTiro.Cascardo,perfil.Dano,V.Lerp(de,ate,t),hostil:h);
         }
         if(vidaTreino.Vivo)Testar(alvoTreino,null);

@@ -99,7 +99,7 @@ internal sealed class Projetil(Vector3 origem,Vector3 direcao,PerfilDisparo perf
         {
             if(!h.Vida.Vivo)continue;
             float antes=menor;
-            Caixa(h.Posicao,.61f,.18f,1.51f,ContatoTiro.Cascardo);
+            Caixa(h.Posicao,h.RaioCorpo,.18f,h.Topo,ContatoTiro.Cascardo);
             if(menor<antes)atingido=h;
         }
         ponto=a+d*Math.Min(1,menor);
