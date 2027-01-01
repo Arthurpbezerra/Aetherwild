@@ -253,7 +253,7 @@ public partial class Terreno
     {
         pilhas.Clear();
         pilhas.AddRange(Bolsa.Pilhas());
-        ocupacao.Text=$"Mochila   {Bolsa.Pecas.Count(i=>i.Local==LocalItem.Mochila)} / {Capacidade}";
+        ocupacao.Text=$"Mochila   {Bolsa.Pecas.Count(i=>i.Local==LocalItem.Mochila)} / {Capacidade}   ·   {Bolsa.Moedas} moedas";
         vestirTeste.Visible=!Bolsa.KitArmaduras;
         ocultarElmo.SetPressedNoSignal(Bolsa.OcultarElmo);
         ocultarElmo.Text=Bolsa.OcultarElmo?"Mostrar capacete":"Ocultar capacete";

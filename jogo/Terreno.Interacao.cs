@@ -112,7 +112,7 @@ public partial class Terreno
             if(passagem!=null && (DentroRuina || expedicoes.Visitada(passagem.Id)))dica+="   ·   R Nova tentativa";
             else if(FocoMecanismo() is {} acao)dica=acao.Texto;
             else if(PodeConversar())dica=$"E   Conversar com {nara!.Nome}";
-            else if(FocoMorador() is {} morador)dica=$"E   Conversar com {morador.Ficha.Nome}";
+            else if(FocoMorador() is {} morador)dica=Atende(morador.Ficha)?$"E   {morador.Ficha.Profissao} · {morador.Ficha.Nome}":$"E   Conversar com {morador.Ficha.Nome}";
             else if(animal is {Amigo:false} && animal.Perto(Jogador.Posicao) && Bolsa.Quantidade(Recurso.Fruta)>0)
                 dica=$"G   Oferecer fruta a {animal.Nome}";
             else if(alvo is {} a)

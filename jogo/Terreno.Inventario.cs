@@ -44,6 +44,10 @@ public partial class Terreno
         Botao(abaArtes);
         abaArtes.Pressed+=AbrirArtes;
         abas.AddChild(abaArtes);
+        abas.AddChild(abaLoja);
+        Botao(abaLoja);
+        abaLoja.Pressed+=()=>MostrarLoja(false);
+        coluna.AddChild(paginaLoja);
         paginaArtes.Visible=false;
         paginaArtes.AddThemeConstantOverride("separation",12);
         coluna.AddChild(paginaArtes);
@@ -74,6 +78,7 @@ public partial class Terreno
     private void Pagina(bool ficha)
     {
         confirmarDescarte=false;
+        paginaLoja.Visible=false;
         paginaArtes.Visible=false;
         abaArtes.SetPressedNoSignal(false);
         paginaBolsa.Visible=!ficha;
@@ -106,6 +111,8 @@ public partial class Terreno
         }
         else
         {
+            vendedor=null;
+            abaLoja.Visible=paginaLoja.Visible=false;
             previaPontos=investidos;
             Capturar(true);
         }
