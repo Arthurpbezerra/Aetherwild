@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://kcd81m6uuwqy"
+path="res://.godot/imported/Bigorna_01.vox-aa5a304adfb31d30e7386f6e185fe763.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Bigorna_01.vox"
+dest_files=["res://.godot/imported/Bigorna_01.vox-aa5a304adfb31d30e7386f6e185fe763.res"]
+
+[params]
+
+voxels_por_bloco=16

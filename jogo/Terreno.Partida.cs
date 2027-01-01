@@ -78,7 +78,7 @@ public partial class Terreno
         V Ajustar(V pos)
         {
             if(dados.Gerador==Partida.VersaoGerador || vila==null) return pos;
-            if(dados.Gerador is 2 or 3 or 4)
+            if(dados.Gerador is 2 or 3 or 4 or 5 or 6)
             {
                 try { _=new Corpo(Mundo,pos); return pos; }
                 catch(ArgumentException){return vila.Ponto(0,0);}
@@ -91,7 +91,7 @@ public partial class Terreno
         if(dados.Gerador==1)p=Ajustar(p);
         Fluxo.Planejar(p,Remover);
         Fluxo.Inicializar(Instalar);
-        if(dados.Gerador is 2 or 3 or 4 && Ajustar(p) is var segura && segura!=p)
+        if(dados.Gerador is 2 or 3 or 4 or 5 or 6 && Ajustar(p) is var segura && segura!=p)
         {
             p=segura;
             Fluxo.Planejar(p,Remover);

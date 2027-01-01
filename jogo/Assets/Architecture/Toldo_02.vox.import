@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://c4l5udjrln4su"
+path="res://.godot/imported/Toldo_02.vox-c7d2cdb5ed13d0fc79a0561b28234c74.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Toldo_02.vox"
+dest_files=["res://.godot/imported/Toldo_02.vox-c7d2cdb5ed13d0fc79a0561b28234c74.res"]
+
+[params]
+
+voxels_por_bloco=16

@@ -124,23 +124,24 @@ internal sealed partial class Povoado : IFonteColunas
         coluna[Z+z]=(byte)cor;
     }
 
-    private void Casa(int u,int v,int lado,int raio,int fundo,int telha)
+    private void Casa(int u,int v,int lado,int raio,int fundo,int telha,Uso uso=Uso.Moradia,int parede=103)
     {
         Portas.Add((u,v,lado));
         void Bloco(int x,int y,int h,int id)=>Por(u+(lado==0?x:lado*y),v+(lado==0?y:-lado*x),h,id);
         for(int x=-raio;x<=raio;x++)
         for(int y=0;y<=fundo;y++)
         {
-            Bloco(x,y,0,(y%2==0?101:102));
+            Bloco(x,y,0,uso==Uso.Ferraria?98+(y%2):101+(y%2));
             if(Math.Abs(x)<raio && y!=0 && y!=fundo) continue;
             for(int h=1;h<=5;h++)
             {
                 if(y==0 && Math.Abs(x)<=1 && h<=4) continue;
                 bool poste=Math.Abs(x)==raio && (y==0 || y==fundo) || y==0 && Math.Abs(x)==2;
+                if(uso==Uso.Mercado && y==0 && Math.Abs(x)==2 && h is 2 or 3)continue;
                 if(h is 2 or 3 && (Math.Abs(x)==raio?y is 3 or 4:Math.Abs(x)==raio-1)) continue;
-                Bloco(x,y,h,poste || h==5?100:h==1?98:103);
+                Bloco(x,y,h,poste || h==5?100:h==1?98:uso==Uso.Ferraria?99:parede);
             }
         }
-        MontarCasa(u,v,lado,raio,fundo,telha==106?2:1,Bloco);
+        MontarCasa(u,v,lado,raio,fundo,telha==106?2:1,Bloco,uso);
     }
 }

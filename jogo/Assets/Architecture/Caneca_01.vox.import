@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://epctiyiq1jnu"
+path="res://.godot/imported/Caneca_01.vox-7d4e7f62afc1c7cf98fd3e3430c8d27b.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Caneca_01.vox"
+dest_files=["res://.godot/imported/Caneca_01.vox-7d4e7f62afc1c7cf98fd3e3430c8d27b.res"]
+
+[params]
+
+voxels_por_bloco=16

@@ -1649,8 +1649,18 @@ Na ruína, aproxime-se dos vigias pelo corredor, recue e volte. Compare um duelo
 2. Na seed 42, procure Alta Pedra (363, 913), ao norte de Vila Cedro (397, 702). Marque um PIN com o botão direito. Volte à exploração e siga a estrada. Confira a passagem nas pontes e o acesso à rua central.
 3. Abra M novamente, confira a área revelada, salve com P e retome pelo F5. Verifique o PIN, o pet e a posição. Em outras seeds a quantidade e o trajeto podem variar.
 
-Os assentamentos usam as casas existentes até a etapa de arquitetura. Em saves anteriores, uma posição ocupada pela nova geração pode levar o personagem à praça inicial.
+Em saves anteriores, uma posição ocupada pela nova geração pode levar o personagem à praça inicial.
 
 ### Mapa interno das ruínas
 
 No F5, pressione M na entrada, no saguão e após explorar uma ala. Confira o enquadramento automático, o indicador branco de direção e os símbolos da legenda. As pontas douradas indicam caminhos ainda não revelados. O cabeçalho mostra o local atual ou a sala sob o cursor. M volta ao jogo.
+
+## I.2 · Arquitetura
+
+No F5 da seed 42, abra M e marque Alta Pedra (363, 913) ou Vale da Lua (745, 902). A Vila Cedro da missão inicial mantém a planta anterior.
+
+1. Aproxime-se pela estrada e confira se fachadas, telhados e chaminé permanecem alinhados na troca de distância.
+2. Na praça, procure a placa de caneca a sudoeste, o toldo do mercado a sudeste e a ferraria a nordeste. Entre, contorne os móveis e volte à rua.
+3. Compare as residências das extremidades de Alta Pedra com um acampamento. Confira a escala da mobília, o espaço de passagem e a câmera. Não há atendimento comercial nesta etapa.
+
+Na revisão de espaço da I.2, compare a praça de Alta Pedra e a de Vale da Lua. Corra entre os prédios e gire a câmera junto à fonte. Os centros da seed 42 permanecem nos mesmos pontos. A Vila Cedro e os acampamentos mantêm o tamanho anterior.

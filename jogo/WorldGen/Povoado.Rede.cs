@@ -6,6 +6,8 @@ using P = (int X,int Y);
 namespace Cubetuzas.WorldGen;
 
 internal record Assentamento(string Nome,string Tipo,P Centro,int Piso,int Casas);
+internal enum Uso { Moradia, Taverna, Mercado, Ferraria }
+internal record Edificio(string Nucleo,Uso Uso,P Porta,int Lado,int Piso);
 internal record Estrada(P[] Eixo,int[] Alturas,bool[] Ponte);
 
 internal sealed partial class Povoado
@@ -13,6 +15,7 @@ internal sealed partial class Povoado
     private const int Limite=Escalas.Mapa*Escalas.BlocosPorCelula;
     private readonly P? centroLocal;
     internal readonly List<Assentamento> Nucleos=[];
+    internal readonly List<Edificio> Edificios=[];
     internal readonly List<Estrada> Estradas=[];
 
     // Planta temporária com eixos locais alinhados ao mundo. Mantém intactos os marcos de Nara.
@@ -87,14 +90,25 @@ internal sealed partial class Povoado
                 }
                 if(!ligado)continue;
                 Nucleos.Add(lugar);
-                var local=new Povoado(this,lugar);
-                local.MontarLote(n,raio);
-                foreach(var (k,v) in local.pisos)pisos[k]=v;
-                foreach(var (k,v) in local.estruturas)estruturas.Add(k,v);
-                foreach(var (k,v) in local.modelos)
-                    if(modelos.TryGetValue(k,out var lista))lista.AddRange(v);else modelos.Add(k,v);
+                // Reserva original mantém as mesmas decisões de rota e localização.
+                for(int x=-16;x<=16;x++)
+                for(int y=-raio-2;y<=raio+2;y++)
+                    pisos.TryAdd((p.X+x,p.Y+y),baseMundo.Amostrar(p.X+x,p.Y+y));
                 break;
             }
+        }
+        var eixos=Estradas.SelectMany(e=>e.Eixo).ToHashSet();
+        foreach(var lugar in Nucleos.Skip(1))
+        {
+            int n=lugar.Casas, raio=n==12?30:n==6?16:7;
+            var local=new Povoado(this,lugar);
+            local.MontarLote(n,raio,this);
+            Edificios.AddRange(local.Edificios);
+            foreach(var (k,v) in local.pisos)
+                if(!eixos.Contains(k))pisos[k]=v;
+            foreach(var (k,v) in local.estruturas)estruturas.Add(k,v);
+            foreach(var (k,v) in local.modelos)
+                if(modelos.TryGetValue(k,out var lista))lista.AddRange(v);else modelos.Add(k,v);
         }
     }
 
@@ -110,25 +124,97 @@ internal sealed partial class Povoado
         return true;
     }
 
-    private void MontarLote(int n,int raio)
+    private void MontarLote(int n,int raio,Povoado rede)
     {
-        for(int u=-16;u<=16;u++)
-        for(int v=-raio-2;v<=raio+2;v++)
+        // Não avançar sobre margens, vias ou outros lotes. O eixo antigo continua ligado.
+        bool Livre(int u,int v)
+        {
+            if(Math.Abs(u)<=16 && Math.Abs(v)<=raio+2)return true;
+            var p=Celula(u,v);
+            var c=baseMundo.Amostrar(p.X,p.Y);
+            return c.Topo>=0 && c.Agua<0 && Math.Abs(c.Topo-Z)<=16 && !rede.Reservado(p.X,p.Y);
+        }
+        int passo=10, recuo=6;
+        if(n>2)
+        {
+            // Privilegiar a largura da praça, depois o espaço entre os telhados.
+            for(int largura=11;largura>=8;largura--)
+            {
+                for(int intervalo=16;intervalo>=10;intervalo-=2)
+                {
+                    int ponta=intervalo*(n/2-1)/2;
+                    if(ponta>raio)continue;
+                    bool cabe=true;
+                    for(int u=largura;u<=largura+7 && cabe;u++)
+                    for(int v=-ponta-3;v<=ponta+3;v++)
+                        if(!Livre(u,v) || !Livre(-u,v)){cabe=false;break;}
+                    if(!cabe)continue;
+                    passo=intervalo;
+                    recuo=largura;
+                    break;
+                }
+                if(recuo==largura)break;
+            }
+        }
+        int metade=passo/2, praca=n==6?metade:0;
+        int extremo=metade*(n/2-1);
+        int larguraLote=n==2?16:recuo+11;
+        int comprimento=Math.Max(raio,extremo+5);
+        int bioma=baseMundo.Amostrar(centroLocal!.Value.X,centroLocal.Value.Y).Superficie/2;
+        bool frio=bioma==46, quente=bioma is 45 or 47;
+        for(int u=-larguraLote;u<=larguraLote;u++)
+        for(int v=-comprimento-2;v<=comprimento+2;v++)
         {
             var p=Celula(u,v);
             var c=baseMundo.Amostrar(p.X,p.Y);
-            int borda=Math.Max(Math.Abs(u)-13,Math.Abs(v)-raio);
-            bool rua=Math.Abs(u)<=1 || Math.Abs(v)<=1 && Math.Abs(u)<=5;
+            if(!Livre(u,v))continue;
+            int borda=Math.Max(Math.Abs(u)-(recuo+7),Math.Abs(v)-comprimento);
+            int dv=Math.Abs(v-praca);
+            bool largo=n>2 && Math.Abs(u)<recuo && dv<=metade+1;
+            int transversal=Math.Abs(v+extremo)%passo;
+            int via=n==2?1:3;
+            bool rua=Math.Abs(u)<=via || Math.Abs(u)<=recuo && (transversal<=1 || transversal==passo-1);
             int h=rua?Z:Z+(c.Topo-Z)*Math.Max(0,borda)/4;
-            pisos[p]=new(h,rua?(byte)(96+(Math.Abs(u)==1?1:0)):c.Superficie,c.Rocha);
+            int cor=largo?(Math.Abs(u)+dv==metade || dv==metade+1 || Math.Abs(u)==recuo-1?97:98+((u+v)&1)):
+                rua?(frio?98:96)+(Math.Abs(u)==via?1:0):c.Superficie;
+            pisos[p]=new(h,(byte)cor,c.Rocha);
         }
         for(int j=0;j<n/2;j++)
         foreach(int s in new[]{-1,1})
         {
-            int v=10*j-5*(n/2-1);
-            Casa(s*5,v,s,3,7,(j+s)%3==0?106:104);
-            for(int z=1;z<=3;z++)Por(s*3,v+3,z,z==1?98:100);
-            Adicionar("Lantern_Amber",1,Ponto(s*3,v+3)+3*System.Numerics.Vector3.UnitZ,0);
+            int v=passo*j-extremo;
+            Uso uso=((v-praca)/metade,s) switch
+            {
+                (-1,-1) when n>2=>Uso.Taverna,
+                (-1,1) when n>2=>Uso.Mercado,
+                (1,1) when n>2=>Uso.Ferraria,
+                _=>Uso.Moradia
+            };
+            int u=s*(n==2?5:recuo);
+            int telha=uso switch {
+                Uso.Mercado=>quente?104:106, Uso.Ferraria=>106, Uso.Taverna=>104,
+                _=>frio || !quente && (j+s)%3==0?106:104};
+            int parede=frio?99:quente?102:103;
+            Casa(u,v,s,3,7,telha,uso,parede);
+            Edificios.Add(new(Nome,uso,Celula(u,v),s,Z));
+            if(Math.Abs(v-praca)==metade)continue;
+            int poste=s*(n==2?3:recuo-3);
+            for(int z=1;z<=3;z++)Por(poste,v+3,z,z==1?98:100);
+            Adicionar("Lantern_Amber",1,Ponto(poste,v+3)+3*System.Numerics.Vector3.UnitZ,0);
+        }
+        if(n==2)return;
+        // Praça lateral para manter os três blocos do eixo livres.
+        int fonte=-recuo+3;
+        Adicionar("Fonte",1,Ponto(fonte,praca)+new System.Numerics.Vector3(.5f,.5f,0),0);
+        for(int u=fonte;u<=fonte+1;u++)
+        for(int v=praca;v<=praca+1;v++)
+        for(int z=1;z<=2;z++)Por(u,v,z,112);
+        foreach(int s in new[]{-1,1})
+        {
+            int poste=(recuo-2)*s;
+            for(int z=1;z<=3;z++)Por(poste,praca-3,z,z==1?99:100);
+            Adicionar("Lantern_Amber",2,Ponto(poste,praca-3)+3*System.Numerics.Vector3.UnitZ,0);
+            Adicionar("Flower_Meadow",quente?2:1,Ponto(poste,praca-2),0);
         }
     }
 
