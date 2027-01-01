@@ -1700,3 +1700,9 @@ I.3.2.1 — F6 em Criacao.tscn. Use Aventureiro feminino, Humano regular, Longo 
 Abra res://Galeria.tscn na aba 3D, selecione a raiz Galeria e use F para centralizar. Aproxime com a roda. No Inspetor, Comparar oferece Estilos, Espécies, Jogador e morador, Três vistas, Só jogador e Só morador. Estilos mantém o mesmo cabelo e roupa. Espécies mantém o mesmo corpo. Três vistas fixa os ângulos. Selecione Morador em um dos modos com NPC. Elmo e armadura afetam apenas o jogador.
 
 Alterne Longo, tranças, elmo e armadura. Confira orelhas, pescoço e mochila. Clique em Atualizar várias vezes e reabra a cena. Confira se a quantidade permanece estável e veja os milissegundos de montagem na Saída. A galeria é estática. Para validar movimento, use F6 em Laboratorio.tscn para andar, correr, nadar e atacar. No F5 confira moradores, portas, diálogos e retomada de partida.
+
+## I.4 — Economia pelo F5
+
+1. Na seed 42, procure Nilo do Vale em Vila Cedro, perto da porta (405, 694) ou no caminho à rua. Mire e pressione E. Uma partida nova ou anterior à v16 começa com 60 moedas.
+2. Compre o arco por 24 e confira 36 na mochila. Venda o arco desequipado por 12. Salve com P e reabra. Confira 48 moedas e recompre o arco no mesmo comerciante.
+3. Em Alta Pedra, procure Lia Pedraverde na taverna (352, 907). Com algum recurso faltando, teste infusão ou descanso. Confira o saldo e a troca entre Comércio, Inventário e Personagem. Esc fecha a janela.

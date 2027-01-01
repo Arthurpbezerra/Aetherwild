@@ -52,6 +52,15 @@ public partial class Terreno
             if(FocoMorador() is not {} h)return false;
             string fala=h.Conversar(animal?.Amigo==true,Bolsa.Quantidade(Recurso.Fruta)>0);
             leitura.Text=$"{h.Ficha.Nome}  ·  {h.Ficha.Profissao}\n{fala}";
+            if(Atende(h.Ficha))
+            {
+                PararCorte();
+                AbrirBolsa(true);
+                vendedor=h.Ficha;
+                abaLoja.Visible=true;
+                MostrarLoja(false,fala);
+                return true;
+            }
             duracao=5;
             AtualizarInteracao(0);
             return true;
