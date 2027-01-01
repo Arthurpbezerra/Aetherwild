@@ -430,3 +430,7 @@ O botão esquerdo segue reservado durante gestos e deslocamentos enquanto pressi
 ## H.7.7
 
 Somente a malha da instância estável usa paralelismo limitado. Nós e recursos do Godot permanecem na thread principal. O corte visual por distância preserva a simulação. Save v14 inalterado. Corpo.PousoProtegido é transitório e deve ser consultado no quadro do primeiro pouso após teleporte aéreo bem-sucedido. Limpar no passo seguinte em solo ou ao nadar. Não concede invulnerabilidade de combate.
+
+## I.1 · Gerador 5
+
+Manter formato v14, seed, mapa, PINs e IDs de ruínas. O gerador 5 modifica terrenos antes livres. Aceitar geradores 1 a 4 e manter o backup automático no primeiro salvamento de atualização. Se uma nova construção bloquear a posição antiga, usar a praça inicial e reagrupar o pet. Revelar assentamentos pela célula já explorada sem criar novos IDs no save.

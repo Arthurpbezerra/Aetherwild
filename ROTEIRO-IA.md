@@ -323,7 +323,7 @@ Em H.1, **M** abre Exploração por padrão. Completo permite consultar o terren
 
 ## Blocos da fase H.7
 
-H.7.1 implementada em `fase-h.7` com os três Cascardos. Aprovada pelo autor. H.7.2 implementada na mesma branch, aprovada pelo autor. H.7.3 implementada em `fase-h.7`, aprovada pelo autor. H.7.4 aprovada. H.7.5 e H.7.6 implementadas em conjunto, com retomada do ataque básico nas seis classes. H.7.5 e H.7.6 aprovadas com ajustes. Commit 5077278. H.7.7 implementada na fase-h.7 com ajuste de pressão, geração paralela de malhas, visibilidade por distância, métricas e teleporte aéreo. Build e verificações técnicas aprovados. H.7.7 aprovada com ajustes. Fase I não iniciada.
+H.7.1 implementada em `fase-h.7` com os três Cascardos. Aprovada pelo autor. H.7.2 implementada na mesma branch, aprovada pelo autor. H.7.3 implementada em `fase-h.7`, aprovada pelo autor. H.7.4 aprovada. H.7.5 e H.7.6 implementadas em conjunto, com retomada do ataque básico nas seis classes. H.7.5 e H.7.6 aprovadas com ajustes. Commit 5077278. H.7.7 implementada na fase-h.7 com ajuste de pressão, geração paralela de malhas, visibilidade por distância, métricas e teleporte aéreo. Build e verificações técnicas aprovados. H.7.7 aprovada em fc3f8cb e H.7 integrada à main em 5f1feb1. I.1 e minimapa aprovados na fase-i.1. I.2 não iniciada.
 
 | Bloco | Etapas | Entrega |
 |---|---|---|
@@ -350,7 +350,7 @@ Planejamento aprovado. Implementação pendente.
 | [I.5 · Companheiros](docs/etapas/I.5.md) | 53a–53f | Planejar espécies, domesticação, escolha do pet ativo, vínculo, progressão e comportamento. |
 | [I.6 · Integração](docs/etapas/I.6.md) | 54a–54f | Conectar moradores, missões locais, comércio e companheiros. Revisar migrações, balanceamento e desempenho em cidades. |
 
-Proposta inicial de escala em construções por assentamento — acampamento 2–4, vilarejo 5–10 e cidade 12–25. Validar densidade na I.1. Outros temas de masmorra ficam para revisão posterior.
+I.1 · Rede e mapa implementados com módulos existentes. A seed 42 tem 3 acampamentos, 2 vilarejos e 1 cidade. Arquitetura própria por categoria reservada à I.2. Proposta inicial de escala em construções por assentamento — acampamento 2–4, vilarejo 5–10 e cidade 12–25. Validar densidade na I.1. Outros temas de masmorra ficam para revisão posterior.
 
 ## O projeto
 

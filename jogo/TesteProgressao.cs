@@ -405,6 +405,9 @@ public partial class TesteProgressao : Node
     {
         partida.Gravar(caminho,partida.Id);
         var legado=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        legado["Gerador"]=4;
+        File.WriteAllText(caminho,legado.ToJsonString());
+        Exigir(Partida.Ler(caminho)!.Gerador==4,"Leitura do continente anterior");
         legado["Formato"]=11;
         legado["Gerador"]=3;
         legado.Remove("Mapa");
@@ -418,7 +421,26 @@ public partial class TesteProgressao : Node
         carta.Marcar(pin);
         pin=pin with {X=100,Y=80,Nome="Bosque"};
         carta.Marcar(pin);
-        Exigir(vila.Ruinas.Count>0 && vila.Ruinas.SequenceEqual(new Povoado(mundo,42).Ruinas),"Seed das ruínas");
+        var repetida=new Povoado(mundo,42);
+        Exigir(vila.Nucleos[0].Nome=="Vila Cedro" && vila.Nucleos[0].Centro==(397,702) &&
+            vila.Estradas.Any(e=>e.Eixo.Any(p=>vila.Amostrar(p.X,p.Y).Agua>=0)),"Cedro e travessias");
+        Exigir(vila.Ruinas.Count>0 && vila.Ruinas.SequenceEqual(repetida.Ruinas),"Seed das ruínas");
+        GD.Print($"I.1 {string.Join(", ",vila.Nucleos.Select(n=>n.Nome+" "+n.Centro))} pontes em {vila.Estradas.Sum(e=>e.Ponte.Count(p=>p))} células");
+        Exigir(vila.Nucleos.SequenceEqual(repetida.Nucleos) && vila.Nucleos.Select(n=>n.Tipo).Distinct().Count()==3 &&
+            vila.Estradas.Count==vila.Nucleos.Count-1,"Rede continental");
+        for(int k=0;k<vila.Estradas.Count;k++)
+        {
+            var via=vila.Estradas[k];
+            Exigir(via.Eixo.SequenceEqual(repetida.Estradas[k].Eixo),"Rota repetível");
+            for(int i=0;i<via.Eixo.Length;i++)
+            {
+                var (x,y)=via.Eixo[i];
+                var c=vila.Amostrar(x,y);
+                int h=via.Alturas[i];
+                Exigir((i==0 || Math.Abs(h-via.Alturas[i-1])<=1) &&
+                    (c.Topo==h || c.Agua>=0 && h>c.Agua && vila.Blocos(x,y)!.ContainsKey(h)),$"Acesso de estrada {k} passo {i}/{via.Eixo.Length} ({x},{y}) piso {c.Topo} esperado {h}");
+            }
+        }
         foreach(var r in vila.Ruinas)
         {
             for(int y=r.Y-9;y<r.Y;y++)
