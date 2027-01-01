@@ -97,10 +97,13 @@ public partial class Terreno
         }
 
         foreach(var (x,y,coluna) in vila!.ColunasLod())
-        foreach(var (baseZ,altura,id) in Povoado.FaixasLod(coluna))
         {
-            int apoio=baseZ==vila.Z+1?2:0;
-            Caixa(1,x+.5f,y+.5f,baseZ-apoio,1,altura+apoio,1,id);
+            int solo=vila.Amostrar(x,y).Topo;
+            foreach(var (baseZ,altura,id) in Povoado.FaixasLod(coluna))
+            {
+                int apoio=baseZ==solo+1?2:0;
+                Caixa(1,x+.5f,y+.5f,baseZ-apoio,1,altura+apoio,1,id);
+            }
         }
         foreach(var item in vila.TelhadosLod())
         {

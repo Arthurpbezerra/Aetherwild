@@ -19,7 +19,7 @@ internal sealed partial class Povoado : IFonteColunas
     internal readonly int Dx,Dy,Distancia,Z;
     internal readonly List<(int U,int V,int Lado)> Portas=new();
     internal readonly string Nome;
-    internal (int X,int Y) Celula(int u,int v)=>(baseMundo.Inicio.X+Dx*(v+Distancia)+Dy*u,
+    internal (int X,int Y) Celula(int u,int v)=>centroLocal is {} p?(p.X+u,p.Y+v):(baseMundo.Inicio.X+Dx*(v+Distancia)+Dy*u,
         baseMundo.Inicio.Y+Dy*(v+Distancia)-Dx*u);
     internal Vector3 Ponto(int u,int v)
     {
@@ -113,6 +113,7 @@ internal sealed partial class Povoado : IFonteColunas
             Adicionar("Flower_Meadow",u<0?1:2,Ponto(u-Math.Sign(u),v)+Vector3.UnitZ,0);
         }
         PlanejarRuinas();
+        PlanejarRede();
     }
 
     private void Por(int u,int v,int z,int cor)

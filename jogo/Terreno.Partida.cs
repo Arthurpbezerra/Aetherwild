@@ -78,7 +78,7 @@ public partial class Terreno
         V Ajustar(V pos)
         {
             if(dados.Gerador==Partida.VersaoGerador || vila==null) return pos;
-            if(dados.Gerador is 2 or 3)
+            if(dados.Gerador is 2 or 3 or 4)
             {
                 try { _=new Corpo(Mundo,pos); return pos; }
                 catch(ArgumentException){return vila.Ponto(0,0);}
@@ -91,7 +91,7 @@ public partial class Terreno
         if(dados.Gerador==1)p=Ajustar(p);
         Fluxo.Planejar(p,Remover);
         Fluxo.Inicializar(Instalar);
-        if(dados.Gerador is 2 or 3 && Ajustar(p) is var segura && segura!=p)
+        if(dados.Gerador is 2 or 3 or 4 && Ajustar(p) is var segura && segura!=p)
         {
             p=segura;
             Fluxo.Planejar(p,Remover);
@@ -104,7 +104,7 @@ public partial class Terreno
             {
                 if(animal==null) throw new ArgumentException();
                 // Um pet deixado em região descarregada volta a se reagrupar com o jogador.
-                animal.RestaurarVinculo(V.DistanceSquared(pet,p)<32*32?Ajustar(pet):p);
+                animal.RestaurarVinculo(V.DistanceSquared(pet,p)<32*32 && Ajustar(pet)==pet?pet:p);
             }
         }
         catch(ArgumentException)

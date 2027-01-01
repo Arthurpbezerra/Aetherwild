@@ -42,6 +42,14 @@ internal partial class MapaAventura : Control
             float relevo=Math.Clamp((c.Topo-Escalas.Mar)*.006f,-.25f,.25f);
             img.SetPixel(x,N-1-y,relevo<0?tinta.Darkened(-relevo):tinta.Lightened(relevo));
         }
+        // A máscara de exploração recorta as estradas junto com o terreno.
+        var terra=new Color("F0C080");
+        foreach(var via in vila.Estradas)
+        for(int i=0;i<via.Eixo.Length;i++)
+        {
+            var (x,y)=via.Eixo[i];
+            img.SetPixel(x/B,N-1-y/B,via.Ponte[i]?Ouro:terra);
+        }
         return img;
     }
 
@@ -69,45 +77,6 @@ internal partial class MapaAventura : Control
         salas=reveladas;
         Posicao=p;
         direcao=new(-Mathf.Sin(yaw),-Mathf.Cos(yaw));
-    }
-
-    private void DesenharInterior(Ruinas mapa)
-    {
-        float escala=Mathf.Min(Size.X,Size.Y-110)/Ruinas.Lado;
-        Vector2 Projetar(float x,float y)=>Meio+new Vector2(x-Ruinas.Lado/2,Ruinas.Lado/2-y)*escala;
-        bool Conhecida(int i)=>(salas&(1<<i))!=0;
-        for(int i=0;i<mapa.Salas.Length;i++)
-        {
-            if(!Conhecida(i))continue;
-            var s=mapa.Salas[i];
-            var p=Projetar(s.X,s.Y);
-            foreach(var t in mapa.Salas.Where(t=>t.Pai==i || s.Pai>=0 && t==mapa.Salas[s.Pai]))
-            {
-                var q=Projetar(t.X,t.Y);
-                DrawLine(p,p.Lerp(q,.51f),new Color("617779"),(2*Ruinas.MeioCorredor+1)*escala);
-            }
-        }
-        for(int i=0;i<mapa.Salas.Length;i++)
-        {
-            if(!Conhecida(i))continue;
-            var s=mapa.Salas[i];
-            var p=Projetar(s.X,s.Y);
-            var tamanho=Vector2.One*(2*s.Raio+1)*escala;
-            var area=new Rect2(p-tamanho/2,tamanho);
-            var cor=s.Tipo switch {TipoSala.Saguao or TipoSala.Entrada or TipoSala.Tesouro=>Ouro,TipoSala.Arena=>new Color("DD95F6"),
-                TipoSala.Segredo=>new Color("A4F58A"),_=>Azul};
-            DrawRect(area,cor.Darkened(.65f));
-            DrawRect(area,cor,false,2);
-            if(s.Tipo is TipoSala.Saguao or TipoSala.Entrada or TipoSala.Arena or TipoSala.Tesouro or TipoSala.Segredo)
-                DrawString(MenuCedro.Fonte,p+new Vector2(-50,-tamanho.Y/2-4),s.Tipo==TipoSala.Entrada?"Saída":s.Tipo==TipoSala.Saguao?"Saguão":s.Tipo.ToString(),
-                    HorizontalAlignment.Center,100,15,cor);
-        }
-        var pos=Projetar(Posicao.X,Posicao.Y);
-        DrawCircle(pos,9,Tinta);
-        var lado=direcao.Orthogonal()*7;
-        DrawColoredPolygon([pos+direcao*11,pos-direcao*7+lado,pos-direcao*7-lado],Colors.White);
-        DrawString(MenuCedro.Fonte,new Vector2(22,36),"RUÍNAS DA FLORESTA    /    "+Enumerable.Range(0,mapa.Salas.Length).Count(Conhecida)+
-            " salas descobertas    ·    M voltar",fontSize:20,modulate:Ouro);
     }
 
     public override void _Ready()
@@ -227,7 +196,20 @@ internal partial class MapaAventura : Control
         DrawTextureRect(Completo?inteiro:parcial,area,false);
         DrawRect(area,new Color("526865"),false,2);
         string legenda=mover!=null?"Clique no destino do PIN   ·   Esc cancelar":
-            $"Roda zoom   ·   Arraste o mapa   ·   Direito edita PIN ({carta.Pins.Count}/128)   ·   Ruínas em dourado";
+            $"Roda zoom   ·   Arraste o mapa   ·   Direito edita PIN ({carta.Pins.Count}/128)   ·   Casas em azul   ·   Ruínas em dourado";
+        bool Revelado(int x,int y)=>Completo || carta.Visivel(x/B,y/B);
+        foreach(var lugar in vila.Nucleos)
+        {
+            var (x,y)=lugar.Centro;
+            if(!Revelado(x,y))continue;
+            var p=Tela(new(x+.5f,y+.5f));
+            float r=lugar.Casas>=12?10:lugar.Casas>=5?8:6;
+            DrawCircle(p,r+3,Tinta);
+            DrawColoredPolygon([p+new Vector2(-r,0),p+Vector2.Up*r,p+new Vector2(r,0)],Azul);
+            DrawRect(new Rect2(p+new Vector2(-r*.65f,0),new Vector2(r*1.3f,r*.7f)),Azul);
+            if(p.DistanceTo(GetLocalMousePosition())<18)
+                legenda=$"{lugar.Tipo} · {lugar.Nome} · {lugar.Casas} construções";
+        }
         foreach(var r in vila.Ruinas)
         {
             if(!carta.Descoberta(r.Id))continue;

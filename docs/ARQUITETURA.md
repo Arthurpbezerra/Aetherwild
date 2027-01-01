@@ -537,3 +537,7 @@ A simulação em Exploracao/Raizes.cs compartilha o agente de combate e a grade 
 ## H.7.4 · Instância ampliada
 
 Ruinas separa a versão espacial da topologia. A construção escreve nas grades de 32³ apenas nas seções necessárias, antes da primeira extração de malha. As trancas continuam usando Secoes.Editar depois da geração. M e o laboratório usam Ruinas.Lado. Expedicoes migra cada visita ao entrar e Terreno.Saque distingue a recompensa pelo identificador do modelo.
+
+## I.1 · Rede continental
+
+WorldGen/Povoado.Rede.cs amplia a planta global depois das ruínas, antes de gerar chunks. Nucleos guarda centros e portes. Estradas guarda o eixo, as cotas e as travessias. A planta usa os mesmos pisos, blocos, objetos e reservas de vegetação da vila inicial. MapaAventura grava as vias na imagem base e usa a máscara da Cartografia para exibir os ícones.

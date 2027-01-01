@@ -1642,3 +1642,15 @@ Ajuste H.7.6 · Projéteis do cajado e Bola de Fogo passam de 21 para 35 blocos/
 No F5, equipe o cajado do Mago e use 2 durante um salto e durante uma queda. Confira se atravessa o ar na horizontal, para antes de paredes e volta a cair sem a velocidade anterior. O primeiro pouso fica marcado para isenção de futuro dano de queda. O jogo ainda não aplica esse dano.
 
 Na ruína, aproxime-se dos vigias pelo corredor, recue e volte. Compare um duelo e um grupo, confira a leitura dos avisos e saia pelo portal. Veja na saída do Godot a linha H.6 saída com tempo, golpes e esquivas. Para consultar o DPS básico, abra LaboratorioRuinas.tscn pelo F6.
+
+## I.1 · Civilizações
+
+1. No F5, abra M, use Ver mundo e Ver completo. Passe o mouse sobre as casas azuis para ler nome, porte e quantidade de construções.
+2. Na seed 42, procure Alta Pedra (363, 913), ao norte de Vila Cedro (397, 702). Marque um PIN com o botão direito. Volte à exploração e siga a estrada. Confira a passagem nas pontes e o acesso à rua central.
+3. Abra M novamente, confira a área revelada, salve com P e retome pelo F5. Verifique o PIN, o pet e a posição. Em outras seeds a quantidade e o trajeto podem variar.
+
+Os assentamentos usam as casas existentes até a etapa de arquitetura. Em saves anteriores, uma posição ocupada pela nova geração pode levar o personagem à praça inicial.
+
+### Mapa interno das ruínas
+
+No F5, pressione M na entrada, no saguão e após explorar uma ala. Confira o enquadramento automático, o indicador branco de direção e os símbolos da legenda. As pontas douradas indicam caminhos ainda não revelados. O cabeçalho mostra o local atual ou a sala sob o cursor. M volta ao jogo.
