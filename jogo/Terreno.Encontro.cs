@@ -127,13 +127,13 @@ public partial class Terreno
     private bool Renascer()
     {
         terceira=true;
-        if(DentroRuina)SairRuina();
-        Reiniciar();
-        Mostrar(-1);
+        bool interna=DentroRuina;
+        if(interna)RetornarAoSalao();
+        else {Reiniciar();Mostrar(-1);}
         vidaJogador.Restaurar(vidaJogador.Maxima);
         recursos.Restaurar(atributos);
         resumoCorte="";
-        AvisoPartida("Você renasceu no início. Seus itens foram preservados.");
+        AvisoPartida(interna?"Derrota · retorno à entrada. Tentativa preservada.":"Você renasceu no início. Seus itens foram preservados.");
         return true;
     }
 

@@ -16,7 +16,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
     Exemplar[]? Itens=null,bool KitRecebido=false,bool MostruarioArmas=false,
     bool KitArmaduras=false,bool OcultarElmo=false,EstadoSaque? Saques=null,EstadoMapa? Mapa=null,EstadoRuinas? Ruinas=null)
 {
-    internal const int Versao=13,VersaoGerador=4;
+    internal const int Versao=14,VersaoGerador=4;
     private const int Lado=Escalas.Mapa*Escalas.BlocosPorCelula;
     private static readonly JsonSerializerOptions Opcoes=new()
     {
@@ -27,7 +27,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
         {
             Modifiers={info=>{
                 if(info.Kind==JsonTypeInfoKind.Object && Nullable.GetUnderlyingType(info.Type)==null)
-                    foreach(var campo in info.Properties) campo.IsRequired=campo.Name is not (nameof(Visita.Marcos) or nameof(Visita.Mortos) or nameof(Ruinas) or nameof(Mapa) or nameof(Saques) or nameof(FalouComNara) or nameof(VidaJogador) or nameof(VidaCascardo) or nameof(Grupos) or nameof(Experiencia) or nameof(Investidos) or nameof(Reservas) or nameof(Itens) or nameof(KitArmaduras) or nameof(OcultarElmo) or nameof(MostruarioArmas) or nameof(KitRecebido) or nameof(Exemplar.Celula) or nameof(EstadoBando.Restante));
+                    foreach(var campo in info.Properties) campo.IsRequired=campo.Name is not (nameof(Visita.Tentativa) or nameof(Achado.Resgate) or nameof(Visita.Marcos) or nameof(Visita.Mortos) or nameof(Ruinas) or nameof(Mapa) or nameof(Saques) or nameof(FalouComNara) or nameof(VidaJogador) or nameof(VidaCascardo) or nameof(Grupos) or nameof(Experiencia) or nameof(Investidos) or nameof(Reservas) or nameof(Itens) or nameof(KitArmaduras) or nameof(OcultarElmo) or nameof(MostruarioArmas) or nameof(KitRecebido) or nameof(Exemplar.Celula) or nameof(EstadoBando.Restante));
             }}
         }
     };
@@ -37,7 +37,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
 
     private void Validar()
     {
-        if(Formato is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or Versao) || Gerador is not (1 or 2 or 3 or VersaoGerador))
+        if(Formato is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or Versao) || Gerador is not (1 or 2 or 3 or VersaoGerador))
             throw new InvalidDataException("Versão de partida ou gerador incompatível.");
         if(Experiencia<0 || Experiencia>Progressao.Teto || Formato<4 && Experiencia!=0)
             throw new InvalidDataException("Experiência fora dos limites.");
@@ -90,7 +90,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
             if(raiz.ValueKind!=JsonValueKind.Object ||
                 !raiz.TryGetProperty("Formato",out var formato) || !raiz.TryGetProperty("Gerador",out var gerador) ||
                 formato.ValueKind!=JsonValueKind.Number || gerador.ValueKind!=JsonValueKind.Number ||
-                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or Versao) || g is not (1 or 2 or 3 or VersaoGerador) ||
+                !formato.TryGetInt32(out int f) || !gerador.TryGetInt32(out int g) || f is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or Versao) || g is not (1 or 2 or 3 or VersaoGerador) ||
                 (f>=2)!=raiz.TryGetProperty(nameof(VidaJogador),out _) ||
                 (f>=3)!=raiz.TryGetProperty(nameof(Grupos),out _) ||
                 (f>=4)!=raiz.TryGetProperty(nameof(Experiencia),out _) ||

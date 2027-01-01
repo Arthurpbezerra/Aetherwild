@@ -259,6 +259,16 @@ public partial class TesteProgressao : Node
         ValidarGuardiao(mapa,visitas,cheia);
         (partida with {Ruinas=visitas.Capturar()}).Gravar(caminho,partida.Id);
         var salva=Partida.Ler(caminho)!;
+        var v13=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        v13["Formato"]=13;
+        foreach(var visita in v13["Ruinas"]!["Visitas"]!.AsArray())
+        {
+            visita!.AsObject().Remove("Tentativa");
+            foreach(var item in visita["Bau"]!["Pendentes"]!.AsArray())item!.AsObject().Remove("Resgate");
+        }
+        File.WriteAllText(caminho,v13.ToJsonString());
+        salva=Partida.Ler(caminho)!;
+        Exigir(salva.Ruinas!.Visitas.All(v=>v.Tentativa==1 && v.Bau.Pendentes.All(a=>!a.Resgate)),"Migração v13");
         var retomar=new Expedicoes();
         retomar.Restaurar(salva.Ruinas);
         retomar.Iniciar(new Ruinas(42,salva.Ruinas!.Ativa));
@@ -273,6 +283,22 @@ public partial class TesteProgressao : Node
             !retomar.Tesouro.Recolher(seiva,livre),"Vitória persistente e coleta única");
         Exigir(retomar.Desafios.Estado==(Marco.Chave|Marco.Portao) && !retomar.Tesouro.Abrir(42,especial) &&
             retomar.Tesouro.Pendentes.Any(a=>a.Item.Id==premio.Item.Id),"Retomar sem duplicar relíquia");
+        var pendentes=retomar.Tesouro.Pendentes.Select(a=>a.Item.Id).ToArray();
+        retomar.Sair();
+        var anterior=retomar.Capturar();
+        retomar.Restaurar(new(-1,anterior.Visitas.Select(v=>v with {Versao=1}).ToArray()));
+        Exigir(!retomar.Compativel(mapa.Entrada) && retomar.Ativa==-1,"Saída segura de planta antiga");
+        retomar.NovaTentativa(mapa);
+        retomar.Iniciar(mapa);
+        Exigir(retomar.Tentativa==2 && retomar.Reveladas==1 && retomar.Mortos==0 &&
+            retomar.Desafios.Estado==Marco.Nenhum && !retomar.Tesouro.Aberto(9),"Reinício isolado");
+        guardiao.Receber(10000);
+        Exigir(retomar.Vencer(guardiao,42,2) && !retomar.Vencer(guardiao,42,2),"Nova vitória única");
+        (partida with {Ruinas=retomar.Capturar()}).Gravar(caminho,partida.Id);
+        retomar.Restaurar(Partida.Ler(caminho)!.Ruinas);
+        retomar.Iniciar(mapa);
+        Exigir(retomar.Tentativa==2 && pendentes.SequenceEqual(retomar.Tesouro.Pendentes.Where(a=>a.Resgate).Select(a=>a.Item.Id))
+            && retomar.Tesouro.Pendentes.Count==pendentes.Length+1,"Resgate preservado");
         foreach(float velocidade in new[]{Corpo.Caminhada,Corpo.Corrida})
         {
             var passo=new PassoDefensivo(false,velocidade);
@@ -1167,7 +1193,7 @@ public partial class TesteProgressao : Node
                 }
             }
             ValidarLaboratorio();
-            GD.Print("PASS H.5, H.4, H.3, H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v12 para v13, retomada e rejeição de gasto inválido");
+            GD.Print("PASS H.6, H.5, H.4, H.3, H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v13 para v14, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

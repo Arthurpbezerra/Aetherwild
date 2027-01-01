@@ -8,7 +8,7 @@ using Cubetuzas.WorldGen;
 
 namespace Cubetuzas.Exploracao;
 
-internal record Achado(Vector3 Ponto,Exemplar Item);
+internal record Achado(Vector3 Ponto,Exemplar Item,bool Resgate=false);
 internal record EstadoSaque(int Derrotas,int[] Abertos,Achado[] Pendentes);
 internal record Bau(int Setor,Vector3 Ponto,int Regiao,int Nivel,bool Especial=false);
 
@@ -100,7 +100,8 @@ internal sealed class Saque
     {
         if(!abertos.Add(b.Setor))return false;
         var r=new Random(unchecked(seed*19349663+b.Setor*73856093));
-        var tabela=b.Especial?new TabelaSaque(0,0,0,80,19,1):Tabela(true,b.Regiao);
+        int extra=Math.Clamp((b.Nivel-1)/2,0,9);
+        var tabela=b.Especial?new TabelaSaque(0,0,0,80-extra,19+extra,1):Tabela(true,b.Regiao);
         var p=tabela.Sortear(r,b.Nivel,b.Regiao)!;
         pendentes.Add(new(b.Ponto,p with {Celula=null}));
         return true;

@@ -109,6 +109,7 @@ public partial class Terreno
         {
             string dica="";
             if(passagem is {} portal)dica=DentroRuina?"[E]   Cruzar portal · Sair":$"[E]   Entrar · {portal.Nome} · Nv. {NivelRuina(portal)}";
+            if(passagem!=null && (DentroRuina || expedicoes.Visitada(passagem.Id)))dica+="   ·   R Nova tentativa";
             else if(FocoMecanismo() is {} acao)dica=acao.Texto;
             else if(PodeConversar())dica=$"E   Conversar com {nara!.Nome}";
             else if(animal is {Amigo:false} && animal.Perto(Jogador.Posicao) && Bolsa.Quantidade(Recurso.Fruta)>0)

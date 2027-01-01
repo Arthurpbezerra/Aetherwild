@@ -279,6 +279,16 @@ public partial class Terreno : Node3D
 
     public override void _Process(double delta)
     {
+        if(DentroRuina)
+        {
+            picoRuina=Math.Max(picoRuina,delta*1000);
+            if(PodeExaminar)segundosRuina+=delta;
+        }
+        if(confirmarRuina!=null && (Time.GetTicksMsec()>limiteRuina || Portal()!=confirmarRuina))
+        {
+            confirmarRuina=null;
+            duracao=0;
+        }
         if (!DentroRuina && Fluxo.Pendentes>0) Fluxo.Processar(Instalar);
         FinalizarGravacao();
         if(!DentroRuina)AtualizarVila((float)delta);
@@ -533,6 +543,7 @@ public partial class Terreno : Node3D
         }
         if (e is InputEventKey {Pressed:true,Echo:false} k)
         {
+            if(ComandoTentativa(k.Keycode))return;
             if(DentroRuina && k.Keycode is Key.U or Key.T or Key.R or Key.G or Key.F)return;
             if (k.Keycode==Key.Escape) { PararCorte(); salto=false; Capturar(false); }
             if(!AtalhosDeTeste && k.Keycode is Key.Key0 or Key.Key7 or Key.Key8 or Key.Key9
