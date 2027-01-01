@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://vfu7uj8expr8"
+path="res://.godot/imported/Bastiao.vox-59029645f12864f06ce60877e1076d02.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Bastiao.vox"
+dest_files=["res://.godot/imported/Bastiao.vox-59029645f12864f06ce60877e1076d02.res"]
+
+[params]
+
+voxels_por_bloco=16

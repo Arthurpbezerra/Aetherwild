@@ -1537,7 +1537,7 @@ F5 · Entre nas ruínas e siga até o saguão. Abra M e confira as três alas. S
 2. Limpe a dupla, confira o aviso e explore as três alas. Compare dano frontal e lateral no Bastião. Saia do círculo do Conjurador e esquive para o lado na investida do Espreitador. Confira nomes, barras, portas e escadas.
 3. Volte ao saguão. Confira a segurança, salve com P e recarregue. Verifique XP, ausência dos mortos e eventual saque no chão. O saque é probabilístico. Os sobreviventes retornam com vida cheia.
 
-Ajustes em `Exploracao/Guarnicao.cs` (vida, potência, defesa, tempos, duplas e deslocamento). Dano base regional em BalanceamentoCombate. A arena segue vazia.
+Ajustes em `Exploracao/Guarnicao.cs` (vida, potência, defesa, tempos, duplas e deslocamento). Dano base regional em BalanceamentoCombate. O Bastião de elite guarda a arena.
 
 ## H.3.1 · Mão livre
 
@@ -1601,3 +1601,13 @@ F5 no exterior, com o mouse capturado. **U** leva ao Cascardo individual. **Shif
 3. No mapa, observe patas, degraus, obstáculos e retorno ao posto. Compare tempo até o primeiro ataque e golpes recebidos.
 
 Ajustes em [Cascardo.cs](Exploracao/Cascardo.cs). Modelos em [Assets/Cascardos](Assets/Cascardos) e animações em [CascardoVisual.cs](Figuras/CascardoVisual.cs).
+
+## H.7.2 · Vigias e elites
+
+**F5** · Entre com E nas Ruínas da Floresta. Se a tentativa já estiver limpa, R e Enter no portal reiniciam os encontros e transferem o saque pendente à entrada.
+
+1. No saguão, recue diante da Sentinela e corra de lado diante do Arqueiro. Inverta o sentido depois do aviso vermelho. Confira se os impactos são espaçados e se há saída.
+2. Nas alas, compare ataques frontais e laterais contra o Bastião. Saia do círculo do Conjurador e esquive transversalmente à linha do Espreitador após o flanco.
+3. Compare a coroa e as ombreiras do Bastião da arena e do Espreitador da sala secreta com as versões comuns. Observe encaixe de armas e mantos em movimento.
+
+Modelos em [Vigias](Assets/Vigias), poses em [VigiaVisual.cs](Figuras/VigiaVisual.cs) e parâmetros em [Guarnicao.cs](Exploracao/Guarnicao.cs).

@@ -1183,3 +1183,7 @@ H.7 · Comparar a mesma seed, nível, equipamento e grupo antes e depois. No F5,
 ## H.7.1 · Cascardos
 
 Build sem avisos ou erros. Godot 4.6.1 sem janela, TesteProgressao aprovado, incluindo carregamento dos modelos. Em piso plano a quatro blocos, três variantes × 30/60/120 Hz × quatro respostas. Cada primeira carga acertou uma vez contra alvo parado ou recuando a 5 blocos/s desde o aviso. Movimento lateral à mesma velocidade e parede após aviso evitaram contato. Sem medições gráficas. Pendentes recuo contínuo antes do aviso, combate de grupo e encostas no F5. Manter acompanhamento da H.6.
+
+## H.7.2 · Vigias
+
+Build sem avisos ou erros. TesteProgressao sem janela carregou os cinco papéis comuns e com ornamentos de elite. Validou aviso antes do contato, previsão fixa do Arqueiro, defesa frontal e flanco do Espreitador. O importador gerou os 18 recursos. O Godot não conseguiu gravar as preferências globais do editor durante a importação. Pendentes avaliação visual e pressão dos grupos no F5. Manter acompanhamento da H.6.

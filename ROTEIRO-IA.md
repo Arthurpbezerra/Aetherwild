@@ -320,7 +320,7 @@ Em H.1, **M** abre Exploração por padrão. Completo permite consultar o terren
 
 ## Blocos da fase H.7
 
-H.7.1 implementada em `fase-h.7` com os três Cascardos. Aprovada pelo autor. H.7.2 a H.7.4 pendentes.
+H.7.1 implementada em `fase-h.7` com os três Cascardos. Aprovada pelo autor. H.7.2 implementada na mesma branch, aprovada pelo autor. H.7.3 e H.7.4 pendentes.
 
 | Bloco | Etapas | Entrega |
 |---|---|---|

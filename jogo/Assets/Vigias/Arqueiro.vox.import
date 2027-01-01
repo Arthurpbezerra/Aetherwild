@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://dgdf1dudwvvr5"
+path="res://.godot/imported/Arqueiro.vox-3819721f56f66c122871058772a9701f.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Arqueiro.vox"
+dest_files=["res://.godot/imported/Arqueiro.vox-3819721f56f66c122871058772a9701f.res"]
+
+[params]
+
+voxels_por_bloco=16

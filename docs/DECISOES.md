@@ -408,3 +408,7 @@ Adotar a [regra de seres voxel](DIRECAO-ARTISTICA.md#seres-voxel). Aumentar difi
 ## H.7.1 · Cascardos
 
 Os postos do bando seguem a ordem Folha, Corredor e Couraçado. O resto do ID por três determina a variante sem mudar a distribuição, a vida, o dano, o saque ou o save v14. O aviso trava a direção. A carga desloca o corpo em subpassos de até 0,09 bloco, respeitando o território, obstáculos e vizinhos. A rua de treino mantém limites próprios.
+
+## H.7.2 · Funções dos vigias
+
+Reutilizar os IDs, a composição dos encontros, a vida e o dano existentes. Elite recebe coroa, ombreiras, 10% de velocidade adicional de perseguição e recuperação 12% menor. A previsão da posição termina ao iniciar o aviso. Preservar o intervalo compartilhado de ataques. Sem alteração no save v14 ou no Guardião das Raízes.

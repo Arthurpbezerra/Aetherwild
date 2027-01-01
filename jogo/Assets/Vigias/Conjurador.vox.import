@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://n4wvuxit6d7m"
+path="res://.godot/imported/Conjurador.vox-f4a5c641637a2af44612d5e34391df42.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Conjurador.vox"
+dest_files=["res://.godot/imported/Conjurador.vox-f4a5c641637a2af44612d5e34391df42.res"]
+
+[params]
+
+voxels_por_bloco=16

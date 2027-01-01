@@ -364,3 +364,7 @@ Máscaras e bronze unem a família. Espada, escudo, arco, manto e postura baixa 
 ![Vigília e fúria](conceitos/H.7/guardiao.png)
 
 Máscara de pedra, chifres de galhos, placas sobrepostas, dedos segmentados e coração em losango. Na fúria, abrir as raízes e acender fissuras âmbar. Reservar um sinal distinto para a janela de vulnerabilidade.
+
+## H.7.2 · Aplicação nas ruínas
+
+A [prancha dos vigias](conceitos/H.7/vigias.png) orienta os módulos em `jogo/Assets/Vigias`. O visor muda de cor no preparo. A coroa e as ombreiras distinguem as elites mesmo sem cor. Preservar a leitura da área do Conjurador e da linha de investida do Espreitador.

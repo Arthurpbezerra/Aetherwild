@@ -270,6 +270,23 @@ public partial class TesteProgressao : Node
         var grupo=new List<Cascardo>();
         grupo.AddRange(Cascardo.Guarnicao(mapa,2,0,grupo));
         Exigir(grupo.Select(h=>h.Tipo).Distinct().Count()==5,"Cinco papéis");
+        var amostra=Cascardo.Guarnicao(mapa,2,0,new()).ToList();
+        var arqueiro=amostra.First(h=>h.Tipo==Papel.Arqueiro);
+        var movel=arqueiro.Posto-V.UnitX*6;
+        for(int i=0;i<20 && arqueiro.Acao!=AcaoInseto.Preparo;i++)
+        {
+            movel+=V.UnitY*.04f;
+            arqueiro.Avancar(mapa.Mundo,movel,1f/60);
+        }
+        var previsto=arqueiro.Marca;
+        arqueiro.Avancar(mapa.Mundo,movel-V.UnitY,1f/60);
+        Exigir(previsto.Y>movel.Y && previsto==arqueiro.Marca,"Antecipação sem perseguir a esquiva");
+        foreach(var bastiao in amostra.Where(h=>h.Tipo==Papel.Bastiao))
+            Exigir(bastiao.Defesa(bastiao.Posto+V.UnitY)<.3f && bastiao.Defesa(bastiao.Posto+V.UnitX)==1,
+                "Guarda frontal");
+        var agil=amostra.First(h=>h.Tipo==Papel.Espreitador);
+        agil.Avancar(mapa.Mundo,agil.Posto+V.UnitX*4,1f/60);
+        Exigir(Math.Abs(agil.Posicao.Y-agil.Posto.Y)>.01f,"Flanco do espreitador");
         foreach(var h in grupo.DistinctBy(h=>h.Tipo))
         {
             var alvo=h.Posto+V.UnitY*(h.Tipo is Papel.Conjurador or Papel.Arqueiro?6:1.4f);
@@ -282,7 +299,14 @@ public partial class TesteProgressao : Node
                 acertou|=dano;
             }
             Exigir(acertou,"Contato "+h.Nome);
+            foreach(bool elite in new[]{false,true})
+            {
+                var figura=new VigiaVisual(h.Tipo,elite);
+                figura.Posar(h);
+                figura.Raiz.Free();
+            }
         }
+        GD.Print("PASS H.7.2 modelos, avisos, contato, antecipação, guarda e flanco");
         var vencido=grupo[0];
         vencido.Receber(1000);
         Exigir(visitas.Vencer(vencido,42,2) && !visitas.Vencer(vencido,42,2),"Recompensa única");

@@ -14,8 +14,8 @@ internal sealed partial class Cascardo
     internal Papel Tipo {get;init;}
     internal bool Guardiao=>Chefe || Tipo!=Papel.Exterior;
     internal float Preparo=>Chefe?AvisoRaiz:Tipo switch {
-        Papel.Sentinela=>.55f,Papel.Bastiao=>1.15f,Papel.Conjurador=>1.35f,
-        Papel.Espreitador=>.9f,_=>Aviso};
+        Papel.Sentinela=>.4f,Papel.Bastiao=>.86f,Papel.Conjurador=>.91f,
+        Papel.Espreitador=>.58f,_=>Aviso};
     internal float DuracaoGolpe=>Chefe?JanelaRaiz:Tipo switch {Papel.Arqueiro=>.85f,Papel.Espreitador=>.46f,_=>Janela};
     internal float Potencia=>Chefe?(Furioso?3.2f:2.6f):Tipo switch {Papel.Bastiao=>1.5f,Papel.Conjurador=>1.35f,Papel.Arqueiro=>.8f,_=>1};
     internal string AvisoGolpe=>Chefe?Instrucao:Tipo switch {
@@ -24,10 +24,32 @@ internal sealed partial class Cascardo
         Papel.Espreitador=>"Espreitador · esquive para o lado",_=>"Investida! Afaste-se"};
     internal float Defesa(Vector3 atacante)=>Tipo==Papel.Bastiao &&
         Acao is AcaoInseto.Patrulha or AcaoInseto.Perseguicao &&
-        Vector3.Dot(Frente,atacante-Posicao)>0?.35f:1;
+        Vector3.Dot(Frente,Plano(atacante-Posicao))>.4f*Plano(atacante-Posicao).Length()?(Elite?.2f:.28f):1;
     internal Vector3 Marca {get;private set;}
     internal Vector3 Flecha {get;private set;}
-    private Vector3 velocidade,ultimo;
+    internal const float RaioMagia=2.7f;
+    private Vector3 velocidade,ultimo,estimativa;
+    private float RitmoVigia=>(Elite?1.1f:1)*(Tipo switch {
+        Papel.Sentinela=>6.5f,Papel.Bastiao=>5.25f,Papel.Espreitador=>7.4f,_=>4.6f});
+
+    // Previsão limitada ao instante do aviso. Uma esquiva posterior muda o resultado.
+    private void PrepararVigia(Secoes mundo,Vector3 jogador,float distancia)
+    {
+        Marca=jogador;
+        if(Tipo is Papel.Arqueiro or Papel.Conjurador)
+        {
+            var passo=estimativa*(Tipo==Papel.Arqueiro?Preparo+distancia/18:.32f);
+            float limite=Tipo==Papel.Arqueiro?4.5f:1.65f;
+            if(passo.LengthSquared()>limite*limite)passo=Vector3.Normalize(passo)*limite;
+            var previsao=jogador+passo;
+            if(Territorio(previsao) && Piso(mundo,ref previsao) &&
+                Interacao.CaminhoLivre(mundo,Posicao+Vector3.UnitZ,previsao+Vector3.UnitZ))
+                Marca=previsao;
+            var mira=Plano(Marca-Posicao);
+            if(mira.LengthSquared()>.001f)Frente=Vector3.Normalize(mira);
+        }
+        Entrar(AcaoInseto.Preparo);
+    }
     private float memoria;
     private Ruinas? planta;
     private bool Distante=>Tipo is Papel.Arqueiro or Papel.Conjurador;
@@ -73,14 +95,23 @@ internal sealed partial class Cascardo
         var olho=Posicao+Vector3.UnitZ;
         var alvo=jogador+Vector3.UnitZ*.75f;
         bool ve=!oculto && d<16 && Territorio(jogador) && Interacao.CaminhoLivre(mundo,olho,alvo);
-        if(ve){ultimo=jogador;memoria=1.6f;}else memoria-=dt;
+        if(ve)
+        {
+            var passo=Plano(jogador-ultimo);
+            estimativa=memoria>0 && dt>0 && passo.LengthSquared()<1 ?
+                Vector3.Lerp(estimativa,passo/dt,Math.Min(1,dt*14)):Vector3.Zero;
+            ultimo=jogador;
+            memoria=1.6f;
+        }
+        else {memoria-=dt;estimativa=Vector3.Zero;}
         if(Acao==AcaoInseto.Preparo)
         {
             if(Tempo>=Preparo)
             {
                 Entrar(AcaoInseto.Golpe);
                 Flecha=olho;
-                velocidade=Vector3.Normalize(Marca+Vector3.UnitZ*.75f-olho)*18;
+                var direcao=Marca+Vector3.UnitZ*.75f-olho;
+                velocidade=(direcao.LengthSquared()>.001f?Vector3.Normalize(direcao):Frente)*18;
             }
             return false;
         }
@@ -99,14 +130,18 @@ internal sealed partial class Cascardo
             else if(Tipo==Papel.Conjurador)
             {
                 atingiu=true;
-                return Vector3.DistanceSquared(jogador,Marca)<=2.2f*2.2f &&
+                return Vector3.DistanceSquared(jogador,Marca)<=RaioMagia*RaioMagia &&
                     Interacao.CaminhoLivre(mundo,olho,Marca+Vector3.UnitZ) &&
                     Interacao.CaminhoLivre(mundo,Marca+Vector3.UnitZ,alvo);
             }
             else
             {
-                if(Tipo==Papel.Espreitador && !PassoLivre(mundo,Posicao+Frente*(15*dt),jogador) && d>1.5f)
+                float impulso=Tipo switch {Papel.Sentinela=>10,Papel.Bastiao=>6,Papel.Espreitador=>15,_=>0};
+                if(d>1.25f && !PassoLivre(mundo,Posicao+Frente*(impulso*dt),jogador) && d>2.35f)
                 {Entrar(AcaoInseto.Recuperacao);return false;}
+                delta=Plano(jogador-Posicao);
+                d=delta.Length();
+                if(d>.001f)rumo=delta/d;
                 atingiu=ve && Math.Abs(jogador.Z-Posicao.Z)<1.45f &&
                     d<=(Tipo==Papel.Espreitador?1.55f:2.35f) && Vector3.Dot(Frente,rumo)>.45f;
             }
@@ -114,7 +149,8 @@ internal sealed partial class Cascardo
         }
         if(Acao==AcaoInseto.Recuperacao)
         {
-            if(Tempo>(Tipo==Papel.Sentinela?.85f:1.55f))Entrar(AcaoInseto.Perseguicao);
+            float pausa=Tipo switch {Papel.Sentinela=>.58f,Papel.Bastiao=>1.14f,Papel.Espreitador=>.78f,_=>.96f};
+            if(Tempo>pausa*(Elite?.88f:1))Entrar(AcaoInseto.Perseguicao);
             return false;
         }
         if(ve || memoria>0)
@@ -122,12 +158,17 @@ internal sealed partial class Cascardo
             if(Acao!=AcaoInseto.Perseguicao)Entrar(AcaoInseto.Perseguicao);
             float alcance=Distante?13:Tipo==Papel.Espreitador?7:1.8f;
             if(ve)Frente=rumo;
-            if(ve && Distante && d<5 && PassoLivre(mundo,Posicao-rumo*(dt*3),jogador))return false;
+            if(ve && Tipo==Papel.Espreitador && d>3 && Tempo<.34f)
+            {
+                var lateral=new Vector3(-rumo.Y,rumo.X,0)*(Id%4<2?1:-1);
+                if(PassoLivre(mundo,Posicao+(lateral*.8f+rumo*.6f)*(RitmoVigia*dt),jogador))return false;
+            }
+            if(ve && Distante && d<5 && Tempo<.35f && PassoLivre(mundo,Posicao-rumo*(dt*4),jogador))return false;
             if(ve && d<=alcance && (Distante || Math.Abs(Posicao.Z-jogador.Z)<1.4f))
             {
-                if(atacar){Marca=jogador;Entrar(AcaoInseto.Preparo);}
+                if(atacar && (!Distante || Tempo>=.14f))PrepararVigia(mundo,jogador,d);
             }
-            else Navegar(mundo,ultimo,jogador,3.6f*dt);
+            else Navegar(mundo,ultimo,jogador,RitmoVigia*dt);
         }
         else if(Acao!=AcaoInseto.Patrulha)
         {

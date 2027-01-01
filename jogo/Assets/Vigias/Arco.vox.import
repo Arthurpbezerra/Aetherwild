@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://crkmcklbil1ww"
+path="res://.godot/imported/Arco.vox-8c5627e780b72caf202e4330634581dc.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Arco.vox"
+dest_files=["res://.godot/imported/Arco.vox-8c5627e780b72caf202e4330634581dc.res"]
+
+[params]
+
+voxels_por_bloco=16

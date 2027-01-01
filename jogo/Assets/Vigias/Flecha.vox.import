@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://2mf4n3v6no7f"
+path="res://.godot/imported/Flecha.vox-eb19bccebccf1c3408ee5b8966e37f3f.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Flecha.vox"
+dest_files=["res://.godot/imported/Flecha.vox-eb19bccebccf1c3408ee5b8966e37f3f.res"]
+
+[params]
+
+voxels_por_bloco=16

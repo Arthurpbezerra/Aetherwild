@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://coormvmkmvig2"
+path="res://.godot/imported/Bota.vox-e34f581808c632a6eca6a05bb4910536.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Bota.vox"
+dest_files=["res://.godot/imported/Bota.vox-e34f581808c632a6eca6a05bb4910536.res"]
+
+[params]
+
+voxels_por_bloco=16

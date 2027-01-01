@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://dlayahpe2jhrp"
+path="res://.godot/imported/Placa.vox-2bb4426becc293758ce676a8a1f56585.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Placa.vox"
+dest_files=["res://.godot/imported/Placa.vox-2bb4426becc293758ce676a8a1f56585.res"]
+
+[params]
+
+voxels_por_bloco=16

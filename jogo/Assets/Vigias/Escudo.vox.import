@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://b1ixg3we5w6pe"
+path="res://.godot/imported/Escudo.vox-d03363f2631a3f4ba30902ca0114b8e3.res"
+
+[deps]
+
+source_file="res://Assets/Vigias/Escudo.vox"
+dest_files=["res://.godot/imported/Escudo.vox-d03363f2631a3f4ba30902ca0114b8e3.res"]
+
+[params]
+
+voxels_por_bloco=16
