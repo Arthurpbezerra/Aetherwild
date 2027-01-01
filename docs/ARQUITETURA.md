@@ -529,3 +529,7 @@ Expedicoes cria Mecanismos para a planta atual. As grades ocupam vãos de 3 × 6
 ## H.5 · Arena
 
 A simulação em Exploracao/Raizes.cs compartilha o agente de combate e a grade de colisão. O personagem, a lâmina e os projéteis consultam as dimensões do agente. O ponto de contato altera o dano uma vez. A apresentação em Figuras/GuardiaoVisual.cs usa os mesmos tempos, direções e centros da simulação. Terreno.Chefe.cs mantém uma invocação por vez e libera os nós e o HUD ao terminar. A câmera usa distância adicional durante a luta sem alterar o zoom escolhido.
+
+## H.6 · Ciclo da instância
+
+`Expedicoes` registra a tentativa por entrada em `Visita`. A troca exige instância inativa. `Terreno.Tentativa` controla confirmação, retorno após derrota e telemetria. `Terreno.Saque` exibe uma pendência de resgate por vez. `LaboratorioRuinas` usa Ruinas, Expedicoes, Guarnicao, Comparacao e Saque em memória sem instanciar Terreno ou ler Partida.

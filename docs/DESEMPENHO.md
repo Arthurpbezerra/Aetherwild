@@ -1156,3 +1156,22 @@ Build sem avisos ou erros. TesteProgressao passou em 12 plantas com trancas, exi
 ## H.5 · Guardião
 
 Build sem erros ou avisos. TesteProgressao passou em simulação sem janela pelas seis ações, aviso antes do impacto, salto sobre a onda, transição abaixo de 50%, contatos repetidos de lâmina e flecha até a derrota, pontos fracos, vitória única e coleta após mochila cheia e recarga. O teste de cena --validar-44 passou por invocação, vitória forçada, saída e montagem do machado. As simulações isolam mecânicas. Avaliação de dificuldade, câmera, animação, som e partidas completas pelo F5 ficam com o autor.
+
+## H.6 · Tentativas
+
+Godot 4.6.1 .NET sem janela, compilação sem avisos ou erros. TesteProgressao, --validar-44 e LaboratorioRuinas --validar-48 passaram. Migração até v14, planta antiga bloqueada, derrota, reentrada, reinício, prêmio único e IDs do resgate após salvar. SHA-256 da partida real idêntico antes e depois.
+
+Última rodada da cena principal, seed 42, entrada 9, perfil 0/1/1/1/1/1, sem GPU. Entradas em 229,6 / 205,6 / 199,0 ms, saídas em 1,0 / 0,4 / 0,4 ms. Pico de delta 149,2 ms e RSS de 327,5 a 372,5 MiB. A simulação encadeia transições antes de liberar todos os nós no fim do quadro. Verificar a estabilização da memória e a pausa de entrada no F5 real. O cronômetro de transição mede o trabalho síncrono e exclui o fade.
+
+DPS básico teórico do laboratório com arma comum, traje médio, sem habilidades ou deslocamento. Seed 42, entrada 0, 10 salas, 17 vigias, 2 elites.
+
+| Classe | Nv. 1 | Nv. 10 | Nv. 20 |
+|---|---:|---:|---:|
+| Aventureiro | 14,0 | 23,3 | 33,5 |
+| Patrulheiro | 7,0 | 12,7 | 19,9 |
+| Ladino | 22,2 | 33,9 | 44,7 |
+| Mago | 12,6 | 22,7 | 35,7 |
+| Guerreiro | 16,1 | 26,8 | 38,5 |
+| Paladino | 12,7 | 17,8 | 21,6 |
+
+Para moderar o tempo de ataque contínuo das classes com menor DPS no teto, o Guardião mantém 280 PV iniciais e ganha 20 por nível em vez de 22. Baús especiais sobem de 19% a 28% de épico, descontados do raro, com 1% lendário. Verificar em jogo com as seis classes, especialmente arco e adagas. Pendentes duração de 10–20 min, leitura visual, comandos de confirmação e perfil com GPU pelo autor.

@@ -77,10 +77,17 @@ public partial class Terreno
             AtualizarChefe();
             Verificar(VitoriaRaiz && chefe==null && altar!=null,"Saída da arena");
             ModeloArma.Seiva.Vestir(Personagem);
+            int derrotados=expedicoes.Mortos;
+            Renascer();
+            Verificar(Jogador.Posicao==expedicoes.Atual!.Inicio && VitoriaRaiz && expedicoes.Mortos==derrotados,"Derrota");
+            SairRuina();
+            EntrarRuina(r,true);
+            Verificar(expedicoes.Tentativa==2 && !VitoriaRaiz && expedicoes.Mortos==0 &&
+                expedicoes.Tesouro.Pendentes.Any(a=>a.Resgate),"Reinício");
             SairRuina();
             sons?.Silenciar();
             await ToSignal(GetTree().CreateTimer(.15),SceneTreeTimer.SignalName.Timeout);
-            GD.Print("PASS H.2–H.5 transição, pet, esquiva, invocação, vitória e saída");
+            GD.Print("PASS H.2–H.6 transição, pet, esquiva, invocação, vitória e saída");
             GetTree().Quit();
         }
         catch(Exception ex){GD.PushError(ex.ToString());GetTree().Quit(1);}

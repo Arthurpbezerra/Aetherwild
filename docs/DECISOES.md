@@ -396,3 +396,7 @@ Save v13 mantém a planta v2. Visita.Marcos é opcional e inicia em zero em arqu
 ## H.5 · Vitória e Seiva Ancestral
 
 Mantido o save v13. O posto par da arena permanece reservado ao guarda da H.4. O posto ímpar registra a vitória do chefe. Uma luta incompleta reinicia ao abandonar a arena ou carregar. O prêmio é cinco vezes a XP regional e um machado lendário por vitória. A chave machado.seiva entra no catálogo persistente, fora do sorteio comum e do arsenal. O item permanece como saque pendente até a coleta. Versões anteriores sem o modelo não devem abrir partidas que já contêm a nova arma.
+
+## H.6 · Vitória por tentativa
+
+Save v14. Partidas v13 assumem tentativa 1 e itens sem marca de resgate. A planta continua na versão 2. Uma planta incompatível preserva o histórico no exterior até reinício confirmado. Derrota e saída mantêm o progresso lógico. Sobreviventes e chefe ainda vivo voltam inteiros. Nova tentativa mantém a planta, o mapa externo e os PINs, renova as salas, os inimigos e os baús e altera a seed do saque. Cada pendência conserva o identificador original e passa ao ponto de resgate. A Seiva Ancestral continua garantida por vitória.

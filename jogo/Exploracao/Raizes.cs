@@ -36,7 +36,7 @@ internal sealed partial class Cascardo
         var sala=mapa.Salas[i];
         var h=new Cascardo(sala.Centro,Vector3.UnitY){Chefe=true,Nome="Guardião das Raízes",
             Id=2*i+1,Nivel=nivel,Vizinhos=grupo,planta=mapa};
-        h.Vida.AjustarMaxima(280+22*(nivel-1));
+        h.Vida.AjustarMaxima(280+20*(nivel-1));
         h.Entrar(AcaoInseto.Recuperacao);
         return h;
     }

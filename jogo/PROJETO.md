@@ -1521,7 +1521,7 @@ O laboratório calcula uma média de acertos diretos com críticos, arco totalme
 3. Salve com **P** no interior e retome. Você volta ao salão inicial, mantendo o mapa interno e o saque. Aproxime-se do portão dourado atrás do ponto inicial e use **E** para sair. Entre novamente e confira o baú e as salas.
 4. Mantenha **W**, depois **W + Shift**, e pressione **Q**. Segure o botão esquerdo durante o giro. A arma deve começar a atacar ao terminar a esquiva. Repita soltando antes do final para cancelar a intenção. Com arco, confira o carregamento e solte para disparar.
 
-Ajustes de duração e deslocamento em [Esquiva.cs](Exploracao/Esquiva.cs). A instância está em [Ruinas.cs](WorldGen/Ruinas.cs). O interior usa a planta v1 e o save v13.
+Ajustes de duração e deslocamento em [Esquiva.cs](Exploracao/Esquiva.cs). A instância está em [Ruinas.cs](WorldGen/Ruinas.cs). O interior usa a planta v2 e o save v14.
 
 ### Portal e ornamentos da H.2
 
@@ -1564,10 +1564,20 @@ Arco · Uma nova pressão interrompe o retorno de 0,27 s. Durante o preparo mín
 4. Na ala verde, procure a alavanca lateral na última sala antes da grade. Use **E** e vença o Espreitador de elite para liberar outro baú. A ala âmbar mantém o baú comum.
 5. Com mochila cheia, o item continua no piso. Saia e retorne ou salve e carregue. Confira portas abertas, inimigos derrotados e coleta única. A retomada começa no salão de entrada.
 
+## H.6 · Tentativas
+
+1. **F5** · Marque um PIN no mundo e entre com **E**. Limpe uma sala, ative um mecanismo e salve com **P**. Reabra a partida. Confira a planta com **M**, o pet, a mochila e a passagem aberta. A retomada começa na entrada.
+2. Morra em combate. Você deve voltar à entrada com equipamento, salas limpas e mecanismos preservados. Os sobreviventes recuperam a vida. Saia e reentre com **E** para comparar.
+3. Vença o chefe, deixe o machado no chão e salve. Reabra e confira que a vitória continua registrada. No portal inicial, pressione **R** e cancele com **Esc**. Recapture o mouse e repita com **Enter** em até 6 s para iniciar outra tentativa. A confirmação também funciona no portal exterior já visitado.
+4. Confira os itens de **Resgate** três blocos ao lado do início. Recolha um por vez com **E**. Confira o PIN ao sair, os inimigos renovados e um único prêmio na próxima vitória. Salve com **P** para persistir o novo ciclo.
+5. **F6** · Abra `LaboratorioRuinas.tscn`. Use seed 42, entrada 9 e níveis 1, 10 e 20. Clique em **Gerar** e **Simular vitória**. Confira salas, vigias, prêmio e raridade. Repetir o clique não concede outro item. A comparação usa arma comum, traje médio e ataques básicos. O laboratório ignora o save e fixa a região de saque em 2.
+
+Na saída do F5, procure **H.6 saída** no console. Informe tempo da visita, pico de quadro, memória e classe. A referência de 10–20 minutos é para uma exploração completa.
+
 ## H.5 · Guardião das Raízes
 
 1. **F5** · Chave no saguão, ala turquesa, portão com E. Derrote o guarda coroado da H.4. O baú central continua disponível. Vá à parede oposta à entrada e pressione **E** no Altar das Raízes. Se o guarda já morreu nessa partida, o altar aparece ao reentrar.
 2. Observe a barra superior e o recuo da câmera. Saia da marca de esmagamento, recue na varredura, desvie lateralmente da investida e evite os três círculos de raízes. Pule a onda de ruptura e procure brechas entre os estilhaços. Confira a mudança de cor e de ritmo abaixo de meia vida.
 3. Mire na coroa com arco, cajado ou golpe aéreo. Ao aparecer “Núcleo exposto”, ataque o peito pela frente. O bônus de 80% substitui o contato normal no mesmo golpe. Para comparar abordagens antes de vencer, saia da sala e invoque de novo. O chefe retorna com vida cheia.
-4. Recolha com **E** o machado lendário **Seiva Ancestral** onde o chefe caiu. Equipe pela mochila. Cada acerto básico em inimigo fora do treino recupera 2 de vida. Se não houver vaga, salve com P e volte após liberar espaço. O portal no lugar do altar leva ao exterior. A vitória é única por entrada na partida.
+4. Recolha com **E** o machado lendário **Seiva Ancestral** onde o chefe caiu. Equipe pela mochila. Cada acerto básico em inimigo fora do treino recupera 2 de vida. Se não houver vaga, salve com P e volte após liberar espaço. O portal no lugar do altar leva ao exterior. A vitória é única por tentativa em cada entrada.
 5. Ajustes de tempos, dano e vida ficam em Exploracao/Raizes.cs e Exploracao/Guarnicao.cs. Modelo e marcas em Figuras/GuardiaoVisual.cs. Altar, câmera e HUD em Terreno.Chefe.cs e Terreno.cs.

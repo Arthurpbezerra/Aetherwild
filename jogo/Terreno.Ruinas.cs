@@ -40,6 +40,7 @@ public partial class Terreno
         if(Portal() is not {} r)return false;
         if(esquiva.Ativa || viagem!=null || !Jogador.NoChao){AvisoPartida("Pare em solo firme junto ao portão.");return true;}
         if(DentroRuina)SairRuina();
+        else if(!expedicoes.Compativel(r.Id))AvisoPartida("Planta antiga · R para iniciar nova tentativa");
         else EntrarRuina(r);
         return true;
     }
@@ -55,6 +56,7 @@ public partial class Terreno
 
     private void PrepararTravessia()
     {
+        confirmarRuina=null;
         PararCorte();
         LimparTiros();
         esquiva.Reiniciar();
@@ -65,13 +67,16 @@ public partial class Terreno
         revisarSaque=0;
     }
 
-    private void EntrarRuina(Entrada r)
+    private void EntrarRuina(Entrada r,bool nova=false)
     {
+        long inicio=System.Diagnostics.Stopwatch.GetTimestamp();
+        segundosRuina=picoRuina=0;
         var planta=new Ruinas(Semente,r.Id);
         var corpo=new Corpo(planta.Mundo,planta.Inicio);
         PrepararTravessia();
         SairArena();
         entradaAtual=r;
+        if(nova)expedicoes.NovaTentativa(planta);
         expedicoes.Iniciar(planta);
         corpo.Hostis=inimigos;
         inimigos.AddRange(Cascardo.Guarnicao(planta,NivelRuina(r),expedicoes.Mortos,inimigos));
@@ -120,11 +125,13 @@ public partial class Terreno
         }
         saloes.AddChild(new OmniLight3D{Name="Lanterna",OmniRange=8,LightEnergy=1.8f,LightColor=new("FFE5B5")});
         camera.Environment=ambienteRuina;
-        FinalizarTravessia(0,r.Nome+" · M abre a planta");
+        FinalizarTravessia(0,r.Nome+$" · Tentativa {expedicoes.Tentativa} · M abre a planta");
+        MedirRuina("entrada",inicio,r.Id,expedicoes.Tentativa);
     }
 
     private void SairRuina()
     {
+        long inicio=System.Diagnostics.Stopwatch.GetTimestamp();
         var r=entradaAtual!;
         PrepararTravessia();
         SairArena();
@@ -148,6 +155,7 @@ public partial class Terreno
         if(animal?.Amigo==true)animal.RestaurarVinculo(r.Frente+V.UnitX);
         camera.Environment=atmosfera;
         FinalizarTravessia(Mathf.Pi,"Exterior · "+r.Nome);
+        MedirRuina("saída",inicio,r.Id,expedicoes.Tentativa);
     }
 
     private void FinalizarTravessia(float angulo,string aviso)

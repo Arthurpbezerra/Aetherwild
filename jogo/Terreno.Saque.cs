@@ -17,7 +17,7 @@ public partial class Terreno
 
     private static V LocalSaque(object o)=>o is Bau b?b.Ponto:((Achado)o).Ponto;
     private static string NomeSaque(object o)=>o is Achado a?
-        $"{ModeloItem.Buscar(a.Item.Modelo).Nome} · {a.Item.Raridade} · Nv. {a.Item.Nivel}":o is Bau {Especial:true}?"Baú de relíquias":"Baú";
+        (a.Resgate?"Resgate · ":"")+$"{ModeloItem.Buscar(a.Item.Modelo).Nome} · {a.Item.Raridade} · Nv. {a.Item.Nivel}":o is Bau {Especial:true}?"Baú de relíquias":"Baú";
     private Texture2D SpriteSaque(Exemplar item)
     {
         string nome=IconePeca(item),chave="saque."+nome;
@@ -104,7 +104,7 @@ public partial class Terreno
     {
         if(!PodeSaquear)return false;
         var alvo=FocoSaque();
-        if(alvo is Bau b)SaqueLocal.Abrir(DentroRuina?Semente^0x53414C41:Semente,b);
+        if(alvo is Bau b)SaqueLocal.Abrir(DentroRuina?expedicoes.SementeSaque(Semente)^0x53414C41:Semente,b);
         else if(alvo is Achado a)
             AvisoPartida(SaqueLocal.Recolher(a,Bolsa)?"Recebeu "+NomeSaque(a):"Mochila cheia. O item continua no chão.");
         else return false;
@@ -129,7 +129,14 @@ public partial class Terreno
             }
             Especial(d.Secreta,r.Id+16);
             Especial(d.Arena,r.Id+32);
-            foreach(var a in SaqueLocal.Pendentes)ativos.Add(a);
+            // Exibir uma peça resgatada de cada vez para não sobrepor os rótulos.
+            bool resgate=false;
+            foreach(var a in SaqueLocal.Pendentes)
+            {
+                if(a.Resgate && resgate)continue;
+                resgate|=a.Resgate;
+                ativos.Add(a);
+            }
         }
         else if(arena==MundoAberto && vista<0)
         {
