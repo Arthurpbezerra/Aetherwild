@@ -56,6 +56,25 @@ public partial class Terreno
             for(int i=0;i<24;i++)Mover(System.Numerics.Vector2.UnitY,false,1f/60);
             ComandarAtaque(false);
             Verificar(!esquiva.Ativa && corte.EmCurso,"Ataque após rolamento");
+            PararCorte();
+            foreach(var classe in Enum.GetValues<Classe>())
+            for(int slot=0;slot<3;slot++)
+            {
+                Equipamento.Inicial(classe).Vestir(Personagem);
+                animando=Habilidade.Buscar(classe,slot)!;
+                Verificar(animando!=null && habilidades.Preparar(animando),"Reservar gesto "+classe);
+                ComandarAtaque(true);
+                using var soltar=new InputEventMouseButton{ButtonIndex=MouseButton.Left,Pressed=false};
+                _UnhandledInput(soltar);
+                Verificar(!ataqueNaSaida && !segurandoAtaque,"Cancelar reserva "+classe);
+                ComandarAtaque(true);
+                Verificar(ataqueNaSaida && segurandoAtaque && !disparo.Ativo && !corte.EmCurso,"Durante "+classe);
+                EncerrarGesto();
+                ComandarAtaque(false);
+                Verificar(!ataqueNaSaida && (Distancia?disparo.Ativo:corte.EmCurso),"Retomada "+classe+" "+slot);
+                PararCorte();
+            }
+            GD.Print("PASS reserva de ataque nos 18 gestos");
             ModeloArma.Catalogo.First(m=>m.Chave=="cajado.vulcao").Vestir(Personagem);
             SairRuina();
             ConferirCajado();
@@ -71,6 +90,31 @@ public partial class Terreno
             AtualizarChefe();
             Jogador=new Corpo(Mundo,d.Arena.Destino.Centro+d.Arena.Rumo*(d.Arena.Destino.Raio-3));
             Verificar(altar!=null && UsarAltar() && chefe!=null,"Invocação");
+            // Amostrar cada transição das duas formas sem mudar a partida de teste.
+            foreach(bool furia in new[]{false,true})
+            {
+                var teste=Cascardo.Invocar(expedicoes.Atual!,2,new());
+                if(furia)teste.Receber(teste.Vida.Maxima*.51f);
+                int golpes=0;
+                var estado=teste.Acao;
+                for(int quadro=0;quadro<1800;quadro++)
+                {
+                    teste.Avancar(Mundo,teste.Posicao+V.UnitY*1.8f,1f/60);
+                    if(teste.Acao==estado)continue;
+                    estado=teste.Acao;
+                    if(estado==AcaoInseto.Golpe)golpes++;
+                    if(estado==AcaoInseto.Recuperacao)
+                    {
+                        bool fim=golpes%teste.TotalCombo==0;
+                        var peito=teste.Posicao+teste.Frente*.8f+V.UnitZ*1.6f;
+                        Verificar(teste.NucleoExposto==fim && teste.PontoFraco(peito)==fim,"Exposição entre elos");
+                        if(golpes==teste.TotalCombo*3)break;
+                    }
+                    figuraChefe!.Posar(teste);
+                }
+                Verificar(golpes==(furia?9:6),"Três séries por forma");
+            }
+            GD.Print("PASS H.7.5 e H.7.6 combinações e vulnerabilidade");
             figuraChefe!.Posar(chefe!);
             chefe!.Receber(chefe.Vida.Maxima*.51f);
             figuraChefe.Posar(chefe);

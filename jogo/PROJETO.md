@@ -1626,3 +1626,13 @@ Modelos em [Vigias](Assets/Vigias), poses em [VigiaVisual.cs](Figuras/VigiaVisua
 2. Corra pelo saguão e pelas três alas. Confira portas, degraus, pilares, iluminação e teto. Abra o baú de carvalho com E e recolha o item. O baú de relíquias do guarda fica na lateral da arena.
 3. Vá até o altar no fundo da arena. Após a vitória, abra o baú grande de jade com E para receber a Seiva diretamente. Se a mochila estiver cheia, ele deve permanecer disponível. Para repetir uma vitória já registrada, use R e Enter no portal.
 4. **F6** · Abra LaboratorioRuinas.tscn e confira o enquadramento da planta. O laboratório mostra o esquema, sem renderizar os baús em 3D.
+
+## H.7.5 e H.7.6
+
+1. **F5 · Cajado**. Use uma habilidade e segure o botão esquerdo durante o gesto. Confira se o disparo emenda e continua sem outro clique. Repita soltando antes do fim para cancelar a reserva. Com arco, a flecha deve carregar e só disparar ao soltar. Compare também com ataque rápido, salto, investida e rolamento.
+2. **Guardião**. No portal use R e Enter se precisar renovar a tentativa. Observe a contagem de golpes no topo. Na Vigília, espere duplas. Na Fúria, espere trios e marcas âmbar. O núcleo deve ficar branco-dourado ao terminar a série. Aproveite a abertura frontal.
+3. Esquive lateralmente da carga e prepare-se para a varredura. Saia do esmagamento e pule a onda. Desvie das raízes e procure brechas entre os estilhaços. Confira se as áreas e os sons coincidem com o dano.
+
+[Ataques](Exploracao/Raizes.cs) · [Efeitos](Figuras/GuardiaoVisual.cs) · [Reserva de ataque](Terreno.Disparo.cs)
+
+Ajuste H.7.6 · Projéteis do cajado e Bola de Fogo passam de 21 para 35 blocos/s. Dano, alcance e cadência preservados. Ajuste aprovado.

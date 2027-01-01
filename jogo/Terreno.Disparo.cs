@@ -27,20 +27,17 @@ public partial class Terreno
 
     private void ComandarAtaque(bool clique)
     {
-        if(esquiva.Ativa)
+        if(boneco==null || !vidaJogador.Vivo || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
+        // A reserva existe só enquanto o botão continuar pressionado.
+        if(clique)segurandoAtaque=true;
+        if(esquiva.Ativa || viagem!=null || animando!=null)
         {
-            if(clique)segurandoAtaque=ataqueNaSaida=true;
-            return;
-        }
-        if(ataqueNaSaida){clique=true;ataqueNaSaida=false;}
-        if(animando?.Tipo==Arte.Rapido)
-        {
-            if(habilidades.Preparo!=null){emendarAdaga|=clique;return;}
+            ataqueNaSaida=segurandoAtaque;
+            if(animando?.Tipo!=Arte.Rapido || habilidades.Preparo!=null || viagem!=null || esquiva.Ativa)return;
             EncerrarGesto();
         }
-        if(animando!=null || viagem!=null || boneco==null || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
+        if(ataqueNaSaida){clique=true;ataqueNaSaida=false;}
         habilidades.Revelar();
-        if(clique)segurandoAtaque=true;
         if(Distancia)
         {
             if(ArcoEquipado)

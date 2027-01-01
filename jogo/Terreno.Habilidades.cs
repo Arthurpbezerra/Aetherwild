@@ -12,7 +12,7 @@ public partial class Terreno
     private readonly Label informeMagia=new(){HorizontalAlignment=HorizontalAlignment.Center,
         MouseFilter=Control.MouseFilterEnum.Ignore};
     private float tempoInforme,gesto,soltura,fimGesto;
-    private bool emendarAdaga,aguardaSolo;
+    private bool aguardaSolo;
     private Habilidade? animando;
     // Saves de exploração livre anteriores ao Aventureiro também usam o arsenal de teste.
     private bool EmprestimoLivre=>emprestada && Armas.AventureiroVersatil && ClasseInicial==null && Personagem.Arma!=null;
@@ -52,7 +52,7 @@ public partial class Terreno
                     if(corte.EmCurso)corte.Cancelar();
                     combo.Limpar();
                     Personagem.Ligacao=default;
-                    segurandoAtaque=false;
+                    ataqueNaSaida=segurandoAtaque;
                     Personagem.Guarda=false;
                     animando=h;
                     gesto=0;
@@ -141,7 +141,6 @@ public partial class Terreno
         if(animando==null && continuacao==null)return;
         if(esferaPreparo!=null)esferaPreparo.Hide();
         habilidades.Interromper();
-        emendarAdaga=false;
         continuacao=manterPose?animando?.Tipo:null;
         animando=null;
         if(continuacao==null)
@@ -223,11 +222,13 @@ public partial class Terreno
                 InformarMagia($"{h.Nome}   ·   -{h.Mana} mana");
             else InformarMagia("Ação interrompida");
         }
-        if(h.Tipo==Arte.Rapido && emendarAdaga && habilidades.Preparo==null)
+        // Permite emendar o básico após a soltura, sem encurtar deslocamentos ou séries.
+        bool emendar=segurandoAtaque && habilidades.Preparo==null && viagem==null &&
+            (h.Tipo==Arte.Rapido || Distancia && gesto>=soltura+.16f);
+        if(gesto>=fimGesto || emendar)
         {
-            EncerrarGesto();
-            IniciarCorte();
+            EncerrarGesto(continuar);
+            if(ataqueNaSaida && segurandoAtaque)ComandarAtaque(false);
         }
-        else if(gesto>=fimGesto)EncerrarGesto(continuar);
     }
 }

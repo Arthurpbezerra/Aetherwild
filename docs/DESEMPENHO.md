@@ -1195,3 +1195,7 @@ Build sem erros ou avisos. TesteProgressao verificou seis ataques, salto da onda
 ## H.7.4 · Salas e baús
 
 Build sem avisos ou erros. TesteProgressao passou nas 12 plantas, travessias nos dois sentidos, trancas laterais e migração de pendências v2. Cena principal sem janela --validar-44 passou com os dois baús e reinício preservando o ID da Seiva. Seed 42, entrada 9, perfil 0/1/1/1/1/1. Entradas de 448,6 / 285,5 / 296,1 ms e RSS de 345,3 a 438,5 MiB em transições encadeadas. Investigar na H.7.7 a pausa, estabilização da memória e aviso ObjectDB ao sair. O importador gerou os três recursos mas não pôde gravar preferências globais do editor. Testes visuais com o autor.
+
+## H.7.5 e H.7.6 · Verificações técnicas
+
+Compilação sem avisos ou erros. TesteProgressao verificou seis ações, direção, resposta à distância, salto e pontos fracos. Cena principal descartável com --validar-44 verificou três séries por forma e proteção entre golpes. O teste de entrada simulou preparo e encerramento de cada um dos 18 gestos, cancelamento ao soltar e retomada de corte ou disparo. Não simula cada habilidade completa com seus alvos e deslocamentos. Pendentes avaliação visual e ritmo em jogo. Aviso ObjectDB ao sair voltou a ocorrer. Manter para H.7.7.

@@ -8,8 +8,13 @@ internal sealed class GuardiaoVisual
     internal readonly Node3D Raiz=new();
     private readonly Node3D corpo=new(),busto=new();
     private readonly Node3D[] bracos=new Node3D[2],pes=new Node3D[2];
-    private readonly MeshInstance3D[] aneis=new MeshInstance3D[3],faixas=new MeshInstance3D[5];
-    private readonly Node3D[] brotos=new Node3D[3];
+    private readonly MeshInstance3D[] aneis=new MeshInstance3D[7],faixas=new MeshInstance3D[7];
+    private readonly Node3D[] brotos=new Node3D[7];
+    private readonly MeshInstance3D[] pedras=new MeshInstance3D[24],lascas=new MeshInstance3D[7];
+    private readonly ImmediateMesh energia=new();
+    private readonly StandardMaterial3D brilho=new(){ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded,
+        VertexColorUseAsAlbedo=true,CullMode=BaseMaterial3D.CullModeEnum.Disabled,
+        Transparency=BaseMaterial3D.TransparencyEnum.Alpha};
     private readonly StandardMaterial3D cristal=Tinta("52FFBD",true),nucleo=Tinta("FFF081",true),
         sinal=Tinta("FF9C36",true);
     private static StandardMaterial3D Tinta(string hex,bool luz=false)=>new(){
@@ -75,9 +80,13 @@ internal sealed class GuardiaoVisual
             Peca(pes[i],"Perna",Vector3.Zero).Scale=new(s,1,1);
         }
         // Marcas independentes do esqueleto, nas mesmas coordenadas usadas pelo dano.
-        for(int i=0;i<3;i++)
+        Raiz.AddChild(new MeshInstance3D{Mesh=energia,CastShadow=GeometryInstance3D.ShadowCastingSetting.Off});
+        for(int i=0;i<pedras.Length;i++)pedras[i]=Peca(Raiz,"Dedo",Vector3.Zero);
+        var aro=new TorusMesh{InnerRadius=.965f,OuterRadius=1,Material=sinal,Rings=64,RingSegments=6};
+        for(int i=0;i<aneis.Length;i++)
         {
-            aneis[i]=new MeshInstance3D{Mesh=new TorusMesh{InnerRadius=.91f,OuterRadius=1,Material=sinal}};
+            lascas[i]=Peca(Raiz,"Joia",Vector3.Zero,sinal);
+            aneis[i]=new MeshInstance3D{Mesh=aro};
             Raiz.AddChild(aneis[i]);
             var raiz=brotos[i]=Articular(Raiz,Vector3.Zero);
             for(int j=0;j<6;j++)
@@ -88,7 +97,7 @@ internal sealed class GuardiaoVisual
             }
         }
         var faixa=new PlaneMesh{Size=Vector2.One,Material=sinal};
-        for(int i=0;i<5;i++)
+        for(int i=0;i<faixas.Length;i++)
         {
             faixas[i]=new MeshInstance3D{Mesh=faixa};
             Raiz.AddChild(faixas[i]);
@@ -102,7 +111,7 @@ internal sealed class GuardiaoVisual
         bool alerta=h.Acao==AcaoInseto.Preparo,ativo=h.Acao==AcaoInseto.Golpe;
         float u=alerta?Mathf.Clamp(h.Tempo/h.Preparo,0,1):0;
         float t=ativo?Mathf.Clamp(h.Tempo/h.DuracaoGolpe,0,1):0;
-        bool exposto=h.Acao==AcaoInseto.Recuperacao;
+        bool exposto=h.NucleoExposto;
         float volta=exposto?Mathf.Sin(Mathf.Pi*Mathf.Clamp(h.Tempo/h.PausaRaiz,0,1)):0;
         if(emFuria!=h.Furioso)
         {
@@ -133,7 +142,11 @@ internal sealed class GuardiaoVisual
         }
         cristal.AlbedoColor=cristal.Emission=h.Impacto>0?Colors.White:new Color(h.Furioso?"FF683B":"43FFBF");
         nucleo.AlbedoColor=nucleo.Emission=new Color(exposto?"FFF6BF":emFuria?"FF9516":"19CCA2");
-        sinal.AlbedoColor=sinal.Emission=new Color(ativo?"FF4523":"FFB13F");
+        var tom=new Color(emFuria?"FF902D":"36F3DB");
+        sinal.AlbedoColor=sinal.Emission=tom.Lerp(Colors.White,ativo?.35f:.14f*u);
+        energia.ClearSurfaces();
+        foreach(var m in pedras)m.Hide();
+        foreach(var m in lascas)m.Hide();
         foreach(var m in aneis)m.Hide();
         foreach(var m in faixas)m.Hide();
         foreach(var m in brotos)m.Hide();
@@ -153,28 +166,108 @@ internal sealed class GuardiaoVisual
             m.Scale=new(largura,1,alcance);
             m.Show();
         }
+        // Uma superfície transitória para arcos, marcas no chão e rastros.
+        energia.SurfaceBegin(Mesh.PrimitiveType.Triangles,brilho);
+        void V(Vector3 ponto,float alpha)
+        {
+            energia.SurfaceSetColor(new Color(tom,alpha));
+            energia.SurfaceAddVertex(ponto);
+        }
+        void Fita(Vector3 a,Vector3 b,float raio,float alpha)
+        {
+            var n=(b-a).Cross(Vector3.Up).Normalized()*raio;
+            V(a-n,alpha);V(b-n,alpha);V(a+n,alpha);
+            V(a+n,alpha);V(b-n,alpha);V(b+n,alpha);
+        }
+        void Arco(Vector3 centro,float raio,float inicio,float span,float altura,float alpha)
+        {
+            centro+=Vector3.Up*altura;
+            for(int j=0;j<48;j++)
+            {
+                var a=Vector3.Back.Rotated(Vector3.Up,inicio+span*j/48);
+                var b=Vector3.Back.Rotated(Vector3.Up,inicio+span*(j+1)/48);
+                float peso=alpha*(1-j/54f);
+                Fita(centro+a*raio,centro+b*raio,.17f,peso);
+                V(centro,0);V(centro+a*raio,peso*.5f);V(centro+b*raio,peso*.5f);
+            }
+        }
+        Vector3 frente=MalhaGodot.World(h.Frente);
+        float pulso=.25f+.55f*u;
         switch(ataque)
         {
-            case InvestidaRaiz.Ruptura:Anel(0,p,ativo?h.Onda:1.4f+u);break;
-            case InvestidaRaiz.Esmagamento:Anel(0,MalhaGodot.World(h.Marca),2.45f);break;
-            case InvestidaRaiz.Varredura:Anel(0,p,4.3f);break;
+            case InvestidaRaiz.Ruptura:
+                float raio=ativo?h.Onda:1.4f+u;
+                Anel(0,p,raio);
+                Arco(p,raio,0,Mathf.Tau,.15f,.9f);
+                for(int i=0;i<16;i++)
+                {
+                    var dir=Vector3.Right.Rotated(Vector3.Up,i*Mathf.Tau/16);
+                    var a=p+Vector3.Up*.06f+dir*Mathf.Max(0,raio-4);
+                    for(int j=1;j<=5;j++)
+                    {
+                        var b=p+Vector3.Up*.06f+dir.Rotated(Vector3.Up,.035f*Mathf.Sin(i*7+j*3))*
+                            Mathf.Max(0,raio-4+j*.8f);
+                        Fita(a,b,.06f,j*.17f);
+                        a=b;
+                    }
+                }
+                break;
+            case InvestidaRaiz.Esmagamento:
+                var centro=MalhaGodot.World(h.Marca);
+                Anel(0,centro,Cascardo.Esmagamento);
+                Arco(centro,Cascardo.Esmagamento*(ativo?Mathf.Sqrt(t):u),0,Mathf.Tau,.12f,ativo?1-t:pulso);
+                if(ativo)for(int j=0;j<pedras.Length;j++)
+                {
+                    var m=pedras[j];
+                    var dir=Vector3.Right.Rotated(Vector3.Up,j*2.4f);
+                    m.Position=centro+dir*(.45f+Mathf.Sqrt(t)*(2+j%4))+
+                        Vector3.Up*(4*t*(1-t)*(1+j%5*.45f));
+                    m.Scale=Vector3.One*(.65f+j%3*.32f)*(1-t*t);
+                    m.Rotation=new(j+t*7,j*2,t*5);
+                    m.Show();
+                }
+                break;
+            case InvestidaRaiz.Varredura:
+                Anel(0,p,Cascardo.Varredura);
+                Arco(p,Cascardo.Varredura, yaw+(ativo?t*6.28f:-u),ativo?-4.7f:Mathf.Tau,
+                    ativo?.84f:.1f,ativo?1:pulso);
+                break;
             case InvestidaRaiz.Investida:
-                if(alerta)Linha(0,MalhaGodot.World(h.Frente),h.AlcanceCarga,2.8f);
+                if(alerta && h.AlcanceCarga>0)Linha(0,frente,h.AlcanceCarga,2*Cascardo.RaioCarga);
+                var origem=MalhaGodot.World(h.PartidaCarga)+Vector3.Up*.13f;
+                for(int i=-1;i<=1;i++)
+                {
+                    var a=origem+frente.Cross(Vector3.Up)*i*1.32f;
+                    Fita(a,a+frente*(ativo?h.Percorrido:h.AlcanceCarga*u),.14f,ativo?1-t:pulso);
+                }
                 break;
             case InvestidaRaiz.Estilhacos:
-                for(int i=-h.Pares;i<=h.Pares;i++)Linha(i+2,MalhaGodot.World(h.Estilhaco(i)),17,1.1f);
+                for(int i=-h.Pares;i<=h.Pares;i++)
+                {
+                    var dir=MalhaGodot.World(h.Estilhaco(i));
+                    if(alerta)Linha(i+3,dir,26,2*Cascardo.LarguraEstilhaco);
+                    var ponta=p+Vector3.Up*.85f+dir*(ativo?h.Voo:1.3f);
+                    var m=lascas[i+3];
+                    m.Position=ponta;
+                    m.Rotation=new(Mathf.Pi/2,Mathf.Atan2(dir.X,dir.Z),0);
+                    m.Scale=new(1.5f,2,1.5f);
+                    m.Show();
+                    Fita(ponta-dir*(ativo?3:.6f),ponta,.16f,.87f);
+                }
                 break;
             case InvestidaRaiz.Raizes:
-                for(int i=0;i<3;i++)
+                for(int i=0;i<h.TotalRaizes;i++)
                 {
                     var alvo=MalhaGodot.World(h.Raiz(i));
-                    Anel(i,alvo,1.35f);
+                    Anel(i,alvo,Cascardo.RaioRaiz);
+                    Arco(alvo,Cascardo.RaioRaiz,0,Mathf.Tau,.11f,ativo?1-t:pulso);
                     if(!ativo)continue;
                     brotos[i].Position=alvo;
-                    brotos[i].Scale=new(1,.05f+bater,1);
+                    brotos[i].Scale=new(1.25f,.12f+1.4f*bater,1.25f);
                     brotos[i].Show();
                 }
                 break;
         }
+        energia.SurfaceEnd();
     }
 }

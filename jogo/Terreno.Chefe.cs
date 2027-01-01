@@ -81,8 +81,8 @@ public partial class Terreno
         float w=Mathf.Min(510,b.Size.X*.55f),x=(b.Size.X-w)*.5f;
         var cor=new Color(h.Furioso?"FF7346":"51E7B5");
         string dica=h.Acao switch {
-            AcaoInseto.Preparo or AcaoInseto.Golpe=>h.Instrucao,
-            AcaoInseto.Recuperacao=>"Núcleo exposto",
+            AcaoInseto.Preparo or AcaoInseto.Golpe=>$"{h.Elo+1}/{h.TotalCombo} · {h.Instrucao}",
+            AcaoInseto.Recuperacao=>h.NucleoExposto?"Núcleo exposto":"Prepare-se · próximo golpe",
             _=>"Mire na coroa"};
         b.DrawRect(new Rect2(x-4,32,w+8,18),new Color("191322"));
         b.DrawRect(new Rect2(x,36,w*h.Vida.Fracao,10),cor);

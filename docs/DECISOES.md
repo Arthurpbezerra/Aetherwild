@@ -420,3 +420,9 @@ Manter vida, dano, coroa vulnerável, núcleo frontal na recuperação e regras 
 ## H.7.4 · Planta v3
 
 A seed continua usando a topologia 2 com as mesmas escolhas aleatórias e ordem de salas. Conservar tentativas, marcos, salas descobertas, mortes e baús abertos. Na primeira entrada de uma visita v2, as pendências passam ao resgate na entrada com os mesmos IDs. Versões desconhecidas continuam protegidas. O formato da partida permanece v14. O baú do chefe representa o próprio item pendente e entrega a Seiva com E sem repetir o sorteio.
+
+## H.7.5 e H.7.6 · Ritmo de combate
+
+Esmagamento de raio 5,5 e varredura de 7,5. Investida limitada pelo cenário até 16/20 blocos. Cinco ou sete zonas de raízes e estilhaços conforme a fase. A ruptura se propaga a 13/16 blocos por segundo. Avisos fixam a mira. Os intervalos de 0,75/0,45 s mantêm o núcleo protegido. A recuperação final de 1,4/1,15 s expõe o núcleo. A coroa continua vulnerável.
+
+O botão esquerdo segue reservado durante gestos e deslocamentos enquanto pressionado. Soltar antes da liberação cancela a reserva. Arco e cajado podem emendar o básico após 0,16 s de animação depois da soltura da habilidade. O arco continua disparando ao soltar. Sem alteração do save.

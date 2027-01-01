@@ -130,7 +130,7 @@ public partial class TesteProgressao : Node
             if(h.Avancar(mapa.Mundo,p,1f/60))
                 Exigir(visto.Contains(h.AcaoRaiz) && golpes.Add(h.AcaoRaiz),"Golpe único após aviso");
             if(h.Acao==AcaoInseto.Preparo)visto.Add(h.AcaoRaiz);
-            if(visto.Count==6 && h.Acao==AcaoInseto.Recuperacao)break;
+            if(visto.Count==6 && h.NucleoExposto)break;
         }
         Exigir(visto.Count==6 && golpes.Count==5 && pulou && !golpes.Contains(InvestidaRaiz.Ruptura),"Seis ações e salto");
         foreach(bool furia in new[]{false,true})
@@ -142,8 +142,8 @@ public partial class TesteProgressao : Node
             for(int i=0;i<140 && longe.Acao!=AcaoInseto.Preparo;i++)
                 longe.Avancar(mapa.Mundo,alvo,1f/60);
             Exigir(longe.Acao==AcaoInseto.Preparo && (furia?
-                longe.AcaoRaiz==InvestidaRaiz.Ruptura && longe.PausaRaiz<1:
-                longe.AcaoRaiz==InvestidaRaiz.Investida && longe.Posicao.X>x),
+                longe.AcaoRaiz==InvestidaRaiz.Raizes && longe.TotalRaizes==7:
+                longe.AcaoRaiz==InvestidaRaiz.Investida && longe.AlcanceCarga==16 && longe.Posicao.X==x),
                 "Resposta do Guardião ao recuo");
             var frente=longe.Frente;
             longe.Avancar(mapa.Mundo,alvo+V.UnitY*2,1f/60);

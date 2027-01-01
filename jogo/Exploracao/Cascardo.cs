@@ -57,7 +57,8 @@ internal sealed partial class Cascardo
         else if(Chefe && !Furioso && Vida.Fracao<.5f)
         {
             Furioso=true;
-            proxima=4;
+            proxima=2;
+            Elo=0;
             Entrar(AcaoInseto.Recuperacao);
         }
     }

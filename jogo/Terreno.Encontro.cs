@@ -105,7 +105,9 @@ public partial class Terreno
         if(contato || hostil.Acao is AcaoInseto.Perseguicao or AcaoInseto.Preparo or AcaoInseto.Golpe)
             recursos.Hostilidade();
         if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Preparo){intervaloAtaque=hostil.Guardiao?hostil.Preparo+hostil.DuracaoGolpe+.2f:.36f;SomDe(Som.Alerta);}
-        if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Golpe)SomDe(hostil.Chefe?Som.Abalo:Som.Corte,.9f);
+        if(hostil.Acao!=anterior && hostil.Acao==AcaoInseto.Golpe)SomDe(!hostil.Chefe?Som.Corte:hostil.AcaoRaiz switch {
+            InvestidaRaiz.Varredura=>Som.Corte,InvestidaRaiz.Investida=>Som.Vento,
+            InvestidaRaiz.Raizes=>Som.Pedra,InvestidaRaiz.Estilhacos=>Som.Magia,_=>Som.Abalo},.9f);
         if(contato && !esquiva.Protegido && habilidades.Barreira<=0)
         {
             if(Personagem.Guarda && Combo.Frontal(hostil.Posicao-Jogador.Posicao,Personagem.Raiz.Rotation.Y-Mathf.Pi))
