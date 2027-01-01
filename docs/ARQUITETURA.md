@@ -541,3 +541,7 @@ Ruinas separa a versão espacial da topologia. A construção escreve nas grades
 ## I.1 · Rede continental
 
 WorldGen/Povoado.Rede.cs amplia a planta global depois das ruínas, antes de gerar chunks. Nucleos guarda centros e portes. Estradas guarda o eixo, as cotas e as travessias. A planta usa os mesmos pisos, blocos, objetos e reservas de vegetação da vila inicial. MapaAventura grava as vias na imagem base e usa a máscara da Cartografia para exibir os ícones.
+
+## I.2 · Arquitetura modular
+
+Povoado.Rede distribui usos, portas, ruas e materiais. Povoado.Casa e MontarCasa combinam o casco e o mobiliário no referencial da porta. O código 112 reserva colisão sem duplicar a geometria do modelo. Os lotes usam o agrupamento por chunk existente. A silhueta distante deriva das colunas e das mesmas fileiras de cobertura. Para regenerar os oito módulos de Architecture a 16 voxels por bloco, execute python ferramentas/assentamentos.py na raiz e reimporte no Godot .NET.

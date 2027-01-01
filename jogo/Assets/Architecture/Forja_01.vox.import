@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://cu7bdyjhy7j3q"
+path="res://.godot/imported/Forja_01.vox-8e285d59db3535d3b2dd17618ab67007.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Forja_01.vox"
+dest_files=["res://.godot/imported/Forja_01.vox-8e285d59db3535d3b2dd17618ab67007.res"]
+
+[params]
+
+voxels_por_bloco=16

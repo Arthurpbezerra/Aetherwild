@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://btq16kkdarfsw"
+path="res://.godot/imported/Frutas_01.vox-4491fc6fbb94de4413ad8b3e1167c37c.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Frutas_01.vox"
+dest_files=["res://.godot/imported/Frutas_01.vox-4491fc6fbb94de4413ad8b3e1167c37c.res"]
+
+[params]
+
+voxels_por_bloco=16

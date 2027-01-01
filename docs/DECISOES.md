@@ -434,3 +434,11 @@ Somente a malha da instância estável usa paralelismo limitado. Nós e recursos
 ## I.1 · Gerador 5
 
 Manter formato v14, seed, mapa, PINs e IDs de ruínas. O gerador 5 modifica terrenos antes livres. Aceitar geradores 1 a 4 e manter o backup automático no primeiro salvamento de atualização. Se uma nova construção bloquear a posição antiga, usar a praça inicial e reagrupar o pet. Revelar assentamentos pela célula já explorada sem criar novos IDs no save.
+
+## I.2 · Gerador 6
+
+A mudança de posição de fachadas e móveis exige revalidar as coordenadas dos saves do gerador 5. O formato continua v14. Mantemos o backup ao atualizar e a recuperação de posição bloqueada na praça inicial. Sem mudanças nas estradas, PINs, ruínas ou vila da missão de Nara. A praça e os três prédios especializados aparecem nos núcleos novos com seis ou mais construções.
+
+### I.2 · Gerador 7
+
+A rede mantém o perímetro de reserva inicial para que as posições sejam sorteadas antes da expansão. As fachadas recuam conforme relevo, água e reservas vizinhas. O eixo das estradas tem prioridade sobre a terraplanagem. Aceitar o gerador 6 e conferir a posição anterior como nas demais migrações.

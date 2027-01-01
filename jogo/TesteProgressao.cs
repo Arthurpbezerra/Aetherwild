@@ -401,10 +401,51 @@ public partial class TesteProgressao : Node
         partida.Gravar(caminho,partida.Id);
     }
 
+    private static void ValidarArquitetura(Povoado vila)
+    {
+        foreach(var lugar in vila.Nucleos.Skip(1))
+        {
+            var predios=vila.Edificios.Where(e=>e.Nucleo==lugar.Nome).ToArray();
+            if(lugar.Casas>2)
+            {
+                var fileiras=predios.Select(e=>e.Porta.Y).Distinct().Order().ToArray();
+                int largura=predios.Max(e=>e.Porta.X)-predios.Min(e=>e.Porta.X);
+                Exigir(largura==22 && fileiras[1]-fileiras[0]>=12,"Folga das fachadas na seed 42");
+                GD.Print($"PASS {lugar.Nome} fachadas={largura} passo={fileiras[1]-fileiras[0]}");
+            }
+            Exigir(predios.Length==lugar.Casas && predios.Select(e=>e.Uso).Distinct().Count()==
+                (lugar.Casas==2?1:4),"Distribuição dos prédios");
+            foreach(var e in predios)
+            {
+                for(int passo=-Math.Abs(e.Porta.X-lugar.Centro.X);passo<=4;passo++)
+                {
+                    int x=e.Porta.X+passo*e.Lado;
+                    var parede=vila.Blocos(x,e.Porta.Y);
+                    Exigir(vila.Amostrar(x,e.Porta.Y).Topo==e.Piso &&
+                        (parede==null || !parede.Keys.Any(z=>z>e.Piso && z<=e.Piso+2)),
+                        $"Acesso {e.Nucleo} {e.Uso} {passo}");
+                }
+                var frente=vila.Blocos(e.Porta.X,e.Porta.Y)!;
+                Exigir(Povoado.FaixasLod(frente).First().Base==e.Piso+5,"Verga em LOD");
+                Exigir(vila.TelhadosLod().Any(t=>t.Tipo=="Roof_Ridge" &&
+                    (int)t.Posicao.Y==e.Porta.Y && Math.Abs(t.Posicao.X-e.Porta.X)<2),"Cumeeira");
+            }
+        }
+        foreach(string nome in new[]{"Toldo_01","Toldo_02","Caneca_01","Tonel_01","Frutas_01","Fonte_01","Bigorna_01","Forja_01"})
+            Exigir(GD.Load<ArrayMesh>($"res://Assets/Architecture/{nome}.vox")?.GetSurfaceCount()>0,nome);
+        GD.Print($"PASS I.2 {vila.Edificios.Count} acessos, cumeeiras, vergas e 8 módulos");
+    }
+
     private void ValidarMapa(Partida partida,string caminho,TerrenoContinental mundo,Povoado vila)
     {
         partida.Gravar(caminho,partida.Id);
         var legado=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        legado["Gerador"]=6;
+        File.WriteAllText(caminho,legado.ToJsonString());
+        Exigir(Partida.Ler(caminho)!.Gerador==6,"Leitura antes de ampliar vilas");
+        legado["Gerador"]=5;
+        File.WriteAllText(caminho,legado.ToJsonString());
+        Exigir(Partida.Ler(caminho)!.Gerador==5,"Leitura do gerador I.1");
         legado["Gerador"]=4;
         File.WriteAllText(caminho,legado.ToJsonString());
         Exigir(Partida.Ler(caminho)!.Gerador==4,"Leitura do continente anterior");
@@ -421,7 +462,9 @@ public partial class TesteProgressao : Node
         carta.Marcar(pin);
         pin=pin with {X=100,Y=80,Nome="Bosque"};
         carta.Marcar(pin);
+        ValidarArquitetura(vila);
         var repetida=new Povoado(mundo,42);
+        Exigir(vila.Edificios.SequenceEqual(repetida.Edificios),"Mesmas funções por seed");
         Exigir(vila.Nucleos[0].Nome=="Vila Cedro" && vila.Nucleos[0].Centro==(397,702) &&
             vila.Estradas.Any(e=>e.Eixo.Any(p=>vila.Amostrar(p.X,p.Y).Agua>=0)),"Cedro e travessias");
         Exigir(vila.Ruinas.Count>0 && vila.Ruinas.SequenceEqual(repetida.Ruinas),"Seed das ruínas");

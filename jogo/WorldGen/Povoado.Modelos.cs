@@ -52,7 +52,7 @@ internal sealed partial class Povoado
         lista.Add(item);
     }
 
-    private void MontarCasa(int u,int v,int lado,int r,int fundo,int cor,Action<int,int,int,int> bloco)
+    private void MontarCasa(int u,int v,int lado,int r,int fundo,int cor,Action<int,int,int,int> bloco,Uso uso)
     {
         var frente=lado==0?new Vector3(Dx,Dy,0):new Vector3(lado*Dy,-lado*Dx,0);
         var direita=new Vector3(frente.Y,-frente.X,0);
@@ -71,21 +71,25 @@ internal sealed partial class Povoado
         {
             // A rua transversal passa a dois blocos da entrada de Nara.
             int abre=lado==0?1:-1;
-            P("Door_Oak",cor,s*1.6875f,abre*1.25f,0,s*abre*quarto);
-            Ocupar(s*2,abre,4);
-            Ocupar(s*2,2*abre,4);
-            P("Window_Oak",acabamento,s*(r-1),-.25f,1);
+            if(uso!=Uso.Mercado)
+            {
+                P("Door_Oak",cor,s*1.6875f,abre*1.25f,0,s*abre*quarto);
+                Ocupar(s*2,abre,4);
+                Ocupar(s*2,2*abre,4);
+                P("Window_Oak",acabamento,s*(r-1),-.25f,1);
+            }
             P("Window_Oak",1,s*(r-1),fundo+.25f,1,MathF.PI);
             foreach(int y in new[]{3,4})P("Window_Oak",1,s*(r+.25f),y,1,s*quarto);
-            if(lado!=0 && (v>0 || s!=lado))continue;
+            if(centroLocal!=null || lado!=0 && (v>0 || s!=lado))continue;
             int recuo=lado==0?-4:-3;
             P("Fence_Oak",acabamento,s*3,recuo);
             Ocupar(s*3,recuo,1);
             Ocupar(s*4,recuo,1);
             P("Lantern_Amber",cor,s*3.8125f,recuo,1.375f);
         }
-        P("Lantern_Amber",cor,0,-.875f,4);
-        if(lado==0 || v<0)
+        if(uso==Uso.Mercado)P("Toldo",cor,0,-1.5f,3.25f);
+        else P("Lantern_Amber",cor,0,-.875f,4);
+        if(centroLocal==null && (lado==0 || v<0))
         {
             int x=lado==0?-3:lado*3;
             int y=lado==0?-1:-4;
@@ -109,6 +113,52 @@ internal sealed partial class Povoado
                     for(int h=6;h<=altura;h++)bloco(x,y,h,x==0 || h==7?100:103);
                 bloco(x,y,altura+1,112);
             }
+        }
+        // O corredor x=0 permanece livre entre a soleira e o centro do salão.
+        switch(uso)
+        {
+            case Uso.Taverna:
+                P("Caneca",1,2,-.75f,4.12f);
+                for(int x=-2;x<=2;x++)bloco(x,5,1,101);
+                foreach(int s in new[]{-1,1})
+                {
+                    P("Tonel",1,2*s,6);
+                    Ocupar(2*s,6,1);
+                    P("Table_Wood",acabamento,1.8f*s,3,0,quarto);
+                    for(int y=2;y<=4;y++)Ocupar(2*s,y,1);
+                    P("Chair_Wood",acabamento,2*s,1,0,MathF.PI);
+                    Ocupar(2*s,1,1);
+                    P("Lantern_Amber",1,s*2,5,1);
+                }
+                return;
+            case Uso.Mercado:
+                foreach(int s in new[]{-1,1})
+                {
+                    P("Frutas",1,s*2,-1);
+                    Ocupar(s*2,-1,1);
+                    P("Bookshelf_Wood",acabamento,1.5f*s,fundo-1);
+                    Ocupar(s,fundo-1,2);
+                    Ocupar(2*s,fundo-1,2);
+                    for(int y=2;y<=4;y++)
+                    {
+                        bloco(2*s,y,1,101);
+                        P(y==3?"Tonel":"Frutas",1,s*2,y,1);
+                        bloco(2*s,y,2,112);
+                    }
+                }
+                return;
+            case Uso.Ferraria:
+                P("Forja",1,.5f,6);
+                for(int x=0;x<=1;x++)Ocupar(x,6,3);
+                P("Bigorna",1,-1,3);
+                Ocupar(-1,3,1);
+                P("Tonel",1,-2,5);
+                Ocupar(-2,5,1);
+                P("Table_Wood",2,1.75f,3,0,quarto);
+                for(int y=2;y<=4;y++)Ocupar(2,y,1);
+                // Chaminé na água externa do telhado, também presente no LOD.
+                for(int z=1;z<=10;z++)bloco(2,6,z,z==10?98:99);
+                return;
         }
         if(lado==0)
         {

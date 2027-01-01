@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://dijd03dh4upvp"
+path="res://.godot/imported/Fonte_01.vox-d75d6f13755e3be09ceea382b44f9020.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Fonte_01.vox"
+dest_files=["res://.godot/imported/Fonte_01.vox-d75d6f13755e3be09ceea382b44f9020.res"]
+
+[params]
+
+voxels_por_bloco=16

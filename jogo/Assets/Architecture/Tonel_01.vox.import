@@ -1,0 +1,16 @@
+[remap]
+
+importer="aetherwild.vox"
+importer_version=1
+type="ArrayMesh"
+uid="uid://deqbj6ev8njx3"
+path="res://.godot/imported/Tonel_01.vox-946326b9be5fccd90a3ce61614a898f9.res"
+
+[deps]
+
+source_file="res://Assets/Architecture/Tonel_01.vox"
+dest_files=["res://.godot/imported/Tonel_01.vox-946326b9be5fccd90a3ce61614a898f9.res"]
+
+[params]
+
+voxels_por_bloco=16
