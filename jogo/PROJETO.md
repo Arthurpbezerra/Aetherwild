@@ -1726,3 +1726,7 @@ Em Alta Pedra compare as cores de feira e ferraria. Confira também o painel de 
 2. Na seed 42, fale com Nara na casa azul de Vila Cedro. Consulte Tab e leve o Brumelo a Nilo do Vale, na carpintaria perto de (405, 694). Use E, confira o crédito de 12 moedas e compre uma peça. Saia, salve com P e reabra. Confira saldo, peça e pet. Repetir a conversa não concede novas moedas.
 3. Atraia um Cascardo no campo, afaste-se mais de 12 blocos do posto e passe brevemente atrás de uma árvore. Confira perseguição, perda do alvo e retorno.
 4. Para medir, fique parado na praça com moradores em vista e pressione Shift+F1. Espere a mensagem de conclusão. Repita no exterior e compare as duas linhas I.6 na Saída do Godot.
+
+## Fase J
+
+[J.1 a J.6](../ROTEIRO-IA.md#blocos-da-fase-j) estão planejadas. F5 e F6 permanecem como na I.6. O menu, os perfis, a seleção de mundos e a separação do modo desenvolvedor serão introduzidos nos três primeiros blocos. Os roteiros de teste serão atualizados a cada entrega.

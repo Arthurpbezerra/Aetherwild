@@ -575,3 +575,14 @@ I.4.1 — Terreno.Comercio abre uma janela independente. O bloqueio de entrada �
 I.5 — Companheiros é um valor da partida independente das instâncias do cenário. Brumelo compartilha o controlador terrestre entre espécies. Terreno.Brumelo gerencia um seguidor e um visitante temporário. Trocas de mundo recriam o corpo local sem reiniciar a trilha. A distância contabilizada exclui o reposicionamento.
 
 I.6 — Inventario guarda o estado do pedido junto ao saldo. Terreno.Vila resolve o destino pela profissão. Terreno.Pets reaproveita a prévia 3D da loja e mantém um seguidor por vez. Cascardo usa memória do último avistamento, sem revelar alvos invisíveis.
+
+## Fase J
+
+Contrato planejado para J.1 e J.2. O formato atual continua v18 com gerador 7.
+
+- Personagem — identidade, aparência, classe, experiência, atributos, habilidades, mochila, equipamentos, saldo e vínculos dos pets.
+- Mundo — identidade, semente e versão do gerador. A geração continua independente das cenas.
+- Par personagem e mundo — posição, mapa, PINs, estoques, baús, ruínas e missões. Uma recompensa local atualiza o registro de entrega e o saldo do personagem na mesma operação recuperável.
+- Catálogo — referências aos perfis e à última partida válida. O modo desenvolvedor usará armazenamento separado.
+
+Migrar o legado uma vez, preservando o original até validar a leitura. Definir a versão do novo formato na implementação.

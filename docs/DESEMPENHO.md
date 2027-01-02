@@ -1225,3 +1225,7 @@ DPS básico do laboratório em alvo neutro com arma comum, traje médio e sem ha
 O Ladino lidera em alvo fixo. Conferir em jogo o custo de permanecer em alcance curto e a vantagem de distância do Patrulheiro antes de ajustar dano.
 
 I.6 — Shift+F1 em depuração inicia uma amostra de 180 intervalos reais, em milissegundos, com mediana, p95, pico e RSS inicial/final do processo. Aguardar estabilização após viajar. Comparar mesma resolução e perfil na praça de Alta Pedra com moradores visíveis e fora da cidade. Registrar as duas saídas. Medições pendentes com o autor.
+
+## Fase J
+
+J.6 retomará as medições pendentes da I.6 e a investigação dos picos históricos, inclusive o de 406 ms. Separar o custo de abrir uma partida, viajar e entrar nas ruínas das amostras em repouso. Anotar seed, versão, perfil, resolução e percurso. Usar a mesma configuração para comparar praça e exterior com Shift+F1. Registrar o aviso intermitente de ObjectDB no encerramento separadamente. Medições com o autor.

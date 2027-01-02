@@ -4,7 +4,7 @@ O alvo técnico é **Godot 4 .NET com C#**. Este documento organiza o trabalho f
 
 ## Ordem de execução
 
-Nas fases A a D.4, cada identificador representa uma entrega independente. Nas fases E, F, G e H, usar os blocos da [E](#blocos-da-fase-e), da [F](#blocos-da-fase-f), da [G](#blocos-da-fase-g) e da [H](#blocos-da-fase-h). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
+Nas fases A a D.4, cada identificador representa uma entrega independente. Nas fases E a J, usar os blocos da [E](#blocos-da-fase-e), da [F](#blocos-da-fase-f), da [G](#blocos-da-fase-g), da [H](#blocos-da-fase-h), da [I](#blocos-da-fase-i) e da [J](#blocos-da-fase-j). Um pedido explícito de etapa isolada continua limitado a ela. As seções temáticas abaixo detalham o resultado acumulado de várias entregas. A ficha delimita o escopo de cada uma.
 
 | Ficha | Sequência |
 |---|---|
@@ -61,6 +61,12 @@ Nas fases A a D.4, cada identificador representa uma entrega independente. Nas f
 | [I.4.1 · Interface comercial](docs/etapas/I.4.1.md) | 52g |
 | [I.5 · Companheiros](docs/etapas/I.5.md) | 53a–53f |
 | [I.6 · Integração](docs/etapas/I.6.md) | 54a–54f |
+| [J.1 · Perfis e salvamentos](docs/etapas/J.1.md) | 55a–55f |
+| [J.2 · Mundos e sementes](docs/etapas/J.2.md) | 56a–56f |
+| [J.3 · Início da aventura](docs/etapas/J.3.md) | 57a–57f |
+| [J.4 · Progressão regional](docs/etapas/J.4.md) | 58a–58f |
+| [J.5 · Contratos e companheiros](docs/etapas/J.5.md) | 59a–59f |
+| [J.6 · Integração e desempenho](docs/etapas/J.6.md) | 60a–60f |
 
 O primeiro marco é caminhar por terreno provisório em chunks. O segundo é validar a identidade visual. O terceiro reúne rios, floresta e mirante em um mundo reproduzível. O quarto acrescenta um objetivo jogável e progresso persistente.
 
@@ -345,7 +351,7 @@ Aplicar a [direção artística](docs/DIRECAO-ARTISTICA.md#seres-voxel) e o [pro
 
 ## Blocos da fase I
 
-Planejamento aprovado. Implementação pendente.
+Concluída e integrada à main. Medições de desempenho pendentes.
 
 | Bloco | Etapas | Entrega |
 |---|---|---|
@@ -363,6 +369,23 @@ Planejamento aprovado. Implementação pendente.
 | [I.6 · Integração](docs/etapas/I.6.md) | 54a–54f | Conectar moradores, missões locais, comércio e companheiros. Revisar migrações, balanceamento e desempenho em cidades. |
 
 I.1 · Rede e mapa implementados com módulos existentes. A seed 42 tem 3 acampamentos, 2 vilarejos e 1 cidade. I.2 · Praça e área comercial nos novos vilarejos e cidades, com alas residenciais e acabamentos regionais. Acampamentos residenciais e vila inicial preservada. Proposta inicial de escala em construções por assentamento — acampamento 2–4, vilarejo 5–10 e cidade 12–25. Validar densidade na I.1. Outros temas de masmorra ficam para revisão posterior.
+
+## Blocos da fase J
+
+Planejamento aprovado. Implementação pendente. Cada bloco reúne seis etapas na branch correspondente, de fase-j.1 a fase-j.6. Aguardar autorização para iniciar cada entrega.
+
+O jogador poderá levar seu personagem a outros mundos, descobrir regiões perigosas desde o início e escolher contratos e companheiros conforme a jornada. A expansão de conteúdo fica para revisão posterior.
+
+| Bloco | Etapas | Entrega |
+|---|---|---|
+| [J.1 · Perfis e salvamentos](docs/etapas/J.1.md) | 55a–55f | Menu principal, personagens e partidas independentes. |
+| [J.2 · Mundos e sementes](docs/etapas/J.2.md) | 56a–56f | Criar, selecionar e compartilhar mundos por seed e versão do gerador. |
+| [J.3 · Início da aventura](docs/etapas/J.3.md) | 57a–57f | Integrar criação, classe, primeiros objetivos e modo desenvolvedor. |
+| [J.4 · Progressão regional](docs/etapas/J.4.md) | 58a–58f | Comunicar o perigo e ajustar encontros e recompensas por território. |
+| [J.5 · Contratos e companheiros](docs/etapas/J.5.md) | 59a–59f | Oferecer caça, exploração e vantagens situacionais dos pets. |
+| [J.6 · Integração e desempenho](docs/etapas/J.6.md) | 60a–60f | Validar a jornada completa, compatibilidade e custos de execução. |
+
+Consultar [persistência](docs/ARQUITETURA.md#fase-j), [decisões](docs/DECISOES.md#fase-j) e [medições](docs/DESEMPENHO.md#fase-j).
 
 ## O projeto
 

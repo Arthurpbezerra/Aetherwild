@@ -78,3 +78,7 @@ O jogador poderá se orientar pelo mapa de exploração, marcar um destino e des
 A primeira aventura combinará salas artesanais, ligações procedurais, desafios opcionais, cinco tipos de inimigo e o Guardião das Raízes. O Brumelo poderá acompanhar a jornada. Reentrar preservará o progresso e reiniciar permitirá desafiar o chefe de novo.
 
 Possibilidades posteriores incluem Cripta Congelada, Templo Soterrado, Fortaleza Abandonada, Cavernas de Cristal e Santuário Submerso. O [escopo da H](../ROTEIRO-IA.md#blocos-da-fase-h) se concentra nas Ruínas da Floresta.
+
+## Fase J
+
+O [plano da jornada](../ROTEIRO-IA.md#blocos-da-fase-j) liga criação, exploração e retorno. Um jogador poderá compartilhar a seed da sua aventura, levar o mesmo personagem para outro mundo e reencontrar suas descobertas ao voltar. O mapa indicará riscos e contratos ajudarão a escolher o próximo destino. A escolha do companheiro poderá mudar conforme o território e os inimigos.

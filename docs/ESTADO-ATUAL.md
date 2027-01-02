@@ -1,6 +1,8 @@
 # Estado atual
 
-**[I.6 · Integração](etapas/I.6.md)** aprovada na fase-i.6. Save v18, gerador 7. Compilação limpa. TesteProgressao e travessia isolada aprovados. Comparação de desempenho entre praça e exterior pendente com o autor. Fase J em discussão, sem implementação.
+**[Fase J](../ROTEIRO-IA.md#blocos-da-fase-j)** · Planejamento aprovado, sem implementação. Próxima entrega mediante solicitação — [J.1 · Perfis e salvamentos](etapas/J.1.md), 55a–55f.
+
+**[I.6 · Integração](etapas/I.6.md)** aprovada na fase-i.6. Save v18, gerador 7. Compilação limpa. TesteProgressao e travessia isolada aprovados. Comparação de desempenho entre praça e exterior pendente com o autor. Integrada à main em e440c3a.
 
 **[I.5 · Companheiros](etapas/I.5.md)** implementada na fase-i.5. Save v17, gerador 7. Compilação limpa, TesteProgressao e travessia isolada aprovados. Aprovada pelo autor. Aviso ObjectDB intermitente no encerramento do teste de portal.
 

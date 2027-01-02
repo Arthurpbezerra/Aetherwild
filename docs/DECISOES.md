@@ -472,3 +472,9 @@ I.4.1 — Retrato construído com FichaLocal.Montar. Armas usam a malha do comba
 I.5 — Save v17 mantém gerador 7. Campo Vinculos guarda espécie ativa, domesticação do Luneco e trilhas separadas. V1–v16 sem esse campo conservam Pet como Brumelo quando presente. Ausência de Pet não concede amizade. A escolha da segunda espécie e os intervalos de progressão são provisórios.
 
 I.6 — Formato v18 com PedidoLocal e gerador 7. O pedido da carpintaria só progride com amizade e conversa com Nara. A recompensa única é metade do preço de uma arma inicial. A reserva preserva o companheiro e não concede bônus ambientais.
+
+## Fase J
+
+Planejamento aprovado. O personagem viaja entre mundos. Compartilhar seed e versão reproduz a geografia e mantém separado o progresso individual. A troca de mundo preserva vínculos e não repete concessões iniciais.
+
+O risco regional orienta a escolha do jogador sem bloquear acesso por nível. Apenas o pet ativo poderá conceder vantagem contextual. Valores, efeitos específicos e curvas de recompensa ficam para validação nos respectivos blocos.
