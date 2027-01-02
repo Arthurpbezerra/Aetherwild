@@ -28,6 +28,7 @@ internal sealed partial class Inventario
     private readonly HashSet<Fonte> colhidas=new();
     private readonly Dictionary<Recurso,int> recursos=new();
     private Exemplar[] itens=[];
+    private bool iniciado;
     internal Equipamento? Equipado {get;private set;}
     internal Exemplar[] CapturarItens()=>System.Array.ConvertAll(itens,i=>i with {Bonus=[..i.Bonus]});
 
@@ -42,6 +43,7 @@ internal sealed partial class Inventario
 
     internal void Restaurar(Partida dados)
     {
+        iniciado=true;
         RestaurarEconomia(dados.Comercio);
         Pedido=dados.Pedido;
         CarregarItens(dados.Itens!);
@@ -57,7 +59,8 @@ internal sealed partial class Inventario
 
     internal bool Iniciar(Classe classe)
     {
-        if(itens.Length!=0 || KitRecebido) return false;
+        if(iniciado || itens.Length!=0 || KitRecebido) return false;
+        iniciado=true;
         CarregarItens(Acervo.Inicial(Equipamento.Inicial(classe)));
         return true;
     }

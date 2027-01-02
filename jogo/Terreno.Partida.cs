@@ -8,9 +8,10 @@ using V=System.Numerics.Vector3;
 
 public partial class Terreno
 {
+    internal bool Desenvolvedor {get;set;}
     internal bool UsaPerfil {get;set;}
     internal Partida? Selecionada {get;set;}
-    private bool voltarAoMenu;
+    private bool voltarAoMenu,primeiraGravacao;
     internal MundoSalvo? MundoInicial {get;set;}
     private Viagens? viagens;
     private bool restaurarCompanheiro;
@@ -64,7 +65,9 @@ public partial class Terreno
         }
         else if(Automatico || Historico || Mostruario || (!Teste23 && args.Any(x=>x.StartsWith("--validar-") || x=="--teste")))
             return null;
-        else arquivoPartida=ProjectSettings.GlobalizePath(Teste23?"res://testes/etapa-23/partida.json":"user://partida.json");
+        else if(Teste23)arquivoPartida=ProjectSettings.GlobalizePath("res://testes/etapa-23/partida.json");
+        else if(Desenvolvedor)arquivoPartida=ProjectSettings.GlobalizePath("user://treino-j3.json");
+        else return null; // F6 e ensaios avulsos não gravam no perfil nem no arquivo legado.
         if(args.Contains("--incompativel-23"))
             arquivoPartida=ProjectSettings.GlobalizePath("res://testes/etapa-23/incompativel.json");
         if(GetParent()!=GetTree().Root) return null;
@@ -201,13 +204,14 @@ public partial class Terreno
             ate=Time.GetTicksMsec()+4000;
             AvisoPartida(confirmarTroca.HasValue
                 ?"Substituir outra partida? Pressione P de novo."
-                :"Partida salva. Use F5 para continuar.");
+                :primeiraGravacao?"WASD  Andar   ·   Shift  Correr   ·   F1  Controles   ·   Tab  Missão"
+                :Desenvolvedor?"Treino salvo separadamente.":"Partida salva.");
         }
         catch(Exception ex)
         {
             GD.Print("Salvamento recusado: "+ex.Message);
             if(!saindo) AvisoPartida(ex is InvalidDataException?ex.Message:"Não foi possível gravar a partida.");
         }
-        finally {gravacao=null; voltarAoMenu=false;}
+        finally {gravacao=null; voltarAoMenu=primeiraGravacao=false;}
     }
 }

@@ -57,6 +57,15 @@ public partial class Terreno
     private void AtualizarMissao(float dt)
     {
         if(Automatico || Continente==null) return;
+        if(UsaPerfil && animal==null && vila!=null)
+        {
+            missao.Visible=!DentroRuina && PodeExaminar && !falouComNara;
+            if(!missao.Visible)return;
+            tituloMissao.Text=vila.Nome;
+            objetivo.Text="Siga a estrada até a casa de telhado azul.";
+            comandoMissao.Text="E  Falar com Nara";
+            return;
+        }
         missao.Visible=!DentroRuina && PodeExaminar && animal!=null;
         if(!missao.Visible || animal==null) return;
         if(duracao>0 && ((leitura.Text==Longe && animal.Perto(Jogador.Posicao)) ||
@@ -71,6 +80,18 @@ public partial class Terreno
         string titulo=animal.Amigo?(celebracao>0?"Missão concluída":animal.Nome):"Um amigo na floresta";
         string texto=animal.Amigo?$"Vínculo {vinculos.Nivel}  ·  G {AcaoPet()}":!encontrou?"Encontre o Brumelo":
             !fruta?"Colha uma fruta":perto?"Oferecer fruta":"Volte ao Brumelo";
+        if(UsaPerfil && !detalharMissao)
+        {
+            if(!animal.Amigo)
+                texto=!encontrou?"Procure as orelhas verdes na clareira":
+                    !fruta?"F  Colher fruta em um arbusto":perto?"G  Oferecer fruta":"Leve a fruta ao Brumelo";
+            else if(!falouComNara && vila!=null && celebracao<=0)
+            {
+                titulo=vila.Nome;
+                texto=(Casa-Jogador.Posicao).Length()<4?"E  Conversar com Nara":
+                    $"Siga a estrada até a casa de telhado azul · {(Casa-Jogador.Posicao).Length():0} blocos";
+            }
+        }
         if(detalharMissao)
         {
             texto=animal.Amigo?$"Vínculo {vinculos.Nivel} · {vinculos.Percurso:0}/{Companheiros.Limite} blocos\nG  {AcaoPet()}"+

@@ -60,8 +60,8 @@ public partial class Terreno : Node3D
 
     public override void _Ready()
     {
-        AtalhosDeTeste |= Array.Exists(OS.GetCmdlineUserArgs(),
-            a=>a=="--atalhos-teste" || a.StartsWith("--validar-",StringComparison.Ordinal));
+        AtalhosDeTeste = !UsaPerfil && (AtalhosDeTeste || Array.Exists(OS.GetCmdlineUserArgs(),
+            a=>a=="--atalhos-teste" || a.StartsWith("--validar-",StringComparison.Ordinal)));
         RenderingServer.SetDefaultClearColor(new Color("152339"));
         AddChild(camera);
         camera.Environment=atmosfera;
@@ -72,7 +72,7 @@ public partial class Terreno : Node3D
         PrepararContato();
         GetViewport().SizeChanged += Enquadrar;
         var salva=AbrirPartida();
-        if(salva==null && erroPartida==null && ClasseInicial==null && GetParent()==GetTree().Root &&
+        if(!UsaPerfil && salva==null && erroPartida==null && ClasseInicial==null && GetParent()==GetTree().Root &&
             OS.IsDebugBuild() && OS.GetCmdlineUserArgs().Length==0 && !Automatico && !Mostruario && !Historico &&
             Armas.AventureiroVersatil)
         {
@@ -126,11 +126,16 @@ public partial class Terreno : Node3D
         PrepararEncontro(salva);
         carta.Restaurar(salva?.Mapa);
         Cartografar();
-        if(boneco!=null)PrepararEfeitos();
+        if(combateAtivo)PrepararEfeitos();
         if(erroPartida!=null) AvisoPartida(erroPartida+" Arquivo preservado.");
+        else if(Desenvolvedor) AvisoPartida("Treino   ·   F1 Ajuda   ·   T Alvo   ·   X Arsenal   ·   U Cascardo");
         else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
         RetomarRuina(salva?.Ruinas);
-        if(UsaPerfil && salva==null && erroPartida==null)SalvarPartida();
+        if(UsaPerfil && salva==null && erroPartida==null)
+        {
+            primeiraGravacao=true;
+            SalvarPartida();
+        }
         if(Array.IndexOf(opcoes,"--validar-44")>=0)ValidarTravessia();
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--gravar-23")>=0) ValidarAmizade();
         else if(Teste23) ValidarRetomada();
@@ -554,6 +559,7 @@ public partial class Terreno : Node3D
             }
             if(DentroRuina && k.Keycode is Key.U or Key.T or Key.R or Key.G or Key.F)return;
             if (k.Keycode==Key.Escape) { PararCorte(); salto=false; Capturar(false); }
+            if(UsaPerfil && (k.Keycode is Key.X or Key.T or Key.U || k.Keycode==Key.F1 && k.ShiftPressed))return;
             if(!AtalhosDeTeste && k.Keycode is Key.Key0 or Key.Key7 or Key.Key8 or Key.Key9
                 or Key.F4 or Key.F7 or Key.N or Key.Z or Key.R)return;
             if (k.Keycode is Key.Key9 or Key.X) { AbrirArsenal(); GetViewport().SetInputAsHandled(); return; }
@@ -716,7 +722,7 @@ public partial class Terreno : Node3D
             if(atlas==null)
             {
                 Cartografar();
-                atlas=new MapaAventura{Fechar=FecharMapa};
+                atlas=new MapaAventura{Fechar=FecharMapa,PermitirCompleto=!UsaPerfil};
                 if(expedicoes.Atual is {} planta)atlas.IniciarInterior(planta,expedicoes.Reveladas,
                     new Vector2(Jogador.Posicao.X,Jogador.Posicao.Y),terceira?Personagem.Raiz.Rotation.Y-Mathf.Pi:yaw);
                 else atlas.Iniciar(mapaBase??=MapaAventura.TerrenoBase(vila),carta,vila,NivelRuina,new Vector2(Jogador.Posicao.X,Jogador.Posicao.Y),

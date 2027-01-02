@@ -1,6 +1,6 @@
 # J.2 · Mundos e sementes
 
-56a–56f · Implementada na fase-j.2. Avaliação visual com o autor. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-j)
+56a–56f · Aprovada pelo autor e integrada à main em 400d3be. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-j)
 
 ## Escopo
 

@@ -21,7 +21,7 @@ public partial class Inicio : Control
 
     internal static void Entrar(Node origem,Terreno terreno)
     {
-        terreno.UsaPerfil=true;
+        terreno.UsaPerfil=!terreno.Desenvolvedor;
         Callable.From(()=>{
             var arvore=origem.GetTree();
             arvore.Root.RemoveChild(origem);
@@ -52,7 +52,7 @@ public partial class Inicio : Control
 
     public override void _Ready()
     {
-        if(OS.GetCmdlineUserArgs().Length>0)
+        if(OS.IsDebugBuild() && OS.GetCmdlineUserArgs().Length>0)
         {
             Callable.From(()=>GetTree().ChangeSceneToFile("res://Terreno.tscn")).CallDeferred();
             return;
@@ -67,6 +67,18 @@ public partial class Inicio : Control
         titulo.AddThemeFontSizeOverride("font_size",40);
         titulo.AddThemeColorOverride("font_color",new Color(Destaque));
         Por(titulo,52,24,460,60);
+        if(OS.IsDebugBuild())
+        {
+            var treino=new Button{Text="Desenvolvedor",TooltipText="Treino na seed 42 com salvamento separado"};
+            Por(treino,666,34,234,44);
+            treino.Pressed+=()=>{
+                if(saindo)return;
+                saindo=true;
+                Entrar(this,new Terreno{Desenvolvedor=true,AtalhosDeTeste=true,Semente=42,
+                    ClasseInicial=Cubetuzas.Figuras.Classe.Aventureiro,NomeJogador="Treino",
+                    VisualInicial=Cubetuzas.Figuras.Aparencia.Modelos[0].Visual});
+            };
+        }
         Por(new Label{Text="PERSONAGENS     /     Última sessão"},52,112,470,36);
         var scroll=new ScrollContainer{HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled};
         Por(scroll,52,162,468,298);

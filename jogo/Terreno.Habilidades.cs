@@ -21,6 +21,7 @@ public partial class Terreno
     {
         get
         {
+            if(UsaPerfil && ClasseInicial!=null)return ClasseInicial;
             if(!emprestada)return Armas.ClasseDe(ClasseInicial,Equipado?.Direita,Equipado?.Esquerda==ItemInicial.Escudo);
             if(!EmprestimoLivre && ClasseInicial==null && arena==MundoAberto && V.DistanceSquared(Jogador.Posicao,alvoTreino)>=32*32)return null;
             return Armas.ClasseDe(ClasseInicial,Personagem.Arma,Personagem.Escudo);
@@ -42,7 +43,7 @@ public partial class Terreno
         for(int i=0;i<comandos.Length;i++)
         {
             if(!e.IsActionPressed(comandos[i],false))continue;
-            if(Habilidade.Buscar(ClasseAtiva,i) is not {} h)InformarMagia("Equipe uma arma pela mochila ou teste em T");
+            if(Habilidade.Buscar(ClasseAtiva,i) is not {} h)InformarMagia(UsaPerfil?"Equipe uma arma na mochila (I)":"Equipe uma arma pela mochila ou teste em T");
             else
             {
                 string erro=ConferirMagia(h,false,out _,out _);
@@ -82,7 +83,7 @@ public partial class Terreno
         inicio=Jogador.Posicao+V.UnitZ*1.1f;
         alvo=inicio;
         var classe=ClasseAtiva;
-        bool livre=boneco!=null && vidaJogador.Vivo && PodeExaminar && !esquiva.Ativa &&
+        bool livre=combateAtivo && vidaJogador.Vivo && PodeExaminar && !esquiva.Ativa &&
             !Jogador.Nadando && Personagem.Natacao.Peso==0 && (!corte.EmCurso ||
                 (h.Tipo is Arte.Rapido or Arte.Giro && corte.Tempo>=corte.Ritmo.Inicio)) && !disparo.Ativo &&
             (soltar || animando==null) && viagem==null;

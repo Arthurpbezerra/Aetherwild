@@ -1,6 +1,8 @@
 # Estado atual
 
-**[J.2 · Mundos e sementes](etapas/J.2.md)** · 56a–56f implementadas na fase-j.2. Catálogo local e progresso por personagem e mundo. Compilação limpa e TesteProgressao aprovado. [Verificação visual com o autor](../jogo/PROJETO.md#j2--mundos). J.3 não iniciada.
+**[J.3 · Início da aventura](etapas/J.3.md)** · 57a–57f implementadas na fase-j.3. Build limpo. Criação, kit, viagens e isolamento verificados sem janela. [Testes visuais com o autor](../jogo/PROJETO.md#j3--início-da-aventura). J.4 não iniciada.
+
+**[J.2 · Mundos e sementes](etapas/J.2.md)** · 56a–56f implementadas na fase-j.2. Catálogo local e progresso por personagem e mundo. Compilação limpa e TesteProgressao aprovado. Aprovada pelo autor em d0fc29c e integrada em 400d3be.
 
 **[J.1 · Perfis e salvamentos](etapas/J.1.md)** · 55a–55f implementadas na fase-j.1 a partir de de7cf65. F5 abre Inicio.tscn. Compilação limpa, TesteProgressao e fluxo isolado de criação, gravação e retomada aprovados. [Avaliação visual com o autor](../jogo/PROJETO.md#j1--perfis). Ajuste de prévia — orelhas élficas únicas e menores, machado em diagonal com fio para baixo. Aprovada com ajustes. Commit 6cdd15d e integração c54fe6a.
 
