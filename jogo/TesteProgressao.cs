@@ -416,6 +416,42 @@ public partial class TesteProgressao : Node
         partida.Gravar(caminho,partida.Id);
     }
 
+    private static void ValidarPerfis(string legado)
+    {
+        string pasta=legado+".perfis";
+        var original=File.ReadAllBytes(legado);
+        try
+        {
+            Perfis.Importar(pasta,legado);
+            string a=Directory.GetFiles(pasta,"*.perfil").Single();
+            var perfil=Perfis.Conferir(a);
+            var outro=perfil with {Id=Guid.NewGuid()};
+            string b=Path.Combine(pasta,outro.Id.ToString("N")+".perfil");
+            outro.Gravar(b,null);
+            var intacto=File.ReadAllBytes(b);
+            (perfil with {Nome="Alterado"}).Gravar(a,perfil.Id);
+            Perfis.Importar(pasta,legado);
+            Exigir(Directory.GetFiles(pasta,"*.perfil").Length==2 && Perfis.Conferir(a).Nome=="Alterado","Importação única");
+            File.WriteAllText(a,"{");
+            try {Perfis.Conferir(a);throw new Exception("Corrupção ignorada");}
+            catch(InvalidDataException){}
+            Perfis.Recuperar(a);
+            var volta=Perfis.Conferir(a);
+            Exigir(volta.Nome==perfil.Nome && volta.Experiencia==perfil.Experiencia &&
+                volta.Comercio?.Moedas==perfil.Comercio?.Moedas && volta.Itens!.SequenceEqual(perfil.Itens!) &&
+                File.ReadAllBytes(b).SequenceEqual(intacto) && File.ReadAllBytes(legado).SequenceEqual(original),"Recuperação isolada");
+            GD.Print("PASS J.1 perfis e recuperação");
+        }
+        finally
+        {
+            if(Directory.Exists(pasta))
+            {
+                foreach(var arquivo in Directory.GetFiles(pasta))File.Delete(arquivo);
+                Directory.Delete(pasta);
+            }
+        }
+    }
+
     private static void ValidarCompanheiros(Partida p,string caminho)
     {
         var anterior=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
@@ -1659,6 +1695,7 @@ public partial class TesteProgressao : Node
                         Reservas=EstadoRecursos.Cheio(Atributos.Calcular(Classe.Mago,Progressao.Limite,pontos))};
                     ValidarCiclo(veterano,caminho);
                     veterano.Gravar(caminho,lida.Id);
+                    ValidarPerfis(caminho);
                     ValidarCompanheiros(veterano,caminho);
                     ValidarComercio(veterano,caminho);
                     ValidarEstilos(veterano,caminho);

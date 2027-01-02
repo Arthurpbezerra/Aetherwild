@@ -64,7 +64,8 @@ internal readonly record struct Equipamento(ItemInicial Direita,ItemInicial? Esq
             ItemInicial.Adaga=>Pose(new(-.35f,-.55f,.84f),-24,new(-.15f,-.12f,.4f)),
             ItemInicial.Arco=>Pose(new(-.44f,1,.18f),45,new(-1,.6f,2.75f)),
             ItemInicial.Cajado=>Pose(new(-.16f,1,.13f),15,new(-.7f,.4f,1.5f)),
-            ItemInicial.Machado=>Pose(new(-.52f,-.29f,.86f),-152,new(-.45f,.65f,1.35f)),
+            // Na vitrine o fio (-X) fica para fora e para baixo, com o cabo em diagonal.
+            ItemInicial.Machado=>Pose(new(-.78f,.57f,.36f),0,new(-.45f,.65f,1.35f)),
             ItemInicial.Escudo=>Pose(new(.06f,1,.08f),32,new(.55f,.95f,1.55f)),
             _=>throw new ArgumentOutOfRangeException(nameof(item))
         };

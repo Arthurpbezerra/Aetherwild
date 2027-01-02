@@ -238,7 +238,7 @@ public partial class Terreno
             MaterialOverride=new StandardMaterial3D{VertexColorUseAsAlbedo=true,ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded}};
     }
 
-    private static void ExporModelo(Control pai,Node3D modelo,Vector2I tamanho,float altura,float centro,bool girar)
+    internal static void ExporModelo(Control pai,Node3D modelo,Vector2I tamanho,float altura,float centro,bool girar)
     {
         var tela=new TextureRect{CustomMinimumSize=tamanho,ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode=TextureRect.StretchModeEnum.KeepAspectCentered,TextureFilter=CanvasItem.TextureFilterEnum.Nearest};

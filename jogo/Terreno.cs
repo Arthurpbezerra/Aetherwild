@@ -130,6 +130,7 @@ public partial class Terreno : Node3D
         if(erroPartida!=null) AvisoPartida(erroPartida+" Arquivo preservado.");
         else if(salva!=null) AvisoPartida("Partida carregada    ·    Semente "+Semente);
         RetomarRuina(salva?.Ruinas);
+        if(UsaPerfil && salva==null && erroPartida==null)SalvarPartida();
         if(Array.IndexOf(opcoes,"--validar-44")>=0)ValidarTravessia();
         if(Array.IndexOf(OS.GetCmdlineUserArgs(),"--validar-22")>=0 || Array.IndexOf(OS.GetCmdlineUserArgs(),"--gravar-23")>=0) ValidarAmizade();
         else if(Teste23) ValidarRetomada();

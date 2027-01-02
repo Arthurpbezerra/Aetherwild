@@ -69,6 +69,17 @@ public partial class Terreno
             acoes.AddChild(b);
             Botao(b);
         }
+        if(UsaPerfil)
+        {
+            var inicio=new Button{Text="Salvar e sair"};
+            acoes.AddChild(inicio);
+            Botao(inicio);
+            inicio.Pressed+=()=>{
+                if(gravacao!=null)return;
+                SalvarPartida();
+                voltarAoMenu=gravacao!=null;
+            };
+        }
         MenuCedro.Principal(salvar);
         salvar.Pressed+=SalvarPartida;
         fecharBolsa.Pressed+=()=>AbrirBolsa(false);

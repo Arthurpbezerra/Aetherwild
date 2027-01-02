@@ -213,11 +213,14 @@ internal sealed class ModeloD
                 }
                 else Pintar(x,-11,37,6,2,2,sobrancelha);
                 Pintar(x,-10,29,4,1,1,Pele.Lerp(new Color(PaletaD.Rubor),.3f).ToHtml(false));
-                int orelha=lado<0?-14:raio;
-                Pintar(orelha,-4,30,14-raio,5,5,pele,1);
-                if(Usar(AjusteD.Orelhas))
-                    Pintar(lado<0?-14:12,-5,31,2,2,3,pele);
-                Pintar(lado<0?-14:13,-3,31,1,3,3,Pele.Darkened(.23f).ToHtml(false));
+                if(!fino)
+                {
+                    int orelha=lado<0?-14:raio;
+                    Pintar(orelha,-4,30,14-raio,5,5,pele,1);
+                    if(Usar(AjusteD.Orelhas))
+                        Pintar(lado<0?-14:12,-5,31,2,2,3,pele);
+                    Pintar(lado<0?-14:13,-3,31,1,3,3,Pele.Darkened(.23f).ToHtml(false));
+                }
             }
             if(Jogadora) Pintar(-1,-10,28,2,1,1,Pele.Lerp(new Color(PaletaD.Rubor),.65f).ToHtml(false));
             else Pintar(-2,-10,28,4,1,1,Pele.Lerp(new Color(PaletaD.SombraQueixo),.88f).ToHtml(false));
@@ -446,14 +449,6 @@ internal sealed class ModeloD
                     Pintar(-6,4,z+3,3,6,4,roxo,1);
                 }
             }
-            if(fino)
-            foreach(int lado in new[]{-1,1})
-            for(int i=0;i<8;i++)
-            {
-                int largura=6-i*5/7, x=10+i;
-                Pintar(lado<0?-x-largura:x,-3+i/3,31+i*2,largura,4,2,pele);
-                if(i<7) Pintar(lado<0?-x-largura+1:x,-3+i/3,31+i*2,largura-1,1,2,Pele.Darkened(.24f).ToHtml(false));
-            }
             if(Visual?.Barba is BarbaVisual.Curta or BarbaVisual.Cheia)
             {
                 Pintar(-8,-12,26,16,3,2,medio,1);
@@ -479,13 +474,19 @@ internal sealed class ModeloD
                 for(int y=0;y<64;y++)
                 for(int x=0;x<64;x++)grade[x,y,z]=0;
                 Elmo();
-                // As orelhas altas da Silvane saem pelas aberturas laterais.
-                if(fino)
+            }
+            // Uma só orelha por lado, após cabelo e elmo. Ponta abaixo da coroa.
+            if(fino)
+            {
+                string interior=Pele.Darkened(.19f).ToHtml(false);
                 foreach(int lado in new[]{-1,1})
-                for(int i=4;i<8;i++)
+                for(int i=0;i<10;i++)
                 {
-                    int largura=6-i*5/7,x=10+i;
-                    Pintar(lado<0?-x-largura:x,-3+i/3,31+i*2,largura,4,2,pele);
+                    int inicio=10+i/2, fim=i<2?13+i:i<6?15:16;
+                    int frente=-4+i/3;
+                    Pintar(lado<0?-fim:inicio,frente,30+i,fim-inicio,4,1,pele);
+                    if(i>=2 && i<=7)
+                        Pintar(lado<0?1-fim:inicio,frente,30+i,fim-inicio-1,1,1,interior);
                 }
             }
             conferir?.Invoke(grade,cores.ToArray());

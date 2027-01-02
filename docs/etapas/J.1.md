@@ -1,6 +1,6 @@
 # J.1 · Perfis e salvamentos
 
-55a–55f · Planejamento aprovado. Implementação pendente. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-j)
+55a–55f · Implementada na fase-j.1. Avaliação visual pendente. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-j)
 
 ## Escopo
 
@@ -16,3 +16,7 @@
 Retomar um save antigo duas vezes sem duplicar itens. Alternar dois perfis, corromper apenas uma cópia de teste e confirmar que o outro continua acessível.
 
 Compilar e conferir a lógica do bloco. Deixar testes visuais e medições com o autor conforme o [protocolo](../DESEMPENHO.md). Registrar pendências e aguardar aprovação.
+
+## Verificação técnica
+
+Build sem erros ou avisos. TesteProgressao conferiu dois perfis homônimos, importação repetida, arquivo truncado, recuperação e preservação do segundo perfil e do original. Sessão Godot sem janela com dados isolados passou por Nova partida, criação existente, exploração, Salvar e sair e Continuar. Conferir [apresentação e controles](../../jogo/PROJETO.md#j1--perfis) no F5.
