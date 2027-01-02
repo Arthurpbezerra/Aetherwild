@@ -588,3 +588,5 @@ J.1 separa os dados no arquivo de perfil. A seleção de outros mundos fica para
 Migrar o legado uma vez, preservando o original até validar a leitura. Definir a versão do novo formato na implementação.
 
 Inicio reconstrói a lista em user://perfis pelo GUID de cada arquivo e ordena pela última abertura ou gravação. O envelope VersaoPerfil 1 agrupa Personagem e Local. Perfis recompõe a partida antes das validações existentes. Moedas acompanham o personagem e bancas ficam em Local. A seleção de um perfil fornece a partida validada a Terreno. Criacao reaproveita o editor existente e inicia Terreno como raiz de cena na jornada. O laboratório F6 mantém seu fluxo próprio.
+
+J.2 — Inicio.Mundos monta o catálogo a partir dos perfis legíveis e das cópias recuperáveis. MundoSalvo identifica uma instância por GUID e registra seed e gerador. O envelope v2 guarda o identificador atual e os demais ProgressoLocal em Viagens. A partida ativa conserva o formato v18. Cada gravação inclui o conjunto do perfil na mesma substituição atômica. O custo de leitura e o tamanho do arquivo crescem com o número de mundos visitados.

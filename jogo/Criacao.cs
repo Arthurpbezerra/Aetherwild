@@ -259,7 +259,8 @@ public partial class Criacao : Control
         Alternar(true);
     }
 
-    internal bool CriarPerfil {get;set;}
+    internal Cubetuzas.Exploracao.MundoSalvo? Destino {get;set;}
+    private bool CriarPerfil=>Destino.HasValue;
 
     private void Explorar()
     {
@@ -267,7 +268,7 @@ public partial class Criacao : Control
         if(CriarPerfil)
         {
             confirmar.Disabled=true;
-            Inicio.Entrar(this,new Terreno{ClasseInicial=classe,VisualInicial=visual,NomeJogador=nome.Text.Trim()});
+            Inicio.Entrar(this,new Terreno{MundoInicial=Destino,Semente=Destino!.Value.Semente,ClasseInicial=classe,VisualInicial=visual,NomeJogador=nome.Text.Trim()});
             return;
         }
         pagina.Hide();

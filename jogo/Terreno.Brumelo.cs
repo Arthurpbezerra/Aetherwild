@@ -59,6 +59,9 @@ public partial class Terreno
         if(Continente.Inicio==(x,y) && animal?.Amigo!=true)
         {
             animal=Brumelo.Encontrar(Mundo,Jogador.Posicao);
+            // Ao viajar com um pet, a restauração independe de uma trilha selvagem plana.
+            if(animal==null && restaurarCompanheiro)
+                animal=new Brumelo(Mundo,Jogador.Posicao,Jogador.Posicao);
             if(animal!=null && figuraAnimal==null)
             {
                 figuraAnimal=new();

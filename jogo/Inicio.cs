@@ -13,6 +13,8 @@ public partial class Inicio : Control
     private readonly Label aviso=new(){Position=new(52,565),Size=new(852,64),AutowrapMode=TextServer.AutowrapMode.WordSmart};
     private readonly Label ficha=new(){HorizontalAlignment=HorizontalAlignment.Center,Position=new(540,391),Size=new(360,80)};
     private readonly Control vitrine=new(){Position=new(580,105)};
+    private readonly Button mundos=new(){Text="Mundos",Disabled=true};
+    private readonly System.Collections.Generic.Dictionary<Guid,MundoSalvo> catalogo=new();
     private readonly Button jogar=new(){Text="Continuar",Disabled=true};
     private string? escolhido;
     private bool recuperar,saindo;
@@ -34,6 +36,11 @@ public partial class Inicio : Control
         float escala=Math.Min(Size.X/960,Size.Y/640);
         pagina.Scale=Vector2.One*escala;
         pagina.Position=(Size-pagina.Size*escala)/2;
+        if(painelMundos!=null)
+        {
+            painelMundos.Scale=pagina.Scale;
+            painelMundos.Position=pagina.Position;
+        }
     }
 
     private void Por(Control item,int x,int y,int w,int h)
@@ -70,20 +77,13 @@ public partial class Inicio : Control
         pagina.AddChild(aviso);
         var novo=new Button{Text="Nova partida"};
         Por(novo,52,484,292,56);
-        novo.Pressed+=()=>{
-            if(saindo)return;
-            saindo=true;
-            var criacao=GD.Load<PackedScene>("res://Criacao.tscn").Instantiate<Criacao>();
-            criacao.CriarPerfil=true;
-            var tree=GetTree();
-            tree.Root.AddChild(criacao);
-            tree.CurrentScene=criacao;
-            QueueFree();
-        };
+        novo.Pressed+=()=>EscolherMundo(true);
+        Por(mundos,540,484,154,56);
+        mundos.Pressed+=()=>EscolherMundo(false);
         var sair=new Button{Text="Sair"};
         Por(sair,358,484,148,56);
         sair.Pressed+=()=>GetTree().Quit();
-        Por(jogar,540,484,360,56);
+        Por(jogar,704,484,196,56);
         Principal(jogar);
         jogar.Pressed+=Continuar;
         try
@@ -110,6 +110,8 @@ public partial class Inicio : Control
                         continue;
                     }
                 }
+                catalogo.TryAdd(dados.Mundo.Id,dados.Mundo);
+                foreach(var local in dados.Viagens?.Outros??[])catalogo.TryAdd(local.Mundo.Id,local.Mundo);
                 var xp=new Progressao();
                 xp.Receber(dados.Experiencia);
                 string nome=string.IsNullOrWhiteSpace(dados.Nome)?"Viajante":dados.Nome;
@@ -121,6 +123,7 @@ public partial class Inicio : Control
                 {
                     escolhido=arquivo;
                     recuperar=copia;
+                    mundos.Disabled=copia;
                     jogar.Disabled=false;
                     jogar.Text=copia?"Recuperar cópia":"Continuar";
                     ficha.Text=$"Semente {dados.Semente}   ·   Geração {dados.Gerador}\nPartida {dados.Id.ToString("N")[..8]}";

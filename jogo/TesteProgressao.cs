@@ -441,6 +441,42 @@ public partial class TesteProgressao : Node
                 volta.Comercio?.Moedas==perfil.Comercio?.Moedas && volta.Itens!.SequenceEqual(perfil.Itens!) &&
                 File.ReadAllBytes(b).SequenceEqual(intacto) && File.ReadAllBytes(legado).SequenceEqual(original),"Recuperação isolada");
             GD.Print("PASS J.1 perfis e recuperação");
+            Exigir(MundoSalvo.Interpretar("0",out int zero) && zero==0 &&
+                !MundoSalvo.Interpretar("",out _) && !MundoSalvo.Interpretar("2147483648",out _),"Semente inteira");
+            var destino=new MundoSalvo(Guid.NewGuid(),42,Partida.VersaoGerador);
+            // As amostras de migração usam geradores anteriores. Simular a gravação após a retomada.
+            volta=volta with {Gerador=Partida.VersaoGerador};
+            volta.Gravar(a,perfil.Id);
+            (outro with {Gerador=Partida.VersaoGerador}).Gravar(b,outro.Id);
+            var marco=new PinMapa(Guid.NewGuid(),400,700,"Origem");
+            volta=volta with {Mapa=volta.Mapa! with {Pins=[marco]},Saques=new(0,[0],[]),
+                Comercio=new(30,[new Banca($"{volta.Semente}/teste",[])]),
+                Ruinas=new(-1,[new Visita(0,Ruinas.Versao,1,new(0,[],[]))])};
+            var vilaA=new Povoado(new TerrenoContinental(42),42);
+            var vilaB=new Povoado(new TerrenoContinental(42),42);
+            Exigir(vilaA.Nome==vilaB.Nome && vilaA.Ponto(0,0)==vilaB.Ponto(0,0) &&
+                vilaA.Ruinas.SequenceEqual(vilaB.Ruinas),"Vila e ruínas da seed 42");
+            var viagem=volta.Viajar(destino);
+            Exigir(viagem.Mapa!.Pins.Length==0 && viagem.Saques!.Abertos.Length==0 &&
+                viagem.Comercio!.Bancas.Length==0 && viagem.Ruinas!.Visitas.Length==0,"Novo mundo sem progresso local");
+            Exigir(viagem.Posicao==destino.ValidarInicio() && viagem.Mundo!=volta.Mundo,"Recriar geografia");
+            viagem.Gravar(a,perfil.Id);
+            var lida=Perfis.Conferir(a);
+            Exigir(lida.Mundo==destino && lida.Itens!.SequenceEqual(volta.Itens!) &&
+                lida.KitRecebido==volta.KitRecebido && lida.Comercio?.Moedas==volta.Comercio?.Moedas,"Viagem sem duplicação");
+            var segunda=lida.Viajar(new MundoSalvo(Guid.NewGuid(),0,Partida.VersaoGerador));
+            segunda.Gravar(a,perfil.Id);
+            var retorno=Perfis.Conferir(a).Viajar(volta.Mundo);
+            retorno.Gravar(a,perfil.Id);
+            var final=Perfis.Conferir(a);
+            Exigir(final.Mundo==volta.Mundo && final.Posicao==volta.Posicao && final.Viagens!.Outros.Length==2 &&
+                final.Mapa!.Pins.Single()==marco && final.Ruinas!.Visitas.Single().Entrada==0 &&
+                final.Comercio!.Bancas.Length==1 && final.Saques!.Abertos.Single()==0 &&
+                final.Itens!.SequenceEqual(volta.Itens!) && final.Mapa!.Visitado.SequenceEqual(volta.Mapa!.Visitado),"Ida e volta");
+            var visita=Perfis.Conferir(b).Viajar(destino);
+            visita.Gravar(b,outro.Id);
+            Exigir(Perfis.Conferir(b).Mundo==destino && Perfis.Conferir(a).Mundo==volta.Mundo,"Mundo compartilhado");
+            GD.Print("PASS J.2 viagens e isolamento");
         }
         finally
         {

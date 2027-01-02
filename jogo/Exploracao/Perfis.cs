@@ -15,7 +15,11 @@ internal static class Perfis
         "VidaJogador" or "Experiencia" or "Investidos" or "Reservas" or "Itens" or
         "KitRecebido" or "MostruarioArmas" or "KitArmaduras" or "OcultarElmo" or "Vinculos";
 
-    internal static void Escrever(Stream destino,JsonElement partida)
+    private static readonly JsonSerializerOptions Opcoes=new(){
+        IncludeFields=true,UnmappedMemberHandling=System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow
+    };
+
+    internal static void Escrever(Stream destino,JsonElement partida,Viagens? viagens=null)
     {
         var perfil=new JsonObject();
         var local=new JsonObject();
@@ -26,17 +30,24 @@ internal static class Perfis
             perfil["Moedas"]=loja["Moedas"]?.DeepClone();
             loja.Remove("Moedas");
         }
-        JsonSerializer.Serialize(destino,new JsonObject{["VersaoPerfil"]=1,["Personagem"]=perfil,["Local"]=local});
+        var envelope=new JsonObject{["VersaoPerfil"]=viagens==null?1:2,["Personagem"]=perfil,["Local"]=local};
+        if(viagens!=null)envelope["Viagens"]=JsonSerializer.SerializeToNode(viagens,Opcoes);
+        JsonSerializer.Serialize(destino,envelope);
     }
 
-    internal static JsonDocument Abrir(Stream arquivo)
+    internal static JsonDocument Abrir(Stream arquivo,out Viagens? viagens)
     {
+        viagens=null;
         var doc=JsonDocument.Parse(arquivo);
         var raiz=doc.RootElement;
         if(raiz.ValueKind!=JsonValueKind.Object || !raiz.TryGetProperty("VersaoPerfil",out var v))return doc;
         using(doc)
         {
-            if(v.GetRawText()!="1" || !raiz.TryGetProperty("Personagem",out var perfil) ||
+            if(v.GetRawText()=="2" && raiz.TryGetProperty("Viagens",out var rotas))
+                viagens=rotas.Deserialize<Viagens>(Opcoes)??throw new InvalidDataException("Viagens ausentes.");
+            else if(v.GetRawText()!="1" || raiz.TryGetProperty("Viagens",out _))
+                throw new InvalidDataException("Versão de perfil incompatível.");
+            if( !raiz.TryGetProperty("Personagem",out var perfil) ||
                 !raiz.TryGetProperty("Local",out var local) || perfil.ValueKind!=JsonValueKind.Object ||
                 local.ValueKind!=JsonValueKind.Object)throw new InvalidDataException("Perfil incompatível.");
             var dados=new JsonObject();
