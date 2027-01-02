@@ -470,3 +470,5 @@ I.4 — A v16 mantém o gerador 7. Saves v1–v15 recebem 60 moedas e lojas aind
 I.4.1 — Retrato construído com FichaLocal.Montar. Armas usam a malha do combate, vestíveis usam o avatar e o anel usa o ícone voxelizado. Comparação sem mutar estoque ou posse. A janela comercial fecha antes de abrir a mochila ou salvar.
 
 I.5 — Save v17 mantém gerador 7. Campo Vinculos guarda espécie ativa, domesticação do Luneco e trilhas separadas. V1–v16 sem esse campo conservam Pet como Brumelo quando presente. Ausência de Pet não concede amizade. A escolha da segunda espécie e os intervalos de progressão são provisórios.
+
+I.6 — Formato v18 com PedidoLocal e gerador 7. O pedido da carpintaria só progride com amizade e conversa com Nara. A recompensa única é metade do preço de uma arma inicial. A reserva preserva o companheiro e não concede bônus ambientais.

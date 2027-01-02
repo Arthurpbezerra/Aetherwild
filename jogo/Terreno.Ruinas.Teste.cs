@@ -51,6 +51,18 @@ public partial class Terreno
             PosarBandos();
             Verificar(inimigos.Count>=10 && vigias.Count<inimigos.Count &&
                 inimigos.All(h=>vigias.ContainsKey(h)==(V.DistanceSquared(h.Posicao,Jogador.Posicao)<=72*72)),"Modelos da guarnição");
+            var duplaAntes=vinculos;
+            AbrirBolsa(true);
+            MostrarPets();
+            Verificar(paginaPets.Visible && paginaPets.GetChildCount()==2,"Duas fichas de companhia");
+            TrocarPet(EspeciePet.Brumelo);
+            MostrarPets();
+            Verificar(animal?.Especie==EspeciePet.Brumelo && figuraAnimal?.Especie==EspeciePet.Brumelo &&
+                paginaPets.GetChildCount()==2,"Troca para Brumelo sem duplicação");
+            TrocarPet(EspeciePet.Luneco);
+            AbrirBolsa(false);
+            Verificar(vinculos==duplaAntes && paginaPets.GetChildCount()==0,"Reserva e trilhas preservadas");
+            GD.Print("PASS I.6 painel e troca na ruína");
             var salva=CapturarPartida();
             Verificar(salva.Vinculos.Ativo==EspeciePet.Luneco && animal?.Especie==EspeciePet.Luneco,"Luneco no portal");
             Verificar(salva.Ruinas!.Ativa==r.Id && salva.Posicao==r.Frente && salva.Pet!=null,"Âncora exterior");

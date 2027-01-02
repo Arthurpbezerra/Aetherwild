@@ -137,7 +137,7 @@ internal sealed class Brumelo
 
     internal void Reagrupar(Vector3 jogador)
     {
-        if(!Amigo || Tempo<proximaBusca || (travado<2-.25f*(NivelVinculo-1) && Vector3.DistanceSquared(Posicao,jogador)<144)) return;
+        if(!Amigo || Tempo<proximaBusca || (travado<Companheiros.EsperaPorNivel(NivelVinculo) && Vector3.DistanceSquared(Posicao,jogador)<144)) return;
         for(int r=2;r<=4;r++)
         for(int x=-r;x<=r;x++)
         for(int y=-r;y<=r;y++)

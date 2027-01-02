@@ -6,11 +6,28 @@ using Cubetuzas.Figuras;
 
 namespace Cubetuzas.Exploracao;
 
+internal enum PedidoLocal { Disponivel, EmAndamento, Concluido }
 internal record Banca(string Id,Exemplar[] Pecas);
 internal record Economia(int Moedas,Banca[] Bancas);
 
 internal sealed partial class Inventario
 {
+    internal const int PremioVisita=12;
+    internal PedidoLocal Pedido {get;private set;}
+
+    internal void AceitarVisita()
+    {
+        if(Pedido==PedidoLocal.Disponivel)Pedido=PedidoLocal.EmAndamento;
+    }
+
+    internal bool ConcluirVisita(bool comBrumelo)
+    {
+        if(!comBrumelo || Pedido!=PedidoLocal.EmAndamento || Moedas>int.MaxValue-PremioVisita)return false;
+        Moedas+=PremioVisita;
+        Pedido=PedidoLocal.Concluido;
+        return true;
+    }
+
     internal const int SaldoInicial=60, Pernoite=8, Infusao=4;
     internal int Moedas {get;private set;}=SaldoInicial;
     private readonly Dictionary<string,List<Exemplar>> bancas=new();

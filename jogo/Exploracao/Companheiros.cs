@@ -10,6 +10,8 @@ internal readonly record struct Companheiros(EspeciePet Ativo,bool LunecoDomado,
 {
     internal const int Limite=400;
     internal float Percurso=>Ativo==EspeciePet.Brumelo?TrilhaBrumelo:TrilhaLuneco;
+    internal float Espera=>EsperaPorNivel(Nivel);
+    internal static float EsperaPorNivel(int nivel)=>2-.25f*(nivel-1);
     internal int Nivel=>1+(int)Percurso/100;
     internal Companheiros Avancar(float distancia)
     {

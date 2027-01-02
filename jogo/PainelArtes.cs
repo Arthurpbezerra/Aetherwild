@@ -51,6 +51,7 @@ public partial class Terreno
 
     private void AbrirArtes()
     {
+        OcultarPets();
         confirmarDescarte=false;
         paginaFicha.Visible=paginaBolsa.Visible=false;
         paginaArtes.Visible=true;

@@ -71,6 +71,13 @@ internal sealed class BrumeloVisual
         }
     }
 
+    internal Node3D Retrato(bool amigo)
+    {
+        lenco.Visible=amigo;
+        Raiz.RotationDegrees=new(0,28,0);
+        return Raiz;
+    }
+
     internal void Atualizar(Brumelo b,float dt)
     {
         lenco.Visible=b.Amigo;

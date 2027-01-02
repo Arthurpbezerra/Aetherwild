@@ -9,6 +9,7 @@ public partial class Terreno
     private Povoado? vila;
     private Avatar? nara;
     private bool falouComNara;
+    private Habitante? artesaoLocal;
     private Label? guia;
     private V Casa=>vila!.Ponto(0,16);
 
@@ -24,6 +25,7 @@ public partial class Terreno
     {
         if(vila==null || Automatico) return;
         moradores.AddRange(Habitante.Gerar(vila,Semente));
+        artesaoLocal=moradores.Find(h=>h.Ficha.Trabalho==Oficio.Carpintaria && h.Ficha.Lugar==vila.Nome);
         var visual=VisualNara();
         nara=new Avatar(visual:visual,iluminado:luzVibrante){Nome="Nara"};
         nara.Raiz.Position=MalhaGodot.World(Casa);
@@ -55,10 +57,23 @@ public partial class Terreno
             if(Atende(h.Ficha))
             {
                 PararCorte();
+                if(h==artesaoLocal && Bolsa.Pedido==PedidoLocal.EmAndamento)
+                    fala=Bolsa.ConcluirVisita(animal?.Amigo==true && vinculos.Ativo==EspeciePet.Brumelo)
+                        ?$"Que belo Brumelo! Aqui estão suas {Inventario.PremioVisita} moedas."
+                        :"Nara pediu que trouxesse o Brumelo. Chame-o em I > Pets e volte.";
                 AbrirLoja(h.Ficha,fala);
                 return true;
             }
             duracao=5;
+            AtualizarInteracao(0);
+            return true;
+        }
+        if(animal?.Amigo==true && artesaoLocal!=null && Bolsa.Pedido!=PedidoLocal.Concluido)
+        {
+            falouComNara=true;
+            Bolsa.AceitarVisita();
+            leitura.Text=$"Nara · Leve o Brumelo até {artesaoLocal.Ficha.Nome} na carpintaria.\nRecompensa de {Inventario.PremioVisita} moedas.";
+            duracao=6;
             AtualizarInteracao(0);
             return true;
         }

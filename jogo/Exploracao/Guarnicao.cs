@@ -94,14 +94,14 @@ internal sealed partial class Cascardo
         var rumo=d>.001f?delta/d:Frente;
         var olho=Posicao+Vector3.UnitZ;
         var alvo=jogador+Vector3.UnitZ*.75f;
-        bool ve=!oculto && d<16 && Territorio(jogador) && Interacao.CaminhoLivre(mundo,olho,alvo);
+        bool ve=!oculto && d<(memoria>0?21:16) && Territorio(jogador) && Interacao.CaminhoLivre(mundo,olho,alvo);
         if(ve)
         {
             var passo=Plano(jogador-ultimo);
             estimativa=memoria>0 && dt>0 && passo.LengthSquared()<1 ?
                 Vector3.Lerp(estimativa,passo/dt,Math.Min(1,dt*14)):Vector3.Zero;
             ultimo=jogador;
-            memoria=1.6f;
+            memoria=3f;
         }
         else {memoria-=dt;estimativa=Vector3.Zero;}
         if(Acao==AcaoInseto.Preparo)

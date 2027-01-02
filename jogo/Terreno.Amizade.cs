@@ -79,6 +79,16 @@ public partial class Terreno
                 !fruta?"Mire em um arbusto com frutos e pressione F para colher.":
                 perto?"Oferecer uma fruta ao Brumelo com G.":"Aproxime-se do Brumelo com a fruta e pressione G.";
         }
+        if(animal.Amigo && artesaoLocal!=null && Bolsa.Pedido==PedidoLocal.EmAndamento)
+        {
+            titulo="Visita à carpintaria";
+            texto=vinculos.Ativo==EspeciePet.Brumelo?
+                $"E  Falar com {artesaoLocal.Ficha.Nome} · {(artesaoLocal.Posicao-Jogador.Posicao).Length():0} blocos":
+                "G  Chamar Brumelo · I > Pets";
+            if(detalharMissao)texto+=$"\n{vila!.Nome} · {Inventario.PremioVisita} moedas\nAtivo · {animal.Nome} · Vínculo {vinculos.Nivel}";
+        }
+        else if(animal.Amigo && detalharMissao && Bolsa.Pedido==PedidoLocal.Disponivel && artesaoLocal!=null)
+            texto+=$"\nFale com Nara · {vila!.Nome} · {(Casa-Jogador.Posicao).Length():0} blocos";
         if(!animal.Amigo && (!encontrou || fruta) && !perto)
             texto+=$"\n{(animal.Posicao-Jogador.Posicao).Length():0} blocos";
         if(detalharMissao && !animal.Amigo && vila!=null && !falouComNara)

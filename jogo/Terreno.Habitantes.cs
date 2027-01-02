@@ -6,6 +6,35 @@ using V=System.Numerics.Vector3;
 
 public partial class Terreno
 {
+    // Só mede sob demanda no F5. Relógio real inclui esperas do renderizador.
+    private readonly double[] quadrosVila=new double[180];
+    private bool amostrandoVila;
+    private int indiceVila;
+    private ulong marcaVila;
+    private long memoriaVila;
+    private void IniciarAmostraVila()
+    {
+        indiceVila=0;
+        amostrandoVila=true;
+        AvisoPartida("Medindo 180 quadros · mantenha a câmera parada");
+        memoriaVila=System.Environment.WorkingSet;
+        marcaVila=Time.GetTicksUsec();
+    }
+
+    private void MedirAmostraVila()
+    {
+        if(!PodeExaminar || DentroRuina){amostrandoVila=false;return;}
+        ulong agora=Time.GetTicksUsec();
+        quadrosVila[indiceVila++]=(agora-marcaVila)/1000d;
+        marcaVila=agora;
+        if(indiceVila<quadrosVila.Length)return;
+        amostrandoVila=false;
+        System.Array.Sort(quadrosVila);
+        string resultado=$"I.6 seed={Semente} posição={Jogador.Posicao} moradores={vizinhosVisiveis.Count} tela={GetViewport().GetVisibleRect().Size} gráficos={string.Join('/',ValoresGraficos())} n=180 mediana={(quadrosVila[89]+quadrosVila[90])/2:F2} ms p95={quadrosVila[170]:F2} ms pico={quadrosVila[^1]:F2} ms RSS={memoriaVila/1048576d:F1}→{System.Environment.WorkingSet/1048576d:F1} MiB";
+        GD.Print(resultado);
+        AvisoPartida($"p95 {quadrosVila[170]:F2} ms · detalhes na Saída");
+    }
+
     private readonly List<Habitante> moradores=[];
     private readonly Dictionary<Habitante,Avatar> vizinhosVisiveis=[];
 

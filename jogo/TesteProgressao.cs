@@ -202,6 +202,15 @@ public partial class TesteProgressao : Node
         mundo.Instalar(new(0,0,0),piso);
         for(int x=0;x<32;x++)
         for(int y=0;y<32;y++)piso[x,y,0]=1;
+        var perseguidor=new Cascardo(new V(5,8,1),V.UnitX){Id=0};
+        perseguidor.Avancar(mundo,new(10,8,1),1f/60);
+        for(int i=0;i<90;i++)perseguidor.Avancar(mundo,new(22,8,1),1f/60,false);
+        Exigir(perseguidor.Acao==AcaoInseto.Perseguicao && perseguidor.Posicao.X>13,"Perseguição além do posto");
+        for(int i=0;i<60;i++)perseguidor.Avancar(mundo,new(23,8,1),1f/60,false,true);
+        Exigir(perseguidor.Acao==AcaoInseto.Perseguicao,"Memória breve");
+        for(int i=0;i<180;i++)perseguidor.Avancar(mundo,new(23,8,1),1f/60,false,true);
+        Exigir(perseguidor.Acao==AcaoInseto.Retorno,"Perder alvo oculto");
+        GD.Print("PASS I.6 perseguição, memória e retorno");
         var visual=new CascardoVisual();
         try
         {
@@ -239,6 +248,7 @@ public partial class TesteProgressao : Node
     {
         partida.Gravar(caminho,partida.Id);
         var legado=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        legado.Remove("Pedido");
         legado.Remove("Vinculos");
         legado.Remove("Comercio");
         legado["Formato"]=12;
@@ -350,6 +360,7 @@ public partial class TesteProgressao : Node
         (partida with {Ruinas=visitas.Capturar()}).Gravar(caminho,partida.Id);
         var salva=Partida.Ler(caminho)!;
         var v13=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        v13.Remove("Pedido");
         v13.Remove("Vinculos");
         v13.Remove("Comercio");
         v13["Formato"]=13;
@@ -409,6 +420,7 @@ public partial class TesteProgressao : Node
     {
         var anterior=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
         anterior["Formato"]=16;
+        anterior.Remove("Pedido");
         anterior.Remove("Vinculos");
         File.WriteAllText(caminho,anterior.ToJsonString());
         var origem=Partida.Ler(caminho)!;
@@ -445,6 +457,31 @@ public partial class TesteProgressao : Node
         (p with {Vinculos=dupla,Colhidas=inv.Fontes}).Gravar(caminho,p.Id);
         var volta=Partida.Ler(caminho)!;
         Exigir(volta.Vinculos==dupla && volta.Pet==origem.Pet,"Retomada dos vínculos");
+        var legado17=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        legado17.Remove("Pedido");
+        legado17["Formato"]=17;
+        File.WriteAllText(caminho,legado17.ToJsonString());
+        var vila=Partida.Ler(caminho)!;
+        inv.Restaurar(vila);
+        inv.AceitarVisita();
+        int inicial=inv.Moedas;
+        Exigir(!inv.ConcluirVisita(false) && inv.Moedas==inicial,"Companheiro em reserva");
+        (volta with {FalouComNara=true,Pedido=inv.Pedido}).Gravar(caminho,p.Id);
+        inv.Restaurar(Partida.Ler(caminho)!);
+        var ativo=dupla.Alternar();
+        Exigir(inv.ConcluirVisita(ativo.Ativo==EspeciePet.Brumelo),"Pedido retomado");
+        var vendedor=Habitante.Identidade(new Relevo(p.Semente),p.Semente,405,694,0,9,"Vila Cedro",Oficio.Carpintaria);
+        var arco=inv.Estoque(vendedor)[0];
+        inv.Negociar(vendedor,arco.Id,true);
+        (volta with {FalouComNara=true,Pedido=inv.Pedido,Vinculos=ativo,
+            Itens=inv.CapturarItens(),Comercio=inv.CapturarEconomia()}).Gravar(caminho,p.Id);
+        var fim=Partida.Ler(caminho)!;
+        inv.Restaurar(fim);
+        inv.AceitarVisita();
+        Exigir(fim.Vinculos==ativo && fim.Pet==p.Pet && !inv.ConcluirVisita(true) &&
+            inv.Pecas.Count(i=>i.Id==arco.Id)==1 && inv.Moedas==inicial+Inventario.PremioVisita-Inventario.Preco(arco),
+            "Entrega única e compra com pet");
+        GD.Print("PASS I.6 v17, missão, recompensa única, compra e companheiro");
         p.Gravar(caminho,p.Id);
         GD.Print("PASS I.5 migração v16, domesticação, parede, troca, níveis e retomada");
     }
@@ -452,6 +489,7 @@ public partial class TesteProgressao : Node
     private static void ValidarComercio(Partida p,string caminho)
     {
         var antigo=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        antigo.Remove("Pedido");
         antigo.Remove("Vinculos");
         antigo.Remove("Comercio");
         antigo["Formato"]=15;
@@ -500,7 +538,7 @@ public partial class TesteProgressao : Node
         inv.Descansar(true,vida,energia,limites);
         Exigir(vida.Atual==100 && inv.Moedas==saldo-Inventario.Pernoite,"Descanso sem cobrança repetida");
         p.Gravar(caminho,p.Id);
-        GD.Print("PASS I.4 v15 para v17, estoque, saldo, lotação, recompra, identidade e descanso");
+        GD.Print("PASS I.4 v15 para v18, estoque, saldo, lotação, recompra, identidade e descanso");
     }
 
     private static void ValidarEstilos(Partida baseSalva,string caminho)
@@ -525,6 +563,7 @@ public partial class TesteProgressao : Node
             },verificarRegiao:true).Free();
         }
         var legado=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        legado.Remove("Pedido");
         legado.Remove("Vinculos");
         legado.Remove("Comercio");
         legado["Formato"]=14;
@@ -559,7 +598,7 @@ public partial class TesteProgressao : Node
         catch(InvalidDataException){rejeitou=true;}
         Exigir(rejeitou,"Estilo inválido");
         baseSalva.Gravar(caminho,baseSalva.Id);
-        GD.Print("PASS I.3.2 v14 para v17, três espécies, dois estilos, elmos e duas mãos");
+        GD.Print("PASS I.3.2 v14 para v18, três espécies, dois estilos, elmos e duas mãos");
     }
 
     private static void ValidarGaleria()
@@ -609,6 +648,7 @@ public partial class TesteProgressao : Node
         GD.Print("PASS I.3.1.1 placas, limites e escalas");
         var pessoas=Habitante.Gerar(vila,42).ToArray();
         var fichas=pessoas.Select(h=>h.Ficha).ToArray();
+        Exigir(fichas.Single(f=>f.Lugar==vila.Nome && f.Trabalho==Oficio.Carpintaria).Nome=="Nilo do Vale","Destino local");
         Exigir(pessoas.Length==vila.Edificios.Count+4 && fichas.Select(f=>f.Id).Distinct().Count()==pessoas.Length &&
             fichas.All(f=>f.Nome!="Nara") && fichas.SequenceEqual(Habitante.Gerar(recarregado,42).Select(h=>h.Ficha)),
             "Identidades dos habitantes");
@@ -698,6 +738,7 @@ public partial class TesteProgressao : Node
         legado["Gerador"]=4;
         File.WriteAllText(caminho,legado.ToJsonString());
         Exigir(Partida.Ler(caminho)!.Gerador==4,"Leitura do continente anterior");
+        legado.Remove("Pedido");
         legado.Remove("Vinculos");
         legado.Remove("Comercio");
         legado["Formato"]=11;
@@ -777,6 +818,7 @@ public partial class TesteProgressao : Node
     {
         partida.Gravar(caminho,partida.Id);
         var json=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        json.Remove("Pedido");
         json.Remove("Vinculos");
         json.Remove("Comercio");
         json["Formato"]=10;
@@ -837,6 +879,7 @@ public partial class TesteProgressao : Node
     private void ValidarTrajes(Partida referencia,string caminho)
     {
         var json=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        json.Remove("Pedido");
         json.Remove("Vinculos");
         json.Remove("Comercio");
         json["Formato"]=9;
@@ -973,6 +1016,7 @@ public partial class TesteProgressao : Node
         Exigir(Armas.ClasseDe(null,null,false)==null && Armas.ClasseDe(Classe.Mago,ItemInicial.Espada,false)==Classe.Mago,
             "Classe persistente");
         var json=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        json.Remove("Pedido");
         json.Remove("Vinculos");
         json.Remove("Comercio");
         json["Formato"]=8;
@@ -1025,6 +1069,7 @@ public partial class TesteProgressao : Node
             VidaJogador=80,Reservas=EstadoRecursos.Cheio(Atributos.Calcular(null,3,referencia.Investidos))};
         livre.Gravar(caminho,referencia.Id);
         var json=JsonNode.Parse(File.ReadAllText(caminho))!.AsObject();
+        json.Remove("Pedido");
         json.Remove("Vinculos");
         json.Remove("Comercio");
         json["Formato"]=7;
@@ -1624,7 +1669,7 @@ public partial class TesteProgressao : Node
                 }
             }
             ValidarLaboratorio();
-            GD.Print("PASS H.6, H.5, H.4, H.3, H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v14 para v17, retomada e rejeição de gasto inválido");
+            GD.Print("PASS H.6, H.5, H.4, H.3, H.2, H.1, G.6, G.5, G.4, G.3, G.2, G.1 e F.1–F.6: kit, trocas, anéis, persistência, combos de seis categorias, 18 habilidades e poses, cabos de duas mãos, colisão, efeitos temporários, cura, recursos, reservas, exaustão, regeneração, experiência, seis classes, saldo, ritmo, vida, v1–v14 para v18, retomada e rejeição de gasto inválido");
             GetTree().Quit();
         }
         catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}

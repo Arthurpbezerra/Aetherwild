@@ -18,7 +18,7 @@ public partial class Terreno
     private const Control.SizeFlags ExpandirLoja=Control.SizeFlags.ExpandFill;
     private static bool Atende(FichaLocal f)=>f.Trabalho is Oficio.Feira or Oficio.Carpintaria or Oficio.Forja or Oficio.Taverna;
 
-    private static void EsvaziarLoja(Control pai)
+    private static void LimparPrevia(Control pai)
     {
         foreach(Node n in pai.GetChildren()){pai.RemoveChild(n);n.QueueFree();}
     }
@@ -71,7 +71,7 @@ public partial class Terreno
         coluna.AddChild(topo);
         var rosto=new Avatar(visual:f.Montar());
         rosto.Raiz.RotationDegrees=new(0,20,0);
-        ExporLoja(topo,rosto.Raiz,new(106,106),1.34f,1.48f,false);
+        ExporModelo(topo,rosto.Raiz,new(106,106),1.34f,1.48f,false);
         var identidade=new VBoxContainer{SizeFlagsHorizontal=ExpandirLoja,Alignment=BoxContainer.AlignmentMode.Center};
         topo.AddChild(identidade);
         identidade.AddChild(Texto(f.Nome,27));
@@ -104,8 +104,8 @@ public partial class Terreno
         saldoLoja.Text=$"{Bolsa.Moedas} moedas";
         falaLoja.Text=aviso;
         linhaAtiva=null;
-        EsvaziarLoja(catalogo);
-        EsvaziarLoja(detalhesLoja);
+        LimparPrevia(catalogo);
+        LimparPrevia(detalhesLoja);
         catalogo.AddThemeConstantOverride("separation",10);
         if(f.Trabalho==Oficio.Taverna)
         {
@@ -117,7 +117,7 @@ public partial class Terreno
             catalogo.AddChild(Texto("Recupera vida, mana e vigor.",16,Cinza));
             var hospede=new Avatar(visual:VisualInicial?.Montar());
             hospede.TrocarTraje(Bolsa.Aparato);
-            ExporLoja(detalhesLoja,hospede.Raiz,new(452,272),2.5f,.95f,true);
+            ExporModelo(detalhesLoja,hospede.Raiz,new(452,272),2.5f,.95f,true);
             detalhesLoja.AddChild(Texto($"Vida   {vidaJogador.Exibida} / {vidaJogador.Maxima:0}",18));
             detalhesLoja.AddChild(Texto($"Mana   {recursos.Estado.Mana:0} / {atributos.ManaMaxima:0}",18));
             detalhesLoja.AddChild(Texto($"Vigor   {recursos.Estado.Stamina:0} / {atributos.StaminaMaxima:0}",18));
@@ -171,7 +171,7 @@ public partial class Terreno
 
     private void DetalharProduto(FichaLocal f,Exemplar item,int preco,bool vender)
     {
-        EsvaziarLoja(detalhesLoja);
+        LimparPrevia(detalhesLoja);
         detalhesLoja.Alignment=BoxContainer.AlignmentMode.Begin;
         var m=Modelo(item);
         var titulo=Texto(m.Nome,21);
@@ -206,7 +206,7 @@ public partial class Terreno
                 LocalItem.Calcas=>traje with {Calcas=m.Estilo},
                 LocalItem.Botas=>traje with {Botas=m.Estilo},
                 _=>traje with {Colar=true}});
-            ExporLoja(detalhesLoja,avatar.Raiz,tamanho,2.25f,.92f,true);
+            ExporModelo(detalhesLoja,avatar.Raiz,tamanho,2.25f,.92f,true);
             return;
         }
         var pivo=new Node3D();
@@ -218,7 +218,7 @@ public partial class Terreno
         var limites=malha.Transform*malha.GetAabb();
         suporte.Position=-limites.GetCenter();
         pivo.RotationDegrees=new(0,-18,m.Anel || m.Categoria==ItemInicial.Escudo?0:-36);
-        ExporLoja(detalhesLoja,pivo,tamanho,limites.Size.Length()*1.12f,0,true);
+        ExporModelo(detalhesLoja,pivo,tamanho,limites.Size.Length()*1.12f,0,true);
     }
 
     private static MeshInstance3D AnelLoja()
@@ -238,7 +238,7 @@ public partial class Terreno
             MaterialOverride=new StandardMaterial3D{VertexColorUseAsAlbedo=true,ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded}};
     }
 
-    private static void ExporLoja(Control pai,Node3D modelo,Vector2I tamanho,float altura,float centro,bool girar)
+    private static void ExporModelo(Control pai,Node3D modelo,Vector2I tamanho,float altura,float centro,bool girar)
     {
         var tela=new TextureRect{CustomMinimumSize=tamanho,ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode=TextureRect.StretchModeEnum.KeepAspectCentered,TextureFilter=CanvasItem.TextureFilterEnum.Nearest};
