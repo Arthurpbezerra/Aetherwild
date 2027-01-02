@@ -55,7 +55,7 @@ public partial class Terreno
         else if(args.Contains("--validar-24n"))
             arquivoGrafico="res://testes/etapa-24n/graficos.cfg";
         else if(!args.Any(a=>a.StartsWith("--validar-") || a=="--teste") && !Teste23)
-            arquivoGrafico="user://graficos.cfg";
+            arquivoGrafico=UsaPerfil?"user://graficos.cfg":"user://graficos-treino.cfg";
         if(arquivoGrafico==null)
         {
             if(args.Contains("--validar-24g"))

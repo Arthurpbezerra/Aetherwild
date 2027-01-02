@@ -69,7 +69,7 @@ public partial class Terreno
             acoes.AddChild(b);
             Botao(b);
         }
-        if(UsaPerfil)
+        if(UsaPerfil || Desenvolvedor)
         {
             var inicio=new Button{Text="Salvar e sair"};
             acoes.AddChild(inicio);

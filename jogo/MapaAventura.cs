@@ -22,6 +22,7 @@ internal partial class MapaAventura : Control
     private static readonly Color Ouro=new("FFD77C"),Tinta=new("112029"),Azul=new("79ECFF");
     internal Vector2 Posicao {get;private set;}
     internal Action Fechar=null!;
+    internal bool PermitirCompleto {get;init;}=true;
     internal bool Completo {get;private set;}
     private float Escala=>Mathf.Max(1,Mathf.Min(Size.X,Size.Y-118))*zoom/L;
     private Vector2 Meio=>Size*.5f+new Vector2(0,8);
@@ -104,6 +105,7 @@ internal partial class MapaAventura : Control
         }
         barra.AddChild(MenuAventura.Texto("  ATLAS   ",22,MenuAventura.Ouro));
         Botao(barra,modo,Alternar);
+        modo.Visible=PermitirCompleto;
         Botao(barra,new(){Text="Centralizar"},()=>{centro=Posicao;zoom=6;});
         Botao(barra,new(){Text="Ver mundo"},()=>{centro=Vector2.One*L/2;zoom=1;});
         Botao(barra,new(){Text="Fechar  [M]"},Fechar);
@@ -122,7 +124,7 @@ internal partial class MapaAventura : Control
         AtualizarModo();
     }
     private void AtualizarModo()=>modo.Text=Completo?"Voltar à exploração":"Ver completo";
-    internal void Alternar(){Completo=!Completo;AtualizarModo();}
+    internal void Alternar(){if(!PermitirCompleto)return;Completo=!Completo;AtualizarModo();}
     private void FecharEditor()
     {
         nome.ReleaseFocus();

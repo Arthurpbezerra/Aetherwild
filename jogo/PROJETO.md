@@ -14,12 +14,12 @@ Os guias históricos abaixo também descrevem testes antigos. Esta tabela tem pr
 | Aventura | I mochila, C personagem, M mapa, Tab missão, P salvar, E interagir, F colher, G oferecer |
 | Combate | Clique esquerdo atacar, direito guarda ou mira, Q esquivar |
 | Controles e opções | V câmera, F1 ajuda, F3 gráficos, L efeitos, Y assistência, Esc cursor |
-| Testes ainda necessários na F | X arsenal, T treino, U encontro |
+| Somente desenvolvimento | X arsenal, T treino, U encontro, Shift+U grupo, Shift+F1 medição |
 | Somente desenvolvimento | Alt + 1/2/3 vistas, 4 voltar, 5 costa, 6 rio, R início |
 | Somente desenvolvimento | 7 dash, 8 proteção, 9 arsenal duplicado, 0 golpe manual, Z ajustes |
 | Somente desenvolvimento | F4 escala, F7 bandos, N diagnóstico, H/O/K/B/J gráficos rápidos |
 
-Para recuperar os testes antigos, marque **Atalhos De Teste** na raiz de Terreno.tscn antes de executar, ou inicie com argumentos de usuário `-- --atalhos-teste`. As validações `--validar-*` também habilitam os atalhos. Laboratórios F6 mantêm seus controles locais.
+No Godot, use F5 → Desenvolvedor para abrir o treino separado. A cena Terreno.tscn por F6 é uma sessão avulsa sem gravação normal. As validações `--validar-*` também habilitam os atalhos. Laboratórios F6 mantêm seus controles locais.
 
 ## Visualização no Godot
 
@@ -1731,7 +1731,7 @@ Em Alta Pedra compare as cores de feira e ferraria. Confira também o painel de 
 
 ## Fase J
 
-[Roteiro da fase J](../ROTEIRO-IA.md#blocos-da-fase-j). As instruções históricas de abertura direta pelo F5 passam a exigir a seleção do perfil. O modo desenvolvedor separado fica para J.3.
+[Roteiro da fase J](../ROTEIRO-IA.md#blocos-da-fase-j). As instruções históricas de abertura direta pelo F5 passam a exigir a seleção do perfil. Veja a [separação entre aventura e treino](#j3--início-da-aventura).
 
 ## J.1 · Perfis
 
@@ -1750,3 +1750,10 @@ Arquivos em user://perfis/<GUID>.perfil. Se a leitura falhar, Recuperar cópia r
 4. Nova partida → escolha uma linha existente → Criar personagem. Compare a geografia e confirme que o PIN do outro perfil está ausente. Voltar ou Esc retorna aos perfis na seleção de mundos.
 
 Em partidas de versões antigas, use Continuar e Salvar e sair antes de viajar. O catálogo é local. Compartilhar a seed reproduz o terreno sem transferir a partida.
+
+## J.3 · Início da aventura
+
+1. F5 → Nova partida → escolha o mundo. Edite a aparência e alterne as classes. Confira arma, três habilidades e custo de mana. Voltar à aparência preserva a edição. Esc cancela antes de gravar.
+2. Confirme e confira a arma equipada, 60 moedas na mochila (I), recursos cheios e habilidades 1–3. Teste ataque e esquiva. F1 mostra controles, Tab detalha a missão, F coleta e G oferece. Procure o Brumelo na clareira e Nara na casa de telhado azul.
+3. Na aventura, X, T e U não abrem treino nem teleportam. M mostra exploração e PINs. Use I → Salvar e sair, alterne de mundo e confira que o saldo e as peças não se renovam.
+4. F5 → Desenvolvedor em depuração. Use T, X, U, Z, kits na mochila e mapa completo. Salve e saia. Continuar deve retomar o perfil normal intacto. F6 em Criacao.tscn ou Laboratorio.tscn mantém os ensaios avulsos.

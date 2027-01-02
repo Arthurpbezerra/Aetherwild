@@ -1209,9 +1209,19 @@ public partial class TesteProgressao : Node
         foreach(var classe in Enum.GetValues<Classe>())
         {
             var inicial=Equipamento.Inicial(classe);
-            var kit=Acervo.Inicial(inicial);
+            var inicio=new Inventario();
+            Exigir(inicio.Iniciar(classe) && inicio.Moedas==Inventario.SaldoInicial && !inicio.Iniciar(classe),"Concessão única "+classe);
+            var kit=inicio.CapturarItens();
+            for(int slot=0;slot<3;slot++)
+                Exigir(Habilidade.Buscar(classe,slot) is {} arte && arte.Grau(1)==1 &&
+                    arte.Aceita(inicial.Direita,inicial.Esquerda==ItemInicial.Escudo),"Habilidade inicial "+classe);
             Exigir(Acervo.Validar(kit)==inicial && kit.Length==(inicial.Esquerda.HasValue?2:1),"Kit "+classe);
         }
+        var semItens=new Inventario();
+        semItens.Restaurar(baseSalva with {Itens=[],Equipado=null,KitRecebido=false,Comercio=new(0,[])});
+        Exigir(!semItens.Iniciar(Classe.Aventureiro) && semItens.Moedas==0 && semItens.CapturarItens().Length==0,
+            "Retomada sem reposição de itens ou moedas");
+        GD.Print("PASS J.3 seis classes, 18 habilidades, kit único e retomada sem reposição");
         foreach(var visual in ModeloArma.Catalogo)
             Exigir(ModeloItem.Buscar(visual.Chave).Visual==visual,"Modelo "+visual.Chave);
         var par=baseSalva.Itens!;

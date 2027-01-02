@@ -29,7 +29,7 @@ public partial class Terreno
         RecalcularAtributos();
         vidaJogador.Restaurar(salva?.VidaJogador??vidaJogador.Maxima);
         recursos.Restaurar(atributos,salva?.Reservas);
-        if(vila==null || boneco==null)return;
+        if(vila==null || !combateAtivo)return;
         var posto=vila.Ponto(13*LadoEncontro,0);
         Jogador.Hostis=inimigos;
         hostil=new Cascardo(posto,vila.Ponto(14*LadoEncontro,0)-posto){Vizinhos=inimigos};
@@ -170,7 +170,7 @@ public partial class Terreno
             AcaoInseto.Retorno=>"Voltando",
             _=>"Patrulha"
         };
-        string info=perto?$"{RotuloInimigo(alvo!)} {alvo!.Vida.Exibida}/{alvo.Vida.Maxima}  ·  {estado}":AtalhosDeTeste?"U  Enfrentar Cascardo   ·   F7  Comparar":"U  Enfrentar Cascardo";
+        string info=perto?$"{RotuloInimigo(alvo!)} {alvo!.Vida.Exibida}/{alvo.Vida.Maxima}  ·  {estado}":UsaPerfil?"Clique  Atacar   ·   1–3  Habilidades":AtalhosDeTeste?"U  Enfrentar Cascardo   ·   F7  Comparar":"U  Enfrentar Cascardo";
         var anunciando=inimigos.Find(h=>!h.Chefe && h.Acao==AcaoInseto.Preparo);
         bool alerta=anunciando!=null;
         painelVida.Modulate=ferido?new Color("FF7062"):

@@ -27,7 +27,7 @@ public partial class Terreno
 
     private void ComandarAtaque(bool clique)
     {
-        if(boneco==null || !vidaJogador.Vivo || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
+        if(!combateAtivo || !vidaJogador.Vivo || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
         // A reserva existe só enquanto o botão continuar pressionado.
         if(clique)segurandoAtaque=true;
         if(esquiva.Ativa || viagem!=null || animando!=null)

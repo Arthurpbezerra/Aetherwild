@@ -68,6 +68,7 @@ public partial class Terreno
         painel.Scale=Vector2.One*escala;
         painel.Position=new Vector2(janela.X-(tam.X+16)*escala,(janela.Y-tam.Y*escala)/2);
     }
+    private bool combateAtivo;
     private Node3D? boneco;
     private Label? painelTreino;
     private StandardMaterial3D? tecidoAlvo;
@@ -99,6 +100,13 @@ public partial class Terreno
     {
         if(vila==null || Automatico || FiguraAnterior || compararPassadas ||
            Array.Exists(OS.GetCmdlineUserArgs(),x=>x.StartsWith("--validar-") && x!="--validar-44" || x=="--teste"))return;
+        combateAtivo=true;
+        if(UsaPerfil)
+        {
+            // O mesmo sentinela usado pelas ruínas deixa o alvo fora do mundo.
+            alvoTreino=new(-500,-500,0);
+            return;
+        }
         alvoTreino=vila.Ponto(3,0);
         Jogador.Boneco=alvoTreino;
         boneco=new Node3D{Name="BonecoDeTreino",Position=MalhaGodot.World(alvoTreino),
@@ -165,9 +173,9 @@ public partial class Terreno
 
     private void IniciarCorte()
     {
-        if(animando!=null || esquiva.Ativa || boneco==null || !CorpoACorpo || Personagem.Arma is not {} arma || Jogador.Nadando ||
+        if(animando!=null || esquiva.Ativa || !combateAtivo || !CorpoACorpo || Personagem.Arma is not {} arma || Jogador.Nadando ||
            Personagem.Natacao.Peso>0 || !combo.Solicitar(corte,arma,Personagem.Escudo,
-               Personagem.Dupla,painelGolpes!.Ajuste,manual && arma==ItemInicial.Espada,RitmoEquipado))return;
+               Personagem.Dupla,painelGolpes?.Ajuste??AjusteGolpe.Padrao,manual && arma==ItemInicial.Espada,RitmoEquipado))return;
         Personagem.Guarda=false;
         Personagem.GolpeEsquerdo=combo.Esquerda;
         tocouParede=false;
@@ -285,8 +293,8 @@ public partial class Terreno
 
     private void AtualizarTreino(float dt)
     {
+        if(combateAtivo && (!PodeExaminar || EditandoGolpe || menuGrafico is {Visible:true}))PararCorte();
         if(boneco==null || painelTreino==null)return;
-        if(!PodeExaminar || EditandoGolpe || menuGrafico is {Visible:true})PararCorte();
         boneco.Visible=!DentroRuina && vista<0 && Mundo.Residente((int)alvoTreino.X,(int)alvoTreino.Y);
         painelTreino.Visible=atalhos && PodeExaminar && menuGrafico is not {Visible:true} && !Jogador.Nadando;
         if(impacto>0)

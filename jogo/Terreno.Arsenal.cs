@@ -16,7 +16,7 @@ public partial class Terreno
 
     private void AbrirArsenal()
     {
-        if(boneco==null || ArsenalAberto || esquiva.Ativa || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
+        if(UsaPerfil || boneco==null || ArsenalAberto || esquiva.Ativa || Jogador.Nadando || Personagem.Natacao.Peso>0)return;
         PararCorte();
         salto=false;
         Capturar(false);

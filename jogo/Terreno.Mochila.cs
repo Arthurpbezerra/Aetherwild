@@ -83,11 +83,13 @@ public partial class Terreno
         topo.AddChild(ocupacao);
         foreach(var b in new[]{receberKit,botaoRaridades,devolver}){Botao(b);topo.AddChild(b);}
         botaoRaridades.Pressed+=()=>{
+            if(UsaPerfil)return;
             string erro=Bolsa.ReceberArmas();
             AtualizarBolsa(erro==""?"Mostruário recebido. Cores indicam raridade. P para salvar.":erro);
             celulas[0].GrabFocus();
         };
         receberKit.Pressed+=()=>{
+            if(UsaPerfil)return;
             var erro=Bolsa.ReceberKit();
             AtualizarBolsa(erro==""?"Kit recebido. Selecione uma peça e use Equipar. P salva a partida.":erro);
             celulas[0].GrabFocus();
@@ -97,6 +99,7 @@ public partial class Terreno
         mochila.AddChild(trajes);
         foreach(var b in new[]{vestirTeste,ocultarElmo}){Botao(b);trajes.AddChild(b);}
         vestirTeste.Pressed+=()=>{
+            if(UsaPerfil)return;
             string erro=Bolsa.ReceberArmaduras();
             AtualizarBolsa(erro==""?"Trajes e colar recebidos. Role a grade para ver todas as peças.":erro);
             var primeira=Bolsa.Pecas.FirstOrDefault(p=>Modelo(p).Encaixe!=null);
@@ -254,11 +257,11 @@ public partial class Terreno
         pilhas.Clear();
         pilhas.AddRange(Bolsa.Pilhas());
         ocupacao.Text=$"Mochila   {Bolsa.Pecas.Count(i=>i.Local==LocalItem.Mochila)} / {Capacidade}   ·   {Bolsa.Moedas} moedas";
-        vestirTeste.Visible=!Bolsa.KitArmaduras;
+        vestirTeste.Visible=!UsaPerfil && !Bolsa.KitArmaduras;
         ocultarElmo.SetPressedNoSignal(Bolsa.OcultarElmo);
         ocultarElmo.Text=Bolsa.OcultarElmo?"Mostrar capacete":"Ocultar capacete";
-        receberKit.Visible=!Bolsa.KitRecebido;
-        botaoRaridades.Visible=!Bolsa.MostruarioArmas;
+        receberKit.Visible=!UsaPerfil && !Bolsa.KitRecebido;
+        botaoRaridades.Visible=!UsaPerfil && !Bolsa.MostruarioArmas;
         devolver.Visible=emprestada;
         foreach(var (tipo,b) in materiais)
         {
