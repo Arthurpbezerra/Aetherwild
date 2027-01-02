@@ -11,6 +11,9 @@ public partial class Terreno
     internal bool UsaPerfil {get;set;}
     internal Partida? Selecionada {get;set;}
     private bool voltarAoMenu;
+    internal MundoSalvo? MundoInicial {get;set;}
+    private Viagens? viagens;
+    private bool restaurarCompanheiro;
     private Guid partidaId=Guid.NewGuid();
     private string arquivoPartida="";
     private string? erroPartida;
@@ -32,7 +35,11 @@ public partial class Terreno
         {
             partidaId=Selecionada?.Id??partidaId;
             arquivoPartida=Path.Combine(Inicio.Pasta,partidaId.ToString("N")+".perfil");
-            if(Selecionada==null)return null;
+            if(Selecionada==null)
+            {
+                if(MundoInicial is {} destino)viagens=new(destino.Id,[]);
+                return null;
+            }
         }
         else if(Ensaio24f)
         {
@@ -68,6 +75,8 @@ public partial class Terreno
             if(dados==null) return null;
             Semente=dados.Semente;
             partidaId=dados.Id;
+            viagens=dados.Viagens;
+            restaurarCompanheiro=dados.Pet.HasValue;
             VisualInicial=dados.Visual;
             NomeJogador=dados.Nome;
             ClasseInicial=dados.Classe;
@@ -83,6 +92,7 @@ public partial class Terreno
 
     private void RestaurarPartida(Partida dados)
     {
+        restaurarCompanheiro=false;
         var p=dados.Posicao;
         falouComNara=dados.FalouComNara;
         V Ajustar(V pos)
@@ -139,7 +149,7 @@ public partial class Terreno
     private Partida CapturarPartida()=>new(Partida.Versao,Partida.VersaoGerador,partidaId,
         Semente,entradaAtual?.Frente??Jogador.Posicao,yaw,pitch,terceira,NomeJogador,VisualInicial,ClasseInicial,Equipado,
         Bolsa.Quantidade(Recurso.Fruta),Bolsa.Quantidade(Recurso.Erva),Bolsa.Fontes,encontrou,
-        animal is {Amigo:true}?entradaAtual?.Frente??animal.Posicao:null,falouComNara,vidaJogador.Atual,hostil?.Vida.Atual??Cascardo.Maxima,EstadosGrupos(),progressao.Total,investidos,recursos.Estado,Bolsa.CapturarItens(),Bolsa.KitRecebido,Bolsa.MostruarioArmas,Bolsa.KitArmaduras,Bolsa.OcultarElmo,saque.Capturar(),carta.Capturar(),expedicoes.Capturar(),Bolsa.CapturarEconomia(),vinculos,Bolsa.Pedido);
+        animal is {Amigo:true}?entradaAtual?.Frente??animal.Posicao:null,falouComNara,vidaJogador.Atual,hostil?.Vida.Atual??Cascardo.Maxima,EstadosGrupos(),progressao.Total,investidos,recursos.Estado,Bolsa.CapturarItens(),Bolsa.KitRecebido,Bolsa.MostruarioArmas,Bolsa.KitArmaduras,Bolsa.OcultarElmo,saque.Capturar(),carta.Capturar(),expedicoes.Capturar(),Bolsa.CapturarEconomia(),vinculos,Bolsa.Pedido){Viagens=viagens};
 
     private void AvisoPartida(string texto)
     {

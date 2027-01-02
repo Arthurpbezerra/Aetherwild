@@ -35,7 +35,42 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
     private static bool Dentro(Vector3 p)=>p.X>=0 && p.Y>=0 && p.X<Lado && p.Y<Lado &&
         p.Z>=0 && p.Z<Escalas.Altura+16;
 
+    [JsonIgnore] internal Viagens? Viagens {get;init;}
+    [JsonIgnore] internal MundoSalvo Mundo=>new(Viagens?.Atual??Id,Semente,Gerador);
+
+    internal Partida Viajar(MundoSalvo destino)
+    {
+        if(destino==Mundo)return this;
+        if(Formato!=Versao || Gerador!=VersaoGerador)
+            throw new InvalidDataException("Continue e salve a partida antiga antes de viajar.");
+        var outros=Viagens?.Outros??[];
+        var proximo=outros.SingleOrDefault(l=>l.Mundo.Id==destino.Id) ??
+            ProgressoLocal.Novo(destino,destino.ValidarInicio());
+        if(proximo.Mundo!=destino)throw new InvalidDataException("Mundo incompatível.");
+        var viagem=new Viagens(destino.Id,[..outros.Where(l=>l.Mundo.Id!=destino.Id),ProgressoLocal.Capturar(this)]);
+        var dados=proximo.Aplicar(this) with {Viagens=viagem};
+        dados.Validar();
+        return dados;
+    }
+
     private void Validar()
+    {
+        var outros=Viagens?.Outros??[];
+        if(Viagens is {Outros:null} || Mundo.Id==Guid.Empty || outros.Any(l=>l==null || l.Mundo.Id==Guid.Empty ||
+            l.Mundo.Gerador!=VersaoGerador || l.Colhidas==null || l.Bancas==null || l.Grupos==null ||
+            l.Mapa==null || l.Ruinas==null || l.Saques==null) ||
+            outros.Select(l=>l.Mundo.Id).Append(Mundo.Id).Distinct().Count()!=outros.Length+1)
+            throw new InvalidDataException("Catálogo de mundos inválido.");
+        if(Colhidas==null)throw new InvalidDataException("Coletas ausentes.");
+        var fontes=outros.SelectMany(l=>l.Colhidas).Concat(Colhidas);
+        if(fontes.Count(f=>f.Tipo==Recurso.Fruta)<Frutas+(Pet.HasValue?1:0) ||
+           fontes.Count(f=>f.Tipo==Recurso.Erva)<Ervas+(Vinculos.LunecoDomado?1:0))
+            throw new InvalidDataException("Inventário sem coletas correspondentes.");
+        ValidarLocal();
+        foreach(var local in outros)local.Aplicar(this).ValidarLocal();
+    }
+
+    private void ValidarLocal()
     {
         if(Formato is not (1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or Versao) || Gerador is not (1 or 2 or 3 or 4 or 5 or 6 or VersaoGerador))
             throw new InvalidDataException("Versão de partida ou gerador incompatível.");
@@ -80,9 +115,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
             throw new InvalidDataException("Aparência inválida.");
         if(Colhidas==null || Frutas is <0 or >Inventario.Limite || Ervas is <0 or >Inventario.Limite ||
             Colhidas.Distinct().Count()!=Colhidas.Length ||
-            Colhidas.Any(f=>(uint)f.X>=Lado || (uint)f.Y>=Lado || (uint)f.Z>=Escalas.Altura || !Enum.IsDefined(f.Tipo)) ||
-            Colhidas.Count(f=>f.Tipo==Recurso.Fruta)<Frutas+(Pet.HasValue?1:0) ||
-            Colhidas.Count(f=>f.Tipo==Recurso.Erva)<Ervas+(Vinculos.LunecoDomado?1:0))
+            Colhidas.Any(f=>(uint)f.X>=Lado || (uint)f.Y>=Lado || (uint)f.Z>=Escalas.Altura || !Enum.IsDefined(f.Tipo)))
             throw new InvalidDataException("Inventário inválido.");
     }
 
@@ -91,7 +124,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
         try
         {
             using var arquivo=File.OpenRead(caminho);
-            using var json=Perfis.Abrir(arquivo);
+            using var json=Perfis.Abrir(arquivo,out var viagens);
             var raiz=json.RootElement;
             if(raiz.ValueKind!=JsonValueKind.Object ||
                 !raiz.TryGetProperty("Formato",out var formato) || !raiz.TryGetProperty("Gerador",out var gerador) ||
@@ -129,6 +162,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
                 dados=dados with {Itens=antigos.Select(i=>i.Local==LocalItem.Mochila?
                     i with {Celula=posicao++}:i).ToArray()};
             }
+            dados=dados with {Viagens=viagens};
             dados.Validar();
             return dados;
         }
@@ -150,7 +184,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
                 var saldo=Reservas??EstadoRecursos.Cheio(Atributos.Calcular(Classe,xp.Nivel,Investidos));
                 var atual=this with {Formato=Versao,Comercio=Comercio??new(Inventario.SaldoInicial,[]),Ruinas=Ruinas??new(-1,[]),Mapa=Mapa??new Cartografia().Capturar(),Saques=Saques??new(0,[],[]),Reservas=saldo,Grupos=Grupos?.Select(g=>
                     g.Vida==0 && g.Restante==null?g with {Restante=Progressao.Intervalo}:g).ToArray()??[]};
-                if(caminho.EndsWith(".perfil")) Perfis.Escrever(arquivo,JsonSerializer.SerializeToElement(atual,Opcoes));
+                if(caminho.EndsWith(".perfil")) Perfis.Escrever(arquivo,JsonSerializer.SerializeToElement(atual,Opcoes),Viagens);
                 else JsonSerializer.Serialize(arquivo,atual,Opcoes);
                 arquivo.Flush(true);
             }

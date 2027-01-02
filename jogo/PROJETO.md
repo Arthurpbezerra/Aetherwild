@@ -2,7 +2,7 @@
 
 Pasta `jogo/`. Ambiente validado em Windows x64 com Godot 4.6.1.stable.mono.official.14d19694e, Godot.NET.Sdk 4.6.1, .NET SDK 8.0.206 e alvo net8.0. Sessão local de desktop para diagnóstico. As hipóteses de gameplay permanecem abertas.
 
-F5 abre o [menu de perfis](#j1--perfis). Os atalhos abaixo se aplicam durante a exploração.
+F5 abre a seleção de [perfis](#j1--perfis) e [mundos](#j2--mundos). Os atalhos abaixo se aplicam durante a exploração.
 
 ## Atalhos atuais do F5
 
@@ -1731,13 +1731,22 @@ Em Alta Pedra compare as cores de feira e ferraria. Confira também o painel de 
 
 ## Fase J
 
-[Roteiro da fase J](../ROTEIRO-IA.md#blocos-da-fase-j). As instruções históricas de abertura direta pelo F5 passam a exigir a seleção do perfil. A escolha de mundos e o modo desenvolvedor separado ficam para J.2 e J.3.
+[Roteiro da fase J](../ROTEIRO-IA.md#blocos-da-fase-j). As instruções históricas de abertura direta pelo F5 passam a exigir a seleção do perfil. O modo desenvolvedor separado fica para J.3.
 
 ## J.1 · Perfis
 
 1. F5 — confira a lista, o nível, a classe, a data e a prévia giratória. Sem partida válida, Continuar fica desativado. O save antigo válido é importado automaticamente.
-2. Nova partida — Esc cancela a criação. Confirme nome, aparência e classe para entrar na seed padrão 42. O primeiro registro é automático.
+2. Nova partida — escolha um mundo conforme a J.2. Esc cancela a criação. Confirme nome, aparência e classe. O primeiro registro é automático.
 3. Altere a mochila, pressione P e depois I → Salvar e sair para voltar ao menu. Crie outro personagem de mesmo nome e aparência diferente.
 4. Selecione cada linha e use Continuar. Confira identidade, posição e itens. Reinicie pelo F5 para verificar a ordem das sessões.
 
 Arquivos em user://perfis/<GUID>.perfil. Se a leitura falhar, Recuperar cópia restaura a versão anterior válida. Evite alterar saves reais para testar. Encerrar à força pelo editor pode perder alterações após a última gravação.
+
+## J.2 · Mundos
+
+1. F5 → selecione um personagem → Mundos. Confira o mundo atual, use Copiar dados e anote o identificador. Continuar abre o último par salvo.
+2. Use + Novo mundo. Sorteie ou digite uma semente inteira de 32 bits, inclusive zero. Pode colar os dados copiados da mesma versão do gerador. Criar e entrar mantém o personagem. Uma seed repetida cria uma nova instância.
+3. Marque um PIN com M, confira mochila e pets e use I → Salvar e sair. Volte ao primeiro mundo. Confira posição, marcadores e baús. Retorne ao segundo e confira o PIN.
+4. Nova partida → escolha uma linha existente → Criar personagem. Compare a geografia e confirme que o PIN do outro perfil está ausente. Voltar ou Esc retorna aos perfis na seleção de mundos.
+
+Em partidas de versões antigas, use Continuar e Salvar e sair antes de viajar. O catálogo é local. Compartilhar a seed reproduz o terreno sem transferir a partida.

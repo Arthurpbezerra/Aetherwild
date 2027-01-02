@@ -372,7 +372,7 @@ I.1 · Rede e mapa implementados com módulos existentes. A seed 42 tem 3 acampa
 
 ## Blocos da fase J
 
-J.1 implementada na fase-j.1, em avaliação. J.2 a J.6 pendentes. Cada bloco reúne seis etapas na branch correspondente, de fase-j.1 a fase-j.6. Aguardar autorização para iniciar cada entrega.
+J.1 aprovada e integrada à main. J.2 implementada na fase-j.2, em avaliação. J.3 a J.6 pendentes. Cada bloco reúne seis etapas na branch correspondente, de fase-j.1 a fase-j.6. Aguardar autorização para iniciar cada entrega.
 
 O jogador poderá levar seu personagem a outros mundos, descobrir regiões perigosas desde o início e escolher contratos e companheiros conforme a jornada. A expansão de conteúdo fica para revisão posterior.
 

@@ -1,6 +1,6 @@
 # J.1 · Perfis e salvamentos
 
-55a–55f · Implementada na fase-j.1. Avaliação visual pendente. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-j)
+55a–55f · Aprovada com ajustes de orelhas e machado. Integrada à main em c54fe6a. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-j)
 
 ## Escopo
 

@@ -1,6 +1,6 @@
 # J.2 · Mundos e sementes
 
-56a–56f · Planejamento aprovado. Implementação pendente. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-j)
+56a–56f · Implementada na fase-j.2. Avaliação visual com o autor. [Roteiro](../../ROTEIRO-IA.md#blocos-da-fase-j)
 
 ## Escopo
 
@@ -16,3 +16,7 @@
 Recriar a seed 42 com a mesma versão e comparar vilas e ruínas. Viajar para outra seed e voltar com o mesmo personagem. Conferir também dois personagens no mesmo mundo.
 
 Compilar e conferir a lógica do bloco. Deixar testes visuais e medições com o autor conforme o [protocolo](../DESEMPENHO.md). Registrar pendências e aguardar aprovação.
+
+## Verificação
+
+Compilação sem erros ou avisos. TesteProgressao verificou zero e entradas inválidas, repetição da vila e das ruínas da seed 42, retorno com PIN, banca de loja, baú, ruína e equipamento, além de dois perfis no mesmo mundo. Fluxo sem janela em pasta isolada passou por Nova partida, criação na seed 42, Salvar e sair e viagem à seed 0. [Roteiro visual](../../jogo/PROJETO.md#j2--mundos).
