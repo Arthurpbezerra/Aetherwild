@@ -1719,3 +1719,10 @@ Em Alta Pedra compare as cores de feira e ferraria. Confira também o painel de 
 2. Colha uma erva com F. No exterior, olhe para uma clareira seca e pressione G. Aproxime-se do Luneco e pressione G novamente. Apenas a oferta consome a erva. Se sair de perto antes de domar, ultrapasse 24 blocos e tente novamente.
 3. G alterna os dois no mundo aberto. Confira nome, visual e trilha com Tab. Percorra 100 blocos com um deles e compare os níveis. Contorne árvores e paredes.
 4. Entre na ruína, sofra uma derrota e confira o retorno do ativo. Salve com P, reabra e confira as duas trilhas após sair pelo portal.
+
+## I.6 — Integração pelo F5
+
+1. Com os dois pets domesticados, abra I → Pets e chame o Brumelo. O outro entra em reserva. Use G para alternar também nas ruínas. A troca conserva o vínculo de cada um.
+2. Na seed 42, fale com Nara na casa azul de Vila Cedro. Consulte Tab e leve o Brumelo a Nilo do Vale, na carpintaria perto de (405, 694). Use E, confira o crédito de 12 moedas e compre uma peça. Saia, salve com P e reabra. Confira saldo, peça e pet. Repetir a conversa não concede novas moedas.
+3. Atraia um Cascardo no campo, afaste-se mais de 12 blocos do posto e passe brevemente atrás de uma árvore. Confira perseguição, perda do alvo e retorno.
+4. Para medir, fique parado na praça com moradores em vista e pressione Shift+F1. Espere a mensagem de conclusão. Repita no exterior e compare as duas linhas I.6 na Saída do Godot.

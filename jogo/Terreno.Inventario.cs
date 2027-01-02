@@ -44,6 +44,10 @@ public partial class Terreno
         Botao(abaArtes);
         abaArtes.Pressed+=AbrirArtes;
         abas.AddChild(abaArtes);
+        Botao(abaPets);
+        abas.AddChild(abaPets);
+        abaPets.Pressed+=MostrarPets;
+        coluna.AddChild(paginaPets);
         paginaArtes.Visible=false;
         paginaArtes.AddThemeConstantOverride("separation",12);
         coluna.AddChild(paginaArtes);
@@ -74,6 +78,7 @@ public partial class Terreno
     private void Pagina(bool ficha)
     {
         confirmarDescarte=false;
+        OcultarPets();
         paginaArtes.Visible=false;
         abaArtes.SetPressedNoSignal(false);
         paginaBolsa.Visible=!ficha;
@@ -106,6 +111,7 @@ public partial class Terreno
         }
         else
         {
+            OcultarPets();
             previaPontos=investidos;
             Capturar(true);
         }

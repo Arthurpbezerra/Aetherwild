@@ -1223,3 +1223,5 @@ DPS básico do laboratório em alvo neutro com arma comum, traje médio e sem ha
 | Paladino | 12,7 | 17,8 | 21,6 |
 
 O Ladino lidera em alvo fixo. Conferir em jogo o custo de permanecer em alcance curto e a vantagem de distância do Patrulheiro antes de ajustar dano.
+
+I.6 — Shift+F1 em depuração inicia uma amostra de 180 intervalos reais, em milissegundos, com mediana, p95, pico e RSS inicial/final do processo. Aguardar estabilização após viajar. Comparar mesma resolução e perfil na praça de Alta Pedra com moradores visíveis e fora da cidade. Registrar as duas saídas. Medições pendentes com o autor.

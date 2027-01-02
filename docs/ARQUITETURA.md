@@ -573,3 +573,5 @@ I.4 — Inventario em Exploracao/Comercio.cs administra moedas e bancas. Partida
 I.4.1 — Terreno.Comercio abre uma janela independente. O bloqueio de entrada é compartilhado com a mochila. SubViewports isolados desenham o morador e a peça sob demanda. Inventario.SimularEquipamento usa cópia descartável e a mesma regra de equipar do inventário.
 
 I.5 — Companheiros é um valor da partida independente das instâncias do cenário. Brumelo compartilha o controlador terrestre entre espécies. Terreno.Brumelo gerencia um seguidor e um visitante temporário. Trocas de mundo recriam o corpo local sem reiniciar a trilha. A distância contabilizada exclui o reposicionamento.
+
+I.6 — Inventario guarda o estado do pedido junto ao saldo. Terreno.Vila resolve o destino pela profissão. Terreno.Pets reaproveita a prévia 3D da loja e mantém um seguidor por vez. Cascardo usa memória do último avistamento, sem revelar alvos invisíveis.

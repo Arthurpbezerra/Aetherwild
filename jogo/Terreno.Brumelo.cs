@@ -50,7 +50,7 @@ public partial class Terreno
         visitanteLua=null;
         figuraLua=null;
         vinculos=vinculos with {LunecoDomado=true,Ativo=EspeciePet.Luneco};
-        return "−1 erva · Luneco domado! G alterna com o Brumelo.";
+        return "Luneco domado! Brumelo em reserva. G troca · I > Pets";
     }
 
     private void SituarBrumelo(int x,int y)

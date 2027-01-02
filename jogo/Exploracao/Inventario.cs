@@ -43,6 +43,7 @@ internal sealed partial class Inventario
     internal void Restaurar(Partida dados)
     {
         RestaurarEconomia(dados.Comercio);
+        Pedido=dados.Pedido;
         CarregarItens(dados.Itens!);
         KitRecebido=dados.KitRecebido;
         MostruarioArmas=dados.MostruarioArmas;

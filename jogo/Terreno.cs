@@ -279,6 +279,7 @@ public partial class Terreno : Node3D
 
     public override void _Process(double delta)
     {
+        if(amostrandoVila)MedirAmostraVila();
         if(DentroRuina)
         {
             picoRuina=Math.Max(picoRuina,delta*1000);
@@ -544,6 +545,12 @@ public partial class Terreno : Node3D
         if (e is InputEventKey {Pressed:true,Echo:false} k)
         {
             if(ComandoTentativa(k.Keycode))return;
+            if(DentroRuina && k.Keycode==Key.G && vinculos.LunecoDomado)
+            {
+                TrocarPet(vinculos.Alternar().Ativo);
+                AvisoPartida($"{vinculos.Ativo} acompanha você.");
+                return;
+            }
             if(DentroRuina && k.Keycode is Key.U or Key.T or Key.R or Key.G or Key.F)return;
             if (k.Keycode==Key.Escape) { PararCorte(); salto=false; Capturar(false); }
             if(!AtalhosDeTeste && k.Keycode is Key.Key0 or Key.Key7 or Key.Key8 or Key.Key9
@@ -587,6 +594,11 @@ public partial class Terreno : Node3D
                     Avatar.PorteVisual.MiniaturaB=>"F4   ·   B   Miniatura 75%",
                     _=>"F4   ·   A   Original"
                 });
+                return;
+            }
+            if(k.Keycode==Key.F1 && k.ShiftPressed && OS.IsDebugBuild())
+            {
+                if(PodeExaminar && !DentroRuina)IniciarAmostraVila();
                 return;
             }
             if (k.Keycode==Key.F1)atalhos=!atalhos;

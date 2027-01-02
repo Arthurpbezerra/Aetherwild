@@ -16,6 +16,7 @@ internal sealed partial class Cascardo
     internal float Antecipacao=>Variante switch {Casco.Corredor=>.38f,Casco.Couracado=>.62f,_=>Aviso};
     private float CorridaInseto=>Variante switch {Casco.Corredor=>9f,Casco.Couracado=>6.2f,_=>7.5f};
     private float AlcanceCargaInseto=>Variante switch {Casco.Corredor=>5.6f,Casco.Couracado=>5.45f,_=>5.3f};
+    private const float LimiteCacada=28, Lembranca=3.5f;
     private float ritmoInseto;
     private bool cargaInterrompida;
     internal int Nivel {get;init;}=1;
@@ -42,6 +43,7 @@ internal sealed partial class Cascardo
 
     internal void Repor(float vida,Vector3 jogador)
     {
+        memoria=0;
         Vida.Restaurar(vida);
         Posicao=Vector3.DistanceSquared(origem,jogador)<1 ? origem+eixo*2 : origem;
         Impacto=0;
@@ -81,15 +83,24 @@ internal sealed partial class Cascardo
         if(!Vida.Vivo)return false;
         if(Chefe)return CombaterRaiz(mundo,jogador,dt,atacar,oculto);
         if(Guardiao)return Vigiar(mundo,jogador,dt,atacar,oculto);
-        if(Vector3.DistanceSquared(origem,jogador)>144)
+        float afastamento=Vector3.DistanceSquared(origem,jogador);
+        if(afastamento>(Id>=0?42*42:144))
         {
             if(Posicao!=origem || Acao!=AcaoInseto.Patrulha)Repor(Vida.Atual,jogador);
             return false;
         }
         if(!mundo.Residente((int)Posicao.X,(int)Posicao.Y) || Id<0 && !Brumelo.Livre(mundo,Posicao))return false;
         var delta=jogador-Posicao;
-        bool perto=Vector3.DistanceSquared(origem,jogador)<=(Id>=0?121:36) && Math.Abs(delta.Z)<1.35f;
-        bool ve=!oculto && perto && Interacao.CaminhoLivre(mundo,Posicao+Vector3.UnitZ,jogador+Vector3.UnitZ);
+        // Detecção curta, perseguição mais longa. Na arena conservar a faixa de treino.
+        bool emCaca=Acao is not (AcaoInseto.Patrulha or AcaoInseto.Retorno);
+        bool perto=Id<0?afastamento<=36:emCaca
+            ?afastamento<=LimiteCacada*LimiteCacada && delta.LengthSquared()<=22*22
+            :afastamento<=121;
+        bool ve=!oculto && perto && Math.Abs(delta.Z)<(Id>=0 && emCaca?4f:1.35f) &&
+            Interacao.CaminhoLivre(mundo,Posicao+Vector3.UnitZ,jogador+Vector3.UnitZ);
+        if(ve && Id>=0){ultimo=jogador;memoria=Lembranca;}
+        else memoria=Math.Max(0,memoria-dt);
+        bool contatoVertical=Math.Abs(delta.Z)<1.35f;
         delta.Z=0;
         float distancia=delta.Length();
         var rumo=distancia>.001f?delta/distancia:Frente;
@@ -113,7 +124,7 @@ internal sealed partial class Cascardo
                     alvo.Z=0;
                     float frente=Vector3.Dot(alvo,Frente);
                     float largura=Variante==Casco.Couracado?1.02f:.82f;
-                    if(ve && frente>=0 && frente<=1.45f && alvo.LengthSquared()-frente*frente<=largura*largura &&
+                    if(ve && contatoVertical && frente>=0 && frente<=1.45f && alvo.LengthSquared()-frente*frente<=largura*largura &&
                        Interacao.CaminhoLivre(mundo,Posicao+Vector3.UnitZ,jogador+Vector3.UnitZ))
                         contato=cargaInterrompida=true;
                 }
@@ -121,12 +132,19 @@ internal sealed partial class Cascardo
                 return contato;
             case AcaoInseto.Recuperacao:
                 if(Tempo>=(Variante switch {Casco.Corredor=>.49f,Casco.Couracado=>.88f,_=>.65f}))
-                    Entrar(ve?AcaoInseto.Perseguicao:AcaoInseto.Retorno);
+                    Entrar(ve || memoria>0?AcaoInseto.Perseguicao:AcaoInseto.Retorno);
                 break;
             case AcaoInseto.Perseguicao:
-                if(!ve){Entrar(AcaoInseto.Retorno);break;}
+                if(!ve)
+                {
+                    if(memoria<=0)Entrar(AcaoInseto.Retorno);
+                    else if(Vector3.DistanceSquared(Posicao,ultimo)>1)
+                        for(float falta=CorridaInseto*dt;falta>0;falta-=.09f)
+                            if(!Mover(mundo,ultimo,jogador,Math.Min(falta,.09f)))break;
+                    break;
+                }
                 Frente=rumo;
-                if(atacar && distancia<=(Variante==Casco.Corredor?3.1f:2.25f))
+                if(atacar && contatoVertical && distancia<=(Variante==Casco.Corredor?3.1f:2.25f))
                     Entrar(AcaoInseto.Preparo);
                 else if(distancia>1.25f)
                 {
@@ -138,6 +156,7 @@ internal sealed partial class Cascardo
             case AcaoInseto.Retorno:
                 if(Vector3.DistanceSquared(Posicao,origem)<.01f)Entrar(AcaoInseto.Patrulha);
                 else if(ve)Entrar(AcaoInseto.Perseguicao);
+                else if(Id>=0 && Tempo>12 && afastamento>30*30)Repor(Vida.Atual,jogador);
                 else Mover(mundo,origem,jogador,2.6f*dt);
                 break;
             case AcaoInseto.Patrulha:
@@ -170,7 +189,7 @@ internal sealed partial class Cascardo
         var p=Posicao+Frente*Math.Min(d.Length(),Math.Min(.10f,passo));
         // Faixa livre entre as casas. Não contornar paredes entrando em interiores.
         var offset=p-origem;
-        if(Id>=0 ? offset.LengthSquared()>121 :
+        if(Id>=0 ? offset.LengthSquared()>LimiteCacada*LimiteCacada :
            Math.Abs(Vector3.Dot(offset,eixo))>5.4f || Math.Abs(offset.X*eixo.Y-offset.Y*eixo.X)>2.7f)return false;
         if(Id<0)
         {
