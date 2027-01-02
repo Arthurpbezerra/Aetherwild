@@ -1,6 +1,6 @@
 # Estado atual
 
-**[Fase J](../ROTEIRO-IA.md#blocos-da-fase-j)** · Planejamento aprovado, sem implementação. Próxima entrega mediante solicitação — [J.1 · Perfis e salvamentos](etapas/J.1.md), 55a–55f.
+**[J.1 · Perfis e salvamentos](etapas/J.1.md)** · 55a–55f implementadas na fase-j.1 a partir de de7cf65. F5 abre Inicio.tscn. Compilação limpa, TesteProgressao e fluxo isolado de criação, gravação e retomada aprovados. [Avaliação visual com o autor](../jogo/PROJETO.md#j1--perfis). Ajuste de prévia — orelhas élficas únicas e menores, machado em diagonal com fio para baixo. Compilação limpa, conferir Elfo + Guerreiro. J.2 não iniciada.
 
 **[I.6 · Integração](etapas/I.6.md)** aprovada na fase-i.6. Save v18, gerador 7. Compilação limpa. TesteProgressao e travessia isolada aprovados. Comparação de desempenho entre praça e exterior pendente com o autor. Integrada à main em e440c3a.
 

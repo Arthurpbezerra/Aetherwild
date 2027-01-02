@@ -8,6 +8,9 @@ using V=System.Numerics.Vector3;
 
 public partial class Terreno
 {
+    internal bool UsaPerfil {get;set;}
+    internal Partida? Selecionada {get;set;}
+    private bool voltarAoMenu;
     private Guid partidaId=Guid.NewGuid();
     private string arquivoPartida="";
     private string? erroPartida;
@@ -25,7 +28,13 @@ public partial class Terreno
     private Partida? AbrirPartida()
     {
         var args=OS.GetCmdlineUserArgs();
-        if(Ensaio24f)
+        if(UsaPerfil)
+        {
+            partidaId=Selecionada?.Id??partidaId;
+            arquivoPartida=Path.Combine(Inicio.Pasta,partidaId.ToString("N")+".perfil");
+            if(Selecionada==null)return null;
+        }
+        else if(Ensaio24f)
         {
             string pasta=ProjectSettings.GlobalizePath(Pasta24f);
             Directory.CreateDirectory(pasta);
@@ -54,7 +63,8 @@ public partial class Terreno
         if(GetParent()!=GetTree().Root) return null;
         try
         {
-            var dados=Partida.Ler(arquivoPartida);
+            var dados=Selecionada??Partida.Ler(arquivoPartida);
+            Selecionada=null;
             if(dados==null) return null;
             Semente=dados.Semente;
             partidaId=dados.Id;
@@ -173,6 +183,11 @@ public partial class Terreno
         {
             confirmarTroca=gravacao.GetAwaiter().GetResult();
             if(saindo) return;
+            if(voltarAoMenu && confirmarTroca==null)
+            {
+                Callable.From(()=>GetTree().ChangeSceneToFile("res://Inicio.tscn")).CallDeferred();
+                return;
+            }
             ate=Time.GetTicksMsec()+4000;
             AvisoPartida(confirmarTroca.HasValue
                 ?"Substituir outra partida? Pressione P de novo."
@@ -183,6 +198,6 @@ public partial class Terreno
             GD.Print("Salvamento recusado: "+ex.Message);
             if(!saindo) AvisoPartida(ex is InvalidDataException?ex.Message:"Não foi possível gravar a partida.");
         }
-        finally {gravacao=null;}
+        finally {gravacao=null; voltarAoMenu=false;}
     }
 }

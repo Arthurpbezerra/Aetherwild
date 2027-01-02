@@ -2,6 +2,8 @@
 
 Pasta `jogo/`. Ambiente validado em Windows x64 com Godot 4.6.1.stable.mono.official.14d19694e, Godot.NET.Sdk 4.6.1, .NET SDK 8.0.206 e alvo net8.0. Sessão local de desktop para diagnóstico. As hipóteses de gameplay permanecem abertas.
 
+F5 abre o [menu de perfis](#j1--perfis). Os atalhos abaixo se aplicam durante a exploração.
+
 ## Atalhos atuais do F5
 
 Os guias históricos abaixo também descrevem testes antigos. Esta tabela tem prioridade.
@@ -1729,4 +1731,13 @@ Em Alta Pedra compare as cores de feira e ferraria. Confira também o painel de 
 
 ## Fase J
 
-[J.1 a J.6](../ROTEIRO-IA.md#blocos-da-fase-j) estão planejadas. F5 e F6 permanecem como na I.6. O menu, os perfis, a seleção de mundos e a separação do modo desenvolvedor serão introduzidos nos três primeiros blocos. Os roteiros de teste serão atualizados a cada entrega.
+[Roteiro da fase J](../ROTEIRO-IA.md#blocos-da-fase-j). As instruções históricas de abertura direta pelo F5 passam a exigir a seleção do perfil. A escolha de mundos e o modo desenvolvedor separado ficam para J.2 e J.3.
+
+## J.1 · Perfis
+
+1. F5 — confira a lista, o nível, a classe, a data e a prévia giratória. Sem partida válida, Continuar fica desativado. O save antigo válido é importado automaticamente.
+2. Nova partida — Esc cancela a criação. Confirme nome, aparência e classe para entrar na seed padrão 42. O primeiro registro é automático.
+3. Altere a mochila, pressione P e depois I → Salvar e sair para voltar ao menu. Crie outro personagem de mesmo nome e aparência diferente.
+4. Selecione cada linha e use Continuar. Confira identidade, posição e itens. Reinicie pelo F5 para verificar a ordem das sessões.
+
+Arquivos em user://perfis/<GUID>.perfil. Se a leitura falhar, Recuperar cópia restaura a versão anterior válida. Evite alterar saves reais para testar. Encerrar à força pelo editor pode perder alterações após a última gravação.

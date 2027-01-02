@@ -91,7 +91,7 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
         try
         {
             using var arquivo=File.OpenRead(caminho);
-            using var json=JsonDocument.Parse(arquivo);
+            using var json=Perfis.Abrir(arquivo);
             var raiz=json.RootElement;
             if(raiz.ValueKind!=JsonValueKind.Object ||
                 !raiz.TryGetProperty("Formato",out var formato) || !raiz.TryGetProperty("Gerador",out var gerador) ||
@@ -148,15 +148,18 @@ internal sealed record Partida(int Formato,int Gerador,Guid Id,int Semente,Vecto
                 var xp=new Progressao();
                 xp.Receber(Experiencia);
                 var saldo=Reservas??EstadoRecursos.Cheio(Atributos.Calcular(Classe,xp.Nivel,Investidos));
-                JsonSerializer.Serialize(arquivo,this with {Formato=Versao,Comercio=Comercio??new(Inventario.SaldoInicial,[]),Ruinas=Ruinas??new(-1,[]),Mapa=Mapa??new Cartografia().Capturar(),Saques=Saques??new(0,[],[]),Reservas=saldo,Grupos=Grupos?.Select(g=>
-                    g.Vida==0 && g.Restante==null?g with {Restante=Progressao.Intervalo}:g).ToArray()??[]},Opcoes);
+                var atual=this with {Formato=Versao,Comercio=Comercio??new(Inventario.SaldoInicial,[]),Ruinas=Ruinas??new(-1,[]),Mapa=Mapa??new Cartografia().Capturar(),Saques=Saques??new(0,[],[]),Reservas=saldo,Grupos=Grupos?.Select(g=>
+                    g.Vida==0 && g.Restante==null?g with {Restante=Progressao.Intervalo}:g).ToArray()??[]};
+                if(caminho.EndsWith(".perfil")) Perfis.Escrever(arquivo,JsonSerializer.SerializeToElement(atual,Opcoes));
+                else JsonSerializer.Serialize(arquivo,atual,Opcoes);
                 arquivo.Flush(true);
             }
             if(Ler(temp)?.Id!=Id) throw new IOException("Falha ao verificar gravação.");
             if(anterior.HasValue && Ler(caminho) is {} antiga &&
                 (antiga.Gerador<VersaoGerador || antiga.Formato<Versao))
                 File.Copy(caminho,caminho+"."+Guid.NewGuid().ToString("N")+$".v{antiga.Formato}.bak",false);
-            File.Move(temp,caminho,anterior.HasValue);
+            if(caminho.EndsWith(".perfil")) Perfis.Publicar(temp,caminho,anterior.HasValue);
+            else File.Move(temp,caminho,anterior.HasValue);
         }
         finally {File.Delete(temp);}
     }

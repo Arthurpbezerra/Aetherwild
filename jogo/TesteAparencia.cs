@@ -76,7 +76,7 @@ public partial class TesteAparencia : Node3D
             a.Montar().Criar(conferir:(g,cores)=>{
                 Exigir(g[27,22,33]!=0 && g[36,22,33]!=0,"Olhos");
                 if(corte==Corte.Raspado) Exigir(g[32,40,40]==0,"Recorte oco");
-                if(especie==Especie.Silvane) Exigir(g[49,31,46]!=0,"Ponta da orelha");
+                if(especie==Especie.Silvane) Exigir(g[47,31,39]!=0 && g[16,31,39]!=0 && g[49,31,46]==0,"Ponta da orelha");
             }).Free();
         }
         GD.Print("PASS paletas, vestuário, olhos, orelhas e recorte");

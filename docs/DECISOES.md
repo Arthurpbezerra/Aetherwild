@@ -478,3 +478,5 @@ I.6 — Formato v18 com PedidoLocal e gerador 7. O pedido da carpintaria só pro
 Planejamento aprovado. O personagem viaja entre mundos. Compartilhar seed e versão reproduz a geografia e mantém separado o progresso individual. A troca de mundo preserva vínculos e não repete concessões iniciais.
 
 O risco regional orienta a escolha do jogador sem bloquear acesso por nível. Apenas o pet ativo poderá conceder vantagem contextual. Valores, efeitos específicos e curvas de recompensa ficam para validação nos respectivos blocos.
+
+J.1 — Um arquivo por perfil, com uma partida local nesta etapa. O GUID original evita importar a mesma partida duas vezes. user://partida.json permanece intacto na importação. Arquivo temporário validado antes da publicação, cópia .bak da última versão substituída e recuperação explícita com retenção do arquivo danificado. A data de sessão é a última abertura ou gravação. P salva e permanece no jogo. Salvar e sair espera a gravação e retorna ao menu.

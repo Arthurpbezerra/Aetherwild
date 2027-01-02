@@ -259,9 +259,17 @@ public partial class Criacao : Control
         Alternar(true);
     }
 
+    internal bool CriarPerfil {get;set;}
+
     private void Explorar()
     {
         if(!confirmar.Visible || mundo!=null) return;
+        if(CriarPerfil)
+        {
+            confirmar.Disabled=true;
+            Inicio.Entrar(this,new Terreno{ClasseInicial=classe,VisualInicial=visual,NomeJogador=nome.Text.Trim()});
+            return;
+        }
         pagina.Hide();
         vitrine.RenderTargetUpdateMode=SubViewport.UpdateMode.Disabled;
         mundo=new Terreno{ClasseInicial=classe,VisualInicial=visual,NomeJogador=nome.Text.Trim()};
@@ -284,6 +292,12 @@ public partial class Criacao : Control
 
     public override void _Input(InputEvent e)
     {
+        if(CriarPerfil && !confirmar.Disabled && e is InputEventKey {Pressed:true,Echo:false,Keycode:Key.Escape})
+        {
+            GetViewport().SetInputAsHandled();
+            GetTree().ChangeSceneToFile("res://Inicio.tscn");
+            return;
+        }
         if(mundo!=null && e is InputEventKey {Pressed:true,Echo:false,Keycode:Key.F2})
         {
             GetViewport().SetInputAsHandled();

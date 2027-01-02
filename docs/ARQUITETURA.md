@@ -578,7 +578,7 @@ I.6 — Inventario guarda o estado do pedido junto ao saldo. Terreno.Vila resolv
 
 ## Fase J
 
-Contrato planejado para J.1 e J.2. O formato atual continua v18 com gerador 7.
+J.1 separa os dados no arquivo de perfil. A seleção de outros mundos fica para J.2. A partida interna continua v18 com gerador 7.
 
 - Personagem — identidade, aparência, classe, experiência, atributos, habilidades, mochila, equipamentos, saldo e vínculos dos pets.
 - Mundo — identidade, semente e versão do gerador. A geração continua independente das cenas.
@@ -586,3 +586,5 @@ Contrato planejado para J.1 e J.2. O formato atual continua v18 com gerador 7.
 - Catálogo — referências aos perfis e à última partida válida. O modo desenvolvedor usará armazenamento separado.
 
 Migrar o legado uma vez, preservando o original até validar a leitura. Definir a versão do novo formato na implementação.
+
+Inicio reconstrói a lista em user://perfis pelo GUID de cada arquivo e ordena pela última abertura ou gravação. O envelope VersaoPerfil 1 agrupa Personagem e Local. Perfis recompõe a partida antes das validações existentes. Moedas acompanham o personagem e bancas ficam em Local. A seleção de um perfil fornece a partida validada a Terreno. Criacao reaproveita o editor existente e inicia Terreno como raiz de cena na jornada. O laboratório F6 mantém seu fluxo próprio.
